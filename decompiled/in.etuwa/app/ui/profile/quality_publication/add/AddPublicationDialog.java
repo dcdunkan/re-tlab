@@ -33,7 +33,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddUpdatePublicationBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.profile.quality_publication.PublicationFragment;
 import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
@@ -173,7 +172,7 @@ public final class AddPublicationDialog extends BaseDialog {
             }
         });
         final AddPublicationDialog addPublicationDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -195,10 +194,10 @@ public final class AddPublicationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addPublicationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationDialog$spinnerAdapter2$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationDialog$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -220,7 +219,7 @@ public final class AddPublicationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addPublicationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function2);
             }
         });
     }
@@ -265,7 +264,7 @@ public final class AddPublicationDialog extends BaseDialog {
             AddPublicationDialog addPublicationDialog = new AddPublicationDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, reason);
+            bundle.putString("amount", reason);
             bundle.putString("url", fromDate);
             bundle.putString("fine", toDate);
             bundle.putString("fixed", head);
@@ -280,7 +279,7 @@ public final class AddPublicationDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.reason = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.reason = arguments.getString("amount");
             this.fromDate = arguments.getString("url");
             this.toDate = arguments.getString("fine");
             this.yearId = arguments.getString("fixed");

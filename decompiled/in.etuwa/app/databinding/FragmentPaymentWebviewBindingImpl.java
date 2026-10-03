@@ -58,7 +58,7 @@ public class FragmentPaymentWebviewBindingImpl extends FragmentPaymentWebviewBin
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (161 != variableId) {
+        if (162 != variableId) {
             return false;
         }
         setPaymentWebViewViewModel((PaymentWebViewViewModel) variable);

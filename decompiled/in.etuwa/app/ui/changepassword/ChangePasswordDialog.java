@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentViewModelLazyKt;
 import androidx.lifecycle.ViewModelProvider;
@@ -17,6 +18,7 @@ import androidx.lifecycle.ViewModelStoreOwner;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.android.material.button.MaterialButton;
 import com.itextpdf.svg.SvgConstants;
+import in.etuwa.app.R;
 import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DialogChangePasswordBinding;
@@ -54,6 +56,9 @@ public final class ChangePasswordDialog extends BaseDialog {
     /* JADX INFO: renamed from: changePasswordDialogViewModel$delegate, reason: from kotlin metadata */
     private final Lazy changePasswordDialogViewModel;
     private String id;
+    private boolean isConfirmPasswordVisible;
+    private boolean isCurrentPasswordVisible;
+    private boolean isNewPasswordVisible;
     private RemindCounsellingListener listener;
     private MainCallBackListener listener2;
 
@@ -203,12 +208,13 @@ public final class ChangePasswordDialog extends BaseDialog {
     protected void setUp() {
         MaterialButton materialButton;
         listenChangePasswordResponse();
+        setupPasswordVisibilityToggles();
         getPreference().setNewLogin(false);
         DialogChangePasswordBinding dialogChangePasswordBinding = get_binding();
         if (dialogChangePasswordBinding == null || (materialButton = dialogChangePasswordBinding.changePassBtn) == null) {
             return;
         }
-        materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.changepassword.ChangePasswordDialog$$ExternalSyntheticLambda0
+        materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.changepassword.ChangePasswordDialog$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 ChangePasswordDialog.setUp$lambda$0(this.f$0, view);
@@ -233,6 +239,78 @@ public final class ChangePasswordDialog extends BaseDialog {
             text = editText.getText();
         }
         changePasswordDialogViewModel.changePassword(strValueOf, strValueOf2, String.valueOf(text));
+    }
+
+    private final void setupPasswordVisibilityToggles() {
+        final DialogChangePasswordBinding dialogChangePasswordBinding = get_binding();
+        if (dialogChangePasswordBinding != null) {
+            dialogChangePasswordBinding.ivCurrentPasswordEye.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.changepassword.ChangePasswordDialog$$ExternalSyntheticLambda0
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ChangePasswordDialog.setupPasswordVisibilityToggles$lambda$4$lambda$1(this.f$0, dialogChangePasswordBinding, view);
+                }
+            });
+            dialogChangePasswordBinding.ivNewPasswordEye.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.changepassword.ChangePasswordDialog$$ExternalSyntheticLambda1
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ChangePasswordDialog.setupPasswordVisibilityToggles$lambda$4$lambda$2(this.f$0, dialogChangePasswordBinding, view);
+                }
+            });
+            dialogChangePasswordBinding.ivConfirmPasswordEye.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.changepassword.ChangePasswordDialog$$ExternalSyntheticLambda2
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ChangePasswordDialog.setupPasswordVisibilityToggles$lambda$4$lambda$3(this.f$0, dialogChangePasswordBinding, view);
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setupPasswordVisibilityToggles$lambda$4$lambda$1(ChangePasswordDialog this$0, DialogChangePasswordBinding this_apply, View view) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(this_apply, "$this_apply");
+        this$0.isCurrentPasswordVisible = !this$0.isCurrentPasswordVisible;
+        EditText etCurrentPassword = this_apply.etCurrentPassword;
+        Intrinsics.checkNotNullExpressionValue(etCurrentPassword, "etCurrentPassword");
+        ImageView ivCurrentPasswordEye = this_apply.ivCurrentPasswordEye;
+        Intrinsics.checkNotNullExpressionValue(ivCurrentPasswordEye, "ivCurrentPasswordEye");
+        this$0.togglePasswordVisibility(etCurrentPassword, ivCurrentPasswordEye, this$0.isCurrentPasswordVisible);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setupPasswordVisibilityToggles$lambda$4$lambda$2(ChangePasswordDialog this$0, DialogChangePasswordBinding this_apply, View view) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(this_apply, "$this_apply");
+        this$0.isNewPasswordVisible = !this$0.isNewPasswordVisible;
+        EditText etNewPassword = this_apply.etNewPassword;
+        Intrinsics.checkNotNullExpressionValue(etNewPassword, "etNewPassword");
+        ImageView ivNewPasswordEye = this_apply.ivNewPasswordEye;
+        Intrinsics.checkNotNullExpressionValue(ivNewPasswordEye, "ivNewPasswordEye");
+        this$0.togglePasswordVisibility(etNewPassword, ivNewPasswordEye, this$0.isNewPasswordVisible);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setupPasswordVisibilityToggles$lambda$4$lambda$3(ChangePasswordDialog this$0, DialogChangePasswordBinding this_apply, View view) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(this_apply, "$this_apply");
+        this$0.isConfirmPasswordVisible = !this$0.isConfirmPasswordVisible;
+        EditText etConfirmPass = this_apply.etConfirmPass;
+        Intrinsics.checkNotNullExpressionValue(etConfirmPass, "etConfirmPass");
+        ImageView ivConfirmPasswordEye = this_apply.ivConfirmPasswordEye;
+        Intrinsics.checkNotNullExpressionValue(ivConfirmPasswordEye, "ivConfirmPasswordEye");
+        this$0.togglePasswordVisibility(etConfirmPass, ivConfirmPasswordEye, this$0.isConfirmPasswordVisible);
+    }
+
+    private final void togglePasswordVisibility(EditText editText, ImageView eyeIcon, boolean isVisible) {
+        if (isVisible) {
+            editText.setInputType(145);
+            eyeIcon.setImageResource(R.drawable.baseline_clear_24);
+        } else {
+            editText.setInputType(129);
+            eyeIcon.setImageResource(R.drawable.ic_eye);
+        }
+        Editable text = editText.getText();
+        editText.setSelection(text != null ? text.length() : 0);
     }
 
     private final void listenChangePasswordResponse() {

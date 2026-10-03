@@ -60,7 +60,7 @@ public class ActivityPushBindingImpl extends ActivityPushBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (174 != variableId) {
+        if (178 != variableId) {
             return false;
         }
         setPushViewModel((PushViewModel) variable);

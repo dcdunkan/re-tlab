@@ -1,10 +1,7 @@
 package in.etuwa.app.ui.result.session;
 
-import android.content.Context;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
-import com.google.common.reflect.TypeToken;
-import com.google.gson.Gson;
 import in.etuwa.app.data.model.Semester;
 import in.etuwa.app.data.model.result.ResultSeasonal;
 import in.etuwa.app.data.model.result.SeasonRequest;
@@ -40,17 +37,66 @@ public final class SessionalViewModel extends ViewModel {
         this.semResponse = new MutableLiveData<>();
     }
 
-    public final void getSemester(Context context) {
-        Intrinsics.checkNotNullParameter(context, "context");
-        String string = context.getSharedPreferences("app_prefs", 0).getString("semester_list", null);
-        if (string != null) {
-            Object objFromJson = new Gson().fromJson(string, new TypeToken<ArrayList<Semester>>() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel$getSemester$type$1
-            }.getType());
-            Intrinsics.checkNotNullExpressionValue(objFromJson, "Gson().fromJson(json, type)");
-            this.semResponse.postValue(Resource.INSTANCE.success((ArrayList) objFromJson));
-            return;
-        }
-        this.semResponse.postValue(Resource.INSTANCE.error("No cached semester data", null));
+    public final void getSemester() {
+        this.semResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<ArrayList<Semester>> singleObserveOn = this.resultRepository.getSemestersApiCall().subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<ArrayList<Semester>, Unit> function1 = new Function1<ArrayList<Semester>, Unit>() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel.getSemester.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(ArrayList<Semester> arrayList) {
+                invoke2(arrayList);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(ArrayList<Semester> arrayList) {
+                SessionalViewModel.this.semResponse.postValue(Resource.INSTANCE.success(arrayList));
+            }
+        };
+        Consumer<? super ArrayList<Semester>> consumer = new Consumer() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel$$ExternalSyntheticLambda2
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                SessionalViewModel.getSemester$lambda$0(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel.getSemester.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                SessionalViewModel.this.semResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel$$ExternalSyntheticLambda3
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                SessionalViewModel.getSemester$lambda$1(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSemester$lambda$0(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSemester$lambda$1(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
     }
 
     public final MutableLiveData<Resource<ArrayList<Semester>>> getSemResponse() {
@@ -82,10 +128,10 @@ public final class SessionalViewModel extends ViewModel {
         Consumer<? super ArrayList<ResultSeasonal>> consumer = new Consumer() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel$$ExternalSyntheticLambda0
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SessionalViewModel.getResult$lambda$0(function1, obj);
+                SessionalViewModel.getResult$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel.getResult.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel.getResult.2
             {
                 super(1);
             }
@@ -104,19 +150,19 @@ public final class SessionalViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.result.session.SessionalViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SessionalViewModel.getResult$lambda$1(function12, obj);
+                SessionalViewModel.getResult$lambda$3(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getResult$lambda$0(Function1 tmp0, Object obj) {
+    public static final void getResult$lambda$2(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getResult$lambda$1(Function1 tmp0, Object obj) {
+    public static final void getResult$lambda$3(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }

@@ -64,7 +64,7 @@ public class DialogParentDetailsBindingImpl extends DialogParentDetailsBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (159 != variableId) {
+        if (160 != variableId) {
             return false;
         }
         setParentDetailsViewModel((ParentDetailsViewModel) variable);

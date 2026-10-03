@@ -9,7 +9,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.actions.SearchIntents;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
@@ -23,9 +22,9 @@ import in.etuwa.app.data.model.tutorial.Tutorial;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
+import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
@@ -167,7 +166,7 @@ public final class EvaluationTutorialAdapter extends RecyclerView.Adapter<BaseVi
                 this.tutDetailsLayout.setVisibility(8);
                 this.detailTV.setRotation(90.0f);
                 this.isExpanded = false;
-                if (Intrinsics.areEqual(tutorial.getStatus(), "SUBMITTED") && Intrinsics.areEqual(tutorial.getType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+                if (Intrinsics.areEqual(tutorial.getStatus(), "SUBMITTED") && Intrinsics.areEqual(tutorial.getType(), "2")) {
                     this.deleteBtn.setVisibility(0);
                     this.deleteCv.setVisibility(0);
                 } else {
@@ -321,105 +320,44 @@ public final class EvaluationTutorialAdapter extends RecyclerView.Adapter<BaseVi
         notifyDataSetChanged();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00a8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public final void applyCombinedFilter(java.lang.String r11, java.lang.String r12) {
-        /*
-            r10 = this;
-            java.lang.String r0 = "status"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r11, r0)
-            java.lang.String r0 = "query"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r12, r0)
-            java.util.ArrayList<in.etuwa.app.data.model.tutorial.Tutorial> r0 = r10.filteredTutorials
-            r0.clear()
-            java.util.ArrayList<in.etuwa.app.data.model.tutorial.Tutorial> r0 = r10.tutorials
-            r1 = r11
-            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
-            boolean r1 = kotlin.text.StringsKt.isBlank(r1)
-            r2 = 1
-            r1 = r1 ^ r2
-            if (r1 == 0) goto L49
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            java.util.ArrayList r1 = new java.util.ArrayList
-            r1.<init>()
-            java.util.Collection r1 = (java.util.Collection) r1
-            java.util.Iterator r0 = r0.iterator()
-        L29:
-            boolean r3 = r0.hasNext()
-            if (r3 == 0) goto L44
-            java.lang.Object r3 = r0.next()
-            r4 = r3
-            in.etuwa.app.data.model.tutorial.Tutorial r4 = (in.etuwa.app.data.model.tutorial.Tutorial) r4
-            java.lang.String r4 = r4.getStatus()
-            boolean r4 = kotlin.text.StringsKt.equals(r4, r11, r2)
-            if (r4 == 0) goto L29
-            r1.add(r3)
-            goto L29
-        L44:
-            java.util.List r1 = (java.util.List) r1
-            r0 = r1
-            java.util.ArrayList r0 = (java.util.ArrayList) r0
-        L49:
-            r11 = r12
-            java.lang.CharSequence r11 = (java.lang.CharSequence) r11
-            boolean r11 = kotlin.text.StringsKt.isBlank(r11)
-            r11 = r11 ^ r2
-            if (r11 == 0) goto Lb4
-            java.util.Locale r11 = java.util.Locale.ROOT
-            java.lang.String r11 = r12.toLowerCase(r11)
-            java.lang.String r12 = "toLowerCase(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r11, r12)
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            java.util.ArrayList r1 = new java.util.ArrayList
-            r1.<init>()
-            java.util.Collection r1 = (java.util.Collection) r1
-            java.util.Iterator r0 = r0.iterator()
-        L6b:
-            boolean r3 = r0.hasNext()
-            if (r3 == 0) goto Laf
-            java.lang.Object r3 = r0.next()
-            r4 = r3
-            in.etuwa.app.data.model.tutorial.Tutorial r4 = (in.etuwa.app.data.model.tutorial.Tutorial) r4
-            java.lang.String r5 = r4.getSubject()
-            java.util.Locale r6 = java.util.Locale.ROOT
-            java.lang.String r5 = r5.toLowerCase(r6)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r12)
-            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
-            r6 = r11
-            java.lang.CharSequence r6 = (java.lang.CharSequence) r6
-            r7 = 0
-            r8 = 2
-            r9 = 0
-            boolean r5 = kotlin.text.StringsKt.contains$default(r5, r6, r7, r8, r9)
-            if (r5 != 0) goto La8
-            java.lang.String r4 = r4.getTitle()
-            java.util.Locale r5 = java.util.Locale.ROOT
-            java.lang.String r4 = r4.toLowerCase(r5)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r4, r12)
-            java.lang.CharSequence r4 = (java.lang.CharSequence) r4
-            boolean r4 = kotlin.text.StringsKt.contains$default(r4, r6, r7, r8, r9)
-            if (r4 == 0) goto La9
-        La8:
-            r7 = 1
-        La9:
-            if (r7 == 0) goto L6b
-            r1.add(r3)
-            goto L6b
-        Laf:
-            java.util.List r1 = (java.util.List) r1
-            r0 = r1
-            java.util.ArrayList r0 = (java.util.ArrayList) r0
-        Lb4:
-            java.util.ArrayList<in.etuwa.app.data.model.tutorial.Tutorial> r11 = r10.filteredTutorials
-            java.util.Collection r0 = (java.util.Collection) r0
-            r11.addAll(r0)
-            r10.notifyDataSetChanged()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.applyCombinedFilter(java.lang.String, java.lang.String):void");
+    /* JADX WARN: Code duplicated, block: B:20:0x00a8  */
+    public final void applyCombinedFilter(String status, String query) {
+        boolean z;
+        Intrinsics.checkNotNullParameter(status, "status");
+        Intrinsics.checkNotNullParameter(query, "query");
+        this.filteredTutorials.clear();
+        ArrayList arrayList = this.tutorials;
+        if (!StringsKt.isBlank(status)) {
+            ArrayList arrayList2 = new ArrayList();
+            for (Object obj : arrayList) {
+                if (StringsKt.equals(((Tutorial) obj).getStatus(), status, true)) {
+                    arrayList2.add(obj);
+                }
+            }
+            arrayList = arrayList2;
+        }
+        if (!StringsKt.isBlank(query)) {
+            String lowerCase = query.toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            ArrayList arrayList3 = new ArrayList();
+            for (Object obj2 : arrayList) {
+                Tutorial tutorial = (Tutorial) obj2;
+                String lowerCase2 = tutorial.getSubject().toLowerCase(Locale.ROOT);
+                Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                String str = lowerCase;
+                if (!StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) str, false, 2, (Object) null)) {
+                    String lowerCase3 = tutorial.getTitle().toLowerCase(Locale.ROOT);
+                    Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                    z = StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) str, false, 2, (Object) null);
+                }
+                if (z) {
+                    arrayList3.add(obj2);
+                }
+            }
+            arrayList = arrayList3;
+        }
+        this.filteredTutorials.addAll(arrayList);
+        notifyDataSetChanged();
     }
 
     public final void notifyDataChanged(int position) {

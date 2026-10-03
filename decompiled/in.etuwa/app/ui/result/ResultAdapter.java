@@ -9,6 +9,7 @@ import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.result.assignment.AssignmentResultFragment;
 import in.etuwa.app.ui.result.internal.InternalResultFragment;
 import in.etuwa.app.ui.result.moduletest.ResultModuleTestFragment;
+import in.etuwa.app.ui.result.selfstudy.SelfStudyResultFragment;
 import in.etuwa.app.ui.result.session.SessionalFragment;
 import in.etuwa.app.ui.result.tutorials.TutorialResultFragment;
 import in.etuwa.app.ui.result.university.UniversityFragment;
@@ -27,7 +28,7 @@ public final class ResultAdapter extends FragmentStateAdapter {
         super(fragmentManager, lifecycle);
         Intrinsics.checkNotNullParameter(fragmentManager, "fragmentManager");
         Intrinsics.checkNotNullParameter(lifecycle, "lifecycle");
-        this.fragments = CollectionsKt.listOf((Object[]) new BaseFragment[]{AssignmentResultFragment.INSTANCE.newInstance(), SessionalFragment.INSTANCE.newInstance(), ResultModuleTestFragment.INSTANCE.newInstance(), TutorialResultFragment.INSTANCE.newInstance(), InternalResultFragment.INSTANCE.newInstance(), UniversityFragment.INSTANCE.newInstance()});
+        this.fragments = CollectionsKt.listOf((Object[]) new BaseFragment[]{AssignmentResultFragment.INSTANCE.newInstance(), SelfStudyResultFragment.INSTANCE.newInstance(), SessionalFragment.INSTANCE.newInstance(), ResultModuleTestFragment.INSTANCE.newInstance(), TutorialResultFragment.INSTANCE.newInstance(), InternalResultFragment.INSTANCE.newInstance(), UniversityFragment.INSTANCE.newInstance()});
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter

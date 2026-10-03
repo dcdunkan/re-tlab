@@ -114,7 +114,7 @@ public final class AddCounsellingViewModel extends ViewModel {
                 AddCounsellingViewModel.getCounsellingTypes$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.getCounsellingTypes.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.getCounsellingTypes.2
             {
                 super(1);
             }
@@ -133,7 +133,7 @@ public final class AddCounsellingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddCounsellingViewModel.getCounsellingTypes$lambda$1(function12, obj);
+                AddCounsellingViewModel.getCounsellingTypes$lambda$1(function2, obj);
             }
         }));
     }
@@ -176,7 +176,7 @@ public final class AddCounsellingViewModel extends ViewModel {
                 AddCounsellingViewModel.getGrievanceStatus$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.getGrievanceStatus.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.getGrievanceStatus.2
             {
                 super(1);
             }
@@ -195,7 +195,7 @@ public final class AddCounsellingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddCounsellingViewModel.getGrievanceStatus$lambda$3(function12, obj);
+                AddCounsellingViewModel.getGrievanceStatus$lambda$3(function2, obj);
             }
         }));
     }
@@ -238,7 +238,7 @@ public final class AddCounsellingViewModel extends ViewModel {
                 AddCounsellingViewModel.viewGrievance$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.viewGrievance.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.viewGrievance.2
             {
                 super(1);
             }
@@ -257,7 +257,7 @@ public final class AddCounsellingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddCounsellingViewModel.viewGrievance$lambda$5(function12, obj);
+                AddCounsellingViewModel.viewGrievance$lambda$5(function2, obj);
             }
         }));
     }
@@ -301,7 +301,7 @@ public final class AddCounsellingViewModel extends ViewModel {
                 AddCounsellingViewModel.addCouselling$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.addCouselling.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.addCouselling.2
             {
                 super(1);
             }
@@ -321,7 +321,7 @@ public final class AddCounsellingViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddCounsellingViewModel.addCouselling$lambda$7(function12, obj);
+                AddCounsellingViewModel.addCouselling$lambda$7(function2, obj);
             }
         }));
     }
@@ -365,7 +365,7 @@ public final class AddCounsellingViewModel extends ViewModel {
                 AddCounsellingViewModel.updateCounselling$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.updateCounselling.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.updateCounselling.2
             {
                 super(1);
             }
@@ -384,7 +384,7 @@ public final class AddCounsellingViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddCounsellingViewModel.updateCounselling$lambda$9(function12, obj);
+                AddCounsellingViewModel.updateCounselling$lambda$9(function2, obj);
             }
         }));
     }
@@ -426,7 +426,7 @@ public final class AddCounsellingViewModel extends ViewModel {
                 AddCounsellingViewModel.reopenCounselling$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.reopenCounselling.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel.reopenCounselling.2
             {
                 super(1);
             }
@@ -445,7 +445,7 @@ public final class AddCounsellingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.add.AddCounsellingViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddCounsellingViewModel.reopenCounselling$lambda$11(function12, obj);
+                AddCounsellingViewModel.reopenCounselling$lambda$11(function2, obj);
             }
         }));
     }

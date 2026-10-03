@@ -75,7 +75,7 @@ public class SessionalFragmentBindingImpl extends SessionalFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (206 != variableId) {
+        if (211 != variableId) {
             return false;
         }
         setSessionalViewModel((SessionalViewModel) variable);

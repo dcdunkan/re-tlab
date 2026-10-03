@@ -220,7 +220,7 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AttendanceAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.attendance.bysubject.AttendanceFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.attendance.bysubject.AttendanceFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -242,7 +242,7 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = attendanceFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -818,16 +818,10 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
     public final void loadSubjectAttendance() {
         Context contextRequireContext = requireContext();
         Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        if (isAttendanceSubjectCacheValid(contextRequireContext, this.semId)) {
-            Context contextRequireContext2 = requireContext();
-            Intrinsics.checkNotNullExpressionValue(contextRequireContext2, "requireContext()");
-            AttendanceResponse attendanceSubjectCache = getAttendanceSubjectCache(contextRequireContext2, this.semId);
-            if (attendanceSubjectCache != null) {
-                handleAttendanceResponse(attendanceSubjectCache);
-                showBaseView();
-                return;
-            }
-            return;
+        AttendanceResponse attendanceSubjectCache = getAttendanceSubjectCache(contextRequireContext, this.semId);
+        if (attendanceSubjectCache != null) {
+            handleAttendanceResponse(attendanceSubjectCache);
+            showBaseView();
         }
         getAttendanceViewModel().getAttendance(this.semId);
     }
@@ -835,18 +829,13 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
     private final void reloadSubjectFromCache() {
         Context contextRequireContext = requireContext();
         Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        if (isAttendanceSubjectCacheValid(contextRequireContext, this.semId)) {
-            Context contextRequireContext2 = requireContext();
-            Intrinsics.checkNotNullExpressionValue(contextRequireContext2, "requireContext()");
-            AttendanceResponse attendanceSubjectCache = getAttendanceSubjectCache(contextRequireContext2, this.semId);
-            if (attendanceSubjectCache != null) {
-                handleAttendanceResponse(attendanceSubjectCache);
-                showBaseView();
-                return;
-            }
-            return;
+        AttendanceResponse attendanceSubjectCache = getAttendanceSubjectCache(contextRequireContext, this.semId);
+        if (attendanceSubjectCache != null) {
+            handleAttendanceResponse(attendanceSubjectCache);
+            showBaseView();
+        } else {
+            getAttendanceViewModel().getAttendance(this.semId);
         }
-        getAttendanceViewModel().getAttendance(this.semId);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -858,28 +847,17 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
         Intrinsics.checkNotNull(str2);
         String str3 = this.currentMonth;
         Intrinsics.checkNotNull(str3);
-        if (isAttendanceCalendarCacheValid(contextRequireContext, str, str2, str3)) {
-            Context contextRequireContext2 = requireContext();
-            Intrinsics.checkNotNullExpressionValue(contextRequireContext2, "requireContext()");
-            String str4 = this.semId;
-            String str5 = this.currentYear;
-            Intrinsics.checkNotNull(str5);
-            String str6 = this.currentMonth;
-            Intrinsics.checkNotNull(str6);
-            AttendanceNewResponse attendanceCalendarCache = getAttendanceCalendarCache(contextRequireContext2, str4, str5, str6);
-            if (attendanceCalendarCache != null) {
-                handleCalendarResponse(attendanceCalendarCache);
-                return;
-            }
-            return;
+        AttendanceNewResponse attendanceCalendarCache = getAttendanceCalendarCache(contextRequireContext, str, str2, str3);
+        if (attendanceCalendarCache != null) {
+            handleCalendarResponse(attendanceCalendarCache);
         }
         AttendanceViewModel attendanceViewModel = getAttendanceViewModel();
-        String str7 = this.semId;
-        String str8 = this.currentYear;
-        Intrinsics.checkNotNull(str8);
-        String str9 = this.currentMonth;
-        Intrinsics.checkNotNull(str9);
-        attendanceViewModel.getAttendanceByDay(str7, str8, str9);
+        String str4 = this.semId;
+        String str5 = this.currentYear;
+        Intrinsics.checkNotNull(str5);
+        String str6 = this.currentMonth;
+        Intrinsics.checkNotNull(str6);
+        attendanceViewModel.getAttendanceByDay(str4, str5, str6);
     }
 
     private final void clearAttendanceCache() {
@@ -890,13 +868,13 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
         getAttendanceViewModel().getSemResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.attendance.bysubject.AttendanceFragment$$ExternalSyntheticLambda12
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                AttendanceFragment.listenSemResponse$lambda$13(this.f$0, (Resource) obj);
+                AttendanceFragment.listenSemResponse$lambda$10(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenSemResponse$lambda$13(AttendanceFragment this$0, Resource resource) {
+    public static final void listenSemResponse$lambda$10(AttendanceFragment this$0, Resource resource) {
         Spinner spinner;
         SwipeRefreshLayout swipeRefreshLayout;
         SwipeRefreshLayout swipeRefreshLayout2;
@@ -965,13 +943,13 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
         getAttendanceViewModel().getResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.attendance.bysubject.AttendanceFragment$$ExternalSyntheticLambda21
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                AttendanceFragment.listenResponse$lambda$15(this.f$0, (Resource) obj);
+                AttendanceFragment.listenResponse$lambda$12(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenResponse$lambda$15(AttendanceFragment this$0, Resource resource) {
+    public static final void listenResponse$lambda$12(AttendanceFragment this$0, Resource resource) {
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -1023,13 +1001,13 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
         getAttendanceViewModel().getCalendarResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.attendance.bysubject.AttendanceFragment$$ExternalSyntheticLambda13
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                AttendanceFragment.listenCalResponse$lambda$17(this.f$0, (Resource) obj);
+                AttendanceFragment.listenCalResponse$lambda$14(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenCalResponse$lambda$17(AttendanceFragment this$0, Resource resource) {
+    public static final void listenCalResponse$lambda$14(AttendanceFragment this$0, Resource resource) {
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -1331,12 +1309,6 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
         return null;
     }
 
-    public final boolean isAttendanceSubjectCacheValid(Context context, String semId) {
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(semId, "semId");
-        return CacheUtils.INSTANCE.isCacheValidForDuration(context.getSharedPreferences("attendance_cache", 0).getLong("subject_time_" + semId, 0L), 3600000L);
-    }
-
     private final void saveAttendanceCalendarCache(Context context, AttendanceNewResponse data, String semId, String year, String month) {
         String str = "calendar_" + semId + "_" + year + "_" + month;
         SharedPreferences.Editor editorEdit = context.getSharedPreferences("attendance_cache", 0).edit();
@@ -1351,10 +1323,5 @@ public final class AttendanceFragment extends BaseFragment implements Attendance
             return (AttendanceNewResponse) new Gson().fromJson(string, AttendanceNewResponse.class);
         }
         return null;
-    }
-
-    private final boolean isAttendanceCalendarCacheValid(Context context, String semId, String year, String month) {
-        String str = "calendar_" + semId + "_" + year + "_" + month;
-        return CacheUtils.INSTANCE.isCacheValidForDuration(context.getSharedPreferences("attendance_cache", 0).getLong(str + "_time", 0L), 3600000L);
     }
 }

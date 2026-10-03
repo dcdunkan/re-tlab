@@ -44,24 +44,25 @@ public class ResultFragmentBindingImpl extends ResultFragmentBinding {
         sparseIntArray.put(R.id.hrView, 8);
         sparseIntArray.put(R.id.chip_group_results, 9);
         sparseIntArray.put(R.id.chip_assignment, 10);
-        sparseIntArray.put(R.id.chip_series, 11);
-        sparseIntArray.put(R.id.chip_module, 12);
-        sparseIntArray.put(R.id.chip_tutorial, 13);
-        sparseIntArray.put(R.id.chip_internal, 14);
-        sparseIntArray.put(R.id.chip_university, 15);
-        sparseIntArray.put(R.id.result_pager, 16);
-        sparseIntArray.put(R.id.uniResultView, 17);
-        sparseIntArray.put(R.id.internal_sem_text, 18);
-        sparseIntArray.put(R.id.univ_tabs, 19);
-        sparseIntArray.put(R.id.univ_Pager, 20);
+        sparseIntArray.put(R.id.chip_selfstudy, 11);
+        sparseIntArray.put(R.id.chip_series, 12);
+        sparseIntArray.put(R.id.chip_module, 13);
+        sparseIntArray.put(R.id.chip_tutorial, 14);
+        sparseIntArray.put(R.id.chip_internal, 15);
+        sparseIntArray.put(R.id.chip_university, 16);
+        sparseIntArray.put(R.id.result_pager, 17);
+        sparseIntArray.put(R.id.uniResultView, 18);
+        sparseIntArray.put(R.id.internal_sem_text, 19);
+        sparseIntArray.put(R.id.univ_tabs, 20);
+        sparseIntArray.put(R.id.univ_Pager, 21);
     }
 
     public ResultFragmentBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 21, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 22, sIncludes, sViewsWithIds));
     }
 
     private ResultFragmentBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (AppBarLayout) bindings[1], (CardView) bindings[6], (Chip) bindings[10], (ChipGroup) bindings[9], (Chip) bindings[14], (Chip) bindings[12], (Chip) bindings[11], (Chip) bindings[13], (Chip) bindings[15], (HorizontalScrollView) bindings[8], (TextView) bindings[18], (ImageView) bindings[7], (ViewPager2) bindings[16], (View) bindings[3], (TextView) bindings[2], (TextView) bindings[4], (LinearLayout) bindings[17], (View) bindings[5], (ViewPager) bindings[20], (TabLayout) bindings[19]);
+        super(bindingComponent, root, 0, (AppBarLayout) bindings[1], (CardView) bindings[6], (Chip) bindings[10], (ChipGroup) bindings[9], (Chip) bindings[15], (Chip) bindings[13], (Chip) bindings[11], (Chip) bindings[12], (Chip) bindings[14], (Chip) bindings[16], (HorizontalScrollView) bindings[8], (TextView) bindings[19], (ImageView) bindings[7], (ViewPager2) bindings[17], (View) bindings[3], (TextView) bindings[2], (TextView) bindings[4], (LinearLayout) bindings[18], (View) bindings[5], (ViewPager) bindings[21], (TabLayout) bindings[20]);
         this.mDirtyFlags = -1L;
         CoordinatorLayout coordinatorLayout = (CoordinatorLayout) bindings[0];
         this.mboundView0 = coordinatorLayout;
@@ -87,7 +88,7 @@ public class ResultFragmentBindingImpl extends ResultFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (189 != variableId) {
+        if (193 != variableId) {
             return false;
         }
         setResultViewModel((ResultViewModel) variable);

@@ -26,7 +26,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentSubjectRegistrationBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.subjectregistration.SubjectRegistrationAdapter;
 import in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog;
 import in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog;
 import in.etuwa.app.ui.subjectregistration.statusview.SubjectRegStatusDialog;

@@ -6,7 +6,6 @@ import androidx.fragment.app.FragmentStatePagerAdapter;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.ui.dashboard.DashboardFragment;
-import in.etuwa.app.ui.dashboard.dashtable.DashTableViewFragment;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -89,11 +88,12 @@ public final class DashTimeTableAdapter extends FragmentStatePagerAdapter {
         String str = this.title2.get(position);
         Intrinsics.checkNotNullExpressionValue(str, "title2[position]");
         String str2 = str;
-        String str3 = this.date;
-        Intrinsics.checkNotNull(str3);
+        String str3 = this.title2.get(position);
+        Intrinsics.checkNotNullExpressionValue(str3, "title2[position]");
+        String str4 = str3;
         Integer num = this.id;
         Intrinsics.checkNotNull(num);
-        return companion.newInstance(sub, str2, str3, num.intValue(), position == 0, position == this.list.size() - 1);
+        return companion.newInstance(sub, str2, str4, num.intValue(), position == 0, position == this.list.size() - 1);
     }
 
     @Override // androidx.viewpager.widget.PagerAdapter
@@ -116,7 +116,6 @@ public final class DashTimeTableAdapter extends FragmentStatePagerAdapter {
         this.date = date;
         this.title2.clear();
         this.list.clear();
-        notifyDataSetChanged();
         this.title2.addAll(list2);
         this.list.addAll(tables);
         notifyDataSetChanged();

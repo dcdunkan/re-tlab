@@ -2,12 +2,13 @@ package in.etuwa.app.data.model.feeengineer.payment;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
 import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: FeeEngineerInstallment.kt */
 /* JADX INFO: loaded from: classes3.dex */
 public final /* data */ class FeeEngineerInstallment {
-    private final String balance;
+    private String balance;
     private final String discount;
     private final String feehead;
     private final String feeheadgroup_id;
@@ -15,6 +16,10 @@ public final /* data */ class FeeEngineerInstallment {
     private final String paid;
     private final String payable;
     private final String scholarship;
+
+    public FeeEngineerInstallment() {
+        this(null, null, null, null, null, null, null, null, 255, null);
+    }
 
     /* JADX INFO: renamed from: component1, reason: from getter */
     public final String getFeehead() {
@@ -57,14 +62,6 @@ public final /* data */ class FeeEngineerInstallment {
     }
 
     public final FeeEngineerInstallment copy(String feehead, String fees, String scholarship, String discount, String payable, String paid, String balance, String feeheadgroup_id) {
-        Intrinsics.checkNotNullParameter(feehead, "feehead");
-        Intrinsics.checkNotNullParameter(fees, "fees");
-        Intrinsics.checkNotNullParameter(scholarship, "scholarship");
-        Intrinsics.checkNotNullParameter(discount, "discount");
-        Intrinsics.checkNotNullParameter(payable, "payable");
-        Intrinsics.checkNotNullParameter(paid, "paid");
-        Intrinsics.checkNotNullParameter(balance, "balance");
-        Intrinsics.checkNotNullParameter(feeheadgroup_id, "feeheadgroup_id");
         return new FeeEngineerInstallment(feehead, fees, scholarship, discount, payable, paid, balance, feeheadgroup_id);
     }
 
@@ -80,30 +77,41 @@ public final /* data */ class FeeEngineerInstallment {
     }
 
     public int hashCode() {
-        return (((((((((((((this.feehead.hashCode() * 31) + this.fees.hashCode()) * 31) + this.scholarship.hashCode()) * 31) + this.discount.hashCode()) * 31) + this.payable.hashCode()) * 31) + this.paid.hashCode()) * 31) + this.balance.hashCode()) * 31) + this.feeheadgroup_id.hashCode();
+        String str = this.feehead;
+        int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.fees;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        String str3 = this.scholarship;
+        int iHashCode3 = (iHashCode2 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.discount;
+        int iHashCode4 = (iHashCode3 + (str4 == null ? 0 : str4.hashCode())) * 31;
+        String str5 = this.payable;
+        int iHashCode5 = (iHashCode4 + (str5 == null ? 0 : str5.hashCode())) * 31;
+        String str6 = this.paid;
+        int iHashCode6 = (iHashCode5 + (str6 == null ? 0 : str6.hashCode())) * 31;
+        String str7 = this.balance;
+        int iHashCode7 = (iHashCode6 + (str7 == null ? 0 : str7.hashCode())) * 31;
+        String str8 = this.feeheadgroup_id;
+        return iHashCode7 + (str8 != null ? str8.hashCode() : 0);
     }
 
     public String toString() {
         return "FeeEngineerInstallment(feehead=" + this.feehead + ", fees=" + this.fees + ", scholarship=" + this.scholarship + ", discount=" + this.discount + ", payable=" + this.payable + ", paid=" + this.paid + ", balance=" + this.balance + ", feeheadgroup_id=" + this.feeheadgroup_id + ")";
     }
 
-    public FeeEngineerInstallment(String feehead, String fees, String scholarship, String discount, String payable, String paid, String balance, String feeheadgroup_id) {
-        Intrinsics.checkNotNullParameter(feehead, "feehead");
-        Intrinsics.checkNotNullParameter(fees, "fees");
-        Intrinsics.checkNotNullParameter(scholarship, "scholarship");
-        Intrinsics.checkNotNullParameter(discount, "discount");
-        Intrinsics.checkNotNullParameter(payable, "payable");
-        Intrinsics.checkNotNullParameter(paid, "paid");
-        Intrinsics.checkNotNullParameter(balance, "balance");
-        Intrinsics.checkNotNullParameter(feeheadgroup_id, "feeheadgroup_id");
-        this.feehead = feehead;
-        this.fees = fees;
-        this.scholarship = scholarship;
-        this.discount = discount;
-        this.payable = payable;
-        this.paid = paid;
-        this.balance = balance;
-        this.feeheadgroup_id = feeheadgroup_id;
+    public FeeEngineerInstallment(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
+        this.feehead = str;
+        this.fees = str2;
+        this.scholarship = str3;
+        this.discount = str4;
+        this.payable = str5;
+        this.paid = str6;
+        this.balance = str7;
+        this.feeheadgroup_id = str8;
+    }
+
+    public /* synthetic */ FeeEngineerInstallment(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : str2, (i & 4) != 0 ? null : str3, (i & 8) != 0 ? null : str4, (i & 16) != 0 ? null : str5, (i & 32) != 0 ? null : str6, (i & 64) != 0 ? null : str7, (i & 128) == 0 ? str8 : null);
     }
 
     public final String getFeehead() {
@@ -132,6 +140,10 @@ public final /* data */ class FeeEngineerInstallment {
 
     public final String getBalance() {
         return this.balance;
+    }
+
+    public final void setBalance(String str) {
+        this.balance = str;
     }
 
     public final String getFeeheadgroup_id() {

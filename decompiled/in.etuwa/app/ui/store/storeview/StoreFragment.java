@@ -24,7 +24,6 @@ import in.etuwa.app.data.model.store.departmentlist.DepartmentListResponse;
 import in.etuwa.app.databinding.FragmentStoreBinding;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.store.storeview.StoreAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -167,7 +166,7 @@ public final class StoreFragment extends BaseFragment implements StoreAdapter.Ca
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StoreAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.store.storeview.StoreFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.store.storeview.StoreFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -189,7 +188,7 @@ public final class StoreFragment extends BaseFragment implements StoreAdapter.Ca
             @Override // kotlin.jvm.functions.Function0
             public final StoreCategoryAdapter invoke() {
                 ComponentCallbacks componentCallbacks = storeFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StoreCategoryAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StoreCategoryAdapter.class), b4, function1);
             }
         });
         this.selected = new ArrayList();

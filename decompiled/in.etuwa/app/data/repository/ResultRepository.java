@@ -5,6 +5,7 @@ import in.etuwa.app.data.model.attendance.AttendanceRequest;
 import in.etuwa.app.data.model.result.ResultAssignment;
 import in.etuwa.app.data.model.result.ResultInternal;
 import in.etuwa.app.data.model.result.ResultSeasonal;
+import in.etuwa.app.data.model.result.ResultSelfStudy;
 import in.etuwa.app.data.model.result.SeasonRequest;
 import in.etuwa.app.data.model.result.moduletest.ResultModuleTestResponse;
 import in.etuwa.app.data.model.result.tutorial.TutorialResultResponse;
@@ -32,6 +33,11 @@ public final class ResultRepository {
     public final Single<ArrayList<ResultAssignment>> getResultAssignmentApiCall(AttendanceRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
         return this.apiHelper.getResultAssignmentApiCall(request);
+    }
+
+    public final Single<ArrayList<ResultSelfStudy>> getResultSelfStudyApiCall(AttendanceRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return this.apiHelper.getResultSelfStudyApiCall(request);
     }
 
     public final Single<ArrayList<ResultSeasonal>> getResultSeasonalApiCall(SeasonRequest request) {

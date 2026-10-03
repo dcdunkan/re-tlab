@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: CommonRepository.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -42,8 +43,8 @@ public final class CommonRepository {
         return this.apiHelper.getSemestersApiCall();
     }
 
-    public final Single<NoticeResponse> getNoticeClassApiCall() {
-        return this.apiHelper.getNoticeClassApiCall();
+    public final Single<Response<NoticeResponse>> getNoticeWithETag(String etag) {
+        return this.apiHelper.getNoticeClassApiCall(etag);
     }
 
     public final Single<NoticeJeccResponse> getNoticeClassJeccApiCall() {

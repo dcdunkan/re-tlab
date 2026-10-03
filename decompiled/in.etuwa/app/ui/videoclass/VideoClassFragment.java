@@ -42,7 +42,6 @@ import in.etuwa.app.databinding.VideoClassFragmentBinding;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.result.session.semlistdialogsession.SemListDialogTwo;
-import in.etuwa.app.ui.videoclass.VideoClassAdapter;
 import in.etuwa.app.utils.ActivityMediator;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
@@ -185,7 +184,7 @@ public final class VideoClassFragment extends BaseFragment implements VideoClass
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(VideoClassAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.videoclass.VideoClassFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.videoclass.VideoClassFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -207,7 +206,7 @@ public final class VideoClassFragment extends BaseFragment implements VideoClass
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = videoClassFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         this.current = "";

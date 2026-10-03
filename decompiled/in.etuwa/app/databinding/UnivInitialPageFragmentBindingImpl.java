@@ -65,7 +65,7 @@ public class UnivInitialPageFragmentBindingImpl extends UnivInitialPageFragmentB
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (234 != variableId) {
+        if (240 != variableId) {
             return false;
         }
         setUnivInitialPageViewModel((UnivInitialPageViewModel) variable);

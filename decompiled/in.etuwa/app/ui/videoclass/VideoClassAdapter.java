@@ -22,9 +22,9 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.video.Videos;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.videoclass.VideoClassAdapter;
 import in.etuwa.app.utils.AppConstant;
 import java.util.ArrayList;
+import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
@@ -226,77 +226,34 @@ public final class VideoClassAdapter extends RecyclerView.Adapter<BaseViewHolder
         notifyDataSetChanged();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x006c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public final void applyCombinedFilter(java.lang.String r12) {
-        /*
-            r11 = this;
-            java.lang.String r0 = "query"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r12, r0)
-            java.util.ArrayList<in.etuwa.app.data.model.video.Videos> r0 = r11.filteredVideos
-            r0.clear()
-            java.util.ArrayList<in.etuwa.app.data.model.video.Videos> r0 = r11.videos
-            r1 = r12
-            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
-            boolean r1 = kotlin.text.StringsKt.isBlank(r1)
-            r2 = 1
-            r1 = r1 ^ r2
-            if (r1 == 0) goto L78
-            java.util.Locale r1 = java.util.Locale.ROOT
-            java.lang.String r12 = r12.toLowerCase(r1)
-            java.lang.String r1 = "toLowerCase(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r12, r1)
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            java.util.ArrayList r3 = new java.util.ArrayList
-            r3.<init>()
-            java.util.Collection r3 = (java.util.Collection) r3
-            java.util.Iterator r0 = r0.iterator()
-        L2f:
-            boolean r4 = r0.hasNext()
-            if (r4 == 0) goto L73
-            java.lang.Object r4 = r0.next()
-            r5 = r4
-            in.etuwa.app.data.model.video.Videos r5 = (in.etuwa.app.data.model.video.Videos) r5
-            java.lang.String r6 = r5.getSubject()
-            java.util.Locale r7 = java.util.Locale.ROOT
-            java.lang.String r6 = r6.toLowerCase(r7)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r1)
-            java.lang.CharSequence r6 = (java.lang.CharSequence) r6
-            r7 = r12
-            java.lang.CharSequence r7 = (java.lang.CharSequence) r7
-            r8 = 0
-            r9 = 2
-            r10 = 0
-            boolean r6 = kotlin.text.StringsKt.contains$default(r6, r7, r8, r9, r10)
-            if (r6 != 0) goto L6c
-            java.lang.String r5 = r5.getTitle()
-            java.util.Locale r6 = java.util.Locale.ROOT
-            java.lang.String r5 = r5.toLowerCase(r6)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r1)
-            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
-            boolean r5 = kotlin.text.StringsKt.contains$default(r5, r7, r8, r9, r10)
-            if (r5 == 0) goto L6d
-        L6c:
-            r8 = 1
-        L6d:
-            if (r8 == 0) goto L2f
-            r3.add(r4)
-            goto L2f
-        L73:
-            java.util.List r3 = (java.util.List) r3
-            r0 = r3
-            java.util.ArrayList r0 = (java.util.ArrayList) r0
-        L78:
-            java.util.ArrayList<in.etuwa.app.data.model.video.Videos> r12 = r11.filteredVideos
-            java.util.Collection r0 = (java.util.Collection) r0
-            r12.addAll(r0)
-            r11.notifyDataSetChanged()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.videoclass.VideoClassAdapter.applyCombinedFilter(java.lang.String):void");
+    /* JADX WARN: Code duplicated, block: B:11:0x006c  */
+    public final void applyCombinedFilter(String query) {
+        boolean z;
+        Intrinsics.checkNotNullParameter(query, "query");
+        this.filteredVideos.clear();
+        ArrayList arrayList = this.videos;
+        if (!StringsKt.isBlank(query)) {
+            String lowerCase = query.toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            ArrayList arrayList2 = new ArrayList();
+            for (Object obj : arrayList) {
+                Videos videos = (Videos) obj;
+                String lowerCase2 = videos.getSubject().toLowerCase(Locale.ROOT);
+                Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                String str = lowerCase;
+                if (!StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) str, false, 2, (Object) null)) {
+                    String lowerCase3 = videos.getTitle().toLowerCase(Locale.ROOT);
+                    Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                    z = StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) str, false, 2, (Object) null);
+                }
+                if (z) {
+                    arrayList2.add(obj);
+                }
+            }
+            arrayList = arrayList2;
+        }
+        this.filteredVideos.addAll(arrayList);
+        notifyDataSetChanged();
     }
 
     public final void setPlayerCallBack(VideoClassFragment context) {

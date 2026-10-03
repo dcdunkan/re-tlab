@@ -12,7 +12,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.exam.ExamFiles;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.exam.questions.QuestionAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -20,7 +19,7 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: QuestionAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class QuestionAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private final ArrayList<ExamFiles> exams = new ArrayList<>();
     private QuestionListener listener;

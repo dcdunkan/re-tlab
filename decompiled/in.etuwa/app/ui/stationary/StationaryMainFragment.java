@@ -112,7 +112,7 @@ public final class StationaryMainFragment extends BaseFragment {
             }
         });
         final StationaryMainFragment stationaryMainFragment2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.stationary.StationaryMainFragment$adapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.stationary.StationaryMainFragment$adapter$2
             {
                 super(0);
             }
@@ -134,7 +134,7 @@ public final class StationaryMainFragment extends BaseFragment {
             @Override // kotlin.jvm.functions.Function0
             public final StationaryMainAdapter invoke() {
                 ComponentCallbacks componentCallbacks = stationaryMainFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StationaryMainAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StationaryMainAdapter.class), b2, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode2 = LazyThreadSafetyMode.SYNCHRONIZED;

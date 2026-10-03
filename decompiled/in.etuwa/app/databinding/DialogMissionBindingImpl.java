@@ -59,7 +59,7 @@ public class DialogMissionBindingImpl extends DialogMissionBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (144 != variableId) {
+        if (145 != variableId) {
             return false;
         }
         setMissionDialogViewModel((MissionDialogViewModel) variable);

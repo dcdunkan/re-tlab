@@ -19,13 +19,17 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.applandeo.materialcalendarview.EventDay;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.cli.HelpFormatter;
 import com.itextpdf.svg.SvgConstants;
+import in.etuwa.app.R;
+import in.etuwa.app.data.model.hostel.attendance.HostelAttCalResponse;
 import in.etuwa.app.databinding.FragmentHostelAttendanceBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveDialog;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
+import in.etuwa.app.utils.ToastExtKt;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
@@ -41,6 +45,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
+import kotlin.text.StringsKt;
 import org.koin.android.ext.android.AndroidKoinScopeExtKt;
 import org.koin.androidx.viewmodel.ext.android.GetViewModelFactoryKt;
 import org.koin.core.qualifier.Qualifier;
@@ -477,18 +482,436 @@ public final class HostelAttendanceFragment extends BaseFragment implements Host
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0237  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0273  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public static final void listenResponse$lambda$6(in.etuwa.app.ui.hostel.attendance.HostelAttendanceFragment r22, in.etuwa.app.utils.Resource r23) {
-        /*
-            Method dump skipped, instruction units count: 816
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.hostel.attendance.HostelAttendanceFragment.listenResponse$lambda$6(in.etuwa.app.ui.hostel.attendance.HostelAttendanceFragment, in.etuwa.app.utils.Resource):void");
+    /* JADX WARN: Code duplicated, block: B:67:0x0237  */
+    /* JADX WARN: Code duplicated, block: B:69:0x024a  */
+    /* JADX WARN: Code duplicated, block: B:71:0x025d  */
+    /* JADX WARN: Code duplicated, block: B:73:0x0267  */
+    /* JADX WARN: Code duplicated, block: B:75:0x0273  */
+    /* JADX WARN: Code duplicated, block: B:77:0x0286  */
+    /* JADX WARN: Code duplicated, block: B:79:0x0290  */
+    /* JADX WARN: Code duplicated, block: B:81:0x029c  */
+    /* JADX WARN: Code duplicated, block: B:83:0x02af  */
+    /* JADX WARN: Code duplicated, block: B:85:0x02b9  */
+    /* JADX WARN: Code duplicated, block: B:87:0x02c4  */
+    /* JADX WARN: Code duplicated, block: B:89:0x02d7  */
+    /* JADX WARN: Code duplicated, block: B:91:0x02e1  */
+    /* JADX WARN: Code duplicated, block: B:93:0x02ec  */
+    /* JADX WARN: Code duplicated, block: B:95:0x02ff  */
+    /* JADX WARN: Code duplicated, block: B:97:0x0309  */
+    public static final void listenResponse$lambda$6(HostelAttendanceFragment this$0, Resource resource) {
+        RecyclerView rvCalender;
+        Boolean bool;
+        Boolean bool2;
+        Boolean bool3;
+        Boolean bool4;
+        Boolean bool5;
+        Calendar calendar;
+        Calendar calendar2;
+        Calendar calendar3;
+        Calendar calendar4;
+        Boolean bool6;
+        Calendar calendar5;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i != 1) {
+            if (i == 2) {
+                this$0.showProgress();
+                return;
+            }
+            if (i == 3) {
+                this$0.hideProgress();
+                this$0.showBaseView();
+                return;
+            }
+            if (i != 4) {
+                return;
+            }
+            this$0.hideProgress();
+            this$0.showBaseView();
+            FragmentHostelAttendanceBinding fragmentHostelAttendanceBinding = this$0.get_binding();
+            if (fragmentHostelAttendanceBinding == null || (recyclerView = fragmentHostelAttendanceBinding.rvCalender) == null) {
+                return;
+            }
+            String message = resource.getMessage();
+            Intrinsics.checkNotNull(message);
+            ToastExtKt.showErrorToast(recyclerView, message);
+            return;
+        }
+        this$0.hideProgress();
+        HostelAttCalResponse hostelAttCalResponse = (HostelAttCalResponse) resource.getData();
+        if (hostelAttCalResponse == null) {
+            return;
+        }
+        this$0.showBaseView();
+        if (hostelAttCalResponse.getLogin()) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList arrayList4 = new ArrayList();
+            ArrayList arrayList5 = new ArrayList();
+            LocalDate localDate = this$0.currentDate;
+            if (localDate == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+                localDate = null;
+            }
+            int year = localDate.getYear();
+            LocalDate localDate2 = this$0.currentDate;
+            if (localDate2 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+                localDate2 = null;
+            }
+            YearMonth yearMonthOf = YearMonth.of(year, localDate2.getMonth());
+            LocalDate localDate3 = this$0.currentDate;
+            if (localDate3 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+                localDate3 = null;
+            }
+            LocalDate localDateWithDayOfMonth = localDate3.withDayOfMonth(1);
+            LocalDate localDate4 = this$0.currentDate;
+            if (localDate4 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+                localDate4 = null;
+            }
+            LocalDate localDateWithDayOfMonth2 = localDate4.withDayOfMonth(yearMonthOf.lengthOfMonth());
+            int value = localDateWithDayOfMonth.getDayOfWeek().getValue() % 7;
+            System.out.println((Object) "firstDayOfWeek");
+            System.out.println(value);
+            System.out.println((Object) "firstDayOfWeek");
+            int i2 = value != 0 ? value : 7;
+            for (int i3 = 1; i3 < i2; i3++) {
+                arrayList.add("");
+                arrayList2.add(false);
+                arrayList3.add(false);
+                arrayList4.add(false);
+                arrayList5.add(false);
+            }
+            int dayOfMonth = localDateWithDayOfMonth2.getDayOfMonth();
+            if (1 <= dayOfMonth) {
+                int i4 = 1;
+                while (true) {
+                    arrayList.add(String.valueOf(i4));
+                    if (i4 == dayOfMonth) {
+                        break;
+                    } else {
+                        i4++;
+                    }
+                }
+            }
+            int size = hostelAttCalResponse.getMonthdate().size() - 1;
+            if (size >= 0) {
+                int i5 = 0;
+                while (true) {
+                    Boolean bool7 = hostelAttCalResponse.getAbsent().get(i5);
+                    Intrinsics.checkNotNullExpressionValue(bool7, "response.absent[i]");
+                    arrayList2.add(bool7);
+                    Boolean bool8 = hostelAttCalResponse.getPresent().get(i5);
+                    Intrinsics.checkNotNullExpressionValue(bool8, "response.present[i]");
+                    arrayList3.add(bool8);
+                    Boolean bool9 = hostelAttCalResponse.getLeaves().get(i5);
+                    Intrinsics.checkNotNullExpressionValue(bool9, "response.leaves[i]");
+                    arrayList4.add(bool9);
+                    Boolean bool10 = hostelAttCalResponse.getRejects().get(i5);
+                    Intrinsics.checkNotNullExpressionValue(bool10, "response.rejects[i]");
+                    arrayList5.add(bool10);
+                    if (i5 == size) {
+                        break;
+                    } else {
+                        i5++;
+                    }
+                }
+            }
+            this$0.getAdapter().addItems(arrayList, arrayList3, arrayList2, arrayList4, arrayList5);
+            int size2 = hostelAttCalResponse.getMonthdate().size() - 1;
+            if (size2 < 0) {
+                return;
+            }
+            int i6 = 0;
+            while (true) {
+                Calendar calendar6 = Calendar.getInstance();
+                Intrinsics.checkNotNullExpressionValue(calendar6, "getInstance()");
+                this$0.calendar = calendar6;
+                String str = hostelAttCalResponse.getMonthdate().get(i6);
+                Intrinsics.checkNotNullExpressionValue(str, "response.monthdate[i]");
+                List listSplit$default = StringsKt.split$default((CharSequence) str, new String[]{HelpFormatter.DEFAULT_OPT_PREFIX}, false, 0, 6, (Object) null);
+                Calendar calendar7 = this$0.calendar;
+                if (calendar7 == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                    calendar7 = null;
+                }
+                calendar7.set(Integer.parseInt(StringsKt.trim((CharSequence) listSplit$default.get(2)).toString()), Integer.parseInt(StringsKt.trim((CharSequence) listSplit$default.get(1)).toString()) - 1, Integer.parseInt(StringsKt.trim((CharSequence) listSplit$default.get(0)).toString()));
+                Boolean bool11 = hostelAttCalResponse.getAbsent().get(i6);
+                Intrinsics.checkNotNullExpressionValue(bool11, "response.absent[i]");
+                if (bool11.booleanValue()) {
+                    Boolean bool12 = hostelAttCalResponse.getRejects().get(i6);
+                    Intrinsics.checkNotNullExpressionValue(bool12, "response.rejects[i]");
+                    if (bool12.booleanValue()) {
+                        int i7 = R.drawable.reject_absent_hostel;
+                        ArrayList<EventDay> arrayList6 = this$0.eventList;
+                        Calendar calendar8 = this$0.calendar;
+                        if (calendar8 == null) {
+                            Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                            calendar8 = null;
+                        }
+                        arrayList6.add(new EventDay(calendar8, i7));
+                    } else {
+                        bool = hostelAttCalResponse.getPresent().get(i6);
+                        Intrinsics.checkNotNullExpressionValue(bool, "response.present[i]");
+                        if (bool.booleanValue()) {
+                            bool6 = hostelAttCalResponse.getRejects().get(i6);
+                            Intrinsics.checkNotNullExpressionValue(bool6, "response.rejects[i]");
+                            if (bool6.booleanValue()) {
+                                int i8 = R.drawable.present_reject_hostel;
+                                ArrayList<EventDay> arrayList7 = this$0.eventList;
+                                calendar5 = this$0.calendar;
+                                if (calendar5 == null) {
+                                    Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                    calendar5 = null;
+                                }
+                                arrayList7.add(new EventDay(calendar5, i8));
+                            } else {
+                                bool2 = hostelAttCalResponse.getAbsent().get(i6);
+                                Intrinsics.checkNotNullExpressionValue(bool2, "response.absent[i]");
+                                if (bool2.booleanValue()) {
+                                    int i9 = R.drawable.absent_hostel;
+                                    ArrayList<EventDay> arrayList8 = this$0.eventList;
+                                    calendar4 = this$0.calendar;
+                                    if (calendar4 == null) {
+                                        Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                        calendar4 = null;
+                                    }
+                                    arrayList8.add(new EventDay(calendar4, i9));
+                                } else {
+                                    bool3 = hostelAttCalResponse.getLeaves().get(i6);
+                                    Intrinsics.checkNotNullExpressionValue(bool3, "response.leaves[i]");
+                                    if (bool3.booleanValue()) {
+                                        int i10 = R.drawable.leaves_hostel;
+                                        ArrayList<EventDay> arrayList9 = this$0.eventList;
+                                        calendar3 = this$0.calendar;
+                                        if (calendar3 == null) {
+                                            Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                            calendar3 = null;
+                                        }
+                                        arrayList9.add(new EventDay(calendar3, i10));
+                                    } else {
+                                        bool4 = hostelAttCalResponse.getPresent().get(i6);
+                                        Intrinsics.checkNotNullExpressionValue(bool4, "response.present[i]");
+                                        if (bool4.booleanValue()) {
+                                            int i11 = R.drawable.present_hostel;
+                                            ArrayList<EventDay> arrayList10 = this$0.eventList;
+                                            calendar2 = this$0.calendar;
+                                            if (calendar2 == null) {
+                                                Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                                calendar2 = null;
+                                            }
+                                            arrayList10.add(new EventDay(calendar2, i11));
+                                        } else {
+                                            bool5 = hostelAttCalResponse.getRejects().get(i6);
+                                            Intrinsics.checkNotNullExpressionValue(bool5, "response.rejects[i]");
+                                            if (bool5.booleanValue()) {
+                                                int i12 = R.drawable.reject_hostel;
+                                                ArrayList<EventDay> arrayList11 = this$0.eventList;
+                                                calendar = this$0.calendar;
+                                                if (calendar == null) {
+                                                    Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                                    calendar = null;
+                                                }
+                                                arrayList11.add(new EventDay(calendar, i12));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            bool2 = hostelAttCalResponse.getAbsent().get(i6);
+                            Intrinsics.checkNotNullExpressionValue(bool2, "response.absent[i]");
+                            if (bool2.booleanValue()) {
+                                int i13 = R.drawable.absent_hostel;
+                                ArrayList<EventDay> arrayList12 = this$0.eventList;
+                                calendar4 = this$0.calendar;
+                                if (calendar4 == null) {
+                                    Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                    calendar4 = null;
+                                }
+                                arrayList12.add(new EventDay(calendar4, i13));
+                            } else {
+                                bool3 = hostelAttCalResponse.getLeaves().get(i6);
+                                Intrinsics.checkNotNullExpressionValue(bool3, "response.leaves[i]");
+                                if (bool3.booleanValue()) {
+                                    int i14 = R.drawable.leaves_hostel;
+                                    ArrayList<EventDay> arrayList13 = this$0.eventList;
+                                    calendar3 = this$0.calendar;
+                                    if (calendar3 == null) {
+                                        Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                        calendar3 = null;
+                                    }
+                                    arrayList13.add(new EventDay(calendar3, i14));
+                                } else {
+                                    bool4 = hostelAttCalResponse.getPresent().get(i6);
+                                    Intrinsics.checkNotNullExpressionValue(bool4, "response.present[i]");
+                                    if (bool4.booleanValue()) {
+                                        int i15 = R.drawable.present_hostel;
+                                        ArrayList<EventDay> arrayList14 = this$0.eventList;
+                                        calendar2 = this$0.calendar;
+                                        if (calendar2 == null) {
+                                            Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                            calendar2 = null;
+                                        }
+                                        arrayList14.add(new EventDay(calendar2, i15));
+                                    } else {
+                                        bool5 = hostelAttCalResponse.getRejects().get(i6);
+                                        Intrinsics.checkNotNullExpressionValue(bool5, "response.rejects[i]");
+                                        if (bool5.booleanValue()) {
+                                            int i16 = R.drawable.reject_hostel;
+                                            ArrayList<EventDay> arrayList15 = this$0.eventList;
+                                            calendar = this$0.calendar;
+                                            if (calendar == null) {
+                                                Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                                calendar = null;
+                                            }
+                                            arrayList15.add(new EventDay(calendar, i16));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    bool = hostelAttCalResponse.getPresent().get(i6);
+                    Intrinsics.checkNotNullExpressionValue(bool, "response.present[i]");
+                    if (bool.booleanValue()) {
+                        bool6 = hostelAttCalResponse.getRejects().get(i6);
+                        Intrinsics.checkNotNullExpressionValue(bool6, "response.rejects[i]");
+                        if (bool6.booleanValue()) {
+                            int i17 = R.drawable.present_reject_hostel;
+                            ArrayList<EventDay> arrayList16 = this$0.eventList;
+                            calendar5 = this$0.calendar;
+                            if (calendar5 == null) {
+                                Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                calendar5 = null;
+                            }
+                            arrayList16.add(new EventDay(calendar5, i17));
+                        } else {
+                            bool2 = hostelAttCalResponse.getAbsent().get(i6);
+                            Intrinsics.checkNotNullExpressionValue(bool2, "response.absent[i]");
+                            if (bool2.booleanValue()) {
+                                int i18 = R.drawable.absent_hostel;
+                                ArrayList<EventDay> arrayList17 = this$0.eventList;
+                                calendar4 = this$0.calendar;
+                                if (calendar4 == null) {
+                                    Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                    calendar4 = null;
+                                }
+                                arrayList17.add(new EventDay(calendar4, i18));
+                            } else {
+                                bool3 = hostelAttCalResponse.getLeaves().get(i6);
+                                Intrinsics.checkNotNullExpressionValue(bool3, "response.leaves[i]");
+                                if (bool3.booleanValue()) {
+                                    int i19 = R.drawable.leaves_hostel;
+                                    ArrayList<EventDay> arrayList18 = this$0.eventList;
+                                    calendar3 = this$0.calendar;
+                                    if (calendar3 == null) {
+                                        Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                        calendar3 = null;
+                                    }
+                                    arrayList18.add(new EventDay(calendar3, i19));
+                                } else {
+                                    bool4 = hostelAttCalResponse.getPresent().get(i6);
+                                    Intrinsics.checkNotNullExpressionValue(bool4, "response.present[i]");
+                                    if (bool4.booleanValue()) {
+                                        int i110 = R.drawable.present_hostel;
+                                        ArrayList<EventDay> arrayList19 = this$0.eventList;
+                                        calendar2 = this$0.calendar;
+                                        if (calendar2 == null) {
+                                            Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                            calendar2 = null;
+                                        }
+                                        arrayList19.add(new EventDay(calendar2, i110));
+                                    } else {
+                                        bool5 = hostelAttCalResponse.getRejects().get(i6);
+                                        Intrinsics.checkNotNullExpressionValue(bool5, "response.rejects[i]");
+                                        if (bool5.booleanValue()) {
+                                            int i111 = R.drawable.reject_hostel;
+                                            ArrayList<EventDay> arrayList110 = this$0.eventList;
+                                            calendar = this$0.calendar;
+                                            if (calendar == null) {
+                                                Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                                calendar = null;
+                                            }
+                                            arrayList110.add(new EventDay(calendar, i111));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        bool2 = hostelAttCalResponse.getAbsent().get(i6);
+                        Intrinsics.checkNotNullExpressionValue(bool2, "response.absent[i]");
+                        if (bool2.booleanValue()) {
+                            int i112 = R.drawable.absent_hostel;
+                            ArrayList<EventDay> arrayList111 = this$0.eventList;
+                            calendar4 = this$0.calendar;
+                            if (calendar4 == null) {
+                                Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                calendar4 = null;
+                            }
+                            arrayList111.add(new EventDay(calendar4, i112));
+                        } else {
+                            bool3 = hostelAttCalResponse.getLeaves().get(i6);
+                            Intrinsics.checkNotNullExpressionValue(bool3, "response.leaves[i]");
+                            if (bool3.booleanValue()) {
+                                int i113 = R.drawable.leaves_hostel;
+                                ArrayList<EventDay> arrayList112 = this$0.eventList;
+                                calendar3 = this$0.calendar;
+                                if (calendar3 == null) {
+                                    Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                    calendar3 = null;
+                                }
+                                arrayList112.add(new EventDay(calendar3, i113));
+                            } else {
+                                bool4 = hostelAttCalResponse.getPresent().get(i6);
+                                Intrinsics.checkNotNullExpressionValue(bool4, "response.present[i]");
+                                if (bool4.booleanValue()) {
+                                    int i114 = R.drawable.present_hostel;
+                                    ArrayList<EventDay> arrayList113 = this$0.eventList;
+                                    calendar2 = this$0.calendar;
+                                    if (calendar2 == null) {
+                                        Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                        calendar2 = null;
+                                    }
+                                    arrayList113.add(new EventDay(calendar2, i114));
+                                } else {
+                                    bool5 = hostelAttCalResponse.getRejects().get(i6);
+                                    Intrinsics.checkNotNullExpressionValue(bool5, "response.rejects[i]");
+                                    if (bool5.booleanValue()) {
+                                        int i115 = R.drawable.reject_hostel;
+                                        ArrayList<EventDay> arrayList114 = this$0.eventList;
+                                        calendar = this$0.calendar;
+                                        if (calendar == null) {
+                                            Intrinsics.throwUninitializedPropertyAccessException("calendar");
+                                            calendar = null;
+                                        }
+                                        arrayList114.add(new EventDay(calendar, i115));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (i6 == size2) {
+                    return;
+                } else {
+                    i6++;
+                }
+            }
+        } else {
+            FragmentHostelAttendanceBinding fragmentHostelAttendanceBinding2 = this$0.get_binding();
+            if (fragmentHostelAttendanceBinding2 == null || (rvCalender = fragmentHostelAttendanceBinding2.rvCalender) == null) {
+                return;
+            }
+            Intrinsics.checkNotNullExpressionValue(rvCalender, "rvCalender");
+            ToastExtKt.showErrorToast(rvCalender, "Something went wrong while loading Calendar");
+        }
     }
 
     @Override // androidx.fragment.app.Fragment

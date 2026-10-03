@@ -69,7 +69,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
                 HostelAttendanceParentViewModel.getHostelAttParentView$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getHostelAttParentView.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getHostelAttParentView.2
             {
                 super(1);
             }
@@ -88,7 +88,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelAttendanceParentViewModel.getHostelAttParentView$lambda$1(function12, obj);
+                HostelAttendanceParentViewModel.getHostelAttParentView$lambda$1(function2, obj);
             }
         }));
     }
@@ -136,7 +136,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
                 HostelAttendanceParentViewModel.getHostelAttParentApproveView$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getHostelAttParentApproveView.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getHostelAttParentApproveView.2
             {
                 super(1);
             }
@@ -155,7 +155,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelAttendanceParentViewModel.getHostelAttParentApproveView$lambda$3(function12, obj);
+                HostelAttendanceParentViewModel.getHostelAttParentApproveView$lambda$3(function2, obj);
             }
         }));
     }
@@ -203,7 +203,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
                 HostelAttendanceParentViewModel.getHostelAttParentRejectView$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getHostelAttParentRejectView.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getHostelAttParentRejectView.2
             {
                 super(1);
             }
@@ -222,7 +222,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelAttendanceParentViewModel.getHostelAttParentRejectView$lambda$5(function12, obj);
+                HostelAttendanceParentViewModel.getHostelAttParentRejectView$lambda$5(function2, obj);
             }
         }));
     }
@@ -270,7 +270,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
                 HostelAttendanceParentViewModel.getRevokeParent$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getRevokeParent.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getRevokeParent.2
             {
                 super(1);
             }
@@ -289,7 +289,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelAttendanceParentViewModel.getRevokeParent$lambda$7(function12, obj);
+                HostelAttendanceParentViewModel.getRevokeParent$lambda$7(function2, obj);
             }
         }));
     }
@@ -337,7 +337,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
                 HostelAttendanceParentViewModel.getAApproveResponse$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getAApproveResponse.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getAApproveResponse.2
             {
                 super(1);
             }
@@ -356,7 +356,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelAttendanceParentViewModel.getAApproveResponse$lambda$9(function12, obj);
+                HostelAttendanceParentViewModel.getAApproveResponse$lambda$9(function2, obj);
             }
         }));
     }
@@ -404,7 +404,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
                 HostelAttendanceParentViewModel.getRejectParent$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getRejectParent.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel.getRejectParent.2
             {
                 super(1);
             }
@@ -423,7 +423,7 @@ public final class HostelAttendanceParentViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelAttendanceParentViewModel.getRejectParent$lambda$11(function12, obj);
+                HostelAttendanceParentViewModel.getRejectParent$lambda$11(function2, obj);
             }
         }));
     }

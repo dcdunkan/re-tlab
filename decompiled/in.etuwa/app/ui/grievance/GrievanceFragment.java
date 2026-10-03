@@ -27,7 +27,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.GrievanceFragmentBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.grievance.GrievanceAdapter;
 import in.etuwa.app.ui.grievance.add.AddGrievanceDialog;
 import in.etuwa.app.ui.grievance.remind.RemindDialog;
 import in.etuwa.app.utils.RecycleExtKt;

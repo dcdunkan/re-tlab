@@ -75,7 +75,7 @@ public class FragmentProgramOutcomeBindingImpl extends FragmentProgramOutcomeBin
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (169 != variableId) {
+        if (173 != variableId) {
             return false;
         }
         setProgramOutcomeViewModel((ProgramOutcomeViewModel) variable);

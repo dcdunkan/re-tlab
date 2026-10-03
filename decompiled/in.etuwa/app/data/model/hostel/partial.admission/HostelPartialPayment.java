@@ -2,7 +2,6 @@ package in.etuwa.app.data.model.hostel.partial.admission;
 
 import androidx.core.app.NotificationCompat;
 import com.itextpdf.svg.SvgConstants;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -138,6 +137,7 @@ public final /* data */ class HostelPartialPayment {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v33, types: [int] */
     /* JADX WARN: Type inference failed for: r1v25, types: [int] */
     /* JADX WARN: Type inference failed for: r1v26 */
     /* JADX WARN: Type inference failed for: r1v27 */

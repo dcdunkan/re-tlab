@@ -12,14 +12,13 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.examregister.RevaluationView;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.examregistration.revaluation.view.RevaluationViewAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: RevaluationViewAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class RevaluationViewAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private Context context;
     private final ArrayList<RevaluationView> list = new ArrayList<>();

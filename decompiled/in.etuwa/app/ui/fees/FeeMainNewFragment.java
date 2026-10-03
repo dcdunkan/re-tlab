@@ -35,6 +35,7 @@ import in.etuwa.app.data.model.feearts.payment.FeeArtsResponse;
 import in.etuwa.app.data.model.feearts.payment.FeeArtsSemesterResponse;
 import in.etuwa.app.data.model.feearts.payment.FeeArtsUrlResponse;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineer;
+import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerInstallment;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerResponse;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerUrlResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
@@ -45,21 +46,23 @@ import in.etuwa.app.ui.feenewarts.payment.FeeArtsSemSpinnerAdapter;
 import in.etuwa.app.ui.feenewengineer.payment.dialog.FeeDetailDialog;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialog;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.fees.FeesMainArtsAdapter;
-import in.etuwa.app.ui.fees.FeesMainEngineerAdapter;
 import in.etuwa.app.ui.fees.receipt.ReceiptAdapter;
+import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragmentKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
 import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
@@ -75,8 +78,8 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeMainNewFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
-public final class FeeMainNewFragment extends BaseFragment implements FeesMainEngineerAdapter.CallBack, FeeDetailDialog.FeeDetailListner, FeeConfirmDialog.FeeDetailListner, FeesMainArtsAdapter.CallBack {
+/* JADX INFO: loaded from: classes5.dex */
+public final class FeeMainNewFragment extends BaseFragment implements FeesMainEngineerAdapter.CallBack, FeeDetailDialog.FeeDetailListner, FeeConfirmDialog.FeeDetailListner, FeesMainArtsAdapter.CallBack, FeePartialPaymentAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
@@ -88,12 +91,19 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
     /* JADX INFO: renamed from: adapterArts$delegate, reason: from kotlin metadata */
     private final Lazy adapterArts;
 
+    /* JADX INFO: renamed from: adapterPartial$delegate, reason: from kotlin metadata */
+    private final Lazy adapterPartial;
+
     /* JADX INFO: renamed from: adapterReceipt$delegate, reason: from kotlin metadata */
     private final Lazy adapterReceipt;
     private String bal;
+    private final ArrayList<FeeEngineerInstallment> combinedInstallments;
+    private String disabledFeeMessage;
 
     /* JADX INFO: renamed from: feeEngineerViewModel$delegate, reason: from kotlin metadata */
     private final Lazy feeEngineerViewModel;
+    private boolean isAcademicFeeDisabled;
+    private boolean isFeeDialogShowing;
     private ArrayList<FeeEngineer> list;
     private ArrayList<FeeArts> listArts;
     private MainCallBackListener listener;
@@ -144,6 +154,11 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
 
     @Override // in.etuwa.app.ui.base.BaseFragment
     protected void hideProgress() {
+    }
+
+    @Override // in.etuwa.app.ui.fees.FeePartialPaymentAdapter.CallBack
+    public void selectedIds(HashMap<String, String> months) {
+        Intrinsics.checkNotNullParameter(months, "months");
     }
 
     @Override // in.etuwa.app.ui.base.BaseFragment
@@ -239,7 +254,23 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ReceiptAdapter.class), b6, b7);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$spinnerAdapter$2
+        LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b8 = 0 == true ? 1 : 0;
+        final byte b9 = 0 == true ? 1 : 0;
+        this.adapterPartial = LazyKt.lazy(lazyThreadSafetyMode4, (Function0) new Function0<FeePartialPaymentAdapter>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$special$$inlined$inject$default$4
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v2, types: [in.etuwa.app.ui.fees.FeePartialPaymentAdapter, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final FeePartialPaymentAdapter invoke() {
+                ComponentCallbacks componentCallbacks = feeMainNewFragment2;
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeePartialPaymentAdapter.class), b8, b9);
+            }
+        });
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -249,9 +280,9 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
                 return ParametersHolderKt.parametersOf(this.this$0.requireActivity());
             }
         };
-        LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b8 = 0 == true ? 1 : 0;
-        this.spinnerAdapter = LazyKt.lazy(lazyThreadSafetyMode4, (Function0) new Function0<FeeArtsSemSpinnerAdapter>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$special$$inlined$inject$default$4
+        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b10 = 0 == true ? 1 : 0;
+        this.spinnerAdapter = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<FeeArtsSemSpinnerAdapter>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$special$$inlined$inject$default$5
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -261,15 +292,15 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
             @Override // kotlin.jvm.functions.Function0
             public final FeeArtsSemSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = feeMainNewFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeArtsSemSpinnerAdapter.class), b8, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeArtsSemSpinnerAdapter.class), b10, function1);
             }
         });
         this.list = new ArrayList<>();
         this.listArts = new ArrayList<>();
-        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b9 = 0 == true ? 1 : 0;
-        final byte b10 = 0 == true ? 1 : 0;
-        this.preference = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$special$$inlined$inject$default$5
+        LazyThreadSafetyMode lazyThreadSafetyMode6 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b11 = 0 == true ? 1 : 0;
+        final byte b12 = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyMode6, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$special$$inlined$inject$default$6
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -279,7 +310,7 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
             @Override // kotlin.jvm.functions.Function0
             public final SharedPrefManager invoke() {
                 ComponentCallbacks componentCallbacks = feeMainNewFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b9, b10);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b11, b12);
             }
         });
         this.selected = new ArrayList();
@@ -287,6 +318,7 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         this.studentId = "";
         this.receipt_date = "";
         this.bal = "";
+        this.combinedInstallments = new ArrayList<>();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -304,6 +336,10 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
 
     private final ReceiptAdapter getAdapterReceipt() {
         return (ReceiptAdapter) this.adapterReceipt.getValue();
+    }
+
+    private final FeePartialPaymentAdapter getAdapterPartial() {
+        return (FeePartialPaymentAdapter) this.adapterPartial.getValue();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -373,6 +409,19 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         this.receipt_date = str;
     }
 
+    public final String getBal() {
+        return this.bal;
+    }
+
+    public final void setBal(String str) {
+        Intrinsics.checkNotNullParameter(str, "<set-?>");
+        this.bal = str;
+    }
+
+    public final ArrayList<FeeEngineerInstallment> getCombinedInstallments() {
+        return this.combinedInstallments;
+    }
+
     /* JADX INFO: compiled from: FeeMainNewFragment.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0007¨\u0006\u0005"}, d2 = {"Lin/etuwa/app/ui/fees/FeeMainNewFragment$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/fees/FeeMainNewFragment;", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Companion {
@@ -387,15 +436,6 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         public final FeeMainNewFragment newInstance() {
             return new FeeMainNewFragment();
         }
-    }
-
-    public final String getBal() {
-        return this.bal;
-    }
-
-    public final void setBal(String str) {
-        Intrinsics.checkNotNullParameter(str, "<set-?>");
-        this.bal = str;
     }
 
     @Override // androidx.fragment.app.Fragment
@@ -427,9 +467,10 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
     @Override // in.etuwa.app.ui.base.BaseFragment
     protected void setUp() {
         MaterialButton materialButton;
+        MaterialButton materialButton2;
         TextView textView;
         TextView textView2;
-        MaterialButton materialButton2;
+        MaterialButton materialButton3;
         FragmentActivity activity = getActivity();
         if (activity != null) {
             activity.setTitle("Fee Pay");
@@ -452,59 +493,104 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         if (recyclerView2 != null) {
             recyclerView2.setAdapter(getAdapterArts());
         }
-        getAdapterArts().setCallBack(this);
         FragmentFeeMainNewBinding fragmentFeeMainNewBinding4 = get_binding();
-        RecyclerView recyclerView3 = fragmentFeeMainNewBinding4 != null ? fragmentFeeMainNewBinding4.rvFeeReceipt : null;
+        RecyclerView recyclerView3 = fragmentFeeMainNewBinding4 != null ? fragmentFeeMainNewBinding4.rvFeePartialEngnr : null;
         if (recyclerView3 != null) {
-            recyclerView3.setAdapter(getAdapterReceipt());
+            recyclerView3.setAdapter(getAdapterPartial());
+        }
+        getAdapterPartial().setCallBack(this);
+        getAdapterArts().setCallBack(this);
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = get_binding();
+        RecyclerView recyclerView4 = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.rvFeeReceipt : null;
+        if (recyclerView4 != null) {
+            recyclerView4.setAdapter(getAdapterReceipt());
         }
         listenResponse();
         listenReceiptResponse();
         listenArtsResponse();
         listenSemResponse();
         listenArtsUrlResponse();
-        if (getPreference().getFeeEngnrNew() || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "tkmit", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "ukfcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null)) {
-            getFeeEngineerViewModel().getFees();
-            FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = get_binding();
-            FrameLayout frameLayout = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.feeEngineerLyt : null;
+        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null)) {
+            getFeeEngineerViewModel().getFeesNew(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+            listenNewResponse();
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding6 = get_binding();
+            FrameLayout frameLayout = fragmentFeeMainNewBinding6 != null ? fragmentFeeMainNewBinding6.feeEngineerLyt : null;
             if (frameLayout != null) {
                 frameLayout.setVisibility(0);
             }
-            FragmentFeeMainNewBinding fragmentFeeMainNewBinding6 = get_binding();
-            FrameLayout frameLayout2 = fragmentFeeMainNewBinding6 != null ? fragmentFeeMainNewBinding6.feeArtsLyt : null;
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding7 = get_binding();
+            FrameLayout frameLayout2 = fragmentFeeMainNewBinding7 != null ? fragmentFeeMainNewBinding7.feeArtsLyt : null;
             if (frameLayout2 != null) {
                 frameLayout2.setVisibility(8);
+            }
+        } else if (getPreference().getHasAcademicPartial()) {
+            getFeeEngineerViewModel().getPartialFees();
+            listenPartialResponse();
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding8 = get_binding();
+            FrameLayout frameLayout3 = fragmentFeeMainNewBinding8 != null ? fragmentFeeMainNewBinding8.feePartialLyt : null;
+            if (frameLayout3 != null) {
+                frameLayout3.setVisibility(0);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding9 = get_binding();
+            FrameLayout frameLayout4 = fragmentFeeMainNewBinding9 != null ? fragmentFeeMainNewBinding9.feeArtsLyt : null;
+            if (frameLayout4 != null) {
+                frameLayout4.setVisibility(8);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding10 = get_binding();
+            FrameLayout frameLayout5 = fragmentFeeMainNewBinding10 != null ? fragmentFeeMainNewBinding10.feeEngineerLyt : null;
+            if (frameLayout5 != null) {
+                frameLayout5.setVisibility(8);
+            }
+        } else if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "kmea", false, 2, (Object) null)) {
+            getFeeEngineerViewModel().getFeesKmea(getPreference().getBatchId());
+            listenKmeaResponse();
+        } else if (getPreference().getFeeEngnrNew() || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "tkmit", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "ukfcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "iesce", false, 2, (Object) null)) {
+            getFeeEngineerViewModel().getFees();
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding11 = get_binding();
+            FrameLayout frameLayout6 = fragmentFeeMainNewBinding11 != null ? fragmentFeeMainNewBinding11.feeEngineerLyt : null;
+            if (frameLayout6 != null) {
+                frameLayout6.setVisibility(0);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding12 = get_binding();
+            FrameLayout frameLayout7 = fragmentFeeMainNewBinding12 != null ? fragmentFeeMainNewBinding12.feePartialLyt : null;
+            if (frameLayout7 != null) {
+                frameLayout7.setVisibility(8);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding13 = get_binding();
+            FrameLayout frameLayout8 = fragmentFeeMainNewBinding13 != null ? fragmentFeeMainNewBinding13.feeArtsLyt : null;
+            if (frameLayout8 != null) {
+                frameLayout8.setVisibility(8);
             }
         } else {
             if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "naher", false, 2, (Object) null)) {
                 getFeeEngineerViewModel().getSemester();
                 getFeeEngineerViewModel().getFeesSemWise(getPreference().getUserSemId());
-                FragmentFeeMainNewBinding fragmentFeeMainNewBinding7 = get_binding();
-                MaterialCardView materialCardView = fragmentFeeMainNewBinding7 != null ? fragmentFeeMainNewBinding7.seriesLayout : null;
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding14 = get_binding();
+                MaterialCardView materialCardView = fragmentFeeMainNewBinding14 != null ? fragmentFeeMainNewBinding14.seriesLayout : null;
                 if (materialCardView != null) {
                     materialCardView.setVisibility(0);
                 }
             } else {
                 getFeeEngineerViewModel().getFeesArts();
-                FragmentFeeMainNewBinding fragmentFeeMainNewBinding8 = get_binding();
-                MaterialCardView materialCardView2 = fragmentFeeMainNewBinding8 != null ? fragmentFeeMainNewBinding8.seriesLayout : null;
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding15 = get_binding();
+                MaterialCardView materialCardView2 = fragmentFeeMainNewBinding15 != null ? fragmentFeeMainNewBinding15.seriesLayout : null;
                 if (materialCardView2 != null) {
                     materialCardView2.setVisibility(8);
                 }
             }
-            FragmentFeeMainNewBinding fragmentFeeMainNewBinding9 = get_binding();
-            FrameLayout frameLayout3 = fragmentFeeMainNewBinding9 != null ? fragmentFeeMainNewBinding9.feeEngineerLyt : null;
-            if (frameLayout3 != null) {
-                frameLayout3.setVisibility(8);
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding16 = get_binding();
+            FrameLayout frameLayout9 = fragmentFeeMainNewBinding16 != null ? fragmentFeeMainNewBinding16.feeEngineerLyt : null;
+            if (frameLayout9 != null) {
+                frameLayout9.setVisibility(8);
             }
-            FragmentFeeMainNewBinding fragmentFeeMainNewBinding10 = get_binding();
-            FrameLayout frameLayout4 = fragmentFeeMainNewBinding10 != null ? fragmentFeeMainNewBinding10.feeArtsLyt : null;
-            if (frameLayout4 != null) {
-                frameLayout4.setVisibility(0);
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding17 = get_binding();
+            FrameLayout frameLayout10 = fragmentFeeMainNewBinding17 != null ? fragmentFeeMainNewBinding17.feeArtsLyt : null;
+            if (frameLayout10 != null) {
+                frameLayout10.setVisibility(0);
             }
         }
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding11 = get_binding();
-        Spinner spinner2 = fragmentFeeMainNewBinding11 != null ? fragmentFeeMainNewBinding11.spinnerSem : null;
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding18 = get_binding();
+        Spinner spinner2 = fragmentFeeMainNewBinding18 != null ? fragmentFeeMainNewBinding18.spinnerSem : null;
         if (spinner2 != null) {
             spinner2.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment.setUp.1
                 @Override // android.widget.AdapterView.OnItemSelectedListener
@@ -518,27 +604,27 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
             });
         }
         final HashMap map = new HashMap();
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding12 = get_binding();
-        if (fragmentFeeMainNewBinding12 != null && (materialButton2 = fragmentFeeMainNewBinding12.payFeeArtsBtn) != null) {
-            materialButton2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda3
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding19 = get_binding();
+        if (fragmentFeeMainNewBinding19 != null && (materialButton3 = fragmentFeeMainNewBinding19.payFeeArtsBtn) != null) {
+            materialButton3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda6
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     FeeMainNewFragment.setUp$lambda$0(this.f$0, map, view);
                 }
             });
         }
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding13 = get_binding();
-        if (fragmentFeeMainNewBinding13 != null && (textView2 = fragmentFeeMainNewBinding13.feesBtn) != null) {
-            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda4
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding20 = get_binding();
+        if (fragmentFeeMainNewBinding20 != null && (textView2 = fragmentFeeMainNewBinding20.feesBtn) != null) {
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda7
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     FeeMainNewFragment.setUp$lambda$1(this.f$0, view);
                 }
             });
         }
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding14 = get_binding();
-        if (fragmentFeeMainNewBinding14 != null && (textView = fragmentFeeMainNewBinding14.receiptBtn) != null) {
-            textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda5
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding21 = get_binding();
+        if (fragmentFeeMainNewBinding21 != null && (textView = fragmentFeeMainNewBinding21.receiptBtn) != null) {
+            textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda8
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     FeeMainNewFragment.setUp$lambda$2(this.f$0, view);
@@ -546,14 +632,23 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
             });
         }
         final HashMap map2 = new HashMap();
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding15 = get_binding();
-        if (fragmentFeeMainNewBinding15 == null || (materialButton = fragmentFeeMainNewBinding15.payFeeEngnrBtn) == null) {
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding22 = get_binding();
+        if (fragmentFeeMainNewBinding22 != null && (materialButton2 = fragmentFeeMainNewBinding22.payFeeEngnrBtn) != null) {
+            materialButton2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda9
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    FeeMainNewFragment.setUp$lambda$3(this.f$0, map2, view);
+                }
+            });
+        }
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding23 = get_binding();
+        if (fragmentFeeMainNewBinding23 == null || (materialButton = fragmentFeeMainNewBinding23.payFeePartialEngnrBtn) == null) {
             return;
         }
-        materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda6
+        materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda10
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                FeeMainNewFragment.setUp$lambda$3(map2, this, view);
+                FeeMainNewFragment.setUp$lambda$4(this.f$0, map2, view);
             }
         });
     }
@@ -568,7 +663,7 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
             while (true) {
                 if (i == 0) {
                     HashMap map = FeeArtsCollection;
-                    map.put("payment", "1");
+                    map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                     map.put("Transaction[method]", "5");
                     map.put("FeeReceipt[receipt_date]", this$0.receipt_date);
                     map.put("FeeReceipt[amount]", this$0.bal);
@@ -610,7 +705,9 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         if (fragmentFeeMainNewBinding2 != null && (textView3 = fragmentFeeMainNewBinding2.feesBtn) != null) {
             textView3.setBackgroundResource(R.drawable.shape_round_selected);
         }
-        if (this$0.getPreference().getFeeEngnrNew() || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "tkmit", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "ukfcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null)) {
+        if (StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null)) {
+            this$0.getFeeEngineerViewModel().getFeesNew(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+            this$0.listenNewResponse();
             FragmentFeeMainNewBinding fragmentFeeMainNewBinding3 = this$0.get_binding();
             FrameLayout frameLayout = fragmentFeeMainNewBinding3 != null ? fragmentFeeMainNewBinding3.feeEngineerLyt : null;
             if (frameLayout != null) {
@@ -621,34 +718,81 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
             if (frameLayout2 != null) {
                 frameLayout2.setVisibility(8);
             }
-            this$0.getFeeEngineerViewModel().getFees();
-        } else {
-            this$0.getFeeEngineerViewModel().getFeesArts();
+        } else if (StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "vjec.", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "kmea", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null)) {
+            this$0.getFeeEngineerViewModel().getPartialFees();
+            this$0.listenPartialResponse();
             FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = this$0.get_binding();
-            FrameLayout frameLayout3 = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.feeEngineerLyt : null;
+            FrameLayout frameLayout3 = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.feePartialLyt : null;
             if (frameLayout3 != null) {
-                frameLayout3.setVisibility(8);
+                frameLayout3.setVisibility(0);
             }
             FragmentFeeMainNewBinding fragmentFeeMainNewBinding6 = this$0.get_binding();
             FrameLayout frameLayout4 = fragmentFeeMainNewBinding6 != null ? fragmentFeeMainNewBinding6.feeArtsLyt : null;
             if (frameLayout4 != null) {
-                frameLayout4.setVisibility(0);
+                frameLayout4.setVisibility(8);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding7 = this$0.get_binding();
+            FrameLayout frameLayout5 = fragmentFeeMainNewBinding7 != null ? fragmentFeeMainNewBinding7.feeEngineerLyt : null;
+            if (frameLayout5 != null) {
+                frameLayout5.setVisibility(8);
+            }
+        } else if (StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "kmea", false, 2, (Object) null)) {
+            this$0.getFeeEngineerViewModel().getFeesKmea(this$0.getPreference().getBatchId());
+            this$0.listenKmeaResponse();
+        } else if (this$0.getPreference().getFeeEngnrNew() || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "tkmit", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "ukfcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "iesce", false, 2, (Object) null)) {
+            this$0.getFeeEngineerViewModel().getFees();
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding8 = this$0.get_binding();
+            FrameLayout frameLayout6 = fragmentFeeMainNewBinding8 != null ? fragmentFeeMainNewBinding8.feeEngineerLyt : null;
+            if (frameLayout6 != null) {
+                frameLayout6.setVisibility(0);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding9 = this$0.get_binding();
+            FrameLayout frameLayout7 = fragmentFeeMainNewBinding9 != null ? fragmentFeeMainNewBinding9.feeArtsLyt : null;
+            if (frameLayout7 != null) {
+                frameLayout7.setVisibility(8);
+            }
+        } else {
+            if (StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "naher", false, 2, (Object) null)) {
+                this$0.getFeeEngineerViewModel().getSemester();
+                this$0.getFeeEngineerViewModel().getFeesSemWise(this$0.getPreference().getUserSemId());
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding10 = this$0.get_binding();
+                MaterialCardView materialCardView = fragmentFeeMainNewBinding10 != null ? fragmentFeeMainNewBinding10.seriesLayout : null;
+                if (materialCardView != null) {
+                    materialCardView.setVisibility(0);
+                }
+            } else {
+                this$0.getFeeEngineerViewModel().getFeesArts();
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding11 = this$0.get_binding();
+                MaterialCardView materialCardView2 = fragmentFeeMainNewBinding11 != null ? fragmentFeeMainNewBinding11.seriesLayout : null;
+                if (materialCardView2 != null) {
+                    materialCardView2.setVisibility(8);
+                }
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding12 = this$0.get_binding();
+            FrameLayout frameLayout8 = fragmentFeeMainNewBinding12 != null ? fragmentFeeMainNewBinding12.feeEngineerLyt : null;
+            if (frameLayout8 != null) {
+                frameLayout8.setVisibility(8);
+            }
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding13 = this$0.get_binding();
+            FrameLayout frameLayout9 = fragmentFeeMainNewBinding13 != null ? fragmentFeeMainNewBinding13.feeArtsLyt : null;
+            if (frameLayout9 != null) {
+                frameLayout9.setVisibility(0);
             }
         }
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding7 = this$0.get_binding();
-        if (fragmentFeeMainNewBinding7 != null && (textView2 = fragmentFeeMainNewBinding7.receiptBtn) != null) {
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding14 = this$0.get_binding();
+        if (fragmentFeeMainNewBinding14 != null && (textView2 = fragmentFeeMainNewBinding14.receiptBtn) != null) {
             textView2.setTextColor(ViewCompat.MEASURED_STATE_MASK);
         }
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding8 = this$0.get_binding();
-        if (fragmentFeeMainNewBinding8 != null && (textView = fragmentFeeMainNewBinding8.feesBtn) != null) {
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding15 = this$0.get_binding();
+        if (fragmentFeeMainNewBinding15 != null && (textView = fragmentFeeMainNewBinding15.feesBtn) != null) {
             textView.setTextColor(-1);
         }
-        FragmentFeeMainNewBinding fragmentFeeMainNewBinding9 = this$0.get_binding();
-        FrameLayout frameLayout5 = fragmentFeeMainNewBinding9 != null ? fragmentFeeMainNewBinding9.feeReceiptLyt : null;
-        if (frameLayout5 == null) {
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding16 = this$0.get_binding();
+        FrameLayout frameLayout10 = fragmentFeeMainNewBinding16 != null ? fragmentFeeMainNewBinding16.feeReceiptLyt : null;
+        if (frameLayout10 == null) {
             return;
         }
-        frameLayout5.setVisibility(8);
+        frameLayout10.setVisibility(8);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -694,58 +838,178 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$3(HashMap FeeCollection, FeeMainNewFragment this$0, View view) {
-        Intrinsics.checkNotNullParameter(FeeCollection, "$FeeCollection");
+    public static final void setUp$lambda$3(FeeMainNewFragment this$0, HashMap feeCollection, View view) {
+        Double doubleOrNull;
+        RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        HashMap map = FeeCollection;
-        map.put("payment", "1");
+        Intrinsics.checkNotNullParameter(feeCollection, "$feeCollection");
+        if (this$0.isAcademicFeeDisabled) {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding = this$0.get_binding();
+            if (fragmentFeeMainNewBinding == null || (recyclerView = fragmentFeeMainNewBinding.rvFeeEngnr) == null) {
+                return;
+            }
+            ToastExtKt.showErrorToast(recyclerView, "Academic fee payment is disabled");
+            return;
+        }
+        HashMap map = feeCollection;
+        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         map.put("batch_id", this$0.getPreference().getBatchId());
-        int size = this$0.selected.size() - 1;
-        if (size >= 0) {
-            int i = 0;
-            while (true) {
-                if (Intrinsics.areEqual(this$0.selected.get(i), "true")) {
-                    int size2 = this$0.list.get(i).getInstallments().size() - 1;
-                    if (size2 >= 0) {
-                        int i2 = 0;
-                        while (true) {
-                            if (Double.parseDouble(this$0.list.get(i).getInstallments().get(i2).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Double.parseDouble(this$0.list.get(i).getInstallments().get(i2).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Double.parseDouble(this$0.list.get(i).getInstallments().get(i2).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                                Double.parseDouble(this$0.list.get(i).getInstallments().get(i2).getBalance());
-                                map.put("FeeCollection[" + this$0.list.get(i).getInstallments().get(i2).getFeeheadgroup_id() + "][amount]", this$0.list.get(i).getInstallments().get(i2).getBalance());
-                                map.put("FeeCollection[" + this$0.list.get(i).getInstallments().get(i2).getFeeheadgroup_id() + "][feeheadgroup_id]", this$0.list.get(i).getInstallments().get(i2).getFeeheadgroup_id());
-                            }
-                            if (i2 == size2) {
-                                break;
-                            } else {
-                                i2++;
-                            }
-                        }
+        int size = this$0.selected.size();
+        for (int i = 0; i < size; i++) {
+            if (Intrinsics.areEqual(CollectionsKt.getOrNull(this$0.selected, i), "true")) {
+                FeeEngineer feeEngineer = (FeeEngineer) CollectionsKt.getOrNull(this$0.list, i);
+                ArrayList<FeeEngineerInstallment> installments = feeEngineer != null ? feeEngineer.getInstallments() : null;
+                if (installments == null) {
+                    installments = CollectionsKt.emptyList();
+                }
+                int size2 = installments.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    FeeEngineerInstallment feeEngineerInstallment = (FeeEngineerInstallment) installments.get(i2);
+                    String balance = feeEngineerInstallment.getBalance();
+                    double dDoubleValue = (balance == null || (doubleOrNull = StringsKt.toDoubleOrNull(balance)) == null) ? 0.0d : doubleOrNull.doubleValue();
+                    String feeheadgroup_id = feeEngineerInstallment.getFeeheadgroup_id();
+                    if (feeheadgroup_id != null && dDoubleValue > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+                        map.put("FeeCollection[" + feeheadgroup_id + "][amount]", String.valueOf(dDoubleValue));
+                        map.put("FeeCollection[" + feeheadgroup_id + "][feeheadgroup_id]", feeheadgroup_id);
                     }
-                    map.put("payment", "1");
-                    map.put("batch_id", this$0.getPreference().getBatchId());
                 }
-                if (i == size) {
-                    break;
-                } else {
-                    i++;
-                }
+                map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+                map.put("batch_id", this$0.getPreference().getBatchId());
             }
         }
         this$0.getFeeEngineerViewModel().getFeeUrl(map);
         this$0.listenUrlResponse();
     }
 
-    private final void listenSemResponse() {
-        getFeeEngineerViewModel().getSemResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda2
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setUp$lambda$4(FeeMainNewFragment this$0, HashMap feeCollection, View view) {
+        Double doubleOrNull;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(feeCollection, "$feeCollection");
+        if (this$0.isAcademicFeeDisabled) {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding = this$0.get_binding();
+            if (fragmentFeeMainNewBinding == null || (recyclerView = fragmentFeeMainNewBinding.rvFeeEngnr) == null) {
+                return;
+            }
+            ToastExtKt.showErrorToast(recyclerView, "Academic fee payment is disabled");
+            return;
+        }
+        HashMap map = feeCollection;
+        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+        map.put("batch_id", this$0.getPreference().getBatchId());
+        this$0.selected.size();
+        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+        map.put("batch_id", this$0.getPreference().getBatchId());
+        ArrayList<FeeEngineerInstallment> arrayList = this$0.combinedInstallments;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            FeeEngineerInstallment feeEngineerInstallment = arrayList.get(i);
+            Intrinsics.checkNotNullExpressionValue(feeEngineerInstallment, "installments[i]");
+            FeeEngineerInstallment feeEngineerInstallment2 = feeEngineerInstallment;
+            String balance = feeEngineerInstallment2.getBalance();
+            double dDoubleValue = (balance == null || (doubleOrNull = StringsKt.toDoubleOrNull(balance)) == null) ? 0.0d : doubleOrNull.doubleValue();
+            String feeheadgroup_id = feeEngineerInstallment2.getFeeheadgroup_id();
+            if (feeheadgroup_id != null && dDoubleValue > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE && Intrinsics.areEqual(CollectionsKt.getOrNull(this$0.selected, i), "true")) {
+                map.put("FeeCollection[" + feeheadgroup_id + "][amount]", String.valueOf(dDoubleValue));
+                map.put("FeeCollection[" + feeheadgroup_id + "][feeheadgroup_id]", feeheadgroup_id);
+            }
+        }
+        this$0.getFeeEngineerViewModel().getFeeUrl(map);
+        this$0.listenUrlResponse();
+    }
+
+    private final void listenNewResponse() {
+        getFeeEngineerViewModel().getNewResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda3
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                FeeMainNewFragment.listenSemResponse$lambda$5(this.f$0, (Resource) obj);
+                FeeMainNewFragment.listenNewResponse$lambda$6(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenSemResponse$lambda$5(FeeMainNewFragment this$0, Resource resource) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final void listenNewResponse$lambda$6(FeeMainNewFragment this$0, Resource resource) {
+        RecyclerView rvFeeEngnr;
+        RecyclerView rvFeeEngnr2;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i != 1) {
+            if (i == 2) {
+                this$0.showProgress();
+                return;
+            }
+            if (i == 3) {
+                this$0.hideProgress();
+                this$0.showBaseView();
+                return;
+            }
+            if (i != 4) {
+                return;
+            }
+            this$0.hideProgress();
+            this$0.showBaseView();
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding = this$0.get_binding();
+            if (fragmentFeeMainNewBinding == null || (recyclerView = fragmentFeeMainNewBinding.rvFeeEngnr) == null) {
+                return;
+            }
+            String message = resource.getMessage();
+            Intrinsics.checkNotNull(message);
+            ToastExtKt.showErrorToast(recyclerView, message);
+            return;
+        }
+        this$0.hideProgress();
+        FeeEngineerResponse feeEngineerResponse = (FeeEngineerResponse) resource.getData();
+        if (feeEngineerResponse != null) {
+            Boolean disableStudentAcademicFeePayment = feeEngineerResponse.getDisableStudentAcademicFeePayment();
+            this$0.isAcademicFeeDisabled = disableStudentAcademicFeePayment != null ? disableStudentAcademicFeePayment.booleanValue() : false;
+            this$0.disabledFeeMessage = feeEngineerResponse.getMessage();
+            this$0.showBaseView();
+            try {
+                if (feeEngineerResponse.getLogin() && feeEngineerResponse.getSuccess()) {
+                    FeesMainEngineerAdapter adapter = this$0.getAdapter();
+                    ArrayList<FeeEngineer> fees = feeEngineerResponse.getFees();
+                    Context contextRequireContext = this$0.requireContext();
+                    Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
+                    adapter.addItems(fees, contextRequireContext);
+                    this$0.list = feeEngineerResponse.getFees();
+                    this$0 = Unit.INSTANCE;
+                } else {
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding2 = this$0.get_binding();
+                    this$0 = this$0;
+                    if (fragmentFeeMainNewBinding2 != null && (rvFeeEngnr2 = fragmentFeeMainNewBinding2.rvFeeEngnr) != null) {
+                        this$0 = this$0;
+                        Intrinsics.checkNotNullExpressionValue(rvFeeEngnr2, "rvFeeEngnr");
+                        ToastExtKt.showErrorToast(rvFeeEngnr2, feeEngineerResponse.getMessage());
+                        this$0 = Unit.INSTANCE;
+                    }
+                }
+                this$0 = this$0;
+            } catch (NullPointerException unused) {
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding3 = this$0.get_binding();
+                if (fragmentFeeMainNewBinding3 == null || (rvFeeEngnr = fragmentFeeMainNewBinding3.rvFeeEngnr) == null) {
+                    return;
+                }
+                Intrinsics.checkNotNullExpressionValue(rvFeeEngnr, "rvFeeEngnr");
+                ToastExtKt.showErrorToast(rvFeeEngnr, "Some Error occured while loading Fees");
+                Unit unit = Unit.INSTANCE;
+            }
+        }
+    }
+
+    private final void listenSemResponse() {
+        getFeeEngineerViewModel().getSemResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda5
+            @Override // androidx.lifecycle.Observer
+            public final void onChanged(Object obj) {
+                FeeMainNewFragment.listenSemResponse$lambda$8(this.f$0, (Resource) obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void listenSemResponse$lambda$8(FeeMainNewFragment this$0, Resource resource) {
         Spinner spinner;
         Spinner spinner2;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -790,18 +1054,19 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
     }
 
     private final void listenResponse() {
-        getFeeEngineerViewModel().getResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda8
+        getFeeEngineerViewModel().getResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda2
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                FeeMainNewFragment.listenResponse$lambda$7(this.f$0, (Resource) obj);
+                FeeMainNewFragment.listenResponse$lambda$10(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Multi-variable type inference failed */
-    public static final void listenResponse$lambda$7(FeeMainNewFragment this$0, Resource resource) {
+    public static final void listenResponse$lambda$10(FeeMainNewFragment this$0, Resource resource) {
         RecyclerView rvFeeEngnr;
+        RecyclerView rvFeeEngnr2;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -832,6 +1097,9 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         this$0.hideProgress();
         FeeEngineerResponse feeEngineerResponse = (FeeEngineerResponse) resource.getData();
         if (feeEngineerResponse != null) {
+            Boolean disableStudentAcademicFeePayment = feeEngineerResponse.getDisableStudentAcademicFeePayment();
+            this$0.isAcademicFeeDisabled = disableStudentAcademicFeePayment != null ? disableStudentAcademicFeePayment.booleanValue() : false;
+            this$0.disabledFeeMessage = feeEngineerResponse.getMessage();
             this$0.showBaseView();
             try {
                 if (feeEngineerResponse.getLogin() && feeEngineerResponse.getSuccess()) {
@@ -845,16 +1113,14 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
                 } else {
                     FragmentFeeMainNewBinding fragmentFeeMainNewBinding2 = this$0.get_binding();
                     this$0 = this$0;
-                    if (fragmentFeeMainNewBinding2 != null) {
-                        RecyclerView rvFeeEngnr2 = fragmentFeeMainNewBinding2.rvFeeEngnr;
+                    if (fragmentFeeMainNewBinding2 != null && (rvFeeEngnr2 = fragmentFeeMainNewBinding2.rvFeeEngnr) != null) {
                         this$0 = this$0;
-                        if (rvFeeEngnr2 != null) {
-                            Intrinsics.checkNotNullExpressionValue(rvFeeEngnr2, "rvFeeEngnr");
-                            ToastExtKt.showErrorToast(rvFeeEngnr2, feeEngineerResponse.getMessage());
-                            this$0 = Unit.INSTANCE;
-                        }
+                        Intrinsics.checkNotNullExpressionValue(rvFeeEngnr2, "rvFeeEngnr");
+                        ToastExtKt.showErrorToast(rvFeeEngnr2, feeEngineerResponse.getMessage());
+                        this$0 = Unit.INSTANCE;
                     }
                 }
+                this$0 = this$0;
             } catch (NullPointerException unused) {
                 FragmentFeeMainNewBinding fragmentFeeMainNewBinding3 = this$0.get_binding();
                 if (fragmentFeeMainNewBinding3 == null || (rvFeeEngnr = fragmentFeeMainNewBinding3.rvFeeEngnr) == null) {
@@ -867,17 +1133,106 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         }
     }
 
-    private final void listenArtsResponse() {
-        getFeeEngineerViewModel().getFeeArtsResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda7
+    private final void listenPartialResponse() {
+        getFeeEngineerViewModel().getPartialResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda1
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                FeeMainNewFragment.listenArtsResponse$lambda$9(this.f$0, (Resource) obj);
+                FeeMainNewFragment.listenPartialResponse$lambda$14(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenArtsResponse$lambda$9(FeeMainNewFragment this$0, Resource resource) {
+    public static final void listenPartialResponse$lambda$14(FeeMainNewFragment this$0, Resource resource) {
+        RecyclerView rvFeeEngnr;
+        RecyclerView rvFeeEngnr2;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i != 1) {
+            if (i == 2) {
+                this$0.showProgress();
+                return;
+            }
+            if (i == 3) {
+                this$0.hideProgress();
+                this$0.showBaseView();
+                return;
+            }
+            if (i != 4) {
+                return;
+            }
+            this$0.hideProgress();
+            this$0.showBaseView();
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding = this$0.get_binding();
+            if (fragmentFeeMainNewBinding == null || (recyclerView = fragmentFeeMainNewBinding.rvFeeEngnr) == null) {
+                return;
+            }
+            String message = resource.getMessage();
+            Intrinsics.checkNotNull(message);
+            ToastExtKt.showErrorToast(recyclerView, message);
+            return;
+        }
+        this$0.hideProgress();
+        FeeEngineerResponse feeEngineerResponse = (FeeEngineerResponse) resource.getData();
+        if (feeEngineerResponse != null) {
+            Boolean disableStudentAcademicFeePayment = feeEngineerResponse.getDisableStudentAcademicFeePayment();
+            this$0.isAcademicFeeDisabled = disableStudentAcademicFeePayment != null ? disableStudentAcademicFeePayment.booleanValue() : false;
+            this$0.disabledFeeMessage = feeEngineerResponse.getMessage();
+            this$0.showBaseView();
+            try {
+                if (feeEngineerResponse.getLogin() && feeEngineerResponse.getSuccess()) {
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding2 = this$0.get_binding();
+                    TextView textView = fragmentFeeMainNewBinding2 != null ? fragmentFeeMainNewBinding2.headLbl : null;
+                    if (textView != null) {
+                        textView.setText(feeEngineerResponse.getFees().get(0).getInstallment_name());
+                    }
+                    Iterator<T> it = feeEngineerResponse.getFees().iterator();
+                    while (it.hasNext()) {
+                        ArrayList<FeeEngineerInstallment> installments = ((FeeEngineer) it.next()).getInstallments();
+                        if (installments != null) {
+                            this$0.combinedInstallments.addAll(installments);
+                        }
+                    }
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding3 = this$0.get_binding();
+                    RecyclerView recyclerView2 = fragmentFeeMainNewBinding3 != null ? fragmentFeeMainNewBinding3.rvFeeEngnr : null;
+                    if (recyclerView2 != null) {
+                        recyclerView2.setAdapter(this$0.getAdapterPartial());
+                    }
+                    this$0.getAdapterPartial().addItems(this$0.combinedInstallments, null, this$0.getPreference().getBaseUrl());
+                    Unit unit = Unit.INSTANCE;
+                    return;
+                }
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding4 = this$0.get_binding();
+                if (fragmentFeeMainNewBinding4 == null || (rvFeeEngnr2 = fragmentFeeMainNewBinding4.rvFeeEngnr) == null) {
+                    return;
+                }
+                Intrinsics.checkNotNullExpressionValue(rvFeeEngnr2, "rvFeeEngnr");
+                ToastExtKt.showErrorToast(rvFeeEngnr2, feeEngineerResponse.getMessage());
+                Unit unit2 = Unit.INSTANCE;
+            } catch (Exception unused) {
+                FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = this$0.get_binding();
+                if (fragmentFeeMainNewBinding5 == null || (rvFeeEngnr = fragmentFeeMainNewBinding5.rvFeeEngnr) == null) {
+                    return;
+                }
+                Intrinsics.checkNotNullExpressionValue(rvFeeEngnr, "rvFeeEngnr");
+                ToastExtKt.showErrorToast(rvFeeEngnr, "Some Error occured while loading Fees");
+                Unit unit3 = Unit.INSTANCE;
+            }
+        }
+    }
+
+    private final void listenArtsResponse() {
+        getFeeEngineerViewModel().getFeeArtsResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda11
+            @Override // androidx.lifecycle.Observer
+            public final void onChanged(Object obj) {
+                FeeMainNewFragment.listenArtsResponse$lambda$16(this.f$0, (Resource) obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void listenArtsResponse$lambda$16(FeeMainNewFragment this$0, Resource resource) {
         RecyclerView rvFeeArts;
         TextView textView;
         RecyclerView recyclerView;
@@ -992,13 +1347,13 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         getFeeEngineerViewModel().getKmeaResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda0
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                FeeMainNewFragment.listenKmeaResponse$lambda$11(this.f$0, (Resource) obj);
+                FeeMainNewFragment.listenKmeaResponse$lambda$18(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenKmeaResponse$lambda$11(FeeMainNewFragment this$0, Resource resource) {
+    public static final void listenKmeaResponse$lambda$18(FeeMainNewFragment this$0, Resource resource) {
         RecyclerView rvFeeEngnr;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -1030,6 +1385,9 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         this$0.hideProgress();
         FeeEngineerResponse feeEngineerResponse = (FeeEngineerResponse) resource.getData();
         if (feeEngineerResponse != null) {
+            Boolean disableStudentAcademicFeePayment = feeEngineerResponse.getDisableStudentAcademicFeePayment();
+            this$0.isAcademicFeeDisabled = disableStudentAcademicFeePayment != null ? disableStudentAcademicFeePayment.booleanValue() : false;
+            this$0.disabledFeeMessage = feeEngineerResponse.getMessage();
             this$0.showBaseView();
             if (feeEngineerResponse.getLogin() && feeEngineerResponse.getSuccess()) {
                 FeesMainEngineerAdapter adapter = this$0.getAdapter();
@@ -1092,75 +1450,92 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
 
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(Resource<FeeEngineerUrlResponse> resource) {
+                MaterialButton materialButton;
                 MaterialButton payFeeEngnrBtn;
+                if (resource == null) {
+                    return;
+                }
                 int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
-                boolean z = true;
                 if (i != 1) {
                     if (i == 2) {
+                        FragmentFeeMainNewBinding fragmentFeeMainNewBinding = FeeMainNewFragment.this.get_binding();
+                        materialButton = fragmentFeeMainNewBinding != null ? fragmentFeeMainNewBinding.payFeeEngnrBtn : null;
+                        if (materialButton != null) {
+                            materialButton.setEnabled(false);
+                        }
                         FeeMainNewFragment.this.showProgress();
                         return;
                     }
                     if (i == 3) {
-                        FeeMainNewFragment.this.hideProgress();
-                        FeeMainNewFragment.this.showBaseView();
-                        return;
-                    } else {
-                        if (i != 4) {
-                            return;
+                        FragmentFeeMainNewBinding fragmentFeeMainNewBinding2 = FeeMainNewFragment.this.get_binding();
+                        materialButton = fragmentFeeMainNewBinding2 != null ? fragmentFeeMainNewBinding2.payFeeEngnrBtn : null;
+                        if (materialButton != null) {
+                            materialButton.setEnabled(true);
                         }
                         FeeMainNewFragment.this.hideProgress();
                         FeeMainNewFragment.this.showBaseView();
                         return;
                     }
+                    if (i != 4) {
+                        return;
+                    }
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding3 = FeeMainNewFragment.this.get_binding();
+                    materialButton = fragmentFeeMainNewBinding3 != null ? fragmentFeeMainNewBinding3.payFeeEngnrBtn : null;
+                    if (materialButton != null) {
+                        materialButton.setEnabled(true);
+                    }
+                    FeeMainNewFragment.this.hideProgress();
+                    FeeMainNewFragment.this.showBaseView();
+                    return;
                 }
                 FeeMainNewFragment.this.hideProgress();
                 FeeEngineerUrlResponse data = resource.getData();
                 if (data != null) {
                     FeeMainNewFragment feeMainNewFragment = FeeMainNewFragment.this;
                     feeMainNewFragment.showBaseView();
-                    System.out.println((Object) data.getUrl());
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding4 = feeMainNewFragment.get_binding();
+                    materialButton = fragmentFeeMainNewBinding4 != null ? fragmentFeeMainNewBinding4.payFeeEngnrBtn : null;
+                    if (materialButton != null) {
+                        materialButton.setEnabled(true);
+                    }
                     String url = data.getUrl();
                     if (!(url == null || url.length() == 0)) {
                         String error = data.getError();
-                        if (error != null && error.length() != 0) {
-                            z = false;
-                        }
-                        if (z) {
-                            FragmentManager childFragmentManager = feeMainNewFragment.getChildFragmentManager();
-                            Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
+                        if (error == null || error.length() == 0) {
                             FeeConfirmDialog feeConfirmDialogNewInstance = FeeConfirmDialog.INSTANCE.newInstance(data.getTotal(), data.getFine(), data.getSubtotal(), data.getUrl());
                             feeConfirmDialogNewInstance.setNewCallBack(feeMainNewFragment);
-                            feeConfirmDialogNewInstance.show(childFragmentManager, (String) null);
+                            feeConfirmDialogNewInstance.show(feeMainNewFragment.getChildFragmentManager(), "FeeConfirmDialog");
+                            feeMainNewFragment.getFeeEngineerViewModel().clearFeeUrlResponse();
                             return;
                         }
                     }
-                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding = feeMainNewFragment.get_binding();
-                    if (fragmentFeeMainNewBinding == null || (payFeeEngnrBtn = fragmentFeeMainNewBinding.payFeeEngnrBtn) == null) {
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = feeMainNewFragment.get_binding();
+                    if (fragmentFeeMainNewBinding5 == null || (payFeeEngnrBtn = fragmentFeeMainNewBinding5.payFeeEngnrBtn) == null) {
                         return;
                     }
                     Intrinsics.checkNotNullExpressionValue(payFeeEngnrBtn, "payFeeEngnrBtn");
-                    MaterialButton materialButton = payFeeEngnrBtn;
+                    MaterialButton materialButton2 = payFeeEngnrBtn;
                     String error2 = data.getError();
                     if (error2 == null) {
                         error2 = "Something went wrong";
                     }
-                    ToastExtKt.showErrorToast(materialButton, error2);
+                    ToastExtKt.showErrorToast(materialButton2, error2);
                 }
             }
         }));
     }
 
     private final void listenReceiptResponse() {
-        getFeeEngineerViewModel().getReceiptResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda1
+        getFeeEngineerViewModel().getReceiptResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.FeeMainNewFragment$$ExternalSyntheticLambda4
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                FeeMainNewFragment.listenReceiptResponse$lambda$13(this.f$0, (Resource) obj);
+                FeeMainNewFragment.listenReceiptResponse$lambda$20(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenReceiptResponse$lambda$13(FeeMainNewFragment this$0, Resource resource) {
+    public static final void listenReceiptResponse$lambda$20(FeeMainNewFragment this$0, Resource resource) {
         RecyclerView rvFeeReceipt;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -1329,12 +1704,12 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
 
     @Override // in.etuwa.app.ui.fees.FeesMainEngineerAdapter.CallBack
     public void updateSelected(List<String> sel, List<String> total) {
-        int size;
+        Double doubleOrNull;
         Intrinsics.checkNotNullParameter(sel, "sel");
         Intrinsics.checkNotNullParameter(total, "total");
-        int size2 = total.size() - 1;
+        int size = total.size() - 1;
         double d = 0.0d;
-        if (size2 >= 0) {
+        if (size >= 0) {
             int i = 0;
             while (true) {
                 d += Double.parseDouble(total.get(i));
@@ -1351,7 +1726,7 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
                         materialButton2.setVisibility(0);
                     }
                 }
-                if (i == size2) {
+                if (i == size) {
                     break;
                 } else {
                     i++;
@@ -1363,48 +1738,41 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         if (textView != null) {
             textView.setText(String.valueOf(d));
         }
-        int size3 = this.selected.size() - 1;
-        double d2 = 0.0d;
-        if (size3 >= 0) {
-            int i2 = 0;
-            while (true) {
-                try {
-                    if (Intrinsics.areEqual(sel.get(i2), "true") && this.list.get(i2).getInstallments().size() - 1 >= 0) {
-                        int i3 = 0;
-                        while (true) {
-                            d2 += Double.parseDouble(this.list.get(i2).getInstallments().get(i3).getBalance());
-                            if (d2 <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                                FragmentFeeMainNewBinding fragmentFeeMainNewBinding4 = get_binding();
-                                MaterialButton materialButton3 = fragmentFeeMainNewBinding4 != null ? fragmentFeeMainNewBinding4.payFeeEngnrBtn : null;
-                                if (materialButton3 != null) {
-                                    materialButton3.setVisibility(8);
-                                }
-                            } else {
-                                FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = get_binding();
-                                MaterialButton materialButton4 = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.payFeeEngnrBtn : null;
-                                if (materialButton4 != null) {
-                                    materialButton4.setVisibility(0);
-                                }
-                            }
-                            if (i3 == size) {
-                                break;
-                            } else {
-                                i3++;
-                            }
-                        }
+        int size2 = this.selected.size();
+        double dDoubleValue = 0.0d;
+        for (int i2 = 0; i2 < size2; i2++) {
+            try {
+                if (Intrinsics.areEqual(CollectionsKt.getOrNull(sel, i2), "true")) {
+                    FeeEngineer feeEngineer = (FeeEngineer) CollectionsKt.getOrNull(this.list, i2);
+                    ArrayList<FeeEngineerInstallment> installments = feeEngineer != null ? feeEngineer.getInstallments() : null;
+                    if (installments == null) {
+                        installments = CollectionsKt.emptyList();
                     }
-                    if (i2 == size3) {
-                        break;
-                    } else {
-                        i2++;
+                    int size3 = installments.size();
+                    for (int i3 = 0; i3 < size3; i3++) {
+                        String balance = ((FeeEngineerInstallment) installments.get(i3)).getBalance();
+                        dDoubleValue += (balance == null || (doubleOrNull = StringsKt.toDoubleOrNull(balance)) == null) ? 0.0d : doubleOrNull.doubleValue();
                     }
-                } catch (IndexOutOfBoundsException unused) {
                 }
+            } catch (IndexOutOfBoundsException unused) {
+            }
+        }
+        if (dDoubleValue <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding4 = get_binding();
+            MaterialButton materialButton3 = fragmentFeeMainNewBinding4 != null ? fragmentFeeMainNewBinding4.payFeeEngnrBtn : null;
+            if (materialButton3 != null) {
+                materialButton3.setVisibility(8);
+            }
+        } else {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = get_binding();
+            MaterialButton materialButton4 = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.payFeeEngnrBtn : null;
+            if (materialButton4 != null) {
+                materialButton4.setVisibility(0);
             }
         }
         this.selected = sel;
         this.selectedTotal = total;
-        this.total = d2;
+        this.total = dDoubleValue;
         if (d <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
             FragmentFeeMainNewBinding fragmentFeeMainNewBinding6 = get_binding();
             MaterialButton materialButton5 = fragmentFeeMainNewBinding6 != null ? fragmentFeeMainNewBinding6.payFeeEngnrBtn : null;
@@ -1483,5 +1851,88 @@ public final class FeeMainNewFragment extends BaseFragment implements FeesMainEn
         if (mainCallBackListener != null) {
             mainCallBackListener.openPaymentPage(url);
         }
+    }
+
+    @Override // in.etuwa.app.ui.fees.FeePartialPaymentAdapter.CallBack
+    public void updateSelected2(List<String> sel, List<String> total) {
+        MaterialButton materialButton;
+        Double doubleOrNull;
+        Intrinsics.checkNotNullParameter(sel, "sel");
+        Intrinsics.checkNotNullParameter(total, "total");
+        System.out.println(total);
+        System.out.println(sel);
+        int size = total.size() - 1;
+        double d = 0.0d;
+        if (size >= 0) {
+            int i = 0;
+            while (true) {
+                d += Double.parseDouble(total.get(i));
+                if (d <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding = get_binding();
+                    MaterialButton materialButton2 = fragmentFeeMainNewBinding != null ? fragmentFeeMainNewBinding.payFeePartialEngnrBtn : null;
+                    if (materialButton2 != null) {
+                        materialButton2.setVisibility(8);
+                    }
+                } else {
+                    FragmentFeeMainNewBinding fragmentFeeMainNewBinding2 = get_binding();
+                    MaterialButton materialButton3 = fragmentFeeMainNewBinding2 != null ? fragmentFeeMainNewBinding2.payFeePartialEngnrBtn : null;
+                    if (materialButton3 != null) {
+                        materialButton3.setVisibility(0);
+                    }
+                }
+                if (i == size) {
+                    break;
+                } else {
+                    i++;
+                }
+            }
+        }
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding3 = get_binding();
+        TextView textView = fragmentFeeMainNewBinding3 != null ? fragmentFeeMainNewBinding3.tvFeePartialEngnrTotal : null;
+        if (textView != null) {
+            textView.setText(String.valueOf(d));
+        }
+        int size2 = this.selected.size();
+        double dDoubleValue = 0.0d;
+        for (int i2 = 0; i2 < size2; i2++) {
+            try {
+                if (Intrinsics.areEqual(CollectionsKt.getOrNull(sel, i2), "true")) {
+                    String balance = this.combinedInstallments.get(i2).getBalance();
+                    dDoubleValue += (balance == null || (doubleOrNull = StringsKt.toDoubleOrNull(balance)) == null) ? 0.0d : doubleOrNull.doubleValue();
+                }
+            } catch (IndexOutOfBoundsException unused) {
+            }
+        }
+        if (dDoubleValue <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding4 = get_binding();
+            MaterialButton materialButton4 = fragmentFeeMainNewBinding4 != null ? fragmentFeeMainNewBinding4.payFeePartialEngnrBtn : null;
+            if (materialButton4 != null) {
+                materialButton4.setVisibility(8);
+            }
+        } else {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding5 = get_binding();
+            MaterialButton materialButton5 = fragmentFeeMainNewBinding5 != null ? fragmentFeeMainNewBinding5.payFeePartialEngnrBtn : null;
+            if (materialButton5 != null) {
+                materialButton5.setVisibility(0);
+            }
+        }
+        this.selected = sel;
+        this.selectedTotal = total;
+        this.total = dDoubleValue;
+        if (d <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+            FragmentFeeMainNewBinding fragmentFeeMainNewBinding6 = get_binding();
+            materialButton = fragmentFeeMainNewBinding6 != null ? fragmentFeeMainNewBinding6.payFeePartialEngnrBtn : null;
+            if (materialButton == null) {
+                return;
+            }
+            materialButton.setVisibility(8);
+            return;
+        }
+        FragmentFeeMainNewBinding fragmentFeeMainNewBinding7 = get_binding();
+        materialButton = fragmentFeeMainNewBinding7 != null ? fragmentFeeMainNewBinding7.payFeePartialEngnrBtn : null;
+        if (materialButton == null) {
+            return;
+        }
+        materialButton.setVisibility(0);
     }
 }

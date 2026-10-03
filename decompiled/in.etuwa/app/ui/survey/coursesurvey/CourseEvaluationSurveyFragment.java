@@ -22,7 +22,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentCourseSurveyBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.survey.coursesurvey.CourseEvaluationSurveyAdapter;
 import in.etuwa.app.ui.survey.coursesurvey.questions.CourseSurveyQuestionsAdapter;
 import in.etuwa.app.ui.survey.posurvey.POSurveyAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
@@ -353,17 +352,11 @@ public final class CourseEvaluationSurveyFragment extends BaseFragment implement
             this$0.showBaseView();
             this$0.getAdapter().addItems(courseSurveyResponse.getSurvey());
             int size = courseSurveyResponse.getSurvey().size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    if (Intrinsics.areEqual(courseSurveyResponse.getSurvey().get(i2).getBtn(), "Completed") || Intrinsics.areEqual(courseSurveyResponse.getSurvey().get(i2).getBtn(), "Last Date Over")) {
-                        this$0.flag = true;
-                        i2++;
-                    } else {
-                        this$0.flag = false;
-                        break;
-                    }
+            for (int i2 = 0; i2 < size; i2++) {
+                if (Intrinsics.areEqual(courseSurveyResponse.getSurvey().get(i2).getBtn(), "Completed") || Intrinsics.areEqual(courseSurveyResponse.getSurvey().get(i2).getBtn(), "Last Date Over")) {
+                    this$0.flag = true;
                 } else {
+                    this$0.flag = false;
                     break;
                 }
             }

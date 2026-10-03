@@ -23,7 +23,6 @@ import in.etuwa.app.data.model.placement.Placement;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.PlacementFragmentBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.placement.PlacementAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

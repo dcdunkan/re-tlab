@@ -88,18 +88,66 @@ public final class PlacementAdapter extends RecyclerView.Adapter<BaseViewHolder>
             this.registeredTv = (TextView) itemView.findViewById(R.id.registered_tv);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:17:0x00ca A[Catch: Exception -> 0x010e, TryCatch #0 {Exception -> 0x010e, blocks: (B:3:0x0009, B:5:0x0069, B:7:0x0084, B:9:0x009e, B:11:0x00a9, B:14:0x00b3, B:16:0x00c4, B:18:0x00cf, B:20:0x00e2, B:21:0x00ed, B:23:0x00fe, B:24:0x0109, B:17:0x00ca, B:10:0x00a4, B:6:0x007d), top: B:27:0x0009 }] */
+        /* JADX WARN: Code duplicated, block: B:17:0x00ca A[Catch: Exception -> 0x010e, TryCatch #0 {Exception -> 0x010e, blocks: (B:3:0x0009, B:5:0x0069, B:7:0x0084, B:9:0x009e, B:11:0x00a9, B:14:0x00b3, B:16:0x00c4, B:18:0x00cf, B:20:0x00e2, B:21:0x00ed, B:23:0x00fe, B:24:0x0109, B:17:0x00ca, B:10:0x00a4, B:6:0x007d), top: B:27:0x0009 }] */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public void onBind(int r7) {
-            /*
-                Method dump skipped, instruction units count: 271
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.placement.PlacementAdapter.ViewHolder.onBind(int):void");
+        public void onBind(int position) {
+            super.onBind(position);
+            try {
+                Object obj = this.this$0.placements.get(position);
+                Intrinsics.checkNotNullExpressionValue(obj, "placements[position]");
+                final Placement placement = (Placement) obj;
+                this.company.setText(placement.getName());
+                this.description.setText(placement.getDescription());
+                this.date.setText("Date : " + placement.getDate());
+                this.lastDate.setText("Last Date : " + placement.getLastDate());
+                if (Intrinsics.areEqual(placement.getStatus(), "Registered")) {
+                    this.apply.setText("Registered");
+                    this.apply.setClickable(false);
+                    this.apply.setBackgroundResource(R.drawable.shape_round_corner_fill_inactive);
+                } else {
+                    this.apply.setBackgroundResource(R.drawable.shape_round_corner_fill_dark);
+                }
+                TextView textView = this.apply;
+                final PlacementAdapter placementAdapter = this.this$0;
+                textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.placement.PlacementAdapter$ViewHolder$$ExternalSyntheticLambda0
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        PlacementAdapter.ViewHolder.onBind$lambda$0(placement, placementAdapter, view);
+                    }
+                });
+                if (Intrinsics.areEqual(placement.getDescription(), "")) {
+                    this.description.setVisibility(8);
+                } else {
+                    this.description.setVisibility(0);
+                }
+                if (placement.getBtn()) {
+                    this.apply.setVisibility(0);
+                } else {
+                    String lowerCase = placement.getStatus().toLowerCase();
+                    Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+                    if (!Intrinsics.areEqual(lowerCase, "registered")) {
+                        this.apply.setVisibility(8);
+                    } else {
+                        this.apply.setVisibility(0);
+                    }
+                }
+                String lowerCase2 = placement.getStatus().toLowerCase();
+                Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                if (Intrinsics.areEqual(lowerCase2, "register")) {
+                    this.apply.setVisibility(0);
+                    this.registeredTv.setVisibility(8);
+                    return;
+                }
+                String lowerCase3 = placement.getStatus().toLowerCase();
+                Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                if (Intrinsics.areEqual(lowerCase3, "registered")) {
+                    this.registeredTv.setVisibility(0);
+                    this.apply.setVisibility(8);
+                } else {
+                    this.registeredTv.setVisibility(8);
+                }
+            } catch (Exception unused) {
+            }
         }
 
         /* JADX INFO: Access modifiers changed from: private */

@@ -27,7 +27,6 @@ import in.etuwa.app.data.model.profileasiet.achievements.AchievementsResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentAchievementsBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.achievements.AchievementsAdapter;
 import in.etuwa.app.ui.profile.achievements.add.AddAchievementsDialog;
 import in.etuwa.app.ui.profile.coursesattended.add.AddCourseAttendedDialog;
 import in.etuwa.app.utils.RecycleExtKt;

@@ -61,7 +61,7 @@ public final class GraduateSurveyQuestionsViewModel extends ViewModel {
                 GraduateSurveyQuestionsViewModel.getSurveyQuestions$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsViewModel.getSurveyQuestions.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsViewModel.getSurveyQuestions.2
             {
                 super(1);
             }
@@ -80,7 +80,7 @@ public final class GraduateSurveyQuestionsViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                GraduateSurveyQuestionsViewModel.getSurveyQuestions$lambda$1(function12, obj);
+                GraduateSurveyQuestionsViewModel.getSurveyQuestions$lambda$1(function2, obj);
             }
         }));
     }
@@ -128,7 +128,7 @@ public final class GraduateSurveyQuestionsViewModel extends ViewModel {
                 GraduateSurveyQuestionsViewModel.getSurveyQuestions$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsViewModel.getSurveyQuestions.4
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsViewModel.getSurveyQuestions.4
             {
                 super(1);
             }
@@ -147,7 +147,7 @@ public final class GraduateSurveyQuestionsViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                GraduateSurveyQuestionsViewModel.getSurveyQuestions$lambda$3(function12, obj);
+                GraduateSurveyQuestionsViewModel.getSurveyQuestions$lambda$3(function2, obj);
             }
         }));
     }

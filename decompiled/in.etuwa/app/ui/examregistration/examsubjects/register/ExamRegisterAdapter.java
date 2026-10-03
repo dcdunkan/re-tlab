@@ -9,12 +9,12 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.itextpdf.forms.xfdf.XfdfConstants;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.examregister.ExamCourse;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,10 +23,11 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: ExamRegisterAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamRegisterAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private String baseUrl;
     private Context context;
+    private boolean isSelectionLocked;
     private CallBack listener;
     private int total;
     private final ArrayList<ExamCourse> list = new ArrayList<>();
@@ -107,7 +108,7 @@ public final class ExamRegisterAdapter extends RecyclerView.Adapter<BaseViewHold
     }
 
     /* JADX INFO: compiled from: ExamRegisterAdapter.kt */
-    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000f\u001a\u00020\u0010H\u0014J\u0010\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0013H\u0016R\u0016\u0010\u0005\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\b\u001a\n \u0007*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\n \u0007*\u0004\u0018\u00010\f0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\r\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000e\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lin/etuwa/app/ui/examregistration/examsubjects/register/ExamRegisterAdapter$ViewHolder;", "Lin/etuwa/app/ui/base/BaseViewHolder;", "itemView", "Landroid/view/View;", "(Lin/etuwa/app/ui/examregistration/examsubjects/register/ExamRegisterAdapter;Landroid/view/View;)V", ExamSubjectDetailDialogKt.ARG_AMOUNT, "Landroid/widget/TextView;", "kotlin.jvm.PlatformType", "checkBox", "Landroid/widget/CheckBox;", "concession", "statusLyt", "Landroid/widget/LinearLayout;", "subjectHead", "type", "clear", "", "onBind", CommonCssConstants.POSITION, "", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000f\u001a\u00020\u0010H\u0014J\u0010\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0013H\u0016R\u0016\u0010\u0005\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\b\u001a\n \u0007*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\n \u0007*\u0004\u0018\u00010\f0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\r\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000e\u001a\n \u0007*\u0004\u0018\u00010\u00060\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lin/etuwa/app/ui/examregistration/examsubjects/register/ExamRegisterAdapter$ViewHolder;", "Lin/etuwa/app/ui/base/BaseViewHolder;", "itemView", "Landroid/view/View;", "(Lin/etuwa/app/ui/examregistration/examsubjects/register/ExamRegisterAdapter;Landroid/view/View;)V", "amount", "Landroid/widget/TextView;", "kotlin.jvm.PlatformType", "checkBox", "Landroid/widget/CheckBox;", "concession", "statusLyt", "Landroid/widget/LinearLayout;", "subjectHead", "type", "clear", "", "onBind", CommonCssConstants.POSITION, "", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public final class ViewHolder extends BaseViewHolder {
         private final TextView amount;
         private final CheckBox checkBox;
@@ -134,70 +135,102 @@ public final class ExamRegisterAdapter extends RecyclerView.Adapter<BaseViewHold
             this.checkBox = (CheckBox) itemView.findViewById(R.id.exam_check_box);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:13:0x00ab A[Catch: Exception -> 0x00de, TryCatch #0 {Exception -> 0x00de, blocks: (B:3:0x0003, B:5:0x005f, B:7:0x0074, B:9:0x0089, B:12:0x009f, B:14:0x00bc, B:16:0x00d4, B:13:0x00ab), top: B:19:0x0003 }] */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public void onBind(final int r7) {
-            /*
-                Method dump skipped, instruction units count: 223
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterAdapter.ViewHolder.onBind(int):void");
+        public void onBind(final int position) {
+            super.onBind(position);
+            try {
+                Object obj = this.this$0.list.get(position);
+                Intrinsics.checkNotNullExpressionValue(obj, "list[position]");
+                final ExamCourse examCourse = (ExamCourse) obj;
+                this.subjectHead.setText(examCourse.getCourse());
+                this.type.setText(examCourse.getType());
+                this.concession.setText(examCourse.is_eligible());
+                this.statusLyt.setVisibility(8);
+                this.amount.setText(examCourse.getAmount());
+                if (this.this$0.isSelectionLocked) {
+                    examCourse.set_selected(true);
+                    this.checkBox.setChecked(true);
+                    this.checkBox.setEnabled(false);
+                    this.checkBox.setClickable(false);
+                } else {
+                    this.checkBox.setChecked(examCourse.is_selected());
+                    this.checkBox.setEnabled(true);
+                    this.checkBox.setClickable(true);
+                }
+                CheckBox checkBox = this.checkBox;
+                if (checkBox != null) {
+                    final ExamRegisterAdapter examRegisterAdapter = this.this$0;
+                    checkBox.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterAdapter$ViewHolder$$ExternalSyntheticLambda0
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view) {
+                            ExamRegisterAdapter.ViewHolder.onBind$lambda$0(examRegisterAdapter, this, examCourse, position, view);
+                        }
+                    });
+                }
+            } catch (Exception unused) {
+            }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void onBind$lambda$0(ViewHolder this$0, ExamRegisterAdapter this$1, int i, ExamCourse exam, View view) {
+        public static final void onBind$lambda$0(ExamRegisterAdapter this$0, ViewHolder this$1, ExamCourse exam, int i, View view) {
             Intrinsics.checkNotNullParameter(this$0, "this$0");
             Intrinsics.checkNotNullParameter(this$1, "this$1");
             Intrinsics.checkNotNullParameter(exam, "$exam");
-            if (this$0.checkBox.isChecked()) {
-                this$1.getSelected().set(i, "true");
+            if (this$0.isSelectionLocked) {
+                this$1.checkBox.setChecked(true);
+                return;
+            }
+            if (this$1.checkBox.isChecked()) {
                 exam.set_selected(true);
-                this$1.getSelectedTotal().set(i, exam.getAmount());
-                String baseUrl = this$1.getBaseUrl();
-                Intrinsics.checkNotNull(baseUrl);
-                if (!StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sbce", false, 2, (Object) null)) {
-                    String baseUrl2 = this$1.getBaseUrl();
-                    Intrinsics.checkNotNull(baseUrl2);
-                    if (!StringsKt.contains$default((CharSequence) baseUrl2, (CharSequence) "mvjce", false, 2, (Object) null)) {
-                        CallBack callBack = this$1.listener;
+                if (i < this$0.getSelected().size()) {
+                    this$0.getSelected().set(i, "true");
+                }
+                if (i < this$0.getSelectedTotal().size()) {
+                    List<String> selectedTotal = this$0.getSelectedTotal();
+                    String amount = exam.getAmount();
+                    selectedTotal.set(i, amount != null ? amount : "0");
+                }
+                String baseUrl = this$0.getBaseUrl();
+                if (!(baseUrl != null && StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sbce", false, 2, (Object) null))) {
+                    String baseUrl2 = this$0.getBaseUrl();
+                    if (!(baseUrl2 != null && StringsKt.contains$default((CharSequence) baseUrl2, (CharSequence) "mvjce", false, 2, (Object) null))) {
+                        CallBack callBack = this$0.listener;
                         if (callBack != null) {
-                            callBack.updateSelected(this$1.getSelected(), this$1.getSelectedTotal());
+                            callBack.updateSelected(this$0.getSelected(), this$0.getSelectedTotal());
                             return;
                         }
                         return;
                     }
                 }
-                CallBack callBack2 = this$1.listener;
+                CallBack callBack2 = this$0.listener;
                 if (callBack2 != null) {
-                    callBack2.updateSelected2(this$1.getSelected(), this$1.getSelectedTotal());
+                    callBack2.updateSelected2(this$0.getSelected(), this$0.getSelectedTotal());
                     return;
                 }
                 return;
             }
             exam.set_selected(false);
-            this$1.getSelected().set(i, "false");
-            this$1.getSelectedTotal().set(i, "0");
-            String baseUrl3 = this$1.getBaseUrl();
-            Intrinsics.checkNotNull(baseUrl3);
-            if (!StringsKt.contains$default((CharSequence) baseUrl3, (CharSequence) "sbce", false, 2, (Object) null)) {
-                String baseUrl4 = this$1.getBaseUrl();
-                Intrinsics.checkNotNull(baseUrl4);
-                if (!StringsKt.contains$default((CharSequence) baseUrl4, (CharSequence) "mvjce", false, 2, (Object) null)) {
-                    CallBack callBack3 = this$1.listener;
+            if (i < this$0.getSelected().size()) {
+                this$0.getSelected().set(i, "false");
+            }
+            if (i < this$0.getSelectedTotal().size()) {
+                this$0.getSelectedTotal().set(i, "0");
+            }
+            String baseUrl3 = this$0.getBaseUrl();
+            if (!(baseUrl3 != null && StringsKt.contains$default((CharSequence) baseUrl3, (CharSequence) "sbce", false, 2, (Object) null))) {
+                String baseUrl4 = this$0.getBaseUrl();
+                if (!(baseUrl4 != null && StringsKt.contains$default((CharSequence) baseUrl4, (CharSequence) "mvjce", false, 2, (Object) null))) {
+                    CallBack callBack3 = this$0.listener;
                     if (callBack3 != null) {
-                        callBack3.updateSelected(this$1.getSelected(), this$1.getSelectedTotal());
+                        callBack3.updateSelected(this$0.getSelected(), this$0.getSelectedTotal());
                         return;
                     }
                     return;
                 }
             }
-            CallBack callBack4 = this$1.listener;
+            CallBack callBack4 = this$0.listener;
             if (callBack4 != null) {
-                callBack4.updateSelected2(this$1.getSelected(), this$1.getSelectedTotal());
+                callBack4.updateSelected2(this$0.getSelected(), this$0.getSelectedTotal());
             }
         }
     }
@@ -220,6 +253,17 @@ public final class ExamRegisterAdapter extends RecyclerView.Adapter<BaseViewHold
         this.baseUrl = baseUrl;
         this.list.clear();
         this.list.addAll(_list);
+        int size = this.list.size();
+        for (int i = 0; i < size; i++) {
+            this.list.get(i).set_selected(true);
+            this.selected.add("true");
+            List<String> list = this.selectedTotal;
+            String amount = this.list.get(i).getAmount();
+            if (amount == null) {
+                amount = "0";
+            }
+            list.add(amount);
+        }
         notifyDataSetChanged();
     }
 
@@ -227,19 +271,45 @@ public final class ExamRegisterAdapter extends RecyclerView.Adapter<BaseViewHold
         return this.list;
     }
 
-    public final void selectAll(boolean check) {
-        int size = this.list.size() - 1;
-        if (size >= 0) {
-            int i = 0;
-            while (true) {
-                this.list.get(i).set_selected(check);
-                if (i == size) {
-                    break;
-                } else {
-                    i++;
+    public final void setSelectionLocked(boolean locked) {
+        this.isSelectionLocked = locked;
+        if (locked) {
+            int size = this.list.size();
+            for (int i = 0; i < size; i++) {
+                this.list.get(i).set_selected(true);
+                if (i < this.selected.size()) {
+                    this.selected.set(i, "true");
+                }
+                if (i < this.selectedTotal.size()) {
+                    List<String> list = this.selectedTotal;
+                    String amount = this.list.get(i).getAmount();
+                    if (amount == null) {
+                        amount = "0";
+                    }
+                    list.set(i, amount);
                 }
             }
         }
         notifyDataSetChanged();
+    }
+
+    public final void selectAll(boolean check) {
+        String amount;
+        if (!this.isSelectionLocked || check) {
+            int size = this.list.size();
+            for (int i = 0; i < size; i++) {
+                this.list.get(i).set_selected(check);
+                if (i < this.selected.size()) {
+                    this.selected.set(i, check ? "true" : "false");
+                    List<String> list = this.selectedTotal;
+                    String str = "0";
+                    if (check && (amount = this.list.get(i).getAmount()) != null) {
+                        str = amount;
+                    }
+                    list.set(i, str);
+                }
+            }
+            notifyDataSetChanged();
+        }
     }
 }

@@ -12,7 +12,6 @@ import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.dashboard.DashboardAdapter;
 import java.util.ArrayList;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -111,7 +110,7 @@ public final class DashboardAdapter extends RecyclerView.Adapter<BaseViewHolder>
                             return this.titleList.size();
                         }
                         if (!StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "aisat", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mea", false, 2, (Object) null)) {
-                            if (!StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "tmc", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec.", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "ukfcet.", false, 2, (Object) null)) {
+                            if (!StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "tmc", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec.", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "ukfcet.", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "baselius", false, 2, (Object) null)) {
                                 return this.titleList.size() - 2;
                             }
                             return this.titleList.size();

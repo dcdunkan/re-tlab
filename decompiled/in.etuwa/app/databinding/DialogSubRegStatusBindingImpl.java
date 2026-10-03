@@ -65,7 +65,7 @@ public class DialogSubRegStatusBindingImpl extends DialogSubRegStatusBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (214 != variableId) {
+        if (220 != variableId) {
             return false;
         }
         setSubjectRegStatusViewModel((SubjectRegStatusViewModel) variable);

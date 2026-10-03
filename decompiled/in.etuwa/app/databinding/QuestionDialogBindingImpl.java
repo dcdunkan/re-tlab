@@ -58,7 +58,7 @@ public class QuestionDialogBindingImpl extends QuestionDialogBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (178 != variableId) {
+        if (182 != variableId) {
             return false;
         }
         setQuestionDialogViewModel((QuestionDialogViewModel) variable);

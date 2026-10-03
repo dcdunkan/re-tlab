@@ -68,7 +68,7 @@ public class RemindDialogBindingImpl extends RemindDialogBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (185 != variableId) {
+        if (189 != variableId) {
             return false;
         }
         setRemindDialogViewModel((RemindDialogViewModel) variable);

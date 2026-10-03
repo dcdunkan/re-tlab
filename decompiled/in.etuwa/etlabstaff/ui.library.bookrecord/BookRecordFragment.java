@@ -21,7 +21,6 @@ import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
-import in.etuwa.etlabstaff.ui.library.bookrecord.BookRecordAdapter;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;

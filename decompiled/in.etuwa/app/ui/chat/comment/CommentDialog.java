@@ -1,6 +1,7 @@
 package in.etuwa.app.ui.chat.comment;
 
 import android.content.ComponentCallbacks;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.view.LayoutInflater;
@@ -19,10 +20,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.SuccessResponse;
+import in.etuwa.app.data.model.chat.comment.CommentResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.CommentDialogBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.chat.comment.CommentAdapter;
 import in.etuwa.app.ui.chat.reply.CommentReplyDialog;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import in.etuwa.app.utils.RecycleExtKt;
@@ -370,105 +371,77 @@ public final class CommentDialog extends BaseDialog implements CommentAdapter.Co
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /*  JADX ERROR: JadxRuntimeException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxRuntimeException: Can't find top splitter block for handler:B:47:0x00c4
-        	at jadx.core.utils.BlockUtils.getTopSplitterForHandler(BlockUtils.java:1182)
-        	at jadx.core.dex.visitors.regions.maker.ExcHandlersRegionMaker.collectHandlerRegions(ExcHandlersRegionMaker.java:53)
-        	at jadx.core.dex.visitors.regions.maker.ExcHandlersRegionMaker.process(ExcHandlersRegionMaker.java:38)
-        	at jadx.core.dex.visitors.regions.RegionMakerVisitor.visit(RegionMakerVisitor.java:27)
-        */
-    public static final void listenResponse$lambda$4(in.etuwa.app.ui.chat.comment.CommentDialog r3, in.etuwa.app.utils.Resource r4) {
-        /*
-            java.lang.String r0 = "this$0"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
-            in.etuwa.app.utils.Status r0 = r4.getStatus()
-            int[] r1 = in.etuwa.app.ui.chat.comment.CommentDialog.WhenMappings.$EnumSwitchMapping$0
-            int r0 = r0.ordinal()
-            r0 = r1[r0]
-            r1 = 1
-            if (r0 == r1) goto L5c
-            r1 = 2
-            if (r0 == r1) goto L58
-            r1 = 3
-            if (r0 == r1) goto L47
-            r1 = 4
-            if (r0 == r1) goto L1f
-            goto Lc6
-        L1f:
-            r3.hideProgress()
-            in.etuwa.app.databinding.CommentDialogBinding r0 = r3.get_binding()
-            if (r0 == 0) goto L2f
-            androidx.recyclerview.widget.RecyclerView r0 = r0.rvComment
-            if (r0 == 0) goto L2f
-            in.etuwa.app.utils.RecycleExtKt.show(r0)
-        L2f:
-            in.etuwa.app.databinding.CommentDialogBinding r3 = r3.get_binding()
-            if (r3 == 0) goto Lc6
-            androidx.recyclerview.widget.RecyclerView r3 = r3.rvComment
-            if (r3 == 0) goto Lc6
-            android.view.View r3 = (android.view.View) r3
-            java.lang.String r4 = r4.getMessage()
-            kotlin.jvm.internal.Intrinsics.checkNotNull(r4)
-            in.etuwa.app.utils.ToastExtKt.showErrorToast(r3, r4)
-            goto Lc6
-        L47:
-            r3.hideProgress()
-            in.etuwa.app.databinding.CommentDialogBinding r3 = r3.get_binding()
-            if (r3 == 0) goto Lc6
-            androidx.recyclerview.widget.RecyclerView r3 = r3.rvComment
-            if (r3 == 0) goto Lc6
-            in.etuwa.app.utils.RecycleExtKt.show(r3)
-            goto Lc6
-        L58:
-            r3.showProgress()
-            goto Lc6
-        L5c:
-            r3.hideProgress()
-            java.lang.Object r4 = r4.getData()
-            in.etuwa.app.data.model.chat.comment.CommentResponse r4 = (in.etuwa.app.data.model.chat.comment.CommentResponse) r4
-            if (r4 == 0) goto Lc6
-            in.etuwa.app.databinding.CommentDialogBinding r0 = r3.get_binding()
-            java.lang.String r1 = "rvComment"
-            if (r0 == 0) goto L79
-            androidx.recyclerview.widget.RecyclerView r0 = r0.rvComment
-            if (r0 == 0) goto L79
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r1)
-            in.etuwa.app.utils.RecycleExtKt.show(r0)
-        L79:
-            boolean r0 = r4.getLogin()     // Catch: java.lang.Exception -> Lc4
-            if (r0 == 0) goto Lab
-            in.etuwa.app.ui.chat.comment.CommentAdapter r0 = r3.getAdapter()     // Catch: java.lang.Exception -> Lc4
-            android.content.Context r1 = r3.requireContext()     // Catch: java.lang.Exception -> Lc4
-            java.lang.String r2 = "requireContext()"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)     // Catch: java.lang.Exception -> Lc4
-            java.util.ArrayList r2 = r4.getComments()     // Catch: java.lang.Exception -> Lc4
-            r0.addItems(r1, r2)     // Catch: java.lang.Exception -> Lc4
-            in.etuwa.app.databinding.CommentDialogBinding r3 = r3.get_binding()     // Catch: java.lang.Exception -> Lc4
-            if (r3 == 0) goto Lc6
-            androidx.recyclerview.widget.RecyclerView r3 = r3.rvComment     // Catch: java.lang.Exception -> Lc4
-            if (r3 == 0) goto Lc6
-            java.util.ArrayList r4 = r4.getComments()     // Catch: java.lang.Exception -> Lc4
-            int r4 = r4.size()     // Catch: java.lang.Exception -> Lc4
-            r3.smoothScrollToPosition(r4)     // Catch: java.lang.Exception -> Lc4
-            kotlin.Unit r3 = kotlin.Unit.INSTANCE     // Catch: java.lang.Exception -> Lc4
-            goto Lc6
-        Lab:
-            in.etuwa.app.databinding.CommentDialogBinding r3 = r3.get_binding()     // Catch: java.lang.Exception -> Lc4
-            if (r3 == 0) goto Lc6
-            androidx.recyclerview.widget.RecyclerView r3 = r3.rvComment     // Catch: java.lang.Exception -> Lc4
-            if (r3 == 0) goto Lc6
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r1)     // Catch: java.lang.Exception -> Lc4
-            android.view.View r3 = (android.view.View) r3     // Catch: java.lang.Exception -> Lc4
-            java.lang.String r4 = r4.getError()     // Catch: java.lang.Exception -> Lc4
-            in.etuwa.app.utils.ToastExtKt.showErrorToast(r3, r4)     // Catch: java.lang.Exception -> Lc4
-            kotlin.Unit r3 = kotlin.Unit.INSTANCE     // Catch: java.lang.Exception -> Lc4
-            goto Lc6
-        Lc4:
-            kotlin.Unit r3 = kotlin.Unit.INSTANCE
-        Lc6:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.chat.comment.CommentDialog.listenResponse$lambda$4(in.etuwa.app.ui.chat.comment.CommentDialog, in.etuwa.app.utils.Resource):void");
+    public static final void listenResponse$lambda$4(CommentDialog this$0, Resource resource) {
+        RecyclerView rvComment;
+        RecyclerView recyclerView;
+        RecyclerView rvComment2;
+        RecyclerView recyclerView2;
+        RecyclerView recyclerView3;
+        RecyclerView recyclerView4;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i != 1) {
+            if (i == 2) {
+                this$0.showProgress();
+                return;
+            }
+            if (i == 3) {
+                this$0.hideProgress();
+                CommentDialogBinding commentDialogBinding = this$0.get_binding();
+                if (commentDialogBinding == null || (recyclerView2 = commentDialogBinding.rvComment) == null) {
+                    return;
+                }
+                RecycleExtKt.show(recyclerView2);
+                return;
+            }
+            if (i != 4) {
+                return;
+            }
+            this$0.hideProgress();
+            CommentDialogBinding commentDialogBinding2 = this$0.get_binding();
+            if (commentDialogBinding2 != null && (recyclerView4 = commentDialogBinding2.rvComment) != null) {
+                RecycleExtKt.show(recyclerView4);
+            }
+            CommentDialogBinding commentDialogBinding3 = this$0.get_binding();
+            if (commentDialogBinding3 == null || (recyclerView3 = commentDialogBinding3.rvComment) == null) {
+                return;
+            }
+            String message = resource.getMessage();
+            Intrinsics.checkNotNull(message);
+            ToastExtKt.showErrorToast(recyclerView3, message);
+            return;
+        }
+        this$0.hideProgress();
+        CommentResponse commentResponse = (CommentResponse) resource.getData();
+        if (commentResponse != null) {
+            CommentDialogBinding commentDialogBinding4 = this$0.get_binding();
+            if (commentDialogBinding4 != null && (rvComment2 = commentDialogBinding4.rvComment) != null) {
+                Intrinsics.checkNotNullExpressionValue(rvComment2, "rvComment");
+                RecycleExtKt.show(rvComment2);
+            }
+            try {
+                if (commentResponse.getLogin()) {
+                    CommentAdapter adapter = this$0.getAdapter();
+                    Context contextRequireContext = this$0.requireContext();
+                    Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
+                    adapter.addItems(contextRequireContext, commentResponse.getComments());
+                    CommentDialogBinding commentDialogBinding5 = this$0.get_binding();
+                    if (commentDialogBinding5 != null && (recyclerView = commentDialogBinding5.rvComment) != null) {
+                        recyclerView.smoothScrollToPosition(commentResponse.getComments().size());
+                        Unit unit = Unit.INSTANCE;
+                    }
+                } else {
+                    CommentDialogBinding commentDialogBinding6 = this$0.get_binding();
+                    if (commentDialogBinding6 != null && (rvComment = commentDialogBinding6.rvComment) != null) {
+                        Intrinsics.checkNotNullExpressionValue(rvComment, "rvComment");
+                        ToastExtKt.showErrorToast(rvComment, commentResponse.getError());
+                        Unit unit2 = Unit.INSTANCE;
+                    }
+                }
+            } catch (Exception unused) {
+                Unit unit3 = Unit.INSTANCE;
+            }
+        }
     }
 
     private final void listenCommentResponse() {

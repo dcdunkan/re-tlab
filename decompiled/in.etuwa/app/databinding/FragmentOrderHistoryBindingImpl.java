@@ -60,7 +60,7 @@ public class FragmentOrderHistoryBindingImpl extends FragmentOrderHistoryBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (152 != variableId) {
+        if (153 != variableId) {
             return false;
         }
         setOrderHistoryViewModel((OrderHistoryViewModel) variable);

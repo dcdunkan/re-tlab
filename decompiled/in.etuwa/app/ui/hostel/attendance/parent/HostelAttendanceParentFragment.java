@@ -28,7 +28,6 @@ import in.etuwa.app.data.model.hostel.attendance.HostelAttParentView;
 import in.etuwa.app.data.model.hostel.attendance.HostelAttParentViewResponse;
 import in.etuwa.app.databinding.FragmentHostelAttendanceParentFragmentBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentAdapter;
 import in.etuwa.app.ui.hostel.attendance.parent.approveview.LeaveDateState;
 import in.etuwa.app.ui.hostel.attendance.parent.approveview.ParentApproveDialog;
 import in.etuwa.app.utils.RecycleExtKt;

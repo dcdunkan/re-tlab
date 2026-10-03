@@ -1,7 +1,6 @@
 package in.etuwa.app.data.model.hostel;
 
 import com.itextpdf.svg.SvgConstants;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

@@ -142,6 +142,8 @@ public final /* data */ class Tutorial {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v23, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v25, types: [int] */
     /* JADX WARN: Type inference failed for: r1v21, types: [int] */
     /* JADX WARN: Type inference failed for: r1v25 */
     /* JADX WARN: Type inference failed for: r1v26 */

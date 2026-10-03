@@ -44,7 +44,6 @@ import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.result.session.semlistdialogsession.SemListDialogTwo;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
-import in.etuwa.app.ui.subject.SubjectAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -187,7 +186,7 @@ public final class SubjectFragment extends BaseFragment implements SubjectAdapte
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subject.SubjectFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subject.SubjectFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -209,7 +208,7 @@ public final class SubjectFragment extends BaseFragment implements SubjectAdapte
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = subjectFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         this.current = "";

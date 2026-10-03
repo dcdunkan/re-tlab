@@ -192,7 +192,7 @@ public final class AcadamicFeeNextFragment extends Fragment {
         }
         this.id = string;
         String string2 = arguments.getString(FirebaseAnalytics.Param.METHOD);
-        if (Intrinsics.areEqual(string2, ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(string2, "2")) {
             getMethod().setText("FEDPAY(DEBIT/CREDIT/UPI)");
         } else if (Intrinsics.areEqual(string2, ExifInterface.GPS_MEASUREMENT_3D)) {
             getMethod().setText("SBIEPAY(NETBANKING)");

@@ -26,17 +26,15 @@ public class DialogAbcUpdateBindingImpl extends DialogAbcUpdateBinding {
         SparseIntArray sparseIntArray = new SparseIntArray();
         sViewsWithIds = sparseIntArray;
         sparseIntArray.put(R.id.et_abc_id, 1);
-        sparseIntArray.put(R.id.view_instruction_btn, 2);
-        sparseIntArray.put(R.id.help_btn, 3);
-        sparseIntArray.put(R.id.update_btn, 4);
+        sparseIntArray.put(R.id.update_btn, 2);
     }
 
     public DialogAbcUpdateBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 5, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 3, sIncludes, sViewsWithIds));
     }
 
     private DialogAbcUpdateBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (TextInputEditText) bindings[1], (TextView) bindings[3], (TextView) bindings[4], (TextView) bindings[2]);
+        super(bindingComponent, root, 0, (TextInputEditText) bindings[1], (TextView) bindings[2]);
         this.mDirtyFlags = -1L;
         ScrollView scrollView = (ScrollView) bindings[0];
         this.mboundView0 = scrollView;
@@ -62,7 +60,7 @@ public class DialogAbcUpdateBindingImpl extends DialogAbcUpdateBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (238 != variableId) {
+        if (244 != variableId) {
             return false;
         }
         setUpdateAbcViewModel((UpdateAbcViewModel) variable);

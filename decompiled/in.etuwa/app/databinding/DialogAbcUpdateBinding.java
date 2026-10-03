@@ -14,21 +14,17 @@ import in.etuwa.app.ui.profile.updateabc.UpdateAbcViewModel;
 /* JADX INFO: loaded from: classes3.dex */
 public abstract class DialogAbcUpdateBinding extends ViewDataBinding {
     public final TextInputEditText etAbcId;
-    public final TextView helpBtn;
 
     @Bindable
     protected UpdateAbcViewModel mUpdateAbcViewModel;
     public final TextView updateBtn;
-    public final TextView viewInstructionBtn;
 
     public abstract void setUpdateAbcViewModel(UpdateAbcViewModel updateAbcViewModel);
 
-    protected DialogAbcUpdateBinding(Object _bindingComponent, View _root, int _localFieldCount, TextInputEditText etAbcId, TextView helpBtn, TextView updateBtn, TextView viewInstructionBtn) {
+    protected DialogAbcUpdateBinding(Object _bindingComponent, View _root, int _localFieldCount, TextInputEditText etAbcId, TextView updateBtn) {
         super(_bindingComponent, _root, _localFieldCount);
         this.etAbcId = etAbcId;
-        this.helpBtn = helpBtn;
         this.updateBtn = updateBtn;
-        this.viewInstructionBtn = viewInstructionBtn;
     }
 
     public UpdateAbcViewModel getUpdateAbcViewModel() {

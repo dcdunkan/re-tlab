@@ -68,7 +68,7 @@ public class ReviewDialogBindingImpl extends ReviewDialogBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (195 != variableId) {
+        if (199 != variableId) {
             return false;
         }
         setReviewDialogViewModel((ReviewDialogViewModel) variable);

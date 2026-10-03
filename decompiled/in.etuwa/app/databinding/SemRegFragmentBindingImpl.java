@@ -126,7 +126,7 @@ public class SemRegFragmentBindingImpl extends SemRegFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (201 != variableId) {
+        if (206 != variableId) {
             return false;
         }
         setSemRegViewModel((SemRegViewModel) variable);

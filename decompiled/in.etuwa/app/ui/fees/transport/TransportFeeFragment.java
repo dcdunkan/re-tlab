@@ -26,11 +26,13 @@ import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.transport.TransportFeeResponse;
 import in.etuwa.app.data.model.transport.TransportInstallments;
 import in.etuwa.app.data.model.transport.TransportPayUrl;
+import in.etuwa.app.data.model.transportpalai.registration.Boardings;
+import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentTransportBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.fees.transport.TransportFeeAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.transport.payment.dialog.TrasportFeePayDialog;
 import in.etuwa.app.ui.transport.registration.register.BoardingSpinnerAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
@@ -44,12 +46,12 @@ import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
-import kotlin.NotImplementedError;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
+import kotlin.text.StringsKt;
 import org.koin.android.ext.android.AndroidKoinScopeExtKt;
 import org.koin.androidx.viewmodel.ext.android.GetViewModelFactoryKt;
 import org.koin.core.parameter.ParametersHolder;
@@ -58,7 +60,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: TransportFeeFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class TransportFeeFragment extends BaseFragment implements TransportFeeAdapter.CallBack, TrasportFeePayDialog.FeeDetailListner {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -67,8 +69,13 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
 
     /* JADX INFO: renamed from: adapter$delegate, reason: from kotlin metadata */
     private final Lazy adapter;
+    private String disabledTransportFeeMessage;
+    private boolean isTransportFeeDisabled;
     private ArrayList<TransportInstallments> list;
     private MainCallBackListener listener;
+
+    /* JADX INFO: renamed from: preference$delegate, reason: from kotlin metadata */
+    private final Lazy preference;
     private List<String> selected;
 
     /* JADX INFO: renamed from: spinnerAdapter$delegate, reason: from kotlin metadata */
@@ -112,8 +119,17 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
         return INSTANCE.newInstance();
     }
 
+    @Override // in.etuwa.app.ui.transport.payment.dialog.TrasportFeePayDialog.FeeDetailListner
+    public void dismiss() {
+    }
+
     @Override // in.etuwa.app.ui.base.BaseFragment
     protected void hideProgress() {
+    }
+
+    @Override // in.etuwa.app.ui.transport.payment.dialog.TrasportFeePayDialog.FeeDetailListner
+    public void openPaymentPage(String url) {
+        Intrinsics.checkNotNullParameter(url, "url");
     }
 
     @Override // in.etuwa.app.ui.base.BaseFragment
@@ -179,7 +195,23 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
         });
         this.list = new ArrayList<>();
         this.selected = new ArrayList();
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeFragment$spinnerAdapter$2
+        LazyThreadSafetyMode lazyThreadSafetyMode2 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b4 = 0 == true ? 1 : 0;
+        final byte b5 = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyMode2, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeFragment$special$$inlined$inject$default$2
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v2, types: [in.etuwa.app.data.preference.SharedPrefManager, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final SharedPrefManager invoke() {
+                ComponentCallbacks componentCallbacks = transportFeeFragment2;
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b4, b5);
+            }
+        });
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -189,9 +221,9 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
                 return ParametersHolderKt.parametersOf(this.this$0.requireActivity());
             }
         };
-        LazyThreadSafetyMode lazyThreadSafetyMode2 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b4 = 0 == true ? 1 : 0;
-        this.spinnerAdapter = LazyKt.lazy(lazyThreadSafetyMode2, (Function0) new Function0<BoardingSpinnerAdapter>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeFragment$special$$inlined$inject$default$2
+        LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b6 = 0 == true ? 1 : 0;
+        this.spinnerAdapter = LazyKt.lazy(lazyThreadSafetyMode3, (Function0) new Function0<BoardingSpinnerAdapter>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeFragment$special$$inlined$inject$default$3
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -201,7 +233,7 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
             @Override // kotlin.jvm.functions.Function0
             public final BoardingSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = transportFeeFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(BoardingSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(BoardingSpinnerAdapter.class), b6, function1);
             }
         });
     }
@@ -235,6 +267,10 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
 
     public final void setTotal(int i) {
         this.total = i;
+    }
+
+    private final SharedPrefManager getPreference() {
+        return (SharedPrefManager) this.preference.getValue();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -344,7 +380,7 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
         materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeFragment$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                TransportFeeFragment.setUp$lambda$1(map, this, view);
+                TransportFeeFragment.setUp$lambda$1(this.f$0, map, view);
             }
         });
     }
@@ -365,20 +401,29 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$1(HashMap transportFeeCollection, TransportFeeFragment this$0, View view) {
+    public static final void setUp$lambda$1(TransportFeeFragment this$0, HashMap transportFeeCollection, View view) {
         TextView textView;
         TextView textView2;
-        Intrinsics.checkNotNullParameter(transportFeeCollection, "$transportFeeCollection");
+        RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(transportFeeCollection, "$transportFeeCollection");
+        if (this$0.isTransportFeeDisabled) {
+            FragmentTransportBinding fragmentTransportBinding = this$0.get_binding();
+            if (fragmentTransportBinding == null || (recyclerView = fragmentTransportBinding.rvTransport) == null) {
+                return;
+            }
+            ToastExtKt.showErrorToast(recyclerView, "Transport fee payment is disabled");
+            return;
+        }
         HashMap map = transportFeeCollection;
         map.put("year_id", String.valueOf(this$0.yearId));
         map.put("TransportReceipt[method]", "4");
-        map.put("Payment", "1");
-        FragmentTransportBinding fragmentTransportBinding = this$0.get_binding();
-        CharSequence text = null;
-        map.put("TransportReceipt[amount]", String.valueOf((fragmentTransportBinding == null || (textView2 = fragmentTransportBinding.tvTransportTotal) == null) ? null : textView2.getText()));
+        map.put("Payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         FragmentTransportBinding fragmentTransportBinding2 = this$0.get_binding();
-        if (fragmentTransportBinding2 != null && (textView = fragmentTransportBinding2.tvTransportTotal) != null) {
+        CharSequence text = null;
+        map.put("TransportReceipt[amount]", String.valueOf((fragmentTransportBinding2 == null || (textView2 = fragmentTransportBinding2.tvTransportTotal) == null) ? null : textView2.getText()));
+        FragmentTransportBinding fragmentTransportBinding3 = this$0.get_binding();
+        if (fragmentTransportBinding3 != null && (textView = fragmentTransportBinding3.tvTransportTotal) != null) {
             text = textView.getText();
         }
         map.put("TransportReceipt[sub_total]", String.valueOf(text));
@@ -417,10 +462,12 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void listenSpinnerResponse$lambda$3(TransportFeeFragment this$0, Resource resource) {
+        FragmentTransportBinding fragmentTransportBinding;
         RecyclerView rvTransport;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        boolean z = true;
         if (i != 1) {
             if (i == 2) {
                 this$0.showProgress();
@@ -436,8 +483,8 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
             }
             this$0.hideProgress();
             this$0.showBaseView();
-            FragmentTransportBinding fragmentTransportBinding = this$0.get_binding();
-            if (fragmentTransportBinding == null || (recyclerView = fragmentTransportBinding.rvTransport) == null) {
+            FragmentTransportBinding fragmentTransportBinding2 = this$0.get_binding();
+            if (fragmentTransportBinding2 == null || (recyclerView = fragmentTransportBinding2.rvTransport) == null) {
                 return;
             }
             String message = resource.getMessage();
@@ -449,19 +496,23 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
         TransportFeeResponse transportFeeResponse = (TransportFeeResponse) resource.getData();
         if (transportFeeResponse != null) {
             this$0.showBaseView();
-            if (Intrinsics.areEqual(transportFeeResponse.getError(), "")) {
+            ArrayList<Boardings> years = transportFeeResponse.getYears();
+            if (!(years == null || years.isEmpty())) {
                 this$0.getSpinnerAdapter().addItems(transportFeeResponse.getYears());
                 this$0.yearId = String.valueOf(transportFeeResponse.getYears().get(0).getId());
-                FragmentTransportBinding fragmentTransportBinding2 = this$0.get_binding();
-                TextView textView = fragmentTransportBinding2 != null ? fragmentTransportBinding2.boardingPointTv : null;
+                FragmentTransportBinding fragmentTransportBinding3 = this$0.get_binding();
+                TextView textView = fragmentTransportBinding3 != null ? fragmentTransportBinding3.boardingPointTv : null;
                 if (textView == null) {
                     return;
                 }
                 textView.setText("BoardingPoint : " + transportFeeResponse.getBoarding_point());
                 return;
             }
-            FragmentTransportBinding fragmentTransportBinding3 = this$0.get_binding();
-            if (fragmentTransportBinding3 == null || (rvTransport = fragmentTransportBinding3.rvTransport) == null) {
+            String error = transportFeeResponse.getError();
+            if (error != null && error.length() != 0) {
+                z = false;
+            }
+            if (z || (fragmentTransportBinding = this$0.get_binding()) == null || (rvTransport = fragmentTransportBinding.rvTransport) == null) {
                 return;
             }
             Intrinsics.checkNotNullExpressionValue(rvTransport, "rvTransport");
@@ -486,6 +537,7 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        boolean z = true;
         if (i != 1) {
             if (i == 2) {
                 this$0.showProgress();
@@ -513,9 +565,17 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
         this$0.hideProgress();
         TransportFeeResponse transportFeeResponse = (TransportFeeResponse) resource.getData();
         if (transportFeeResponse != null) {
+            this$0.isTransportFeeDisabled = Intrinsics.areEqual((Object) transportFeeResponse.getDisableStudentTransportFeePayment(), (Object) true) || Intrinsics.areEqual((Object) transportFeeResponse.getDisableStudentAcademicFeePayment(), (Object) true);
+            if (!StringsKt.isBlank(transportFeeResponse.getError())) {
+                this$0.disabledTransportFeeMessage = transportFeeResponse.getError();
+            }
             this$0.showBaseView();
             try {
-                if (Intrinsics.areEqual(transportFeeResponse.getError(), "")) {
+                ArrayList<TransportInstallments> installments = transportFeeResponse.getInstallments();
+                if (installments != null && !installments.isEmpty()) {
+                    z = false;
+                }
+                if (!z) {
                     FragmentTransportBinding fragmentTransportBinding2 = this$0.get_binding();
                     SwipeRefreshLayout swipeRefreshLayout = fragmentTransportBinding2 != null ? fragmentTransportBinding2.swipeLayout : null;
                     if (swipeRefreshLayout != null) {
@@ -526,7 +586,7 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
                     if (linearLayout != null) {
                         linearLayout.setVisibility(8);
                     }
-                    this$0.getAdapter().addItems(transportFeeResponse.getInstallments());
+                    this$0.getAdapter().addItems(transportFeeResponse.getInstallments(), this$0.getPreference().getHasTransportPartial());
                     this$0.list = transportFeeResponse.getInstallments();
                     FragmentTransportBinding fragmentTransportBinding4 = this$0.get_binding();
                     textView = fragmentTransportBinding4 != null ? fragmentTransportBinding4.noDataTv : null;
@@ -698,16 +758,5 @@ public final class TransportFeeFragment extends BaseFragment implements Transpor
             return;
         }
         materialButton.setVisibility(0);
-    }
-
-    @Override // in.etuwa.app.ui.transport.payment.dialog.TrasportFeePayDialog.FeeDetailListner
-    public void dismiss() {
-        throw new NotImplementedError("An operation is not implemented: Not yet implemented");
-    }
-
-    @Override // in.etuwa.app.ui.transport.payment.dialog.TrasportFeePayDialog.FeeDetailListner
-    public void openPaymentPage(String url) {
-        Intrinsics.checkNotNullParameter(url, "url");
-        throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 }

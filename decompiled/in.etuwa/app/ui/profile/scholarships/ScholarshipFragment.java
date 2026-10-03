@@ -25,7 +25,6 @@ import in.etuwa.app.data.model.profileasiet.scholarships.ScholarshipsResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentScholarshipBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.scholarships.ScholarshipAdapter;
 import in.etuwa.app.ui.profile.scholarships.add.AddScholarshipDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

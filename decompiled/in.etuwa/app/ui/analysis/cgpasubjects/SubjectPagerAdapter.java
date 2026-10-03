@@ -5,7 +5,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
-import in.etuwa.app.ui.analysis.cgpasubjects.SemPagerFragment;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

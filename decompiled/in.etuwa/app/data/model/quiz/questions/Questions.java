@@ -133,6 +133,7 @@ public final /* data */ class Questions implements Parcelable {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v14, types: [int] */
     /* JADX WARN: Type inference failed for: r2v16, types: [int] */
     /* JADX WARN: Type inference failed for: r2v26 */
     /* JADX WARN: Type inference failed for: r2v32 */

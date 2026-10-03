@@ -67,7 +67,7 @@ public class FragmentMessageBindingImpl extends FragmentMessageBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (143 != variableId) {
+        if (144 != variableId) {
             return false;
         }
         setMessageViewModel((MessageViewModel) variable);

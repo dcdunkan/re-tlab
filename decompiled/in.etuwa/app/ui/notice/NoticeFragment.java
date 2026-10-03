@@ -32,7 +32,6 @@ import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.DownloadModel;
-import in.etuwa.app.data.model.noticeboard.NoticeJeccResponse;
 import in.etuwa.app.data.model.noticeboard.NoticeResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.NoticeFragmentBinding;
@@ -40,8 +39,6 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.notice.NoticeAdapter;
-import in.etuwa.app.ui.notice.NoticeMainAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -411,10 +408,10 @@ public final class NoticeFragment extends BaseFragment implements NoticeAdapter.
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
         if (i == 1) {
             this$0.hideProgress();
-            NoticeJeccResponse noticeJeccResponse = (NoticeJeccResponse) resource.getData();
-            if (noticeJeccResponse != null) {
+            NoticeResponse noticeResponse = (NoticeResponse) resource.getData();
+            if (noticeResponse != null) {
                 this$0.showBaseView();
-                noticeJeccResponse.getLogin();
+                noticeResponse.getLogin();
                 return;
             }
             return;

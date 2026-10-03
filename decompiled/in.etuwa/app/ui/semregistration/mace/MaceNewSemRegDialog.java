@@ -178,7 +178,7 @@ public final class MaceNewSemRegDialog extends BaseDialog {
         this.feeConcession = "Yes";
         this.honor = "Yes";
         this.minor = "Yes";
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mace.MaceNewSemRegDialog$spinnerYearList$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mace.MaceNewSemRegDialog$spinnerYearList$2
             {
                 super(0);
             }
@@ -200,10 +200,10 @@ public final class MaceNewSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = maceNewSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mace.MaceNewSemRegDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mace.MaceNewSemRegDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -225,7 +225,7 @@ public final class MaceNewSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final SemesterRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = maceNewSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterRegistrationSpinnerAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterRegistrationSpinnerAdapter.class), b5, function2);
             }
         });
     }

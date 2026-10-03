@@ -65,7 +65,7 @@ public class FragmentQuizBindingImpl extends FragmentQuizBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (148 != variableId) {
+        if (149 != variableId) {
             return false;
         }
         setNewQuizViewModel((NewQuizViewModel) variable);

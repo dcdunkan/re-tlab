@@ -131,7 +131,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addSportUrlApiCall(requestBodyCreate, requestBodyCreate3, requestBodyCreate2, requestBodyCreate5, requestBodyCreate6, requestBodyCreate7, requestBodyCreate4, requestBodyCreate8, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.addSportData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.addSportData.2
             {
                 super(1);
             }
@@ -150,10 +150,10 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.addSportData$lambda$1(function12, obj);
+                AddSportViewModel.addSportData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.addSportData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.addSportData.3
             {
                 super(1);
             }
@@ -176,7 +176,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.addSportData$lambda$2(function13, obj);
+                AddSportViewModel.addSportData$lambda$2(function3, obj);
             }
         }));
     }
@@ -246,7 +246,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updateSportUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate4, requestBodyCreate3, requestBodyCreate6, requestBodyCreate7, requestBodyCreate8, requestBodyCreate5, requestBodyCreate9, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.updateSportData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.updateSportData.2
             {
                 super(1);
             }
@@ -265,10 +265,10 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.updateSportData$lambda$4(function12, obj);
+                AddSportViewModel.updateSportData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.updateSportData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.updateSportData.3
             {
                 super(1);
             }
@@ -291,7 +291,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.updateSportData$lambda$5(function13, obj);
+                AddSportViewModel.updateSportData$lambda$5(function3, obj);
             }
         }));
     }
@@ -340,7 +340,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
                 AddSportViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -359,7 +359,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.getDropDownData$lambda$7(function12, obj);
+                AddSportViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -414,7 +414,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
                 AddSportViewModel.addSportData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.addSportData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.addSportData.5
             {
                 super(1);
             }
@@ -433,7 +433,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.addSportData$lambda$9(function12, obj);
+                AddSportViewModel.addSportData$lambda$9(function2, obj);
             }
         }));
     }
@@ -485,7 +485,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
                 AddSportViewModel.updateSportData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.updateSportData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.updateSportData.5
             {
                 super(1);
             }
@@ -504,7 +504,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.updateSportData$lambda$11(function12, obj);
+                AddSportViewModel.updateSportData$lambda$11(function2, obj);
             }
         }));
     }
@@ -548,7 +548,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
                 AddSportViewModel.deleteSportData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.deleteSportData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel.deleteSportData.2
             {
                 super(1);
             }
@@ -567,7 +567,7 @@ public final class AddSportViewModel extends ViewModel implements KoinComponent 
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddSportViewModel.deleteSportData$lambda$13(function12, obj);
+                AddSportViewModel.deleteSportData$lambda$13(function2, obj);
             }
         }));
     }

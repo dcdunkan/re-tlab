@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import androidx.databinding.Bindable;
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
@@ -17,18 +18,24 @@ public abstract class DialogChangePasswordBinding extends ViewDataBinding {
     public final EditText etConfirmPass;
     public final EditText etCurrentPassword;
     public final EditText etNewPassword;
+    public final ImageView ivConfirmPasswordEye;
+    public final ImageView ivCurrentPasswordEye;
+    public final ImageView ivNewPasswordEye;
 
     @Bindable
     protected ChangePasswordViewModel mChangePasswordDialogViewModel;
 
     public abstract void setChangePasswordDialogViewModel(ChangePasswordViewModel changePasswordDialogViewModel);
 
-    protected DialogChangePasswordBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialButton changePassBtn, EditText etConfirmPass, EditText etCurrentPassword, EditText etNewPassword) {
+    protected DialogChangePasswordBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialButton changePassBtn, EditText etConfirmPass, EditText etCurrentPassword, EditText etNewPassword, ImageView ivConfirmPasswordEye, ImageView ivCurrentPasswordEye, ImageView ivNewPasswordEye) {
         super(_bindingComponent, _root, _localFieldCount);
         this.changePassBtn = changePassBtn;
         this.etConfirmPass = etConfirmPass;
         this.etCurrentPassword = etCurrentPassword;
         this.etNewPassword = etNewPassword;
+        this.ivConfirmPasswordEye = ivConfirmPasswordEye;
+        this.ivCurrentPasswordEye = ivCurrentPasswordEye;
+        this.ivNewPasswordEye = ivNewPasswordEye;
     }
 
     public ChangePasswordViewModel getChangePasswordDialogViewModel() {

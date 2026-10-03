@@ -58,7 +58,7 @@ public class DialogViewProofDutyLeaveBindingImpl extends DialogViewProofDutyLeav
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (247 != variableId) {
+        if (253 != variableId) {
             return false;
         }
         setViewProofDutyLeaveViewModel((ViewProofDutyLeaveViewModel) variable);

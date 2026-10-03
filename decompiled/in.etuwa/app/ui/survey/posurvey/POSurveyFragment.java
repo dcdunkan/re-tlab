@@ -23,7 +23,6 @@ import in.etuwa.app.databinding.FragmentPoSurveyBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.survey.coursesurvey.questions.CourseSurveyQuestionsAdapter;
-import in.etuwa.app.ui.survey.posurvey.POSurveyAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -353,11 +352,7 @@ public final class POSurveyFragment extends BaseFragment implements POSurveyAdap
             this$0.showBaseView();
             this$0.getAdapter().addItems(pOSurveyResponse.getPosurvey());
             int size = pOSurveyResponse.getPosurvey().size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    break;
-                }
+            for (int i2 = 0; i2 < size; i2++) {
                 String lowerCase = pOSurveyResponse.getPosurvey().get(i2).getBtn().toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
                 if (!Intrinsics.areEqual(lowerCase, "completed")) {
@@ -369,7 +364,6 @@ public final class POSurveyFragment extends BaseFragment implements POSurveyAdap
                     }
                 }
                 this$0.flag = true;
-                i2++;
             }
             if (this$0.flag && this$0.i == 1 && (mainCallBackListener = this$0.listener) != null) {
                 mainCallBackListener.onSurveyFullyCompleted(true, "");

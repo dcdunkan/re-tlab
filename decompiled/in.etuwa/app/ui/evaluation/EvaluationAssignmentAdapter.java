@@ -2,12 +2,15 @@ package in.etuwa.app.ui.evaluation;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import at.blogc.android.views.ExpandableTextView;
 import com.google.android.gms.actions.SearchIntents;
@@ -15,26 +18,46 @@ import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.cli.HelpFormatter;
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.http.client.config.CookieSpecs;
+import com.google.firebase.sessions.settings.RemoteSettings;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.assignment.Assignment;
+import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
+import java.util.Locale;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Reflection;
+import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import org.bouncycastle.i18n.ErrorBundle;
+import org.koin.core.Koin;
+import org.koin.core.component.KoinComponent;
+import org.koin.core.component.KoinScopeComponent;
+import org.koin.core.parameter.ParametersHolder;
+import org.koin.core.qualifier.Qualifier;
+import org.koin.core.scope.Scope;
+import org.koin.mp.KoinPlatformTools;
 
 /* JADX INFO: compiled from: EvaluationAssignmentAdapter.kt */
 /* JADX INFO: loaded from: classes4.dex */
-public final class EvaluationAssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder> {
-    private final ArrayList<Assignment> assignments = new ArrayList<>();
-    private final ArrayList<Assignment> filteredAssignments = new ArrayList<>();
+public final class EvaluationAssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder> implements KoinComponent {
+    private final ArrayList<Assignment> assignments;
+    private final ArrayList<Assignment> filteredAssignments;
     private Boolean flag;
     private AssignmentListener listener;
+
+    /* JADX INFO: renamed from: preference$delegate, reason: from kotlin metadata */
+    private final Lazy preference;
 
     /* JADX INFO: compiled from: EvaluationAssignmentAdapter.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0003H&J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0005H&J \u0010\n\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0006\u001a\u00020\u0003H&J\u0010\u0010\u000e\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0005H&¨\u0006\u000f"}, d2 = {"Lin/etuwa/app/ui/evaluation/EvaluationAssignmentAdapter$AssignmentListener;", "", "checkFileExistence", "", "fileName", "", "flag", "deleteAssignment", "", "id", "downloadFile", "url", CommonCssConstants.POSITION, "", "onPickDoc", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
@@ -46,6 +69,46 @@ public final class EvaluationAssignmentAdapter extends RecyclerView.Adapter<Base
         void downloadFile(String url, int position, boolean flag);
 
         void onPickDoc(String id);
+    }
+
+    public EvaluationAssignmentAdapter() {
+        final EvaluationAssignmentAdapter evaluationAssignmentAdapter = this;
+        LazyThreadSafetyMode lazyThreadSafetyModeDefaultLazyMode = KoinPlatformTools.INSTANCE.defaultLazyMode();
+        final Qualifier qualifier = null;
+        final byte b = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyModeDefaultLazyMode, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$special$$inlined$inject$default$1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v5, types: [in.etuwa.app.data.preference.SharedPrefManager, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final SharedPrefManager invoke() {
+                Scope rootScope;
+                KoinComponent koinComponent = evaluationAssignmentAdapter;
+                Qualifier qualifier2 = qualifier;
+                Function0<? extends ParametersHolder> function0 = b;
+                if (koinComponent instanceof KoinScopeComponent) {
+                    rootScope = ((KoinScopeComponent) koinComponent).getScope();
+                } else {
+                    rootScope = koinComponent.getKoin().getScopeRegistry().getRootScope();
+                }
+                return rootScope.get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), qualifier2, function0);
+            }
+        });
+        this.assignments = new ArrayList<>();
+        this.filteredAssignments = new ArrayList<>();
+    }
+
+    @Override // org.koin.core.component.KoinComponent
+    public Koin getKoin() {
+        return KoinComponent.DefaultImpls.getKoin(this);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final SharedPrefManager getPreference() {
+        return (SharedPrefManager) this.preference.getValue();
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
@@ -130,15 +193,15 @@ public final class EvaluationAssignmentAdapter extends RecyclerView.Adapter<Base
             this.deleteCv = (MaterialCardView) itemView.findViewById(R.id.deleteCv);
         }
 
+        /* JADX WARN: Code duplicated, block: B:31:0x0129  */
+        /* JADX WARN: Code duplicated, block: B:61:0x0173  */
         /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Removed duplicated region for block: B:17:0x00ef A[Catch: Exception -> 0x0329, TryCatch #0 {Exception -> 0x0329, blocks: (B:3:0x000f, B:5:0x004a, B:7:0x0056, B:9:0x005e, B:11:0x00b8, B:16:0x00cc, B:18:0x00f5, B:23:0x011b, B:28:0x012f, B:34:0x013b, B:43:0x0165, B:45:0x01c3, B:47:0x01da, B:49:0x01e4, B:51:0x01ea, B:53:0x01ff, B:56:0x021e, B:59:0x0225, B:61:0x0231, B:64:0x0238, B:66:0x0246, B:72:0x0252, B:84:0x0287, B:86:0x0299, B:88:0x02ad, B:93:0x02c1, B:95:0x02c9, B:100:0x02d3, B:102:0x02e6, B:106:0x031c, B:101:0x02dd, B:103:0x02f2, B:104:0x02fd, B:105:0x0312, B:73:0x025d, B:75:0x0271, B:81:0x027e, B:83:0x0284, B:52:0x01f5, B:46:0x01cf, B:35:0x0146, B:42:0x0162, B:17:0x00ef, B:8:0x0059), top: B:111:0x000f }] */
-        /* JADX WARN: Removed duplicated region for block: B:32:0x0138  */
-        /* JADX WARN: Type inference failed for: r4v2 */
-        /* JADX WARN: Type inference failed for: r4v3, types: [boolean, int] */
-        /* JADX WARN: Type inference failed for: r4v7 */
+        /* JADX WARN: Type inference failed for: r5v4 */
+        /* JADX WARN: Type inference failed for: r5v5, types: [boolean, int] */
+        /* JADX WARN: Type inference failed for: r5v8 */
         /* JADX WARN: Type inference fix 'apply assigned field type' failed
         java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$UnknownArg
-        	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:593)
+        	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
         	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
         	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
         	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
@@ -147,23 +210,206 @@ public final class EvaluationAssignmentAdapter extends RecyclerView.Adapter<Base
         	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
          */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public void onBind(final int r18) {
-            /*
-                Method dump skipped, instruction units count: 814
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.ViewHolder.onBind(int):void");
+        public void onBind(final int position) {
+            String subject;
+            ?? r5;
+            boolean z;
+            boolean z2;
+            String strSubstringAfterLast$default;
+            String strSubstringAfterLast$default2;
+            super.onBind(position);
+            try {
+                Object obj = this.this$0.filteredAssignments.get(position);
+                Intrinsics.checkNotNullExpressionValue(obj, "filteredAssignments[position]");
+                final Assignment assignment = (Assignment) obj;
+                final Context context = this.itemView.getContext();
+                TextView textView = this.sub;
+                boolean z3 = true;
+                String str = (String) CollectionsKt.getOrNull(StringsKt.split$default((CharSequence) assignment.getSubject(), new String[]{HelpFormatter.DEFAULT_OPT_PREFIX}, false, 0, 6, (Object) null), 1);
+                if (str == null || (subject = StringsKt.trim((CharSequence) str).toString()) == null) {
+                    subject = assignment.getSubject();
+                }
+                textView.setText(subject);
+                this.title.setText(assignment.getTitle());
+                this.issueDate.setText("Issued: " + this.this$0.orShort(assignment.getIssueDate(), HelpFormatter.DEFAULT_LONG_OPT_PREFIX));
+                this.lastDate.setText("Due: " + this.this$0.orShort(assignment.getLastDate(), HelpFormatter.DEFAULT_LONG_OPT_PREFIX));
+                String link = assignment.getLink();
+                if (!(link == null || StringsKt.isBlank(link))) {
+                    this.linkTV.setText(assignment.getLink());
+                    r5 = 0;
+                    this.linkTV.setVisibility(0);
+                    this.linkTV.setTextColor(Color.parseColor("#1976D2"));
+                    this.linkTV.getPaint().setUnderlineText(true);
+                } else {
+                    r5 = 0;
+                    this.linkTV.setVisibility(8);
+                }
+                this.linkTV.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$ViewHolder$$ExternalSyntheticLambda0
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationAssignmentAdapter.ViewHolder.onBind$lambda$0(assignment, context, view);
+                    }
+                });
+                this.details.setText(assignment.getDetails());
+                if (StringsKt.contains((CharSequence) this.this$0.getPreference().getBaseUrl(), (CharSequence) "cempunnapra", true)) {
+                    String link2 = assignment.getLink();
+                    if (link2 == null || StringsKt.isBlank(link2)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                } else {
+                    z = false;
+                }
+                boolean z4 = assignment.getUpload() && !z;
+                if (assignment.getDetails().length() > 0) {
+                    z2 = true;
+                } else {
+                    String url = assignment.getUrl();
+                    if (!(url == null || url.length() == 0) || z4) {
+                        z2 = true;
+                    } else {
+                        String link3 = assignment.getLink();
+                        if (link3 == null || link3.length() == 0) {
+                            z2 = false;
+                        } else {
+                            z2 = true;
+                        }
+                    }
+                }
+                if (!z2) {
+                    this.detailTV.setVisibility(8);
+                    this.detailsLayout.setVisibility(8);
+                } else {
+                    this.detailTV.setVisibility(r5);
+                    this.detailsLayout.setVisibility(assignment.getDetails().length() == 0 ? 8 : 0);
+                }
+                this.details.setAnimationDuration(250L);
+                this.details.setInterpolator(new AccelerateDecelerateInterpolator());
+                this.toggle.setBackgroundResource(R.drawable.ic_expand);
+                this.details.setExpandInterpolator(new AccelerateDecelerateInterpolator());
+                this.details.setCollapseInterpolator(new AccelerateDecelerateInterpolator());
+                this.toggle.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$ViewHolder$$ExternalSyntheticLambda1
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationAssignmentAdapter.ViewHolder.onBind$lambda$1(this.f$0, view);
+                    }
+                });
+                this.detailTV.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$ViewHolder$$ExternalSyntheticLambda2
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationAssignmentAdapter.ViewHolder.onBind$lambda$2(this.f$0, view);
+                    }
+                });
+                this.assDetailsLayout.setVisibility(8);
+                this.detailTV.setRotation(90.0f);
+                this.isExpanded = r5;
+                if (Intrinsics.areEqual(assignment.getStatus(), "SUBMITTED")) {
+                    this.submittedView.setBackgroundColor(Color.parseColor("#4CAF50"));
+                } else {
+                    this.submittedView.setBackgroundColor(Color.parseColor("#F44336"));
+                }
+                if (Intrinsics.areEqual(assignment.getStatus(), "SUBMITTED") && assignment.getCanSubmit()) {
+                    this.deleteBtn.setVisibility(r5);
+                    this.deleteCv.setVisibility(r5);
+                } else {
+                    this.deleteBtn.setVisibility(8);
+                    this.deleteCv.setVisibility(8);
+                }
+                TextView textView2 = this.deleteBtn;
+                final EvaluationAssignmentAdapter evaluationAssignmentAdapter = this.this$0;
+                textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$ViewHolder$$ExternalSyntheticLambda3
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationAssignmentAdapter.ViewHolder.onBind$lambda$3(evaluationAssignmentAdapter, assignment, view);
+                    }
+                });
+                Regex regex = new Regex("[^A-Za-z0-9.]");
+                String url2 = assignment.getUrl();
+                if (url2 == null || (strSubstringAfterLast$default = StringsKt.substringAfterLast$default(url2, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null)) == null) {
+                    strSubstringAfterLast$default = "";
+                }
+                String strReplace = regex.replace(strSubstringAfterLast$default, "");
+                String uploadedFile = assignment.getUploadedFile();
+                if (uploadedFile == null || (strSubstringAfterLast$default2 = StringsKt.substringAfterLast$default(uploadedFile, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null)) == null) {
+                    strSubstringAfterLast$default2 = "";
+                }
+                String strReplace2 = regex.replace(strSubstringAfterLast$default2, "");
+                String url3 = assignment.getUrl();
+                if (url3 == null || url3.length() == 0) {
+                    this.downBtn.setVisibility(8);
+                    this.downloadCv.setVisibility(8);
+                } else {
+                    this.downBtn.setVisibility(r5);
+                    this.downloadCv.setVisibility(r5);
+                    TextView textView3 = this.downBtn;
+                    AssignmentListener assignmentListener = this.this$0.listener;
+                    textView3.setText(assignmentListener != null && assignmentListener.checkFileExistence(strReplace, true) ? "Open" : "Download");
+                }
+                TextView textView4 = this.downBtn;
+                final EvaluationAssignmentAdapter evaluationAssignmentAdapter2 = this.this$0;
+                textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$ViewHolder$$ExternalSyntheticLambda4
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationAssignmentAdapter.ViewHolder.onBind$lambda$4(assignment, evaluationAssignmentAdapter2, position, this, view);
+                    }
+                });
+                if (z4) {
+                    this.upBtn.setVisibility(r5);
+                    this.uploadCv.setVisibility(r5);
+                    if (Intrinsics.areEqual(assignment.getStatus(), "SUBMITTED")) {
+                        String uploadedFile2 = assignment.getUploadedFile();
+                        if (!(uploadedFile2 == null || uploadedFile2.length() == 0)) {
+                            AssignmentListener assignmentListener2 = this.this$0.listener;
+                            if (assignmentListener2 == 0 || !assignmentListener2.checkFileExistence(strReplace2, r5)) {
+                                z3 = false;
+                            }
+                            if (z3) {
+                                this.upBtn.setText("Open File");
+                            } else {
+                                this.upBtn.setText("View File");
+                            }
+                            this.uploadCv.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimary));
+                        } else {
+                            this.upBtn.setVisibility(8);
+                            this.uploadCv.setVisibility(8);
+                        }
+                    } else {
+                        this.upBtn.setText("Upload");
+                        this.uploadCv.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimary));
+                    }
+                } else {
+                    this.upBtn.setVisibility(8);
+                    this.uploadCv.setVisibility(8);
+                }
+                TextView textView5 = this.upBtn;
+                final EvaluationAssignmentAdapter evaluationAssignmentAdapter3 = this.this$0;
+                textView5.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter$ViewHolder$$ExternalSyntheticLambda5
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationAssignmentAdapter.ViewHolder.onBind$lambda$5(assignment, evaluationAssignmentAdapter3, this, position, view);
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final void onBind$lambda$0(Assignment assignment, Context context, View view) {
+            String string;
             Intrinsics.checkNotNullParameter(assignment, "$assignment");
             try {
-                context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(assignment.getLink())));
+                String link = assignment.getLink();
+                if (link == null || (string = StringsKt.trim((CharSequence) link).toString()) == null) {
+                    string = "";
+                }
+                if (string.length() > 0) {
+                    if (!StringsKt.startsWith$default(string, "http://", false, 2, (Object) null) && !StringsKt.startsWith$default(string, "https://", false, 2, (Object) null)) {
+                        string = "https://" + string;
+                    }
+                    context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(string)));
+                }
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -265,86 +511,40 @@ public final class EvaluationAssignmentAdapter extends RecyclerView.Adapter<Base
         notifyDataSetChanged();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x008c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public final void filter(java.lang.String r13) {
-        /*
-            r12 = this;
-            java.lang.String r0 = "query"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r13, r0)
-            java.util.ArrayList<in.etuwa.app.data.model.assignment.Assignment> r0 = r12.filteredAssignments
-            r0.clear()
-            r0 = r13
-            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
-            boolean r0 = kotlin.text.StringsKt.isBlank(r0)
-            if (r0 == 0) goto L1e
-            java.util.ArrayList<in.etuwa.app.data.model.assignment.Assignment> r13 = r12.filteredAssignments
-            java.util.ArrayList<in.etuwa.app.data.model.assignment.Assignment> r0 = r12.assignments
-            java.util.Collection r0 = (java.util.Collection) r0
-            r13.addAll(r0)
-            goto L9a
-        L1e:
-            java.util.Locale r0 = java.util.Locale.ROOT
-            java.lang.String r13 = r13.toLowerCase(r0)
-            java.lang.String r0 = "toLowerCase(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r13, r0)
-            java.util.ArrayList<in.etuwa.app.data.model.assignment.Assignment> r1 = r12.filteredAssignments
-            java.util.ArrayList<in.etuwa.app.data.model.assignment.Assignment> r2 = r12.assignments
-            java.lang.Iterable r2 = (java.lang.Iterable) r2
-            java.util.ArrayList r3 = new java.util.ArrayList
-            r3.<init>()
-            java.util.Collection r3 = (java.util.Collection) r3
-            java.util.Iterator r2 = r2.iterator()
-        L3a:
-            boolean r4 = r2.hasNext()
-            if (r4 == 0) goto L93
-            java.lang.Object r4 = r2.next()
-            r5 = r4
-            in.etuwa.app.data.model.assignment.Assignment r5 = (in.etuwa.app.data.model.assignment.Assignment) r5
-            java.lang.String r6 = r5.getSubject()
-            java.util.Locale r7 = java.util.Locale.ROOT
-            java.lang.String r6 = r6.toLowerCase(r7)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r0)
-            java.lang.CharSequence r6 = (java.lang.CharSequence) r6
-            r7 = r13
-            java.lang.CharSequence r7 = (java.lang.CharSequence) r7
-            r8 = 0
-            r9 = 2
-            r10 = 0
-            boolean r6 = kotlin.text.StringsKt.contains$default(r6, r7, r8, r9, r10)
-            if (r6 != 0) goto L8c
-            java.lang.String r6 = r5.getTitle()
-            java.util.Locale r11 = java.util.Locale.ROOT
-            java.lang.String r6 = r6.toLowerCase(r11)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r0)
-            java.lang.CharSequence r6 = (java.lang.CharSequence) r6
-            boolean r6 = kotlin.text.StringsKt.contains$default(r6, r7, r8, r9, r10)
-            if (r6 != 0) goto L8c
-            java.lang.String r5 = r5.getDetails()
-            java.util.Locale r6 = java.util.Locale.ROOT
-            java.lang.String r5 = r5.toLowerCase(r6)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r0)
-            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
-            boolean r5 = kotlin.text.StringsKt.contains$default(r5, r7, r8, r9, r10)
-            if (r5 == 0) goto L8d
-        L8c:
-            r8 = 1
-        L8d:
-            if (r8 == 0) goto L3a
-            r3.add(r4)
-            goto L3a
-        L93:
-            java.util.List r3 = (java.util.List) r3
-            java.util.Collection r3 = (java.util.Collection) r3
-            r1.addAll(r3)
-        L9a:
-            r12.notifyDataSetChanged()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.filter(java.lang.String):void");
+    /* JADX WARN: Code duplicated, block: B:14:0x008c  */
+    public final void filter(String query) {
+        boolean z;
+        Intrinsics.checkNotNullParameter(query, "query");
+        this.filteredAssignments.clear();
+        if (StringsKt.isBlank(query)) {
+            this.filteredAssignments.addAll(this.assignments);
+        } else {
+            String lowerCase = query.toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            ArrayList<Assignment> arrayList = this.filteredAssignments;
+            ArrayList<Assignment> arrayList2 = this.assignments;
+            ArrayList arrayList3 = new ArrayList();
+            for (Object obj : arrayList2) {
+                Assignment assignment = (Assignment) obj;
+                String lowerCase2 = assignment.getSubject().toLowerCase(Locale.ROOT);
+                Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                String str = lowerCase;
+                if (!StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) str, false, 2, (Object) null)) {
+                    String lowerCase3 = assignment.getTitle().toLowerCase(Locale.ROOT);
+                    Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                    if (!StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) str, false, 2, (Object) null)) {
+                        String lowerCase4 = assignment.getDetails().toLowerCase(Locale.ROOT);
+                        Intrinsics.checkNotNullExpressionValue(lowerCase4, "toLowerCase(...)");
+                        z = StringsKt.contains$default((CharSequence) lowerCase4, (CharSequence) str, false, 2, (Object) null);
+                    }
+                }
+                if (z) {
+                    arrayList3.add(obj);
+                }
+            }
+            arrayList.addAll(arrayList3);
+        }
+        notifyDataSetChanged();
     }
 
     public final void notifyDataChanged(int position) {

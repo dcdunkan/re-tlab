@@ -33,7 +33,6 @@ import in.etuwa.app.databinding.UniversityResultFragmentBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.university.UniversityResultAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -68,6 +67,7 @@ public final class UniversityResultFragment extends BaseFragment implements Univ
     private final Lazy adapter;
     private ArrayList<DownloadModel> downList;
     private String id;
+    private boolean isWithHeld;
     private final BroadcastReceiver onDownloadComplete;
 
     /* JADX INFO: renamed from: preference$delegate, reason: from kotlin metadata */
@@ -367,48 +367,72 @@ public final class UniversityResultFragment extends BaseFragment implements Univ
         }
         this$0.hideProgress();
         UniversityResultResponse universityResultResponse = (UniversityResultResponse) resource.getData();
-        if (universityResultResponse != null) {
-            if (Intrinsics.areEqual(universityResultResponse.getError(), "")) {
-                UniversityResultFragmentBinding universityResultFragmentBinding2 = this$0.get_binding();
-                TextView textView = universityResultFragmentBinding2 != null ? universityResultFragmentBinding2.tvEarnedCredit : null;
-                if (textView != null) {
-                    textView.setText(universityResultResponse.getEarned_credit());
-                }
-                UniversityResultFragmentBinding universityResultFragmentBinding3 = this$0.get_binding();
-                TextView textView2 = universityResultFragmentBinding3 != null ? universityResultFragmentBinding3.tvSgpa : null;
-                if (textView2 != null) {
-                    textView2.setText(universityResultResponse.getSgpa());
-                }
-                UniversityResultFragmentBinding universityResultFragmentBinding4 = this$0.get_binding();
-                TextView textView3 = universityResultFragmentBinding4 != null ? universityResultFragmentBinding4.regNo : null;
-                if (textView3 != null) {
-                    textView3.setText(universityResultResponse.getReg_no());
-                }
-                UniversityResultFragmentBinding universityResultFragmentBinding5 = this$0.get_binding();
-                TextView textView4 = universityResultFragmentBinding5 != null ? universityResultFragmentBinding5.progName : null;
-                if (textView4 != null) {
-                    textView4.setText(universityResultResponse.getProgram());
-                }
-                UniversityResultFragmentBinding universityResultFragmentBinding6 = this$0.get_binding();
-                TextView textView5 = universityResultFragmentBinding6 != null ? universityResultFragmentBinding6.branchName : null;
-                if (textView5 != null) {
-                    textView5.setText(universityResultResponse.getBranch());
-                }
-                UniversityResultFragmentBinding universityResultFragmentBinding7 = this$0.get_binding();
-                TextView textView6 = universityResultFragmentBinding7 != null ? universityResultFragmentBinding7.semName : null;
-                if (textView6 != null) {
-                    textView6.setText(universityResultResponse.getSemester());
-                }
-                if (universityResultResponse.getResult().size() > 0) {
-                    this$0.getAdapter().addItems(universityResultResponse.getResult());
-                    return;
-                } else {
-                    this$0.getAdapter().clear();
-                    return;
-                }
+        if (universityResultResponse == null) {
+            return;
+        }
+        if (Intrinsics.areEqual(universityResultResponse.getError(), "")) {
+            UniversityResultFragmentBinding universityResultFragmentBinding2 = this$0.get_binding();
+            TextView textView = universityResultFragmentBinding2 != null ? universityResultFragmentBinding2.tvEarnedCredit : null;
+            if (textView != null) {
+                textView.setText(universityResultResponse.getEarned_credit());
             }
-            UniversityResultFragmentBinding universityResultFragmentBinding8 = this$0.get_binding();
-            if (universityResultFragmentBinding8 != null && (rvResultList = universityResultFragmentBinding8.rvResultList) != null) {
+            UniversityResultFragmentBinding universityResultFragmentBinding3 = this$0.get_binding();
+            TextView textView2 = universityResultFragmentBinding3 != null ? universityResultFragmentBinding3.tvSgpa : null;
+            if (textView2 != null) {
+                textView2.setText(universityResultResponse.getSgpa());
+            }
+            UniversityResultFragmentBinding universityResultFragmentBinding4 = this$0.get_binding();
+            TextView textView3 = universityResultFragmentBinding4 != null ? universityResultFragmentBinding4.regNo : null;
+            if (textView3 != null) {
+                textView3.setText(universityResultResponse.getReg_no());
+            }
+            UniversityResultFragmentBinding universityResultFragmentBinding5 = this$0.get_binding();
+            TextView textView4 = universityResultFragmentBinding5 != null ? universityResultFragmentBinding5.progName : null;
+            if (textView4 != null) {
+                textView4.setText(universityResultResponse.getProgram());
+            }
+            UniversityResultFragmentBinding universityResultFragmentBinding6 = this$0.get_binding();
+            TextView textView5 = universityResultFragmentBinding6 != null ? universityResultFragmentBinding6.branchName : null;
+            if (textView5 != null) {
+                textView5.setText(universityResultResponse.getBranch());
+            }
+            UniversityResultFragmentBinding universityResultFragmentBinding7 = this$0.get_binding();
+            TextView textView6 = universityResultFragmentBinding7 != null ? universityResultFragmentBinding7.semName : null;
+            if (textView6 != null) {
+                textView6.setText(universityResultResponse.getSemester());
+            }
+            if (universityResultResponse.getResult().size() > 0) {
+                this$0.getAdapter().addItems(universityResultResponse.getResult());
+                int size = universityResultResponse.getResult().size() - 1;
+                if (size < 0) {
+                    return;
+                }
+                int i2 = 0;
+                while (true) {
+                    if (universityResultResponse.getResult().get(i2).getWithheld()) {
+                        UniversityResultFragmentBinding universityResultFragmentBinding8 = this$0.get_binding();
+                        TextView textView7 = universityResultFragmentBinding8 != null ? universityResultFragmentBinding8.tvSgpa : null;
+                        if (textView7 != null) {
+                            textView7.setText("Withheld");
+                        }
+                        UniversityResultFragmentBinding universityResultFragmentBinding9 = this$0.get_binding();
+                        TextView textView8 = universityResultFragmentBinding9 != null ? universityResultFragmentBinding9.tvEarnedCredit : null;
+                        if (textView8 != null) {
+                            textView8.setText("Withheld");
+                        }
+                    }
+                    if (i2 == size) {
+                        return;
+                    } else {
+                        i2++;
+                    }
+                }
+            } else {
+                this$0.getAdapter().clear();
+            }
+        } else {
+            UniversityResultFragmentBinding universityResultFragmentBinding10 = this$0.get_binding();
+            if (universityResultFragmentBinding10 != null && (rvResultList = universityResultFragmentBinding10.rvResultList) != null) {
                 Intrinsics.checkNotNullExpressionValue(rvResultList, "rvResultList");
                 ToastExtKt.showInfoToast(rvResultList, universityResultResponse.getError());
             }

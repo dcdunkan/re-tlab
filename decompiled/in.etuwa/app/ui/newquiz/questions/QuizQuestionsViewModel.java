@@ -6,6 +6,7 @@ import in.etuwa.app.data.model.quiz.QuestionsNewResponse;
 import in.etuwa.app.data.model.quiz.submit.QuizSubmitResponse;
 import in.etuwa.app.data.repository.QuizRepository;
 import in.etuwa.app.helper.ProgressRequestBody;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import io.reactivex.Observable;
@@ -90,7 +91,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
                 QuizQuestionsViewModel.getQuizQuestionsList$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.getQuizQuestionsList.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.getQuizQuestionsList.2
             {
                 super(1);
             }
@@ -109,7 +110,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuizQuestionsViewModel.getQuizQuestionsList$lambda$1(function12, obj);
+                QuizQuestionsViewModel.getQuizQuestionsList$lambda$1(function2, obj);
             }
         }));
     }
@@ -157,7 +158,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
                 QuizQuestionsViewModel.getQuizAnswerSubmit$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.getQuizAnswerSubmit.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.getQuizAnswerSubmit.2
             {
                 super(1);
             }
@@ -176,7 +177,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuizQuestionsViewModel.getQuizAnswerSubmit$lambda$3(function12, obj);
+                QuizQuestionsViewModel.getQuizAnswerSubmit$lambda$3(function2, obj);
             }
         }));
     }
@@ -226,7 +227,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<QuizSubmitResponse> singleObserveOn = this.quizRepository.newQuizAnswerUploadSubmit(requestBodyCreate, requestBodyCreate2, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<QuizSubmitResponse, Unit> function12 = new Function1<QuizSubmitResponse, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadSubmit.2
+        final Function1<QuizSubmitResponse, Unit> function2 = new Function1<QuizSubmitResponse, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadSubmit.2
             {
                 super(1);
             }
@@ -245,10 +246,10 @@ public final class QuizQuestionsViewModel extends ViewModel {
         Consumer<? super QuizSubmitResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuizQuestionsViewModel.newQuizAnswerUploadSubmit$lambda$5(function12, obj);
+                QuizQuestionsViewModel.newQuizAnswerUploadSubmit$lambda$5(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadSubmit.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadSubmit.3
             {
                 super(1);
             }
@@ -271,7 +272,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuizQuestionsViewModel.newQuizAnswerUploadSubmit$lambda$6(function13, obj);
+                QuizQuestionsViewModel.newQuizAnswerUploadSubmit$lambda$6(function3, obj);
             }
         }));
     }
@@ -300,7 +301,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         Intrinsics.checkNotNullParameter(filePath, "filePath");
         RequestBody requestBodyCreate = RequestBody.INSTANCE.create(MultipartBody.FORM, qNo);
         RequestBody requestBodyCreate2 = RequestBody.INSTANCE.create(MultipartBody.FORM, id);
-        RequestBody requestBodyCreate3 = RequestBody.INSTANCE.create(MultipartBody.FORM, "1");
+        RequestBody requestBodyCreate3 = RequestBody.INSTANCE.create(MultipartBody.FORM, StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         ProgressRequestBody progressRequestBody = new ProgressRequestBody(filePath, FilesKt.getExtension(filePath), 1);
         MultipartBody.Part partCreateFormData = MultipartBody.Part.INSTANCE.createFormData("file", filePath.getName(), progressRequestBody);
         Observable<Float> observableSubscribeOn = progressRequestBody.getProgressSubject().subscribeOn(Schedulers.io());
@@ -328,7 +329,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<QuizSubmitResponse> singleObserveOn = this.quizRepository.newQuizAnswerUploadFinalSubmit(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<QuizSubmitResponse, Unit> function12 = new Function1<QuizSubmitResponse, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit.2
+        final Function1<QuizSubmitResponse, Unit> function2 = new Function1<QuizSubmitResponse, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit.2
             {
                 super(1);
             }
@@ -347,10 +348,10 @@ public final class QuizQuestionsViewModel extends ViewModel {
         Consumer<? super QuizSubmitResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit$lambda$8(function12, obj);
+                QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit$lambda$8(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit.3
             {
                 super(1);
             }
@@ -373,7 +374,7 @@ public final class QuizQuestionsViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.newquiz.questions.QuizQuestionsViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit$lambda$9(function13, obj);
+                QuizQuestionsViewModel.newQuizAnswerUploadFinalSubmit$lambda$9(function3, obj);
             }
         }));
     }

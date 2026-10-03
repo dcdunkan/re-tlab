@@ -12,7 +12,6 @@ import in.etuwa.app.data.model.lab.Practical;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.lab.LabFragment;
-import in.etuwa.app.ui.lab.practical.LabPracticalAdapter;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import java.util.ArrayList;
 import kotlin.Metadata;

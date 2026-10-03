@@ -34,6 +34,7 @@ public final class ApiEndPoints {
     public static final String ANALYSIS = "app/analysis";
     public static final String APPLY_MEDICAL_LEAVE_URL = "app/applymedicalleave";
     public static final String APPLY_MESS_ORDER = "hostel/createorder";
+    public static final String APPLY_STUDENT_LEAVE_URL = "app/applystudentleave";
     public static final String ASIET_TRANSPORT_REEG_VIEW_URL = "transport/registerview";
     public static final String ASSIGNMENT_URL = "app/assignments";
     public static final String ATTENDANCE_ANALYSIS = "app/attendanceanalysis";
@@ -73,6 +74,7 @@ public final class ApiEndPoints {
     public static final String COURSE_SURVEY_PENDING_STATUS_API = "student/coursesurveypending";
     public static final String COURSE_SURVEY_QUESTIONS = "app/coursesurveyquestions";
     public static final String DASH_TIMETABLE = "app/timetablenew";
+    public static final String DASH_TIMETABLE_WEEKLY = "app/studenttimetableweekly?";
     public static final String DASH_URL = "app/profile";
     public static final String DAY_WISE_TIMETABLE_URL = "app/datewisetimetable";
     public static final String DELETE_ACHIEVEMENTS = "app/deleteotherachievement";
@@ -91,11 +93,13 @@ public final class ApiEndPoints {
     public static final String DELETE_Q_EXAM = "app/deleteexamination";
     public static final String DELETE_RESEARCH = "app/deletefunded";
     public static final String DELETE_SCHOLARSHIPS = "app/deletescholarship";
+    public static final String DELETE_SELF_STUDY_URL = "app/deleteselfstudy";
     public static final String DELETE_SERIES_EXAM = "app/deleteseriesexam";
     public static final String DELETE_SPORT = "app/deleteparticipation";
     public static final String DELETE_TUTORIALS = "app/deletetutorial";
     public static final String DEPARTMENT_FILTER = "department-list";
     public static final String DIGITAL_LIBRARY = "app/digitallibrary";
+    public static final String DOWNLOADS_URL = "app/downloads";
     public static final String DUE = "fee/viewdue";
     public static final String DUE_PAY = "fee/dues";
     public static final String DUE_PAY_URL = "fee/paydue";
@@ -144,12 +148,14 @@ public final class ApiEndPoints {
     public static final String EXAM_REVALUATION_URL = "UniversityExam/payrevaluation";
     public static final String EXAM_REVALUATION_VIEW = "UniversityExam/viewrevaluation";
     public static final String EXAM_SCHEDULE_URL = "app/examschedules";
+    public static final String EXAM_SETTINGS_FLAGS = "UniversityExam/examSettingsFlags";
     public static final String EXAM_UPDATE = "UniversityExam/updateregister";
     public static final String EXAM_VIEW = "UniversityExam/viewregister";
     public static final String FEES_MED_URL = "fee/installments";
     public static final String FEE_ARTS = "fee/academicfees";
     public static final String FEE_ARTS_URL = "fee/academicfeeconfirm";
     public static final String FEE_ENGINEER = "fee/installments";
+    public static final String FEE_ENGINEER_NEW = "fee/feetypeinstallments";
     public static final String FEE_ENGINNEER_URL = "fee/feeconfirm";
     public static final String FEE_GATEWAY_DETAILS = "fee/paymentdetails";
     public static final String FEE_INSTALLMENT_DROP_DOWN = "fee/installmentlist";
@@ -244,6 +250,8 @@ public final class ApiEndPoints {
     public static final String ONLINE_CLASS = "app/getonlineclass";
     public static final String PAY_LOGIN_URL = "app/paylogin";
     public static final String PIO_REGISTER = "UniversityExam/registerexam";
+    public static final String PLACEMENT_TRAINING_FEEDBACK_LIST = "student/placementtrainingfeedbacklist";
+    public static final String PLACEMENT_TRAINING_FEEDBACK_QUESTIONS = "student/placementtrainingfeedbackquestions";
     public static final String PLACEMENT_URL = "app/placements";
     public static final String PO_ANSWER_SUBMIT = "student/poanswersubmit";
     public static final String PO_SURVEY_PENDING_STATUS_API = "student/posurveypending";
@@ -275,10 +283,12 @@ public final class ApiEndPoints {
     public static final String RESULT_INTERNAL_URL = "app/resultinternal";
     public static final String RESULT_MODULE_TEST_URL = "app/resultmoduletest";
     public static final String RESULT_SEASONAL_URL = "app/resultsessional";
+    public static final String RESULT_SELF_STUDY_URL = "app/resultselfstudy";
     public static final String RESULT_TUTORIAL_URL = "app/resulttutorials";
     public static final String RESULT_UNIV_TOTAL_URL = "app/studentacademicanalysis";
     public static final String RESULT_UNIV_URL = "app/resultsuniversity";
     public static final String SCST_REGISTER = "UniversityExam/registerpaylater";
+    public static final String SELF_STUDY_URL = "app/selfstudies";
     public static final String SEMESTER_LIST = "semester-list";
     public static final String SEM_LIST_URL = "app/semesterlist";
     public static final String SEM_REGISTER = "semreg/registration";
@@ -296,6 +306,7 @@ public final class ApiEndPoints {
     public static final String STATIONARY_PAY_URL = "student/advancepayment";
     public static final String STATIONARY_RECEIPT_URL = "student/advancebookingreceipts";
     public static final String STORE_DATA = "book-list";
+    public static final String STUDENT_LEAVE_VIEW_URL = "app/viewstudentleave";
     public static final String STUDY_MATERIAL_URL = "app/studymaterials";
     public static final String SUBJECT_COVERAGE = "app/coveragestatus";
     public static final String SUBJECT_GRAPH = "app/subjectgraph";
@@ -308,6 +319,7 @@ public final class ApiEndPoints {
     public static final String SUBJECT_URL = "app/subjects";
     public static final String SUBMIT_HOMEWORK = "app/submithomework";
     public static final String SUBMIT_MODULE_TEST = "app/submitmoduletest";
+    public static final String SUBMIT_PLACEMENT_TRAINING_FEEDBACK = "student/submitplacementtrainingfeedback";
     public static final String SUBMIT_SERIES_EXAM = "app/submitseriesexam";
     public static final String SUBMIT_SURVEY_URL = "app/submitsurvey";
     public static final String SUBMIT_TEACHER_SURVEY_NEW_URL = "app/savesurvey";
@@ -342,6 +354,7 @@ public final class ApiEndPoints {
     public static final String UPLOAD_ASSIGNMENT_URL = "app/uploadassignment";
     public static final String UPLOAD_COVID_CERTIFICATE_TWO_URL = "app/uploadvaccinetwodocument";
     public static final String UPLOAD_COVID_CERTIFICATE_URL = "app/uploadvaccinedocument";
+    public static final String UPLOAD_SELF_STUDY_URL = "app/uploadselfstudy";
     public static final String VERIFY_BANK_DETAILS = "app/verifybankdetails";
     public static final String VIDEO_LIST_URL = "app/getvideos";
     public static final String VIEW_ACHIEVEMENTS = "app/viewotherachievement";

@@ -84,7 +84,7 @@ public final class MainViewModel extends ViewModel {
                 MainViewModel.sendPushToken$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.sendPushToken.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.sendPushToken.2
             {
                 super(1);
             }
@@ -103,7 +103,7 @@ public final class MainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.main.MainViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MainViewModel.sendPushToken$lambda$1(function12, obj);
+                MainViewModel.sendPushToken$lambda$1(function2, obj);
             }
         }));
     }
@@ -150,7 +150,7 @@ public final class MainViewModel extends ViewModel {
                 MainViewModel.getBusResponse$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.getBusResponse.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.getBusResponse.2
             {
                 super(1);
             }
@@ -169,7 +169,7 @@ public final class MainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.main.MainViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MainViewModel.getBusResponse$lambda$3(function12, obj);
+                MainViewModel.getBusResponse$lambda$3(function2, obj);
             }
         }));
     }
@@ -220,7 +220,7 @@ public final class MainViewModel extends ViewModel {
                 MainViewModel.getFeeStatus$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.getFeeStatus.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.getFeeStatus.2
             {
                 super(1);
             }
@@ -239,7 +239,7 @@ public final class MainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.main.MainViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MainViewModel.getFeeStatus$lambda$5(function12, obj);
+                MainViewModel.getFeeStatus$lambda$5(function2, obj);
             }
         }));
     }
@@ -282,7 +282,7 @@ public final class MainViewModel extends ViewModel {
                 MainViewModel.applyHostel$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.applyHostel.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.applyHostel.2
             {
                 super(1);
             }
@@ -301,7 +301,7 @@ public final class MainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.main.MainViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MainViewModel.applyHostel$lambda$7(function12, obj);
+                MainViewModel.applyHostel$lambda$7(function2, obj);
             }
         }));
     }
@@ -350,7 +350,7 @@ public final class MainViewModel extends ViewModel {
                 MainViewModel.logout$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.logout.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.main.MainViewModel.logout.2
             {
                 super(1);
             }
@@ -369,7 +369,7 @@ public final class MainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.main.MainViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MainViewModel.logout$lambda$9(function12, obj);
+                MainViewModel.logout$lambda$9(function2, obj);
             }
         }));
     }

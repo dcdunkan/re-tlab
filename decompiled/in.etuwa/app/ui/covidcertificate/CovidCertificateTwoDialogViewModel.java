@@ -91,7 +91,7 @@ public final class CovidCertificateTwoDialogViewModel extends ViewModel implemen
             });
             CompositeDisposable compositeDisposable = this.compositeDisposable;
             Observable<SuccessResponse> observableObserveOn = this.covidCertificateRepository.uploadCovidCertificateTwoApiCall(partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-            final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.covidcertificate.CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo.2
+            final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.covidcertificate.CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo.2
                 {
                     super(1);
                 }
@@ -110,10 +110,10 @@ public final class CovidCertificateTwoDialogViewModel extends ViewModel implemen
             Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.covidcertificate.CovidCertificateTwoDialogViewModel$$ExternalSyntheticLambda1
                 @Override // io.reactivex.functions.Consumer
                 public final void accept(Object obj) {
-                    CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo$lambda$1(function12, obj);
+                    CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo$lambda$1(function2, obj);
                 }
             };
-            final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.covidcertificate.CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo.3
+            final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.covidcertificate.CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo.3
                 {
                     super(1);
                 }
@@ -136,7 +136,7 @@ public final class CovidCertificateTwoDialogViewModel extends ViewModel implemen
             compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.covidcertificate.CovidCertificateTwoDialogViewModel$$ExternalSyntheticLambda2
                 @Override // io.reactivex.functions.Consumer
                 public final void accept(Object obj) {
-                    CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo$lambda$2(function13, obj);
+                    CovidCertificateTwoDialogViewModel.uploadCovidCertificateTwo$lambda$2(function3, obj);
                 }
             }));
         } catch (Exception unused) {

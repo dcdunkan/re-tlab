@@ -61,7 +61,7 @@ public final class TransportRegistrationViewModel extends ViewModel {
                 TransportRegistrationViewModel.addTransportReg$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationViewModel.addTransportReg.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationViewModel.addTransportReg.2
             {
                 super(1);
             }
@@ -80,7 +80,7 @@ public final class TransportRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportRegistrationViewModel.addTransportReg$lambda$1(function12, obj);
+                TransportRegistrationViewModel.addTransportReg$lambda$1(function2, obj);
             }
         }));
     }
@@ -127,7 +127,7 @@ public final class TransportRegistrationViewModel extends ViewModel {
                 TransportRegistrationViewModel.getRegHistory$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationViewModel.getRegHistory.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationViewModel.getRegHistory.2
             {
                 super(1);
             }
@@ -146,7 +146,7 @@ public final class TransportRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportRegistrationViewModel.getRegHistory$lambda$3(function12, obj);
+                TransportRegistrationViewModel.getRegHistory$lambda$3(function2, obj);
             }
         }));
     }

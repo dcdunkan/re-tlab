@@ -70,7 +70,7 @@ public class UploadAssignmentDialogBindingImpl extends UploadAssignmentDialogBin
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (241 != variableId) {
+        if (247 != variableId) {
             return false;
         }
         setUploadAssignmentDialogViewModel((UploadAssignmentDialogViewModel) variable);

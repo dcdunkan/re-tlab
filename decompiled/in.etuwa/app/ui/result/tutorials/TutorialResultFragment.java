@@ -1,7 +1,6 @@
 package in.etuwa.app.ui.result.tutorials;
 
 import android.content.ComponentCallbacks;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -176,7 +175,7 @@ public final class TutorialResultFragment extends BaseFragment implements SemLis
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(TutorialResultAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.tutorials.TutorialResultFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.tutorials.TutorialResultFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -198,7 +197,7 @@ public final class TutorialResultFragment extends BaseFragment implements SemLis
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = tutorialResultFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -308,10 +307,7 @@ public final class TutorialResultFragment extends BaseFragment implements SemLis
         getTutorialResultViewModel().getTutorial(getPreference().getUserSemId());
         listenSemResponse();
         listenResponse();
-        TutorialResultViewModel tutorialResultViewModel = getTutorialResultViewModel();
-        Context contextRequireContext = requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        tutorialResultViewModel.getSemester(contextRequireContext);
+        getTutorialResultViewModel().getSemester();
         ResultTutorialFragmentBinding resultTutorialFragmentBinding3 = get_binding();
         TextView textView = resultTutorialFragmentBinding3 != null ? resultTutorialFragmentBinding3.tutorialSemTv : null;
         if (textView != null) {

@@ -40,6 +40,7 @@ import in.etuwa.app.data.model.dash.MaintenanceResponse;
 import in.etuwa.app.data.model.dash.PendingSurvey;
 import in.etuwa.app.data.model.dash.ProfileResponse;
 import in.etuwa.app.data.model.dash.daywisetimetaable.DayWiseResponse;
+import in.etuwa.app.data.model.downloads.DownloadsResponse;
 import in.etuwa.app.data.model.due.DueResponse;
 import in.etuwa.app.data.model.due.duepay.DuePayUrl;
 import in.etuwa.app.data.model.due.duepay.NoDueCertificateResponse;
@@ -51,6 +52,7 @@ import in.etuwa.app.data.model.examregister.ExamMessageResponse;
 import in.etuwa.app.data.model.examregister.ExamPayResponse;
 import in.etuwa.app.data.model.examregister.ExamReceiptResponse;
 import in.etuwa.app.data.model.examregister.ExamRegisterResponse;
+import in.etuwa.app.data.model.examregister.ExamSettingsFlagsResponse;
 import in.etuwa.app.data.model.examregister.ExamUpdateResponse;
 import in.etuwa.app.data.model.examregister.ExamViewResponse;
 import in.etuwa.app.data.model.examregister.RegistrationSlipResponse;
@@ -120,6 +122,8 @@ import in.etuwa.app.data.model.leave.duty.DutyLeaveDirectApplyResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveHeadResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveViewRequest;
 import in.etuwa.app.data.model.leave.medical.MedicalLeave;
+import in.etuwa.app.data.model.leave.student.ApplyStudentLeaveResponse;
+import in.etuwa.app.data.model.leave.student.StudentLeaveResponse;
 import in.etuwa.app.data.model.leavemanagement.LeaveManagementResponse;
 import in.etuwa.app.data.model.library.BookRecordResponse;
 import in.etuwa.app.data.model.library.BooksResponse;
@@ -152,6 +156,10 @@ import in.etuwa.app.data.model.noticeboard.NoticeResponse;
 import in.etuwa.app.data.model.onlineclass.OnlineClassResponse;
 import in.etuwa.app.data.model.placement.Placement;
 import in.etuwa.app.data.model.placement.PlacementRequest;
+import in.etuwa.app.data.model.placementsurvey.PlacementSurveyListResponse;
+import in.etuwa.app.data.model.placementsurvey.PlacementSurveyQuestionsResponse;
+import in.etuwa.app.data.model.placementsurvey.SubmitPlacementFeedbackRequest;
+import in.etuwa.app.data.model.placementsurvey.SubmitPlacementFeedbackResponse;
 import in.etuwa.app.data.model.profileasiet.achievements.AchievementsResponse;
 import in.etuwa.app.data.model.profileasiet.coursesattended.CoursesAttendedResponse;
 import in.etuwa.app.data.model.profileasiet.fundedresearch.FundedResearchResponse;
@@ -178,11 +186,13 @@ import in.etuwa.app.data.model.resetpassword.ResetPassword;
 import in.etuwa.app.data.model.result.ResultAssignment;
 import in.etuwa.app.data.model.result.ResultInternal;
 import in.etuwa.app.data.model.result.ResultSeasonal;
+import in.etuwa.app.data.model.result.ResultSelfStudy;
 import in.etuwa.app.data.model.result.SeasonRequest;
 import in.etuwa.app.data.model.result.moduletest.ResultModuleTestResponse;
 import in.etuwa.app.data.model.result.tutorial.TutorialResultResponse;
 import in.etuwa.app.data.model.result.univ.UnivResponse;
 import in.etuwa.app.data.model.result.univ.UnivTotalResponse;
+import in.etuwa.app.data.model.selfstudy.SelfStudyResponse;
 import in.etuwa.app.data.model.semregistration.AcademicYearResponse;
 import in.etuwa.app.data.model.semregistration.SemRegViewResponse;
 import in.etuwa.app.data.model.semregistration.list.SemRegisterListResponse;
@@ -228,7 +238,6 @@ import in.etuwa.app.data.model.university.UniversityResultResponse;
 import in.etuwa.app.data.model.updateprofile.UpdateProfile;
 import in.etuwa.app.data.model.video.VideoResponse;
 import in.etuwa.app.ui.dashboard.dashtable.TimeTableMonthlyNewResponse;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -239,16 +248,19 @@ import kotlin.Metadata;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import org.bouncycastle.i18n.ErrorBundle;
+import retrofit2.Response;
 import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FieldMap;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
 import retrofit2.http.PartMap;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 /* JADX INFO: compiled from: ApiService.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -394,7 +406,7 @@ public interface ApiService {
 
     @FormUrlEncoded
     @POST(ApiEndPoints.INTERNSHIP_APPLY)
-    Single<SuccessResponse> applyInternshipApiCall(@Field("Internship[company_id]") String name, @Field("Internship[from_date]") String fromDate, @Field("Internship[to_date]") String toDate);
+    Single<SuccessResponse> applyInternshipApiCall(@Field("Internship[company_id]") String name, @Field("Internship[from_date]") String fromDate, @Field("Internship[to_date]") String toDate, @Field("Internship[assigned_to]") String assignedTo);
 
     @POST(ApiEndPoints.APPLY_MEDICAL_LEAVE_URL)
     @Multipart
@@ -402,6 +414,10 @@ public interface ApiService {
 
     @POST(ApiEndPoints.REG_PLACEMENT_URL)
     Single<SuccessResponse> applyPlacementsApiCall(@Body PlacementRequest request);
+
+    @FormUrlEncoded
+    @POST(ApiEndPoints.APPLY_STUDENT_LEAVE_URL)
+    Single<ApplyStudentLeaveResponse> applyStudentLeaveApiCall(@Field("LeaveLetter[start_date]") String startDate, @Field("LeaveLetter[end_date]") String endDate, @Field("LeaveLetter[reason]") String reason, @Field("LeaveLetter[type]") String type);
 
     @FormUrlEncoded
     @POST(ApiEndPoints.MESS_CANCEL_ORDER)
@@ -490,6 +506,10 @@ public interface ApiService {
     Single<SuccessResponse> deleteScholarshipUrlApiCall(@Field("id") String id);
 
     @FormUrlEncoded
+    @POST(ApiEndPoints.DELETE_SELF_STUDY_URL)
+    Single<SuccessResponse> deleteSelfStudyApiCall(@Field("id") String id);
+
+    @FormUrlEncoded
     @POST(ApiEndPoints.DELETE_SERIES_EXAM)
     Single<SuccessResponse> deleteSeriesExamApiCall(@Field("id") String id);
 
@@ -538,19 +558,19 @@ public interface ApiService {
     Single<AssignmentResponse> getAssignmentApiCall(@Body AssignmentRequest request);
 
     @POST(ApiEndPoints.ATTENDANCE_BY_DAY)
-    Single<AttendanceDayResponse> getAttendanceByDayApiCall(@Body AttendanceDayRequest request);
+    Single<Response<AttendanceDayResponse>> getAttendanceByDayApiCall(@Header("If-None-Match") String etag, @Body AttendanceDayRequest request);
 
     @POST(ApiEndPoints.ATTENDANCE_BY_DAY_URL_NEW)
-    Single<AttendanceNewResponse> getAttendanceByDayNewApiCall(@Body AttendanceRequestNew request);
+    Single<Response<AttendanceNewResponse>> getAttendanceByDayNewApiCall(@Header("If-None-Match") String etag, @Body AttendanceRequestNew request);
 
     @POST(ApiEndPoints.ATTENDANCE_BY_SUBJECT_URL)
-    Single<AttendanceResponse> getAttendanceBySubjectApiCall(@Body AttendanceRequest request);
+    Single<Response<AttendanceResponse>> getAttendanceBySubjectApiCall(@Header("If-None-Match") String etag, @Body AttendanceRequest request);
 
-    @GET(ApiEndPoints.PROFILE_ATTENDANCE_URL)
-    Single<AttendanceDetails> getAttendanceDetails();
+    @POST(ApiEndPoints.PROFILE_ATTENDANCE_URL)
+    Single<Response<AttendanceDetails>> getAttendanceDetails(@Header("If-None-Match") String etag);
 
     @POST(ApiEndPoints.CALENDAR_EVENTS_URL)
-    Single<CalendarResponse> getCalendarEventApiCall();
+    Single<Response<CalendarResponse>> getCalendarEventApiCall(@Header("If-None-Match") String etag);
 
     @GET(ApiEndPoints.CATEGORY_FILTER)
     Single<DepartmentListResponse> getCategoryApiCall();
@@ -602,14 +622,14 @@ public interface ApiService {
     @GET(ApiEndPoints.COURSE_EV_SURVEY_URL)
     Single<CourseSurveyResponse> getCourseSurveyList();
 
-    @GET(ApiEndPoints.COURSE_SURVEY_PENDING_STATUS_API)
-    Single<CourseSurveyPending> getCourseSurveyPendingStatusUrlApiCall();
+    @POST(ApiEndPoints.COURSE_SURVEY_PENDING_STATUS_API)
+    Single<Response<CourseSurveyPending>> getCourseSurveyPendingStatusUrlApiCall(@Header("If-None-Match") String etag);
 
     @GET(ApiEndPoints.VIEW_COURSE_ATTENDED)
     Single<CoursesAttendedResponse> getCoursesAttendedUrlApiCall();
 
-    @GET(ApiEndPoints.DASH_URL)
-    Single<DashResponse> getDashApiCall();
+    @POST(ApiEndPoints.DASH_URL)
+    Single<Response<DashResponse>> getDashApiCall(@Header("If-None-Match") String etag);
 
     @FormUrlEncoded
     @POST(ApiEndPoints.DAY_WISE_TIMETABLE_URL)
@@ -634,6 +654,9 @@ public interface ApiService {
     @FormUrlEncoded
     @POST(ApiEndPoints.COURSE_SURVEY_QUESTIONS)
     Single<CourseSurveyQuestionsResponse> getDoCourseSurveyQuestionList(@Field("session_id") String id);
+
+    @POST(ApiEndPoints.DOWNLOADS_URL)
+    Single<DownloadsResponse> getDownloadsApiCall();
 
     @GET(ApiEndPoints.DUE_PAY)
     Single<DuePayNewResponse> getDuePay();
@@ -722,6 +745,9 @@ public interface ApiService {
     @POST(ApiEndPoints.EXAM_REVALUATION_VIEW)
     Single<RevaluationViewResponse> getExamRevaluationViewApiCall(@Field("exam_id") String id);
 
+    @GET(ApiEndPoints.EXAM_SETTINGS_FLAGS)
+    Single<ExamSettingsFlagsResponse> getExamSettingsFlagsApiCall(@Query("exam_id") String examId);
+
     @FormUrlEncoded
     @POST(ApiEndPoints.EXAM_UPDATE)
     Single<ExamUpdateResponse> getExamUpdateApiCall(@Field("id") String id);
@@ -748,6 +774,10 @@ public interface ApiService {
 
     @GET("fee/installments")
     Single<FeeEngineerResponse> getFeeEngineerApiCall();
+
+    @FormUrlEncoded
+    @POST(ApiEndPoints.FEE_ENGINEER_NEW)
+    Single<FeeEngineerResponse> getFeeEngineerNewApiCall(@Field("fee_type_id") String batchId);
 
     @GET(ApiEndPoints.ACADEMIC_FEES_URL)
     Single<FeeHeadGroupResponse> getFeeHeadApiCall();
@@ -919,8 +949,8 @@ public interface ApiService {
     @POST(ApiEndPoints.LIVE_TV)
     Single<LiveResponse> getLiveTvApiCall();
 
-    @GET(ApiEndPoints.MAINTENANCE_URL)
-    Single<MaintenanceResponse> getMaintenanceUrl();
+    @POST(ApiEndPoints.MAINTENANCE_URL)
+    Single<Response<MaintenanceResponse>> getMaintenanceUrl(@Header("If-None-Match") String etag);
 
     @POST(ApiEndPoints.ACTIVITY_MANAGE)
     Single<ActivityBatchResponse> getManageActivityApiCall();
@@ -966,7 +996,7 @@ public interface ApiService {
     Single<NoDueCertificateResponse> getNoDueCertificate();
 
     @POST(ApiEndPoints.NOTICE_URL)
-    Single<NoticeResponse> getNoticeClassApiCall();
+    Single<Response<NoticeResponse>> getNoticeClassApiCall(@Header("If-None-Match") String etag);
 
     @POST(ApiEndPoints.NOTICE_URL_JECC)
     Single<NoticeJeccResponse> getNoticeClassJeccApiCall();
@@ -1005,6 +1035,13 @@ public interface ApiService {
     @POST(ApiEndPoints.PIO_REGISTER)
     Single<ExamMessageResponse> getPioPayUrlApiCall(@FieldMap Map<String, String> FeeCollection);
 
+    @GET(ApiEndPoints.PLACEMENT_TRAINING_FEEDBACK_LIST)
+    Single<PlacementSurveyListResponse> getPlacementTrainingFeedbackListApiCall();
+
+    @FormUrlEncoded
+    @POST(ApiEndPoints.PLACEMENT_TRAINING_FEEDBACK_QUESTIONS)
+    Single<PlacementSurveyQuestionsResponse> getPlacementTrainingFeedbackQuestionsApiCall(@Field("training_id") String trainingId);
+
     @POST(ApiEndPoints.PLACEMENT_URL)
     Single<ArrayList<Placement>> getPlacementsApiCall();
 
@@ -1012,8 +1049,8 @@ public interface ApiService {
     @POST(ApiEndPoints.PO_SURVEY_QUESTIONS_URL)
     Single<PoQuestionsResponse> getPoQuestionsUrl(@Field("id") String id);
 
-    @GET(ApiEndPoints.PO_SURVEY_PENDING_STATUS_API)
-    Single<POSurveyPending> getPoSurveyPendingStatusUrlApiCall();
+    @POST(ApiEndPoints.PO_SURVEY_PENDING_STATUS_API)
+    Single<Response<POSurveyPending>> getPoSurveyPendingStatusUrlApiCall(@Header("If-None-Match") String etag);
 
     @GET(ApiEndPoints.PO_SURVEY_URL)
     Single<POSurveyResponse> getPoSurveyUrl();
@@ -1090,11 +1127,14 @@ public interface ApiService {
     @POST(ApiEndPoints.RESULT_SEASONAL_URL)
     Single<ArrayList<ResultSeasonal>> getResultSeasonalApiCall(@Body SeasonRequest request);
 
-    @GET(ApiEndPoints.RESULT_UNIV_TOTAL_URL)
-    Single<UnivTotalResponse> getResultUnivApiCall();
+    @POST(ApiEndPoints.RESULT_SELF_STUDY_URL)
+    Single<ArrayList<ResultSelfStudy>> getResultSelfStudyApiCall(@Body AttendanceRequest request);
 
     @POST(ApiEndPoints.RESULT_UNIV_URL)
     Single<UnivResponse> getResultUnivApiCall(@Body AttendanceRequest request);
+
+    @POST(ApiEndPoints.RESULT_UNIV_TOTAL_URL)
+    Single<Response<UnivTotalResponse>> getResultUnivApiCall(@Header("If-None-Match") String etag);
 
     @POST(ApiEndPoints.LAB_SAFETY)
     Single<ArrayList<String>> getSafetyApiCall(@Body LabEquipRequest request);
@@ -1105,6 +1145,9 @@ public interface ApiService {
 
     @GET(ApiEndPoints.VIEW_SCHOLARSHIPS)
     Single<ScholarshipsResponse> getScholarshipsUrlApiCall();
+
+    @POST(ApiEndPoints.SELF_STUDY_URL)
+    Single<SelfStudyResponse> getSelfStudyApiCall(@Body AssignmentRequest request);
 
     @FormUrlEncoded
     @POST("semreg/viewregistration")
@@ -1150,6 +1193,9 @@ public interface ApiService {
     @POST(ApiEndPoints.STORE_DATA)
     Single<StoreResponse> getStoreDataApiCall(@Field("subject_id") String subjectId);
 
+    @POST(ApiEndPoints.STUDENT_LEAVE_VIEW_URL)
+    Single<StudentLeaveResponse> getStudentLeaveApiCall();
+
     @POST(ApiEndPoints.STUDY_MATERIAL_URL)
     Single<ArrayList<MaterialsNew>> getStudyMaterialsApiCall(@Body MaterialRequest request);
 
@@ -1182,11 +1228,11 @@ public interface ApiService {
     @POST(ApiEndPoints.SURVEY_URL)
     Single<ArrayList<Survey>> getSurveyApiCall();
 
-    @GET(ApiEndPoints.SURVEY_MANDATORY_STATUS_API)
-    Single<SurveyMandatory> getSurveyMandatoryStatusUrlApiCall();
+    @POST(ApiEndPoints.SURVEY_MANDATORY_STATUS_API)
+    Single<Response<SurveyMandatory>> getSurveyMandatoryStatusUrlApiCall(@Header("If-None-Match") String etag);
 
-    @GET(ApiEndPoints.SURVEY_PENDING_STATUS_API)
-    Single<SurveyPending> getSurveyPendingStatusUrlApiCall();
+    @POST(ApiEndPoints.SURVEY_PENDING_STATUS_API)
+    Single<Response<SurveyPending>> getSurveyPendingStatusUrlApiCall(@Header("If-None-Match") String etag);
 
     @POST(ApiEndPoints.SURVEY_QUESTION_URL)
     Single<ArrayList<SurveyQuestion>> getSurveyQuestionApiCall(@Body SurveyRequest request);
@@ -1202,7 +1248,7 @@ public interface ApiService {
 
     @FormUrlEncoded
     @POST("app/timetablenew")
-    Single<TimeTableMonthlyNewResponse> getTimeTableMonthlyApiCall(@Field("month") String date);
+    Single<Response<TimeTableMonthlyNewResponse>> getTimeTableMonthlyApiCall(@Header("If-None-Match") String etag, @Field("month") String date);
 
     @POST("app/timetablenew")
     Single<SuccessResponse> getTimeTableNew(@Field("month") String month);
@@ -1389,6 +1435,9 @@ public interface ApiService {
     @Multipart
     Observable<SuccessResponse> submitHomeWorkApiCall(@Part("id") RequestBody id, @Part MultipartBody.Part file);
 
+    @POST(ApiEndPoints.SUBMIT_PLACEMENT_TRAINING_FEEDBACK)
+    Single<SubmitPlacementFeedbackResponse> submitPlacementTrainingFeedbackApiCall(@Body SubmitPlacementFeedbackRequest request);
+
     @POST("quiz/answer/{id}")
     Single<QuizSubmitResponse> submitQuizAnswersApiCall(@Path("id") String id, @Body SubmitRequest request);
 
@@ -1399,6 +1448,18 @@ public interface ApiService {
     @FormUrlEncoded
     @POST(ApiEndPoints.SUBMIT_TEACHER_SURVEY_NEW_URL)
     Single<SubmitTeacherResponse> submitTeacherSurveyApiCall(@Field("question_id") String questionId, @Field("option_id") String optionId, @Field("teacher_id") String teacherId, @Field("subject_id") String subjectId, @Field("session_id") String sessionId);
+
+    @FormUrlEncoded
+    @POST(ApiEndPoints.SUBMIT_TEACHER_SURVEY_NEW_URL)
+    Single<SubmitTeacherResponse> submitTeacherSurveyApiCall2(@Field("question_id") String questionId, @Field("optionData") String optionId, @Field("teacher_id") String teacherId, @Field("subject_id") String subjectId, @Field("session_id") String sessionId);
+
+    @FormUrlEncoded
+    @POST(ApiEndPoints.SUBMIT_TEACHER_SURVEY_NEW_URL)
+    Single<SubmitTeacherResponse> submitTeacherSurveyApiCall3(@Field("question_id") String questionId, @Field("option_id") String optionId, @Field("teacher_id") String teacherId, @Field("subject_id") String subjectId, @Field("session_id") String sessionId, @Field("remark") String remark, @Field("specialRemark") String specialRemark);
+
+    @FormUrlEncoded
+    @POST(ApiEndPoints.SUBMIT_TEACHER_SURVEY_NEW_URL)
+    Single<SubmitTeacherResponse> submitTeacherSurveyApiCall4(@Field("question_id") String questionId, @Field("optionData") String optionId, @Field("teacher_id") String teacherId, @Field("subject_id") String subjectId, @Field("session_id") String sessionId, @Field("remark") String remark, @Field("specialRemark") String specialRemark);
 
     @POST(ApiEndPoints.SUBMIT_TUTORIALS)
     @Multipart
@@ -1559,6 +1620,10 @@ public interface ApiService {
     @POST("quiz/upload/{id}")
     @Multipart
     Observable<ArrayList<QuizFileUploadResponse>> uploadQuizApiCall(@Path("id") String id, @Part MultipartBody.Part file);
+
+    @POST(ApiEndPoints.UPLOAD_SELF_STUDY_URL)
+    @Multipart
+    Observable<SuccessResponse> uploadSelfStudyApiCall(@Part("LoginForm[username]") RequestBody username, @Part("LoginForm[password]") RequestBody password, @Part("selfstudy_id") RequestBody id, @Part("SelfStudyData[link]") RequestBody link, @Part MultipartBody.Part file);
 
     @POST(ApiEndPoints.SUBMIT_SERIES_EXAM)
     @Multipart

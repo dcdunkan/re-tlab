@@ -98,7 +98,7 @@ public class FragmentTransportMainBindingImpl extends FragmentTransportMainBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (228 != variableId) {
+        if (234 != variableId) {
             return false;
         }
         setTransportMainViewModel((TransportMainViewModel) variable);

@@ -62,7 +62,7 @@ public final class QuestionBankViewModel extends ViewModel {
                 QuestionBankViewModel.getMaterials$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.questionbank.QuestionBankViewModel.getMaterials.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.questionbank.QuestionBankViewModel.getMaterials.2
             {
                 super(1);
             }
@@ -81,7 +81,7 @@ public final class QuestionBankViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.questionbank.QuestionBankViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                QuestionBankViewModel.getMaterials$lambda$1(function12, obj);
+                QuestionBankViewModel.getMaterials$lambda$1(function2, obj);
             }
         }));
     }

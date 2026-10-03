@@ -3,6 +3,7 @@ package in.etuwa.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -25,6 +26,7 @@ public abstract class ApplyInternshipBinding extends ViewDataBinding {
     public final MaterialButton cancelBtn;
     public final MaterialButton closeCompanyBtn;
     public final TextInputLayout comntLayout;
+    public final EditText etAssignedTo;
     public final TextInputEditText etCompany;
     public final TextInputEditText etCompanyAddress;
     public final TextInputEditText etCompanyName;
@@ -39,7 +41,7 @@ public abstract class ApplyInternshipBinding extends ViewDataBinding {
 
     public abstract void setApplyInternshipViewModel(ApplyInternshipViewModel applyInternshipViewModel);
 
-    protected ApplyInternshipBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialButton addBtn, MaterialButton addCompanyBtn, LinearLayout addCompanyLayout, LinearLayout applyCompanyLayout, MaterialButton applyInternshipBtn, MaterialButton cancelBtn, MaterialButton closeCompanyBtn, TextInputLayout comntLayout, TextInputEditText etCompany, TextInputEditText etCompanyAddress, TextInputEditText etCompanyName, TextView internshipFromDate, TextView internshipToDate, LinearLayout otherCompanyLayout, Spinner spinnerCompanyNames, LinearLayout verifiedLayout) {
+    protected ApplyInternshipBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialButton addBtn, MaterialButton addCompanyBtn, LinearLayout addCompanyLayout, LinearLayout applyCompanyLayout, MaterialButton applyInternshipBtn, MaterialButton cancelBtn, MaterialButton closeCompanyBtn, TextInputLayout comntLayout, EditText etAssignedTo, TextInputEditText etCompany, TextInputEditText etCompanyAddress, TextInputEditText etCompanyName, TextView internshipFromDate, TextView internshipToDate, LinearLayout otherCompanyLayout, Spinner spinnerCompanyNames, LinearLayout verifiedLayout) {
         super(_bindingComponent, _root, _localFieldCount);
         this.addBtn = addBtn;
         this.addCompanyBtn = addCompanyBtn;
@@ -49,6 +51,7 @@ public abstract class ApplyInternshipBinding extends ViewDataBinding {
         this.cancelBtn = cancelBtn;
         this.closeCompanyBtn = closeCompanyBtn;
         this.comntLayout = comntLayout;
+        this.etAssignedTo = etAssignedTo;
         this.etCompany = etCompany;
         this.etCompanyAddress = etCompanyAddress;
         this.etCompanyName = etCompanyName;

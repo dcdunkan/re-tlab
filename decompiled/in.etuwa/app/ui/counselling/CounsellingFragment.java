@@ -27,7 +27,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.CounsellingFragmentBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.counselling.CounsellingAdapter;
 import in.etuwa.app.ui.counselling.add.AddCounsellingDialog;
 import in.etuwa.app.ui.counselling.remind.ReminderDialog;
 import in.etuwa.app.ui.counselling.review.ReviewDialog;

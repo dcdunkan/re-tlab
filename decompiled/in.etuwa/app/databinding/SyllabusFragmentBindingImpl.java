@@ -63,7 +63,7 @@ public class SyllabusFragmentBindingImpl extends SyllabusFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (221 != variableId) {
+        if (227 != variableId) {
             return false;
         }
         setSyllabusViewModel((SyllabusViewModel) variable);

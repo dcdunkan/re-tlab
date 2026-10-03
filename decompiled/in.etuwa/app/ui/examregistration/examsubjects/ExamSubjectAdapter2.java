@@ -13,13 +13,12 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.examregister.ExamRegister;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.examregistration.examsubjects.ExamSubjectAdapter2;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: ExamSubjectAdapter2.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamSubjectAdapter2 extends RecyclerView.Adapter<BaseViewHolder> {
     private Context context;
     private String flag;

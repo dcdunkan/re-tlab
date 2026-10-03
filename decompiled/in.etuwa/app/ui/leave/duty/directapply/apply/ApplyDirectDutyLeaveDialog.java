@@ -36,7 +36,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveHeadResponse;
 import in.etuwa.app.databinding.DialogApplyAddDirectLeaveBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.leave.duty.directapply.DirectApplyFragment;
 import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
@@ -176,7 +175,7 @@ public final class ApplyDirectDutyLeaveDialog extends BaseDialog {
         });
         this.headId = "";
         final ApplyDirectDutyLeaveDialog applyDirectDutyLeaveDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -198,7 +197,7 @@ public final class ApplyDirectDutyLeaveDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final DutyHeadSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyDirectDutyLeaveDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(DutyHeadSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(DutyHeadSpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -238,7 +237,7 @@ public final class ApplyDirectDutyLeaveDialog extends BaseDialog {
             ApplyDirectDutyLeaveDialog applyDirectDutyLeaveDialog = new ApplyDirectDutyLeaveDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, reason);
+            bundle.putString("amount", reason);
             bundle.putString("url", fromDate);
             bundle.putString("fine", toDate);
             bundle.putString("fixed", head);
@@ -253,7 +252,7 @@ public final class ApplyDirectDutyLeaveDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.reason = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.reason = arguments.getString("amount");
             this.fromDate = arguments.getString("url");
             this.toDate = arguments.getString("fine");
             this.head = arguments.getString("fixed");

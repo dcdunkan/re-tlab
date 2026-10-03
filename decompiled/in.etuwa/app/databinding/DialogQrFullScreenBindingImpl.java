@@ -60,7 +60,7 @@ public class DialogQrFullScreenBindingImpl extends DialogQrFullScreenBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (175 != variableId) {
+        if (179 != variableId) {
             return false;
         }
         setQrFullScreenViewModel((QrFullScreenViewModel) variable);

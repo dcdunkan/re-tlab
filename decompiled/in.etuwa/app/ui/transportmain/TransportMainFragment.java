@@ -30,13 +30,16 @@ import in.etuwa.app.data.model.transport.TransportFeeResponse;
 import in.etuwa.app.data.model.transport.TransportHistoryResponse;
 import in.etuwa.app.data.model.transport.TransportInstallments;
 import in.etuwa.app.data.model.transport.TransportPayUrl;
+import in.etuwa.app.data.model.transportpalai.registration.Boardings;
 import in.etuwa.app.data.model.transportpalai.registration.RegisterViewResponse;
+import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentTransportMainBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
 import in.etuwa.app.ui.fees.transport.TransportFeeAdapter;
 import in.etuwa.app.ui.fees.transport.receipt.TransportReceiptAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.transport.history.TransportHistoryAdapter;
 import in.etuwa.app.ui.transport.payment.dialog.TrasportFeePayDialog;
 import in.etuwa.app.ui.transport.registration.register.BoardingSpinnerAdapter;
@@ -57,6 +60,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
+import kotlin.text.StringsKt;
 import org.koin.android.ext.android.AndroidKoinScopeExtKt;
 import org.koin.androidx.viewmodel.ext.android.GetViewModelFactoryKt;
 import org.koin.core.parameter.ParametersHolder;
@@ -83,8 +87,13 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
 
     /* JADX INFO: renamed from: adapterReceipt$delegate, reason: from kotlin metadata */
     private final Lazy adapterReceipt;
+    private String disabledTransportFeeMessage;
+    private boolean isTransportFeeDisabled;
     private ArrayList<TransportInstallments> list;
     private MainCallBackListener listener;
+
+    /* JADX INFO: renamed from: preference$delegate, reason: from kotlin metadata */
+    private final Lazy preference;
     private List<String> selected;
 
     /* JADX INFO: renamed from: spinnerAdapter$delegate, reason: from kotlin metadata */
@@ -252,7 +261,23 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
         });
         this.list = new ArrayList<>();
         this.selected = new ArrayList();
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.transportmain.TransportMainFragment$spinnerAdapter$2
+        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b10 = 0 == true ? 1 : 0;
+        final byte b11 = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.transportmain.TransportMainFragment$special$$inlined$inject$default$5
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v2, types: [in.etuwa.app.data.preference.SharedPrefManager, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final SharedPrefManager invoke() {
+                ComponentCallbacks componentCallbacks = transportMainFragment2;
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b10, b11);
+            }
+        });
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.transportmain.TransportMainFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -262,9 +287,9 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
                 return ParametersHolderKt.parametersOf(this.this$0.requireActivity());
             }
         };
-        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b10 = 0 == true ? 1 : 0;
-        this.spinnerAdapter = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<BoardingSpinnerAdapter>() { // from class: in.etuwa.app.ui.transportmain.TransportMainFragment$special$$inlined$inject$default$5
+        LazyThreadSafetyMode lazyThreadSafetyMode6 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b12 = 0 == true ? 1 : 0;
+        this.spinnerAdapter = LazyKt.lazy(lazyThreadSafetyMode6, (Function0) new Function0<BoardingSpinnerAdapter>() { // from class: in.etuwa.app.ui.transportmain.TransportMainFragment$special$$inlined$inject$default$6
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -274,7 +299,7 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
             @Override // kotlin.jvm.functions.Function0
             public final BoardingSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = transportMainFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(BoardingSpinnerAdapter.class), b10, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(BoardingSpinnerAdapter.class), b12, function1);
             }
         });
     }
@@ -320,6 +345,10 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
 
     public final void setTotal(int i) {
         this.total = i;
+    }
+
+    private final SharedPrefManager getPreference() {
+        return (SharedPrefManager) this.preference.getValue();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -492,7 +521,7 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
         materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.transportmain.TransportMainFragment$$ExternalSyntheticLambda13
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                TransportMainFragment.setUp$lambda$7(map, this, view);
+                TransportMainFragment.setUp$lambda$7(this.f$0, map, view);
             }
         });
     }
@@ -914,20 +943,29 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$7(HashMap transportFeeCollection, TransportMainFragment this$0, View view) {
+    public static final void setUp$lambda$7(TransportMainFragment this$0, HashMap transportFeeCollection, View view) {
         TextView textView;
         TextView textView2;
-        Intrinsics.checkNotNullParameter(transportFeeCollection, "$transportFeeCollection");
+        RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(transportFeeCollection, "$transportFeeCollection");
+        if (this$0.isTransportFeeDisabled) {
+            FragmentTransportMainBinding fragmentTransportMainBinding = this$0.get_binding();
+            if (fragmentTransportMainBinding == null || (recyclerView = fragmentTransportMainBinding.rvTransport) == null) {
+                return;
+            }
+            ToastExtKt.showErrorToast(recyclerView, "Transport fee payment is disabled");
+            return;
+        }
         HashMap map = transportFeeCollection;
         map.put("year_id", String.valueOf(this$0.yearId));
         map.put("TransportReceipt[method]", "4");
-        map.put("Payment", "1");
-        FragmentTransportMainBinding fragmentTransportMainBinding = this$0.get_binding();
-        CharSequence text = null;
-        map.put("TransportReceipt[amount]", String.valueOf((fragmentTransportMainBinding == null || (textView2 = fragmentTransportMainBinding.tvTransportTotal) == null) ? null : textView2.getText()));
+        map.put("Payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         FragmentTransportMainBinding fragmentTransportMainBinding2 = this$0.get_binding();
-        if (fragmentTransportMainBinding2 != null && (textView = fragmentTransportMainBinding2.tvTransportTotal) != null) {
+        CharSequence text = null;
+        map.put("TransportReceipt[amount]", String.valueOf((fragmentTransportMainBinding2 == null || (textView2 = fragmentTransportMainBinding2.tvTransportTotal) == null) ? null : textView2.getText()));
+        FragmentTransportMainBinding fragmentTransportMainBinding3 = this$0.get_binding();
+        if (fragmentTransportMainBinding3 != null && (textView = fragmentTransportMainBinding3.tvTransportTotal) != null) {
             text = textView.getText();
         }
         map.put("TransportReceipt[sub_total]", String.valueOf(text));
@@ -966,10 +1004,12 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void listenSpinnerResponse$lambda$9(TransportMainFragment this$0, Resource resource) {
+        FragmentTransportMainBinding fragmentTransportMainBinding;
         RecyclerView rvTransport;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        boolean z = true;
         if (i != 1) {
             if (i == 2) {
                 this$0.showProgress();
@@ -985,8 +1025,8 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
             }
             this$0.hideProgress();
             this$0.showBaseView();
-            FragmentTransportMainBinding fragmentTransportMainBinding = this$0.get_binding();
-            if (fragmentTransportMainBinding == null || (recyclerView = fragmentTransportMainBinding.rvTransport) == null) {
+            FragmentTransportMainBinding fragmentTransportMainBinding2 = this$0.get_binding();
+            if (fragmentTransportMainBinding2 == null || (recyclerView = fragmentTransportMainBinding2.rvTransport) == null) {
                 return;
             }
             String message = resource.getMessage();
@@ -998,19 +1038,23 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
         TransportFeeResponse transportFeeResponse = (TransportFeeResponse) resource.getData();
         if (transportFeeResponse != null) {
             this$0.showBaseView();
-            if (Intrinsics.areEqual(transportFeeResponse.getError(), "")) {
+            ArrayList<Boardings> years = transportFeeResponse.getYears();
+            if (!(years == null || years.isEmpty())) {
                 this$0.getSpinnerAdapter().addItems(transportFeeResponse.getYears());
                 this$0.yearId = String.valueOf(transportFeeResponse.getYears().get(0).getId());
-                FragmentTransportMainBinding fragmentTransportMainBinding2 = this$0.get_binding();
-                TextView textView = fragmentTransportMainBinding2 != null ? fragmentTransportMainBinding2.boardingPointTv : null;
+                FragmentTransportMainBinding fragmentTransportMainBinding3 = this$0.get_binding();
+                TextView textView = fragmentTransportMainBinding3 != null ? fragmentTransportMainBinding3.boardingPointTv : null;
                 if (textView == null) {
                     return;
                 }
                 textView.setText("BoardingPoint : " + transportFeeResponse.getBoarding_point());
                 return;
             }
-            FragmentTransportMainBinding fragmentTransportMainBinding3 = this$0.get_binding();
-            if (fragmentTransportMainBinding3 == null || (rvTransport = fragmentTransportMainBinding3.rvTransport) == null) {
+            String error = transportFeeResponse.getError();
+            if (error != null && error.length() != 0) {
+                z = false;
+            }
+            if (z || (fragmentTransportMainBinding = this$0.get_binding()) == null || (rvTransport = fragmentTransportMainBinding.rvTransport) == null) {
                 return;
             }
             Intrinsics.checkNotNullExpressionValue(rvTransport, "rvTransport");
@@ -1035,6 +1079,7 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        boolean z = true;
         if (i != 1) {
             if (i == 2) {
                 this$0.showProgress();
@@ -1062,9 +1107,17 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
         this$0.hideProgress();
         TransportFeeResponse transportFeeResponse = (TransportFeeResponse) resource.getData();
         if (transportFeeResponse != null) {
+            this$0.isTransportFeeDisabled = Intrinsics.areEqual((Object) transportFeeResponse.getDisableStudentTransportFeePayment(), (Object) true) || Intrinsics.areEqual((Object) transportFeeResponse.getDisableStudentAcademicFeePayment(), (Object) true);
+            if (!StringsKt.isBlank(transportFeeResponse.getError())) {
+                this$0.disabledTransportFeeMessage = transportFeeResponse.getError();
+            }
             this$0.showBaseView();
             try {
-                if (Intrinsics.areEqual(transportFeeResponse.getError(), "")) {
+                ArrayList<TransportInstallments> installments = transportFeeResponse.getInstallments();
+                if (installments != null && !installments.isEmpty()) {
+                    z = false;
+                }
+                if (!z) {
                     FragmentTransportMainBinding fragmentTransportMainBinding2 = this$0.get_binding();
                     SwipeRefreshLayout swipeRefreshLayout = fragmentTransportMainBinding2 != null ? fragmentTransportMainBinding2.swipeLayout : null;
                     if (swipeRefreshLayout != null) {
@@ -1075,7 +1128,7 @@ public final class TransportMainFragment extends BaseFragment implements Transpo
                     if (linearLayout != null) {
                         linearLayout.setVisibility(8);
                     }
-                    this$0.getAdapter().addItems(transportFeeResponse.getInstallments());
+                    this$0.getAdapter().addItems(transportFeeResponse.getInstallments(), this$0.getPreference().getHasTransportPartial());
                     this$0.list = transportFeeResponse.getInstallments();
                     FragmentTransportMainBinding fragmentTransportMainBinding4 = this$0.get_binding();
                     textView = fragmentTransportMainBinding4 != null ? fragmentTransportMainBinding4.noDataTv : null;

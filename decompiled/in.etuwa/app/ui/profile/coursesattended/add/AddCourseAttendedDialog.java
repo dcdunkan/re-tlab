@@ -36,9 +36,9 @@ import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownRespo
 import in.etuwa.app.databinding.DialogAddCourseAttendedBinding;
 import in.etuwa.app.helper.ValidChecker$$ExternalSyntheticApiModelOutline0;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragmentKt;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.profile.coursesattended.CoursesAttendedFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -195,7 +195,7 @@ public final class AddCourseAttendedDialog extends BaseDialog {
         this.months2 = "";
         this.days2 = "";
         final AddCourseAttendedDialog addCourseAttendedDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.coursesattended.add.AddCourseAttendedDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.coursesattended.add.AddCourseAttendedDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -217,7 +217,7 @@ public final class AddCourseAttendedDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addCourseAttendedDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -277,7 +277,7 @@ public final class AddCourseAttendedDialog extends BaseDialog {
             AddCourseAttendedDialog addCourseAttendedDialog = new AddCourseAttendedDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, name);
+            bundle.putString("amount", name);
             bundle.putString("fine", organised);
             bundle.putString(FullDayDialogKt.ARG_BTN, duration);
             bundle.putString("cat", achievements);
@@ -294,7 +294,7 @@ public final class AddCourseAttendedDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.name = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.name = arguments.getString("amount");
             this.organised = arguments.getString("fine");
             this.duration = arguments.getString(FullDayDialogKt.ARG_BTN);
             this.achievements = arguments.getString("cat");
@@ -489,12 +489,12 @@ public final class AddCourseAttendedDialog extends BaseDialog {
         TextView textView3;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i4 = i2 + 1;
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.months = StringsKt.padStart(String.valueOf(i4), 2, '0');
         } else {
             this$0.months = String.valueOf(i4);
         }
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.days = StringsKt.padStart(String.valueOf(i3), 2, '0');
         } else {
             this$0.days = String.valueOf(i3);
@@ -537,12 +537,12 @@ public final class AddCourseAttendedDialog extends BaseDialog {
         TextView textView3;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i4 = i2 + 1;
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.months2 = StringsKt.padStart(String.valueOf(i4), 2, '0');
         } else {
             this$0.months2 = String.valueOf(i4);
         }
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.days2 = StringsKt.padStart(String.valueOf(i3), 2, '0');
         } else {
             this$0.days2 = String.valueOf(i3);
@@ -945,7 +945,7 @@ public final class AddCourseAttendedDialog extends BaseDialog {
     public final void noofdays() {
         TextInputEditText textInputEditText;
         DateTimeFormatter dateTimeFormatterOfPattern = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        long jBetween = ChronoUnit.DAYS.between(ValidChecker$$ExternalSyntheticApiModelOutline0.m603m((Object) LocalDate.parse(this.firstDate, dateTimeFormatterOfPattern)), ValidChecker$$ExternalSyntheticApiModelOutline0.m603m((Object) LocalDate.parse(this.secondDate, dateTimeFormatterOfPattern)));
+        long jBetween = ChronoUnit.DAYS.between(ValidChecker$$ExternalSyntheticApiModelOutline0.m604m((Object) LocalDate.parse(this.firstDate, dateTimeFormatterOfPattern)), ValidChecker$$ExternalSyntheticApiModelOutline0.m604m((Object) LocalDate.parse(this.secondDate, dateTimeFormatterOfPattern)));
         DialogAddCourseAttendedBinding dialogAddCourseAttendedBinding = get_binding();
         if (dialogAddCourseAttendedBinding == null || (textInputEditText = dialogAddCourseAttendedBinding.etDuration) == null) {
             return;

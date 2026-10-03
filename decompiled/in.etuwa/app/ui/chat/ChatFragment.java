@@ -21,7 +21,6 @@ import in.etuwa.app.data.model.chat.subjects.ChatResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.ChatFragmentBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.chat.ChatAdapter;
 import in.etuwa.app.ui.chat.comment.CommentDialog;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import in.etuwa.app.utils.RecycleExtKt;

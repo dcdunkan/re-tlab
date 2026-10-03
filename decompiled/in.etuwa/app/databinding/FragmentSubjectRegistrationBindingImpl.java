@@ -65,7 +65,7 @@ public class FragmentSubjectRegistrationBindingImpl extends FragmentSubjectRegis
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (215 != variableId) {
+        if (221 != variableId) {
             return false;
         }
         setSubjectRegistrationViewModel((SubjectRegistrationViewModel) variable);

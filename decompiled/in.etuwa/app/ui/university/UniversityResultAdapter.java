@@ -89,9 +89,19 @@ public final class UniversityResultAdapter extends RecyclerView.Adapter<BaseView
                 Intrinsics.checkNotNullExpressionValue(obj, "result[position]");
                 UniversityResult universityResult = (UniversityResult) obj;
                 this.name.setText(universityResult.getCode() + " - " + universityResult.getName());
-                this.grade.setText(universityResult.getGrade());
-                this.credit.setText(universityResult.getCredit());
+                if (universityResult.getWithheld()) {
+                    this.grade.setText(HelpFormatter.DEFAULT_OPT_PREFIX);
+                    this.credit.setText(HelpFormatter.DEFAULT_OPT_PREFIX);
+                } else {
+                    this.grade.setText(universityResult.getGrade());
+                    this.credit.setText(universityResult.getCredit());
+                }
                 this.credit.setBackgroundResource(R.drawable.credit_badge_background);
+                if (universityResult.getWithheld()) {
+                    this.grade.setBackgroundResource(R.drawable.grade_badge_neutral);
+                    this.grade.setTextColor(-1);
+                    return;
+                }
                 String pass_status = universityResult.getPass_status();
                 int iHashCode = pass_status.hashCode();
                 if (iHashCode != 45) {

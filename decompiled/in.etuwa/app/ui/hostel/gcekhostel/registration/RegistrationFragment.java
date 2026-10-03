@@ -32,7 +32,6 @@ import in.etuwa.app.databinding.FragmentRegistrationBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.hostel.gcekhostel.registration.RegistrationAdapter;
 import in.etuwa.app.ui.hostel.gcekhostel.registration.editregistration.EditRegistrationDialog;
 import in.etuwa.app.ui.hostel.gcekhostel.registration.newregistration.NewRegistrationDialog;
 import in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog;

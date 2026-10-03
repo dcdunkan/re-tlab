@@ -77,7 +77,7 @@ public class ViewGrievanceFragmentBindingImpl extends ViewGrievanceFragmentBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (245 != variableId) {
+        if (251 != variableId) {
             return false;
         }
         setViewGrievanceViewModel((ViewGrievanceViewModel) variable);

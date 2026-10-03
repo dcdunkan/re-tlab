@@ -35,7 +35,7 @@ import org.koin.core.scope.Scope;
 import org.koin.mp.KoinPlatformTools;
 
 /* JADX INFO: compiled from: SubmitExamDialogViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class SubmitExamDialogViewModel extends ViewModel implements KoinComponent {
     private final CompositeDisposable compositeDisposable;
     private final ExamRepository examRepository;
@@ -138,7 +138,7 @@ public final class SubmitExamDialogViewModel extends ViewModel implements KoinCo
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.examRepository.uploadSeriesExamApiCall(requestBodyCreate2, requestBodyCreate3, requestBodyCreate, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitSeriesExam.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitSeriesExam.2
             {
                 super(1);
             }
@@ -157,10 +157,10 @@ public final class SubmitExamDialogViewModel extends ViewModel implements KoinCo
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SubmitExamDialogViewModel.submitSeriesExam$lambda$1(function12, obj);
+                SubmitExamDialogViewModel.submitSeriesExam$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitSeriesExam.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitSeriesExam.3
             {
                 super(1);
             }
@@ -183,7 +183,7 @@ public final class SubmitExamDialogViewModel extends ViewModel implements KoinCo
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SubmitExamDialogViewModel.submitSeriesExam$lambda$2(function13, obj);
+                SubmitExamDialogViewModel.submitSeriesExam$lambda$2(function3, obj);
             }
         }));
     }
@@ -239,7 +239,7 @@ public final class SubmitExamDialogViewModel extends ViewModel implements KoinCo
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.examRepository.uploadModuleTestApiCall(requestBodyCreate2, requestBodyCreate3, requestBodyCreate, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitModuleTest.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitModuleTest.2
             {
                 super(1);
             }
@@ -258,10 +258,10 @@ public final class SubmitExamDialogViewModel extends ViewModel implements KoinCo
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SubmitExamDialogViewModel.submitModuleTest$lambda$4(function12, obj);
+                SubmitExamDialogViewModel.submitModuleTest$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitModuleTest.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel.submitModuleTest.3
             {
                 super(1);
             }
@@ -284,7 +284,7 @@ public final class SubmitExamDialogViewModel extends ViewModel implements KoinCo
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.exam.submit.SubmitExamDialogViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SubmitExamDialogViewModel.submitModuleTest$lambda$5(function13, obj);
+                SubmitExamDialogViewModel.submitModuleTest$lambda$5(function3, obj);
             }
         }));
     }

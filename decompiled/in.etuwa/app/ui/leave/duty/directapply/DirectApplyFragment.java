@@ -37,7 +37,6 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.internship.VerifiedCertificateActivity;
-import in.etuwa.app.ui.leave.duty.directapply.DirectApplyAdapter;
 import in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveDialog;
 import in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectDialog;
 import in.etuwa.app.ui.leave.duty.directapply.viewproof.ViewProofDialog;
@@ -538,7 +537,7 @@ public final class DirectApplyFragment extends BaseFragment implements DirectApp
                 long jStartDownloading = new DownloadManagerHelper(contextRequireContext3).startDownloading(str, url);
                 Context context = getContext();
                 if (context != null) {
-                    context.registerReceiver(this.onDownloadComplete, new IntentFilter("android.intent.action.DOWNLOAD_COMPLETE"));
+                    context.registerReceiver(this.onDownloadComplete, new IntentFilter("android.intent.action.DOWNLOAD_COMPLETE"), 4);
                 }
                 this.downList.add(new DownloadModel(jStartDownloading, position));
                 return;

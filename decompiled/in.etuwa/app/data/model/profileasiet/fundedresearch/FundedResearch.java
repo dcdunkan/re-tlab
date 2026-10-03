@@ -1,7 +1,6 @@
 package in.etuwa.app.data.model.profileasiet.fundedresearch;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 

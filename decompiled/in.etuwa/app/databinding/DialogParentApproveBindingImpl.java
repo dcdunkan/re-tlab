@@ -74,7 +74,7 @@ public class DialogParentApproveBindingImpl extends DialogParentApproveBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (158 != variableId) {
+        if (159 != variableId) {
             return false;
         }
         setParentApproveViewModel((ParentApproveViewModel) variable);

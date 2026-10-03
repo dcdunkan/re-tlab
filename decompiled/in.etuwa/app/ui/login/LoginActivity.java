@@ -28,7 +28,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.ActivityLoginBinding;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseActivity;
-import in.etuwa.app.ui.login.CollegeListAdapter;
 import in.etuwa.app.ui.registration.RegistrationActivity;
 import in.etuwa.app.ui.resetpassword.ResetPasswordActivity;
 import in.etuwa.app.utils.ActivityMediator;

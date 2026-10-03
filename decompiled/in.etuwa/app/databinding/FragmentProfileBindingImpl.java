@@ -73,7 +73,7 @@ public class FragmentProfileBindingImpl extends FragmentProfileBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (167 != variableId) {
+        if (171 != variableId) {
             return false;
         }
         setProfileViewModel((ProfileViewModel) variable);

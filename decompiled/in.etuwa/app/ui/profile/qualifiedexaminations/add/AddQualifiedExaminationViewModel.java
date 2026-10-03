@@ -121,7 +121,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addQualifiedExaminationUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.addQualifiedExaminationData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.addQualifiedExaminationData.2
             {
                 super(1);
             }
@@ -140,10 +140,10 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$1(function12, obj);
+                AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.addQualifiedExaminationData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.addQualifiedExaminationData.3
             {
                 super(1);
             }
@@ -166,7 +166,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$2(function13, obj);
+                AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$2(function3, obj);
             }
         }));
     }
@@ -226,7 +226,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updateQualifiedExaminationUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.updateQualifiedExaminationData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.updateQualifiedExaminationData.2
             {
                 super(1);
             }
@@ -245,10 +245,10 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$4(function12, obj);
+                AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.updateQualifiedExaminationData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.updateQualifiedExaminationData.3
             {
                 super(1);
             }
@@ -271,7 +271,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$5(function13, obj);
+                AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$5(function3, obj);
             }
         }));
     }
@@ -320,7 +320,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
                 AddQualifiedExaminationViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -339,7 +339,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.getDropDownData$lambda$7(function12, obj);
+                AddQualifiedExaminationViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -389,7 +389,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
                 AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.addQualifiedExaminationData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.addQualifiedExaminationData.5
             {
                 super(1);
             }
@@ -408,7 +408,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$9(function12, obj);
+                AddQualifiedExaminationViewModel.addQualifiedExaminationData$lambda$9(function2, obj);
             }
         }));
     }
@@ -455,7 +455,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
                 AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.updateQualifiedExaminationData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.updateQualifiedExaminationData.5
             {
                 super(1);
             }
@@ -474,7 +474,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$11(function12, obj);
+                AddQualifiedExaminationViewModel.updateQualifiedExaminationData$lambda$11(function2, obj);
             }
         }));
     }
@@ -518,7 +518,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
                 AddQualifiedExaminationViewModel.deleteQualifiedExaminationData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.deleteQualifiedExaminationData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel.deleteQualifiedExaminationData.2
             {
                 super(1);
             }
@@ -537,7 +537,7 @@ public final class AddQualifiedExaminationViewModel extends ViewModel implements
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddQualifiedExaminationViewModel.deleteQualifiedExaminationData$lambda$13(function12, obj);
+                AddQualifiedExaminationViewModel.deleteQualifiedExaminationData$lambda$13(function2, obj);
             }
         }));
     }

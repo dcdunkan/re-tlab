@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -27,9 +28,9 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentFeeMedicalBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.feemedical.FeeMedicalAdapter;
 import in.etuwa.app.ui.feenewengineer.payment.dialog.FeeDetailDialog;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -54,7 +55,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeMedicalFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeMedicalFragment extends BaseFragment implements FeeMedicalAdapter.CallBack, FeeDetailDialog.FeeDetailListner {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -317,7 +318,7 @@ public final class FeeMedicalFragment extends BaseFragment implements FeeMedical
         Intrinsics.checkNotNullParameter(FeeCollection, "$FeeCollection");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         HashMap map = FeeCollection;
-        map.put("payment", "1");
+        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         map.put("batch_id", this$0.getPreference().getBatchId());
         int size = this$0.selected.size() - 1;
         if (size >= 0) {
@@ -340,7 +341,7 @@ public final class FeeMedicalFragment extends BaseFragment implements FeeMedical
                             }
                         }
                     }
-                    map.put("payment", "1");
+                    map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                     map.put("batch_id", this$0.getPreference().getBatchId());
                 }
                 if (i == size) {
@@ -364,9 +365,9 @@ public final class FeeMedicalFragment extends BaseFragment implements FeeMedical
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
     public static final void listenResponse$lambda$2(FeeMedicalFragment this$0, Resource resource) {
         RecyclerView rvFeeMedical;
+        RecyclerView rvFeeMedical2;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -399,35 +400,50 @@ public final class FeeMedicalFragment extends BaseFragment implements FeeMedical
         if (feesMedResponse != null) {
             this$0.showBaseView();
             try {
-                if (feesMedResponse.getLogin()) {
+                if (feesMedResponse.getLogin() && feesMedResponse.getSuccess()) {
+                    FragmentFeeMedicalBinding fragmentFeeMedicalBinding2 = this$0.get_binding();
+                    FrameLayout frameLayout = fragmentFeeMedicalBinding2 != null ? fragmentFeeMedicalBinding2.errorLyt : null;
+                    if (frameLayout != null) {
+                        frameLayout.setVisibility(8);
+                    }
                     FeeMedicalAdapter adapter = this$0.getAdapter();
                     ArrayList<FeesMed> fees = feesMedResponse.getFees();
                     Context contextRequireContext = this$0.requireContext();
                     Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
                     adapter.addItems(fees, contextRequireContext);
                     this$0.list = feesMedResponse.getFees();
-                    this$0 = Unit.INSTANCE;
-                } else {
-                    FragmentFeeMedicalBinding fragmentFeeMedicalBinding2 = this$0.get_binding();
-                    this$0 = this$0;
-                    if (fragmentFeeMedicalBinding2 != null) {
-                        RecyclerView rvFeeMedical2 = fragmentFeeMedicalBinding2.rvFeeMedical;
-                        this$0 = this$0;
-                        if (rvFeeMedical2 != null) {
-                            Intrinsics.checkNotNullExpressionValue(rvFeeMedical2, "rvFeeMedical");
-                            ToastExtKt.showErrorToast(rvFeeMedical2, "netwok error");
-                            this$0 = Unit.INSTANCE;
-                        }
-                    }
+                    Unit unit = Unit.INSTANCE;
+                    return;
                 }
-            } catch (NullPointerException unused) {
                 FragmentFeeMedicalBinding fragmentFeeMedicalBinding3 = this$0.get_binding();
-                if (fragmentFeeMedicalBinding3 == null || (rvFeeMedical = fragmentFeeMedicalBinding3.rvFeeMedical) == null) {
+                TextView textView = fragmentFeeMedicalBinding3 != null ? fragmentFeeMedicalBinding3.errorTv : null;
+                if (textView != null) {
+                    String message2 = feesMedResponse.getMessage();
+                    if (message2 == null) {
+                        message2 = "";
+                    }
+                    textView.setText(message2);
+                }
+                FragmentFeeMedicalBinding fragmentFeeMedicalBinding4 = this$0.get_binding();
+                if (fragmentFeeMedicalBinding4 == null || (rvFeeMedical2 = fragmentFeeMedicalBinding4.rvFeeMedical) == null) {
+                    return;
+                }
+                Intrinsics.checkNotNullExpressionValue(rvFeeMedical2, "rvFeeMedical");
+                ToastExtKt.showErrorToast(rvFeeMedical2, feesMedResponse.getMessage());
+                Unit unit2 = Unit.INSTANCE;
+            } catch (NullPointerException unused) {
+                FragmentFeeMedicalBinding fragmentFeeMedicalBinding5 = this$0.get_binding();
+                TextView textView2 = fragmentFeeMedicalBinding5 != null ? fragmentFeeMedicalBinding5.errorTv : null;
+                if (textView2 != null) {
+                    textView2.setText("Some Error occured while loading Fees");
+                }
+                FragmentFeeMedicalBinding fragmentFeeMedicalBinding6 = this$0.get_binding();
+                if (fragmentFeeMedicalBinding6 == null || (rvFeeMedical = fragmentFeeMedicalBinding6.rvFeeMedical) == null) {
                     return;
                 }
                 Intrinsics.checkNotNullExpressionValue(rvFeeMedical, "rvFeeMedical");
                 ToastExtKt.showErrorToast(rvFeeMedical, "Some Error occured while loading Fees");
-                Unit unit = Unit.INSTANCE;
+                Unit unit3 = Unit.INSTANCE;
             }
         }
     }
@@ -589,7 +605,7 @@ public final class FeeMedicalFragment extends BaseFragment implements FeeMedical
             int i2 = 0;
             while (true) {
                 try {
-                    if (Intrinsics.areEqual(sel.get(i2), "true") && this.list.get(i2).getInstallments().size() - 1 >= 0) {
+                    if (Intrinsics.areEqual(sel.get(i2), "true") && (size = this.list.get(i2).getInstallments().size() - 1) >= 0) {
                         int i3 = 0;
                         while (true) {
                             d2 += Double.parseDouble(this.list.get(i2).getInstallments().get(i3).getBalance());

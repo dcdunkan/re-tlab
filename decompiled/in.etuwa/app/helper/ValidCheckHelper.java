@@ -4,7 +4,7 @@ import android.app.Activity;
 import kotlin.Metadata;
 
 /* JADX INFO: compiled from: ValidCheckHelper.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: classes4.dex */
 public interface ValidCheckHelper {
     boolean checkFileExistence(String title, String path);
 

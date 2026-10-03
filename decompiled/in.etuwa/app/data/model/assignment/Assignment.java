@@ -138,6 +138,7 @@ public final /* data */ class Assignment {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v19, types: [int] */
     /* JADX WARN: Type inference failed for: r1v20, types: [int] */
     /* JADX WARN: Type inference failed for: r1v25, types: [int] */
     /* JADX WARN: Type inference failed for: r1v28 */
@@ -164,11 +165,11 @@ public final /* data */ class Assignment {
         String str4 = this.uploadedFile;
         int iHashCode5 = (i + (str4 == null ? 0 : str4.hashCode())) * 31;
         boolean z2 = this.canDownload;
-        ?? r12 = z2;
+        ?? r2 = z2;
         if (z2) {
-            r12 = 1;
+            r2 = 1;
         }
-        int i2 = (iHashCode5 + r12) * 31;
+        int i2 = (iHashCode5 + r2) * 31;
         boolean z3 = this.canSubmit;
         int i3 = (i2 + (z3 ? 1 : z3)) * 31;
         String str5 = this.issueDate;

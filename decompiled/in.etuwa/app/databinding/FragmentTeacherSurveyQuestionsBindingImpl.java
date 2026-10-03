@@ -35,44 +35,47 @@ public class FragmentTeacherSurveyQuestionsBindingImpl extends FragmentTeacherSu
     static {
         SparseIntArray sparseIntArray = new SparseIntArray();
         sViewsWithIds = sparseIntArray;
-        sparseIntArray.put(R.id.sub_tv, 2);
-        sparseIntArray.put(R.id.question_tv, 3);
-        sparseIntArray.put(R.id.survey_progress, 4);
-        sparseIntArray.put(R.id.rv_question_no, 5);
-        sparseIntArray.put(R.id.mbits_lyt, 6);
-        sparseIntArray.put(R.id.teacher_img, 7);
-        sparseIntArray.put(R.id.sem_tv, 8);
-        sparseIntArray.put(R.id.sub_label_tv, 9);
-        sparseIntArray.put(R.id.teacher_survey_question_no, 10);
-        sparseIntArray.put(R.id.required_tv, 11);
-        sparseIntArray.put(R.id.teacher_survey_question, 12);
-        sparseIntArray.put(R.id.multiple_answer_lyt, 13);
-        sparseIntArray.put(R.id.teacher_survey_questions_multiple, 14);
-        sparseIntArray.put(R.id.option_1, 15);
-        sparseIntArray.put(R.id.option_2, 16);
-        sparseIntArray.put(R.id.option_3, 17);
-        sparseIntArray.put(R.id.option_4, 18);
-        sparseIntArray.put(R.id.option_5, 19);
-        sparseIntArray.put(R.id.option_6, 20);
-        sparseIntArray.put(R.id.descriptive_answer_lyt, 21);
-        sparseIntArray.put(R.id.mt_descriptive, 22);
-        sparseIntArray.put(R.id.et_descriptive, 23);
-        sparseIntArray.put(R.id.final_questions_lyt, 24);
-        sparseIntArray.put(R.id.mt_strength, 25);
-        sparseIntArray.put(R.id.et_strength, 26);
-        sparseIntArray.put(R.id.mt_remarks, 27);
-        sparseIntArray.put(R.id.et_remarks, 28);
-        sparseIntArray.put(R.id.back_btn, 29);
-        sparseIntArray.put(R.id.next_btn, 30);
-        sparseIntArray.put(R.id.finish_btn, 31);
+        sparseIntArray.put(R.id.surveyText, 2);
+        sparseIntArray.put(R.id.sub_tv, 3);
+        sparseIntArray.put(R.id.question_tv, 4);
+        sparseIntArray.put(R.id.survey_progress, 5);
+        sparseIntArray.put(R.id.rv_question_no, 6);
+        sparseIntArray.put(R.id.mbits_lyt, 7);
+        sparseIntArray.put(R.id.teacher_img, 8);
+        sparseIntArray.put(R.id.sem_tv, 9);
+        sparseIntArray.put(R.id.sub_label_tv, 10);
+        sparseIntArray.put(R.id.teacher_survey_question_no, 11);
+        sparseIntArray.put(R.id.required_tv, 12);
+        sparseIntArray.put(R.id.teacher_survey_question, 13);
+        sparseIntArray.put(R.id.multiple_answer_lyt, 14);
+        sparseIntArray.put(R.id.teacher_survey_questions_multiple, 15);
+        sparseIntArray.put(R.id.option_1, 16);
+        sparseIntArray.put(R.id.option_2, 17);
+        sparseIntArray.put(R.id.option_3, 18);
+        sparseIntArray.put(R.id.option_4, 19);
+        sparseIntArray.put(R.id.option_5, 20);
+        sparseIntArray.put(R.id.option_6, 21);
+        sparseIntArray.put(R.id.option_7, 22);
+        sparseIntArray.put(R.id.option_8, 23);
+        sparseIntArray.put(R.id.descriptive_answer_lyt, 24);
+        sparseIntArray.put(R.id.mt_descriptive, 25);
+        sparseIntArray.put(R.id.et_descriptive, 26);
+        sparseIntArray.put(R.id.final_questions_lyt, 27);
+        sparseIntArray.put(R.id.mt_strength, 28);
+        sparseIntArray.put(R.id.et_strength, 29);
+        sparseIntArray.put(R.id.mt_remarks, 30);
+        sparseIntArray.put(R.id.et_remarks, 31);
+        sparseIntArray.put(R.id.back_btn, 32);
+        sparseIntArray.put(R.id.next_btn, 33);
+        sparseIntArray.put(R.id.finish_btn, 34);
     }
 
     public FragmentTeacherSurveyQuestionsBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 32, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 35, sIncludes, sViewsWithIds));
     }
 
     private FragmentTeacherSurveyQuestionsBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (MaterialButton) bindings[29], (LinearLayout) bindings[21], (TextInputEditText) bindings[23], (TextInputEditText) bindings[28], (TextInputEditText) bindings[26], (LinearLayout) bindings[24], (MaterialButton) bindings[31], (CardView) bindings[6], (TextInputLayout) bindings[22], (TextInputLayout) bindings[27], (TextInputLayout) bindings[25], (LinearLayout) bindings[13], (MaterialButton) bindings[30], (RadioButton) bindings[15], (RadioButton) bindings[16], (RadioButton) bindings[17], (RadioButton) bindings[18], (RadioButton) bindings[19], (RadioButton) bindings[20], (TextView) bindings[3], (TextView) bindings[11], (RecyclerView) bindings[5], (TextView) bindings[8], (TextView) bindings[9], (TextView) bindings[2], (ProgressBar) bindings[4], (ImageView) bindings[7], (TextView) bindings[12], (TextView) bindings[10], (RadioGroup) bindings[14]);
+        super(bindingComponent, root, 0, (MaterialButton) bindings[32], (LinearLayout) bindings[24], (TextInputEditText) bindings[26], (TextInputEditText) bindings[31], (TextInputEditText) bindings[29], (LinearLayout) bindings[27], (MaterialButton) bindings[34], (CardView) bindings[7], (TextInputLayout) bindings[25], (TextInputLayout) bindings[30], (TextInputLayout) bindings[28], (LinearLayout) bindings[14], (MaterialButton) bindings[33], (RadioButton) bindings[16], (RadioButton) bindings[17], (RadioButton) bindings[18], (RadioButton) bindings[19], (RadioButton) bindings[20], (RadioButton) bindings[21], (RadioButton) bindings[22], (RadioButton) bindings[23], (TextView) bindings[4], (TextView) bindings[12], (RecyclerView) bindings[6], (TextView) bindings[9], (TextView) bindings[10], (TextView) bindings[3], (ProgressBar) bindings[5], (TextView) bindings[2], (ImageView) bindings[8], (TextView) bindings[13], (TextView) bindings[11], (RadioGroup) bindings[15]);
         this.mDirtyFlags = -1L;
         Object obj = bindings[1];
         this.mboundView0 = obj != null ? ViewProgressBarBinding.bind((View) obj) : null;
@@ -100,7 +103,7 @@ public class FragmentTeacherSurveyQuestionsBindingImpl extends FragmentTeacherSu
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (3 != variableId) {
+        if (2 != variableId) {
             return false;
         }
         setTeacherSurveyQuestionViewModel((TeacherSurveyQuestionViewModel) variable);

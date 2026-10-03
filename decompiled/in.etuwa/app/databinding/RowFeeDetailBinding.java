@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.checkbox.MaterialCheckBox;
 import in.etuwa.app.R;
 
 /* JADX INFO: loaded from: classes3.dex */
@@ -19,10 +20,11 @@ public final class RowFeeDetailBinding implements ViewBinding {
     public final TextView engnrFeeName;
     public final TextView engnrPaidLbl;
     public final TextView engnrScholorshipLbl;
+    public final MaterialCheckBox feeEngnrCheckBox;
     public final MaterialCardView linearEngnrFee;
     private final MaterialCardView rootView;
 
-    private RowFeeDetailBinding(MaterialCardView rootView, LinearLayout discountLyt, TextView engnrAmountLbl, TextView engnrBalanceLbl, TextView engnrDiscountLbl, TextView engnrFeeName, TextView engnrPaidLbl, TextView engnrScholorshipLbl, MaterialCardView linearEngnrFee) {
+    private RowFeeDetailBinding(MaterialCardView rootView, LinearLayout discountLyt, TextView engnrAmountLbl, TextView engnrBalanceLbl, TextView engnrDiscountLbl, TextView engnrFeeName, TextView engnrPaidLbl, TextView engnrScholorshipLbl, MaterialCheckBox feeEngnrCheckBox, MaterialCardView linearEngnrFee) {
         this.rootView = rootView;
         this.discountLyt = discountLyt;
         this.engnrAmountLbl = engnrAmountLbl;
@@ -31,6 +33,7 @@ public final class RowFeeDetailBinding implements ViewBinding {
         this.engnrFeeName = engnrFeeName;
         this.engnrPaidLbl = engnrPaidLbl;
         this.engnrScholorshipLbl = engnrScholorshipLbl;
+        this.feeEngnrCheckBox = feeEngnrCheckBox;
         this.linearEngnrFee = linearEngnrFee;
     }
 
@@ -73,8 +76,12 @@ public final class RowFeeDetailBinding implements ViewBinding {
                                 i = R.id.engnr_scholorship_lbl;
                                 TextView textView6 = (TextView) ViewBindings.findChildViewById(rootView, i);
                                 if (textView6 != null) {
-                                    MaterialCardView materialCardView = (MaterialCardView) rootView;
-                                    return new RowFeeDetailBinding(materialCardView, linearLayout, textView, textView2, textView3, textView4, textView5, textView6, materialCardView);
+                                    i = R.id.fee_engnr_check_box;
+                                    MaterialCheckBox materialCheckBox = (MaterialCheckBox) ViewBindings.findChildViewById(rootView, i);
+                                    if (materialCheckBox != null) {
+                                        MaterialCardView materialCardView = (MaterialCardView) rootView;
+                                        return new RowFeeDetailBinding(materialCardView, linearLayout, textView, textView2, textView3, textView4, textView5, textView6, materialCheckBox, materialCardView);
+                                    }
                                 }
                             }
                         }

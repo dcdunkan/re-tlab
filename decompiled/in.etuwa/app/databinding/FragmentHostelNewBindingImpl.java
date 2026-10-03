@@ -38,18 +38,19 @@ public class FragmentHostelNewBindingImpl extends FragmentHostelNewBinding {
         sparseIntArray.put(R.id.rv_monthly_history, 8);
         sparseIntArray.put(R.id.swipe_layout, 9);
         sparseIntArray.put(R.id.rv_admission, 10);
-        sparseIntArray.put(R.id.rv_monthly, 11);
-        sparseIntArray.put(R.id.pay_btn_lyt, 12);
-        sparseIntArray.put(R.id.tv_fee_engnr_total, 13);
-        sparseIntArray.put(R.id.pay_fee_engnr_btn, 14);
+        sparseIntArray.put(R.id.rv_admission_partial, 11);
+        sparseIntArray.put(R.id.rv_monthly, 12);
+        sparseIntArray.put(R.id.pay_btn_lyt, 13);
+        sparseIntArray.put(R.id.tv_fee_engnr_total, 14);
+        sparseIntArray.put(R.id.pay_fee_engnr_btn, 15);
     }
 
     public FragmentHostelNewBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 15, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 16, sIncludes, sViewsWithIds));
     }
 
     private FragmentHostelNewBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (MaterialCardView) bindings[12], (MaterialButton) bindings[14], (MaterialButton) bindings[2], (MaterialButton) bindings[3], (RecyclerView) bindings[10], (RecyclerView) bindings[7], (RecyclerView) bindings[11], (RecyclerView) bindings[8], (RecyclerView) bindings[5], (SwipeRefreshLayout) bindings[9], (SwipeRefreshLayout) bindings[6], (SwipeRefreshLayout) bindings[4], (TextView) bindings[13]);
+        super(bindingComponent, root, 0, (MaterialCardView) bindings[13], (MaterialButton) bindings[15], (MaterialButton) bindings[2], (MaterialButton) bindings[3], (RecyclerView) bindings[10], (RecyclerView) bindings[7], (RecyclerView) bindings[11], (RecyclerView) bindings[12], (RecyclerView) bindings[8], (RecyclerView) bindings[5], (SwipeRefreshLayout) bindings[9], (SwipeRefreshLayout) bindings[6], (SwipeRefreshLayout) bindings[4], (TextView) bindings[14]);
         this.mDirtyFlags = -1L;
         Object obj = bindings[1];
         this.mboundView0 = obj != null ? ViewProgressBarBinding.bind((View) obj) : null;

@@ -70,7 +70,7 @@ public final class ProjectWorkViewModel extends ViewModel implements KoinCompone
                 ProjectWorkViewModel.getProjectWorkData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.ProjectWorkViewModel.getProjectWorkData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.ProjectWorkViewModel.getProjectWorkData.2
             {
                 super(1);
             }
@@ -89,7 +89,7 @@ public final class ProjectWorkViewModel extends ViewModel implements KoinCompone
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.ProjectWorkViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ProjectWorkViewModel.getProjectWorkData$lambda$1(function12, obj);
+                ProjectWorkViewModel.getProjectWorkData$lambda$1(function2, obj);
             }
         }));
     }
@@ -137,7 +137,7 @@ public final class ProjectWorkViewModel extends ViewModel implements KoinCompone
                 ProjectWorkViewModel.deleteProjectWorkData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.ProjectWorkViewModel.deleteProjectWorkData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.ProjectWorkViewModel.deleteProjectWorkData.2
             {
                 super(1);
             }
@@ -156,7 +156,7 @@ public final class ProjectWorkViewModel extends ViewModel implements KoinCompone
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.ProjectWorkViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ProjectWorkViewModel.deleteProjectWorkData$lambda$3(function12, obj);
+                ProjectWorkViewModel.deleteProjectWorkData$lambda$3(function2, obj);
             }
         }));
     }

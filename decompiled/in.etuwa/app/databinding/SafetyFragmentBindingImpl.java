@@ -63,7 +63,7 @@ public class SafetyFragmentBindingImpl extends SafetyFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (196 != variableId) {
+        if (200 != variableId) {
             return false;
         }
         setSafetyViewModel((SafetyViewModel) variable);

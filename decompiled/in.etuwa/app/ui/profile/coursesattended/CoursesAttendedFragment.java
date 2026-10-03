@@ -28,7 +28,6 @@ import in.etuwa.app.data.model.profileasiet.coursesattended.CoursesAttendedRespo
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentCourseAttendedBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.coursesattended.CoursesAttendedAdapter;
 import in.etuwa.app.ui.profile.coursesattended.add.AddCourseAttendedDialog;
 import in.etuwa.app.ui.profile.sport.add.AddSportDialog;
 import in.etuwa.app.utils.RecycleExtKt;

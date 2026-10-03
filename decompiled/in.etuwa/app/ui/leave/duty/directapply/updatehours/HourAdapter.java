@@ -12,7 +12,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveHour;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.leave.duty.directapply.updatehours.HourAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

@@ -150,7 +150,7 @@ public final class UploadAssignmentDialogViewModel extends ViewModel implements 
         }
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.assignmentRepository.uploadAssignmentApiCall(requestBodyCreate2, requestBodyCreate3, requestBodyCreate, requestBodyCreate4, part).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialogViewModel.uploadAssignment.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialogViewModel.uploadAssignment.2
             {
                 super(1);
             }
@@ -169,10 +169,10 @@ public final class UploadAssignmentDialogViewModel extends ViewModel implements 
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UploadAssignmentDialogViewModel.uploadAssignment$lambda$1(function12, obj);
+                UploadAssignmentDialogViewModel.uploadAssignment$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialogViewModel.uploadAssignment.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialogViewModel.uploadAssignment.3
             {
                 super(1);
             }
@@ -195,7 +195,7 @@ public final class UploadAssignmentDialogViewModel extends ViewModel implements 
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialogViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UploadAssignmentDialogViewModel.uploadAssignment$lambda$2(function13, obj);
+                UploadAssignmentDialogViewModel.uploadAssignment$lambda$2(function3, obj);
             }
         }));
     }

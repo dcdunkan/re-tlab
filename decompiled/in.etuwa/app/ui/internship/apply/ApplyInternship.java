@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.DatePicker;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
@@ -129,7 +130,7 @@ public final class ApplyInternship extends BaseDialog implements AddCompanyDialo
         });
         this.type = "";
         final ApplyInternship applyInternship2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.internship.apply.ApplyInternship$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.internship.apply.ApplyInternship$spinnerAdapter$2
             {
                 super(0);
             }
@@ -151,7 +152,7 @@ public final class ApplyInternship extends BaseDialog implements AddCompanyDialo
             @Override // kotlin.jvm.functions.Function0
             public final InternshipCompanySpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyInternship2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(InternshipCompanySpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(InternshipCompanySpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -433,19 +434,22 @@ public final class ApplyInternship extends BaseDialog implements AddCompanyDialo
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void setUp$lambda$8(ApplyInternship this$0, View view) {
+        EditText editText;
         TextView textView;
         TextView textView2;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         ApplyInternshipViewModel applyInternshipViewModel = this$0.getApplyInternshipViewModel();
         String str = this$0.type;
         ApplyInternshipBinding applyInternshipBinding = this$0.get_binding();
-        CharSequence text = null;
+        Editable text = null;
         String strValueOf = String.valueOf((applyInternshipBinding == null || (textView2 = applyInternshipBinding.internshipFromDate) == null) ? null : textView2.getText());
         ApplyInternshipBinding applyInternshipBinding2 = this$0.get_binding();
-        if (applyInternshipBinding2 != null && (textView = applyInternshipBinding2.internshipToDate) != null) {
-            text = textView.getText();
+        String strValueOf2 = String.valueOf((applyInternshipBinding2 == null || (textView = applyInternshipBinding2.internshipToDate) == null) ? null : textView.getText());
+        ApplyInternshipBinding applyInternshipBinding3 = this$0.get_binding();
+        if (applyInternshipBinding3 != null && (editText = applyInternshipBinding3.etAssignedTo) != null) {
+            text = editText.getText();
         }
-        applyInternshipViewModel.applyInternship(str, strValueOf, String.valueOf(text));
+        applyInternshipViewModel.applyInternship(str, strValueOf, strValueOf2, String.valueOf(text));
     }
 
     private final void listenResponse() {

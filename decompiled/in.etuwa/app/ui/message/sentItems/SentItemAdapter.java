@@ -16,7 +16,6 @@ import in.etuwa.app.data.model.message.Outbox;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.message.inbox.MessageFragment;
-import in.etuwa.app.ui.message.sentItems.SentItemAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

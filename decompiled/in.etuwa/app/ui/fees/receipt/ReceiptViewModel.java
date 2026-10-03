@@ -17,7 +17,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: ReceiptViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ReceiptViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private final FeeRepository feeRepository;
@@ -66,7 +66,7 @@ public final class ReceiptViewModel extends ViewModel {
                 ReceiptViewModel.getReceipts$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.receipt.ReceiptViewModel.getReceipts.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.receipt.ReceiptViewModel.getReceipts.2
             {
                 super(1);
             }
@@ -85,7 +85,7 @@ public final class ReceiptViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.receipt.ReceiptViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ReceiptViewModel.getReceipts$lambda$1(function12, obj);
+                ReceiptViewModel.getReceipts$lambda$1(function2, obj);
             }
         }));
     }

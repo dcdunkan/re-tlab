@@ -154,7 +154,7 @@ public class DialogCekSemRegBindingImpl extends DialogCekSemRegBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (138 != variableId) {
+        if (139 != variableId) {
             return false;
         }
         setMeaSemRegViewModel((MeaSemRegViewModel) variable);

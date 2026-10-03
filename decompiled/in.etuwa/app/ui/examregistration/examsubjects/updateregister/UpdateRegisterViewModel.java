@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import in.etuwa.app.data.model.examregister.ExamMessageResponse;
 import in.etuwa.app.data.model.examregister.ExamPayResponse;
+import in.etuwa.app.data.model.examregister.ExamSettingsFlagsResponse;
 import in.etuwa.app.data.model.examregister.ExamUpdateResponse;
 import in.etuwa.app.data.repository.ExamRegistrationRepository;
 import in.etuwa.app.utils.AppConstant;
@@ -20,7 +21,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: UpdateRegisterViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class UpdateRegisterViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private MutableLiveData<Resource<ExamPayResponse>> examPayResponse;
@@ -28,6 +29,7 @@ public final class UpdateRegisterViewModel extends ViewModel {
     private MutableLiveData<Resource<ExamUpdateResponse>> examViewResponse;
     private MutableLiveData<Resource<ExamMessageResponse>> pioPayResponse;
     private MutableLiveData<Resource<ExamMessageResponse>> scstPayResponse;
+    private MutableLiveData<Resource<ExamSettingsFlagsResponse>> settingsFlagsResponse;
 
     public UpdateRegisterViewModel(ExamRegistrationRepository examRegistrationRepository) {
         Intrinsics.checkNotNullParameter(examRegistrationRepository, "examRegistrationRepository");
@@ -37,6 +39,74 @@ public final class UpdateRegisterViewModel extends ViewModel {
         this.examPayResponse = new MutableLiveData<>();
         this.pioPayResponse = new MutableLiveData<>();
         this.scstPayResponse = new MutableLiveData<>();
+        this.settingsFlagsResponse = new MutableLiveData<>();
+    }
+
+    public final void getExamSettingsFlags(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        this.settingsFlagsResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<ExamSettingsFlagsResponse> singleObserveOn = this.examRegistrationRepository.getExamSettingsFlagsApiCall(id).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<ExamSettingsFlagsResponse, Unit> function1 = new Function1<ExamSettingsFlagsResponse, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getExamSettingsFlags.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(ExamSettingsFlagsResponse examSettingsFlagsResponse) {
+                invoke2(examSettingsFlagsResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(ExamSettingsFlagsResponse examSettingsFlagsResponse) {
+                UpdateRegisterViewModel.this.settingsFlagsResponse.postValue(Resource.INSTANCE.success(examSettingsFlagsResponse));
+            }
+        };
+        Consumer<? super ExamSettingsFlagsResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda2
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                UpdateRegisterViewModel.getExamSettingsFlags$lambda$0(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getExamSettingsFlags.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                UpdateRegisterViewModel.this.settingsFlagsResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda3
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                UpdateRegisterViewModel.getExamSettingsFlags$lambda$1(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getExamSettingsFlags$lambda$0(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getExamSettingsFlags$lambda$1(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final MutableLiveData<Resource<ExamSettingsFlagsResponse>> getSettingsFlagsResponse() {
+        return this.settingsFlagsResponse;
     }
 
     public final void getExamDetails(String id) {
@@ -60,13 +130,13 @@ public final class UpdateRegisterViewModel extends ViewModel {
                 UpdateRegisterViewModel.this.examViewResponse.postValue(Resource.INSTANCE.success(examUpdateResponse));
             }
         };
-        Consumer<? super ExamUpdateResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda6
+        Consumer<? super ExamUpdateResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getExamDetails$lambda$0(function1, obj);
+                UpdateRegisterViewModel.getExamDetails$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getExamDetails.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getExamDetails.2
             {
                 super(1);
             }
@@ -82,22 +152,22 @@ public final class UpdateRegisterViewModel extends ViewModel {
                 UpdateRegisterViewModel.this.examViewResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda7
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getExamDetails$lambda$1(function12, obj);
+                UpdateRegisterViewModel.getExamDetails$lambda$3(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExamDetails$lambda$0(Function1 tmp0, Object obj) {
+    public static final void getExamDetails$lambda$2(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExamDetails$lambda$1(Function1 tmp0, Object obj) {
+    public static final void getExamDetails$lambda$3(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -127,13 +197,13 @@ public final class UpdateRegisterViewModel extends ViewModel {
                 UpdateRegisterViewModel.this.examPayResponse.postValue(Resource.INSTANCE.success(examPayResponse));
             }
         };
-        Consumer<? super ExamPayResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda4
+        Consumer<? super ExamPayResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getExamPay$lambda$2(function1, obj);
+                UpdateRegisterViewModel.getExamPay$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getExamPay.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getExamPay.2
             {
                 super(1);
             }
@@ -149,22 +219,22 @@ public final class UpdateRegisterViewModel extends ViewModel {
                 UpdateRegisterViewModel.this.examPayResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda5
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getExamPay$lambda$3(function12, obj);
+                UpdateRegisterViewModel.getExamPay$lambda$5(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExamPay$lambda$2(Function1 tmp0, Object obj) {
+    public static final void getExamPay$lambda$4(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExamPay$lambda$3(Function1 tmp0, Object obj) {
+    public static final void getExamPay$lambda$5(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -197,10 +267,10 @@ public final class UpdateRegisterViewModel extends ViewModel {
         Consumer<? super ExamMessageResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda0
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getPioPay$lambda$4(function1, obj);
+                UpdateRegisterViewModel.getPioPay$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getPioPay.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getPioPay.2
             {
                 super(1);
             }
@@ -219,19 +289,19 @@ public final class UpdateRegisterViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getPioPay$lambda$5(function12, obj);
+                UpdateRegisterViewModel.getPioPay$lambda$7(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getPioPay$lambda$4(Function1 tmp0, Object obj) {
+    public static final void getPioPay$lambda$6(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getPioPay$lambda$5(Function1 tmp0, Object obj) {
+    public static final void getPioPay$lambda$7(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -261,13 +331,13 @@ public final class UpdateRegisterViewModel extends ViewModel {
                 UpdateRegisterViewModel.this.scstPayResponse.postValue(Resource.INSTANCE.success(examMessageResponse));
             }
         };
-        Consumer<? super ExamMessageResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda2
+        Consumer<? super ExamMessageResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getScStPay$lambda$6(function1, obj);
+                UpdateRegisterViewModel.getScStPay$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getScStPay.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel.getScStPay.2
             {
                 super(1);
             }
@@ -283,22 +353,22 @@ public final class UpdateRegisterViewModel extends ViewModel {
                 UpdateRegisterViewModel.this.scstPayResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda3
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateRegisterViewModel.getScStPay$lambda$7(function12, obj);
+                UpdateRegisterViewModel.getScStPay$lambda$9(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getScStPay$lambda$6(Function1 tmp0, Object obj) {
+    public static final void getScStPay$lambda$8(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getScStPay$lambda$7(Function1 tmp0, Object obj) {
+    public static final void getScStPay$lambda$9(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }

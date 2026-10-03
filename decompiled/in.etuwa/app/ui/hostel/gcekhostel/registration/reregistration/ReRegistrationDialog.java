@@ -39,6 +39,7 @@ import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.hostel.gcekhostel.registration.RegistrationFragment;
 import in.etuwa.app.ui.hostel.gcekhostel.registration.newregistration.CategorySpinnerAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -198,7 +199,7 @@ public final class ReRegistrationDialog extends BaseDialog {
         this.defaulters = "";
         this.pos = 1;
         final ReRegistrationDialog reRegistrationDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -220,10 +221,10 @@ public final class ReRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CategorySpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = reRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CategorySpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CategorySpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter2$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -245,10 +246,10 @@ public final class ReRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = reRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b3, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter3$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter3$2
             {
                 super(0);
             }
@@ -270,10 +271,10 @@ public final class ReRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final PresentHostelSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = reRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(PresentHostelSpinnerAdapter.class), b4, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(PresentHostelSpinnerAdapter.class), b4, function3);
             }
         });
-        final Function0<ParametersHolder> function05 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter4$2
+        final Function0<ParametersHolder> function4 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter4$2
             {
                 super(0);
             }
@@ -295,10 +296,10 @@ public final class ReRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final DefaulterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = reRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(DefaulterSpinnerAdapter.class), b5, function05);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(DefaulterSpinnerAdapter.class), b5, function4);
             }
         });
-        final Function0<ParametersHolder> function06 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter5$2
+        final Function0<ParametersHolder> function5 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter5$2
             {
                 super(0);
             }
@@ -320,10 +321,10 @@ public final class ReRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final FineSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = reRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FineSpinnerAdapter.class), b6, function06);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FineSpinnerAdapter.class), b6, function5);
             }
         });
-        final Function0<ParametersHolder> function07 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter6$2
+        final Function0<ParametersHolder> function6 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationDialog$spinnerAdapter6$2
             {
                 super(0);
             }
@@ -345,7 +346,7 @@ public final class ReRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final NoOfYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = reRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(NoOfYearSpinnerAdapter.class), b7, function07);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(NoOfYearSpinnerAdapter.class), b7, function6);
             }
         });
     }
@@ -484,7 +485,7 @@ public final class ReRegistrationDialog extends BaseDialog {
         }
         NoOfYearSpinnerAdapter spinnerAdapter6 = getSpinnerAdapter6();
         if (spinnerAdapter6 != null) {
-            spinnerAdapter6.addItems(new String[]{"1", ExifInterface.GPS_MEASUREMENT_2D, ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6"});
+            spinnerAdapter6.addItems(new String[]{StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "2", ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6"});
         }
         listenSpinnerResponse();
         listenSemResponse();

@@ -40,30 +40,36 @@ public class FragmentFeeMainNewBindingImpl extends FragmentFeeMainNewBinding {
         sparseIntArray.put(R.id.hr_view, 7);
         sparseIntArray.put(R.id.fees_btn, 8);
         sparseIntArray.put(R.id.receipt_btn, 9);
-        sparseIntArray.put(R.id.fee_engineer_lyt, 10);
-        sparseIntArray.put(R.id.swipe_layout, 11);
-        sparseIntArray.put(R.id.rv_fee_engnr, 12);
-        sparseIntArray.put(R.id.pay_btn_lyt, 13);
-        sparseIntArray.put(R.id.tv_fee_engnr_total, 14);
-        sparseIntArray.put(R.id.pay_fee_engnr_btn, 15);
-        sparseIntArray.put(R.id.fee_arts_lyt, 16);
-        sparseIntArray.put(R.id.series_layout, 17);
-        sparseIntArray.put(R.id.spinner_sem, 18);
-        sparseIntArray.put(R.id.rv_fee_arts, 19);
-        sparseIntArray.put(R.id.fine_layout, 20);
-        sparseIntArray.put(R.id.tv_subtotal, 21);
-        sparseIntArray.put(R.id.tv_fine, 22);
-        sparseIntArray.put(R.id.tv_fee_arts_total, 23);
-        sparseIntArray.put(R.id.pay_fee_arts_btn, 24);
-        sparseIntArray.put(R.id.rv_fee_receipt, 25);
+        sparseIntArray.put(R.id.fee_partial_lyt, 10);
+        sparseIntArray.put(R.id.headLbl, 11);
+        sparseIntArray.put(R.id.rv_fee_partial_engnr, 12);
+        sparseIntArray.put(R.id.pay_partial_btn_lyt, 13);
+        sparseIntArray.put(R.id.tv_fee_partial_engnr_total, 14);
+        sparseIntArray.put(R.id.pay_fee_partial_engnr_btn, 15);
+        sparseIntArray.put(R.id.fee_engineer_lyt, 16);
+        sparseIntArray.put(R.id.swipe_layout, 17);
+        sparseIntArray.put(R.id.rv_fee_engnr, 18);
+        sparseIntArray.put(R.id.pay_btn_lyt, 19);
+        sparseIntArray.put(R.id.tv_fee_engnr_total, 20);
+        sparseIntArray.put(R.id.pay_fee_engnr_btn, 21);
+        sparseIntArray.put(R.id.fee_arts_lyt, 22);
+        sparseIntArray.put(R.id.series_layout, 23);
+        sparseIntArray.put(R.id.spinner_sem, 24);
+        sparseIntArray.put(R.id.rv_fee_arts, 25);
+        sparseIntArray.put(R.id.fine_layout, 26);
+        sparseIntArray.put(R.id.tv_subtotal, 27);
+        sparseIntArray.put(R.id.tv_fine, 28);
+        sparseIntArray.put(R.id.tv_fee_arts_total, 29);
+        sparseIntArray.put(R.id.pay_fee_arts_btn, 30);
+        sparseIntArray.put(R.id.rv_fee_receipt, 31);
     }
 
     public FragmentFeeMainNewBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 26, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 32, sIncludes, sViewsWithIds));
     }
 
     private FragmentFeeMainNewBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (FrameLayout) bindings[16], (FrameLayout) bindings[10], (FrameLayout) bindings[1], (TextView) bindings[8], (MaterialCardView) bindings[20], (HorizontalScrollView) bindings[7], (LinearLayout) bindings[6], (MaterialCardView) bindings[13], (MaterialButton) bindings[24], (MaterialButton) bindings[15], (TextView) bindings[9], (RecyclerView) bindings[19], (RecyclerView) bindings[12], (RecyclerView) bindings[25], (CardView) bindings[4], (EditText) bindings[5], (MaterialCardView) bindings[17], (Spinner) bindings[18], (LinearLayout) bindings[11], (TextView) bindings[3], (TextView) bindings[23], (TextView) bindings[14], (TextView) bindings[22], (TextView) bindings[21]);
+        super(bindingComponent, root, 0, (FrameLayout) bindings[22], (FrameLayout) bindings[16], (FrameLayout) bindings[10], (FrameLayout) bindings[1], (TextView) bindings[8], (MaterialCardView) bindings[26], (TextView) bindings[11], (HorizontalScrollView) bindings[7], (LinearLayout) bindings[6], (MaterialCardView) bindings[19], (MaterialButton) bindings[30], (MaterialButton) bindings[21], (MaterialButton) bindings[15], (MaterialCardView) bindings[13], (TextView) bindings[9], (RecyclerView) bindings[25], (RecyclerView) bindings[18], (RecyclerView) bindings[12], (RecyclerView) bindings[31], (CardView) bindings[4], (EditText) bindings[5], (MaterialCardView) bindings[23], (Spinner) bindings[24], (LinearLayout) bindings[17], (TextView) bindings[3], (TextView) bindings[29], (TextView) bindings[20], (TextView) bindings[14], (TextView) bindings[28], (TextView) bindings[27]);
         this.mDirtyFlags = -1L;
         this.feeReceiptLyt.setTag(null);
         LinearLayout linearLayout = (LinearLayout) bindings[0];

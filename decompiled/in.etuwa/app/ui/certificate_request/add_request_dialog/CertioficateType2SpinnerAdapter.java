@@ -66,10 +66,10 @@ public final class CertioficateType2SpinnerAdapter extends BaseAdapter {
         }
         CertificateType2 certificateType2 = this.items.get(position);
         Intrinsics.checkNotNullExpressionValue(certificateType2, "items[position]");
-        CertificateType2 certificateType22 = certificateType2;
+        CertificateType2 certificateType3 = certificateType2;
         TextView certificateType = viewHolder.getCertificateType();
         if (certificateType != null) {
-            certificateType.setText(certificateType22.getName());
+            certificateType.setText(certificateType3.getName());
         }
         return convertView;
     }

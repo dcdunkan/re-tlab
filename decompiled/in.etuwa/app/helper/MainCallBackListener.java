@@ -11,15 +11,19 @@ import java.util.ArrayList;
 import kotlin.Metadata;
 
 /* JADX INFO: compiled from: MainCallBackListener.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: classes4.dex */
 public interface MainCallBackListener {
     void answerCourseSurvey(String id, String sessionId);
 
     void dismissView();
 
+    void doCourseSurvey(String id, String surveyName);
+
     void doGeneralSurvey(String id, String surveyName);
 
     void doPOSurvey(String id);
+
+    void doPlacementSurvey(String trainingId, String surveyId, String trainingName);
 
     void doTeacherSurvey(String id, String teacherId, String subjectId, String image, String semester, String subject, String teacherName);
 

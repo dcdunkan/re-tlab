@@ -25,7 +25,6 @@ import in.etuwa.app.databinding.FragmentCourseSurveyQuestionsBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.message.reply.ReplyDialogKt;
-import in.etuwa.app.ui.survey.coursesurvey.questions.CourseSurveyQuestionsAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

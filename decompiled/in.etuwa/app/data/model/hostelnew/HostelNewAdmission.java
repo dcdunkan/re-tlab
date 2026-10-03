@@ -3,7 +3,6 @@ package in.etuwa.app.data.model.hostelnew;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.DownloadModel$$ExternalSyntheticBackport0;
 import in.etuwa.app.data.model.hostel.HostelFee;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -12,7 +11,7 @@ import kotlin.jvm.internal.Intrinsics;
 /* JADX INFO: loaded from: classes3.dex */
 public final /* data */ class HostelNewAdmission {
     private final double amount;
-    private final double balance;
+    private double balance;
     private final int fine;
     private final String installment;
     private boolean is_selected;
@@ -85,6 +84,7 @@ public final /* data */ class HostelNewAdmission {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v15, types: [int] */
     /* JADX WARN: Type inference failed for: r1v12, types: [int] */
     /* JADX WARN: Type inference failed for: r1v15 */
     /* JADX WARN: Type inference failed for: r1v16 */
@@ -132,6 +132,10 @@ public final /* data */ class HostelNewAdmission {
 
     public final double getBalance() {
         return this.balance;
+    }
+
+    public final void setBalance(double d) {
+        this.balance = d;
     }
 
     public final String getM() {

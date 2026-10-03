@@ -27,7 +27,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentAttendanceCalendarViewBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialog;
-import in.etuwa.app.ui.attendance.calendarview.AttendanceCalendarViewAdapter;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

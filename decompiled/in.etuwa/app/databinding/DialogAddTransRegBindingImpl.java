@@ -73,7 +73,7 @@ public class DialogAddTransRegBindingImpl extends DialogAddTransRegBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (230 != variableId) {
+        if (236 != variableId) {
             return false;
         }
         setTransportRegistrationViewModel((TransportRegistrationViewModel) variable);

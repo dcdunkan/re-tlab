@@ -440,6 +440,11 @@ public final /* data */ class SemRegViewResponse {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v7, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v75, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v77, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v81, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v85, types: [int] */
     /* JADX WARN: Type inference failed for: r0v96 */
     /* JADX WARN: Type inference failed for: r0v97 */
     /* JADX WARN: Type inference failed for: r1v0 */
@@ -471,23 +476,23 @@ public final /* data */ class SemRegViewResponse {
         }
         int iHashCode2 = (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((iHashCode + r2) * 31) + this.name.hashCode()) * 31) + this.gender.hashCode()) * 31) + this.phone.hashCode()) * 31) + this.email.hashCode()) * 31) + this.examAppear.hashCode()) * 31) + this.uniRegNo.hashCode()) * 31) + this.examMonthYear.hashCode()) * 31) + this.backPaper.hashCode()) * 31) + this.backPaperCount.hashCode()) * 31) + this.earnedCredits.hashCode()) * 31) + this.feePaid.hashCode()) * 31) + this.bankName.hashCode()) * 31) + this.amountPaid.hashCode()) * 31) + this.paymentDate.hashCode()) * 31) + this.paymentReferenceNo.hashCode()) * 31) + this.paymentMode.hashCode()) * 31) + this.feeReceiptFile.hashCode()) * 31) + this.regSlipFile.hashCode()) * 31) + this.feeConcession.hashCode()) * 31) + this.feeConcessionCategory.hashCode()) * 31) + this.departmentDue.hashCode()) * 31) + this.departmentDueDetails.hashCode()) * 31) + this.libraryDue.hashCode()) * 31) + this.libraryDueDetails.hashCode()) * 31) + this.accountsDue.hashCode()) * 31) + this.accountsDueDetails.hashCode()) * 31) + this.academicDue.hashCode()) * 31) + this.academicDueDetails.hashCode()) * 31) + this.hostelDue.hashCode()) * 31) + this.hostelDueDetails.hashCode()) * 31) + this.busDue.hashCode()) * 31) + this.busDueDetails.hashCode()) * 31) + this.status.hashCode()) * 31;
         boolean z3 = this.isApplied;
-        ?? r22 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r22 = 1;
+            r3 = 1;
         }
-        int i = (iHashCode2 + r22) * 31;
+        int i = (iHashCode2 + r3) * 31;
         boolean z4 = this.canEdit;
-        ?? r23 = z4;
+        ?? r4 = z4;
         if (z4) {
-            r23 = 1;
+            r4 = 1;
         }
-        int iHashCode3 = (((i + r23) * 31) + this.canEditMessage.hashCode()) * 31;
+        int iHashCode3 = (((i + r4) * 31) + this.canEditMessage.hashCode()) * 31;
         boolean z5 = this.semRegistrationStatus;
-        ?? r24 = z5;
+        ?? r5 = z5;
         if (z5) {
-            r24 = 1;
+            r5 = 1;
         }
-        int iHashCode4 = (((iHashCode3 + r24) * 31) + this.semRegistrationStatusMessage.hashCode()) * 31;
+        int iHashCode4 = (((iHashCode3 + r5) * 31) + this.semRegistrationStatusMessage.hashCode()) * 31;
         boolean z6 = this.feeExemption;
         return ((((((((((iHashCode4 + (z6 ? 1 : z6)) * 31) + this.classTeacherRemark.hashCode()) * 31) + this.hodRemarks.hashCode()) * 31) + this.lastAttendedSem.hashCode()) * 31) + this.lastAttendedSemText.hashCode()) * 31) + this.semList.hashCode();
     }

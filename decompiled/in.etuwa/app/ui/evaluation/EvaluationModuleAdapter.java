@@ -1,5 +1,6 @@
 package in.etuwa.app.ui.evaluation;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import com.google.android.gms.actions.SearchIntents;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.cli.HelpFormatter;
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.http.client.config.CookieSpecs;
+import com.google.firebase.sessions.settings.RemoteSettings;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.exam.Exam;
@@ -19,8 +21,11 @@ import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.exam.ExamListener;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
+import java.util.Locale;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: EvaluationModuleAdapter.kt */
@@ -95,18 +100,107 @@ public final class EvaluationModuleAdapter extends RecyclerView.Adapter<BaseView
             this.submittedView = itemView.findViewById(R.id.submitted_view_module);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:34:0x0138 A[Catch: Exception -> 0x0192, TryCatch #0 {Exception -> 0x0192, blocks: (B:3:0x0005, B:5:0x0037, B:7:0x0043, B:9:0x004b, B:12:0x0090, B:14:0x0096, B:16:0x00a0, B:18:0x00ab, B:22:0x00bb, B:24:0x00c8, B:26:0x00e4, B:28:0x0121, B:33:0x0132, B:46:0x0186, B:34:0x0138, B:36:0x0142, B:38:0x014a, B:43:0x0154, B:44:0x0165, B:45:0x0176, B:25:0x00d7, B:17:0x00a6, B:8:0x0046), top: B:49:0x0005 }] */
+        /* JADX WARN: Code duplicated, block: B:34:0x0138 A[Catch: Exception -> 0x0192, TryCatch #0 {Exception -> 0x0192, blocks: (B:3:0x0005, B:5:0x0037, B:7:0x0043, B:9:0x004b, B:12:0x0090, B:14:0x0096, B:16:0x00a0, B:18:0x00ab, B:22:0x00bb, B:24:0x00c8, B:26:0x00e4, B:28:0x0121, B:33:0x0132, B:46:0x0186, B:34:0x0138, B:36:0x0142, B:38:0x014a, B:43:0x0154, B:44:0x0165, B:45:0x0176, B:25:0x00d7, B:17:0x00a6, B:8:0x0046), top: B:49:0x0005 }] */
+        /* JADX WARN: Code duplicated, block: B:36:0x0142 A[Catch: Exception -> 0x0192, TryCatch #0 {Exception -> 0x0192, blocks: (B:3:0x0005, B:5:0x0037, B:7:0x0043, B:9:0x004b, B:12:0x0090, B:14:0x0096, B:16:0x00a0, B:18:0x00ab, B:22:0x00bb, B:24:0x00c8, B:26:0x00e4, B:28:0x0121, B:33:0x0132, B:46:0x0186, B:34:0x0138, B:36:0x0142, B:38:0x014a, B:43:0x0154, B:44:0x0165, B:45:0x0176, B:25:0x00d7, B:17:0x00a6, B:8:0x0046), top: B:49:0x0005 }] */
+        /* JADX WARN: Code duplicated, block: B:41:0x0151  */
+        /* JADX WARN: Code duplicated, block: B:43:0x0154 A[Catch: Exception -> 0x0192, TryCatch #0 {Exception -> 0x0192, blocks: (B:3:0x0005, B:5:0x0037, B:7:0x0043, B:9:0x004b, B:12:0x0090, B:14:0x0096, B:16:0x00a0, B:18:0x00ab, B:22:0x00bb, B:24:0x00c8, B:26:0x00e4, B:28:0x0121, B:33:0x0132, B:46:0x0186, B:34:0x0138, B:36:0x0142, B:38:0x014a, B:43:0x0154, B:44:0x0165, B:45:0x0176, B:25:0x00d7, B:17:0x00a6, B:8:0x0046), top: B:49:0x0005 }] */
+        /* JADX WARN: Code duplicated, block: B:44:0x0165 A[Catch: Exception -> 0x0192, TryCatch #0 {Exception -> 0x0192, blocks: (B:3:0x0005, B:5:0x0037, B:7:0x0043, B:9:0x004b, B:12:0x0090, B:14:0x0096, B:16:0x00a0, B:18:0x00ab, B:22:0x00bb, B:24:0x00c8, B:26:0x00e4, B:28:0x0121, B:33:0x0132, B:46:0x0186, B:34:0x0138, B:36:0x0142, B:38:0x014a, B:43:0x0154, B:44:0x0165, B:45:0x0176, B:25:0x00d7, B:17:0x00a6, B:8:0x0046), top: B:49:0x0005 }] */
+        /* JADX WARN: Code duplicated, block: B:45:0x0176 A[Catch: Exception -> 0x0192, TryCatch #0 {Exception -> 0x0192, blocks: (B:3:0x0005, B:5:0x0037, B:7:0x0043, B:9:0x004b, B:12:0x0090, B:14:0x0096, B:16:0x00a0, B:18:0x00ab, B:22:0x00bb, B:24:0x00c8, B:26:0x00e4, B:28:0x0121, B:33:0x0132, B:46:0x0186, B:34:0x0138, B:36:0x0142, B:38:0x014a, B:43:0x0154, B:44:0x0165, B:45:0x0176, B:25:0x00d7, B:17:0x00a6, B:8:0x0046), top: B:49:0x0005 }] */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public void onBind(final int r12) {
-            /*
-                Method dump skipped, instruction units count: 403
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationModuleAdapter.ViewHolder.onBind(int):void");
+        public void onBind(final int position) {
+            String subject;
+            ExamListener examListener;
+            super.onBind(position);
+            try {
+                Object obj = this.this$0.filteredExams.get(position);
+                Intrinsics.checkNotNullExpressionValue(obj, "filteredExams[position]");
+                final Exam exam = (Exam) obj;
+                TextView textView = this.sub;
+                boolean z = true;
+                String str = (String) CollectionsKt.getOrNull(StringsKt.split$default((CharSequence) exam.getSubject(), new String[]{HelpFormatter.DEFAULT_OPT_PREFIX}, false, 0, 6, (Object) null), 1);
+                if (str == null || (subject = StringsKt.trim((CharSequence) str).toString()) == null) {
+                    subject = exam.getSubject();
+                }
+                textView.setText(subject);
+                this.semester.setText(exam.getSemester());
+                this.title.setText(exam.getTitle());
+                this.issueDate.setText(this.this$0.orShort(exam.getStartTime(), HelpFormatter.DEFAULT_LONG_OPT_PREFIX));
+                this.lastDate.setText(this.this$0.orShort(exam.getFinishTime(), HelpFormatter.DEFAULT_LONG_OPT_PREFIX));
+                if (exam.isDelete() && exam.getCanSubmit() && Intrinsics.areEqual(exam.getStatus(), "SUBMITTED")) {
+                    this.deleteBtn.setVisibility(0);
+                } else {
+                    this.deleteBtn.setVisibility(8);
+                }
+                this.dwnBtn.setVisibility(exam.getFiles().size() == 0 ? 8 : 0);
+                if (Intrinsics.areEqual(exam.getStatus(), "SUBMITTED")) {
+                    this.submittedView.setBackgroundColor(Color.rgb(120, 217, 3));
+                } else {
+                    this.submittedView.setBackgroundColor(Color.rgb(225, 51, 0));
+                }
+                TextView textView2 = this.deleteBtn;
+                final EvaluationModuleAdapter evaluationModuleAdapter = this.this$0;
+                textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationModuleAdapter$ViewHolder$$ExternalSyntheticLambda0
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationModuleAdapter.ViewHolder.onBind$lambda$0(evaluationModuleAdapter, exam, view);
+                    }
+                });
+                TextView textView3 = this.dwnBtn;
+                final EvaluationModuleAdapter evaluationModuleAdapter2 = this.this$0;
+                textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationModuleAdapter$ViewHolder$$ExternalSyntheticLambda1
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationModuleAdapter.ViewHolder.onBind$lambda$1(exam, evaluationModuleAdapter2, this, view);
+                    }
+                });
+                String strReplace = new Regex("[^A-Za-z0-9.]").replace(StringsKt.substringAfterLast$default(exam.getUploadedFile(), RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null), "");
+                if (Intrinsics.areEqual(exam.getStatus(), "SUBMITTED")) {
+                    if (exam.getUploadedFile().length() == 0) {
+                        this.upBtn.setVisibility(8);
+                    } else if (Intrinsics.areEqual(exam.getStatus(), "SUBMITTED")) {
+                        examListener = this.this$0.listener;
+                        if (examListener != null) {
+                            z = false;
+                        } else {
+                            z = false;
+                        }
+                        if (z) {
+                            this.upBtn.setText("Open Submitted File");
+                            this.upBtn.setBackgroundResource(R.drawable.shape_round_corner_fill_inactive);
+                        } else {
+                            this.upBtn.setText("View Submitted File");
+                            this.upBtn.setBackgroundResource(R.drawable.shape_round_corner_fill_dark);
+                        }
+                    } else {
+                        this.upBtn.setText("Submit");
+                        this.upBtn.setBackgroundResource(R.drawable.shape_sharp_corner_fill_dark);
+                    }
+                } else if (Intrinsics.areEqual(exam.getStatus(), "SUBMITTED")) {
+                    examListener = this.this$0.listener;
+                    if (examListener != null || !examListener.checkFileExistence(strReplace)) {
+                        z = false;
+                    }
+                    if (z) {
+                        this.upBtn.setText("Open Submitted File");
+                        this.upBtn.setBackgroundResource(R.drawable.shape_round_corner_fill_inactive);
+                    } else {
+                        this.upBtn.setText("View Submitted File");
+                        this.upBtn.setBackgroundResource(R.drawable.shape_round_corner_fill_dark);
+                    }
+                } else {
+                    this.upBtn.setText("Submit");
+                    this.upBtn.setBackgroundResource(R.drawable.shape_sharp_corner_fill_dark);
+                }
+                TextView textView4 = this.upBtn;
+                final EvaluationModuleAdapter evaluationModuleAdapter3 = this.this$0;
+                textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationModuleAdapter$ViewHolder$$ExternalSyntheticLambda2
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        EvaluationModuleAdapter.ViewHolder.onBind$lambda$2(exam, evaluationModuleAdapter3, this, position, view);
+                    }
+                });
+            } catch (Exception unused) {
+            }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -180,105 +274,44 @@ public final class EvaluationModuleAdapter extends RecyclerView.Adapter<BaseView
         notifyDataSetChanged();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00a8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public final void applyCombinedFilter(java.lang.String r11, java.lang.String r12) {
-        /*
-            r10 = this;
-            java.lang.String r0 = "status"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r11, r0)
-            java.lang.String r0 = "query"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r12, r0)
-            java.util.ArrayList<in.etuwa.app.data.model.exam.Exam> r0 = r10.filteredExams
-            r0.clear()
-            java.util.ArrayList<in.etuwa.app.data.model.exam.Exam> r0 = r10.exams
-            r1 = r11
-            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
-            boolean r1 = kotlin.text.StringsKt.isBlank(r1)
-            r2 = 1
-            r1 = r1 ^ r2
-            if (r1 == 0) goto L49
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            java.util.ArrayList r1 = new java.util.ArrayList
-            r1.<init>()
-            java.util.Collection r1 = (java.util.Collection) r1
-            java.util.Iterator r0 = r0.iterator()
-        L29:
-            boolean r3 = r0.hasNext()
-            if (r3 == 0) goto L44
-            java.lang.Object r3 = r0.next()
-            r4 = r3
-            in.etuwa.app.data.model.exam.Exam r4 = (in.etuwa.app.data.model.exam.Exam) r4
-            java.lang.String r4 = r4.getStatus()
-            boolean r4 = kotlin.text.StringsKt.equals(r4, r11, r2)
-            if (r4 == 0) goto L29
-            r1.add(r3)
-            goto L29
-        L44:
-            java.util.List r1 = (java.util.List) r1
-            r0 = r1
-            java.util.ArrayList r0 = (java.util.ArrayList) r0
-        L49:
-            r11 = r12
-            java.lang.CharSequence r11 = (java.lang.CharSequence) r11
-            boolean r11 = kotlin.text.StringsKt.isBlank(r11)
-            r11 = r11 ^ r2
-            if (r11 == 0) goto Lb4
-            java.util.Locale r11 = java.util.Locale.ROOT
-            java.lang.String r11 = r12.toLowerCase(r11)
-            java.lang.String r12 = "toLowerCase(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r11, r12)
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            java.util.ArrayList r1 = new java.util.ArrayList
-            r1.<init>()
-            java.util.Collection r1 = (java.util.Collection) r1
-            java.util.Iterator r0 = r0.iterator()
-        L6b:
-            boolean r3 = r0.hasNext()
-            if (r3 == 0) goto Laf
-            java.lang.Object r3 = r0.next()
-            r4 = r3
-            in.etuwa.app.data.model.exam.Exam r4 = (in.etuwa.app.data.model.exam.Exam) r4
-            java.lang.String r5 = r4.getSubject()
-            java.util.Locale r6 = java.util.Locale.ROOT
-            java.lang.String r5 = r5.toLowerCase(r6)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r12)
-            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
-            r6 = r11
-            java.lang.CharSequence r6 = (java.lang.CharSequence) r6
-            r7 = 0
-            r8 = 2
-            r9 = 0
-            boolean r5 = kotlin.text.StringsKt.contains$default(r5, r6, r7, r8, r9)
-            if (r5 != 0) goto La8
-            java.lang.String r4 = r4.getTitle()
-            java.util.Locale r5 = java.util.Locale.ROOT
-            java.lang.String r4 = r4.toLowerCase(r5)
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r4, r12)
-            java.lang.CharSequence r4 = (java.lang.CharSequence) r4
-            boolean r4 = kotlin.text.StringsKt.contains$default(r4, r6, r7, r8, r9)
-            if (r4 == 0) goto La9
-        La8:
-            r7 = 1
-        La9:
-            if (r7 == 0) goto L6b
-            r1.add(r3)
-            goto L6b
-        Laf:
-            java.util.List r1 = (java.util.List) r1
-            r0 = r1
-            java.util.ArrayList r0 = (java.util.ArrayList) r0
-        Lb4:
-            java.util.ArrayList<in.etuwa.app.data.model.exam.Exam> r11 = r10.filteredExams
-            java.util.Collection r0 = (java.util.Collection) r0
-            r11.addAll(r0)
-            r10.notifyDataSetChanged()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationModuleAdapter.applyCombinedFilter(java.lang.String, java.lang.String):void");
+    /* JADX WARN: Code duplicated, block: B:20:0x00a8  */
+    public final void applyCombinedFilter(String status, String query) {
+        boolean z;
+        Intrinsics.checkNotNullParameter(status, "status");
+        Intrinsics.checkNotNullParameter(query, "query");
+        this.filteredExams.clear();
+        ArrayList arrayList = this.exams;
+        if (!StringsKt.isBlank(status)) {
+            ArrayList arrayList2 = new ArrayList();
+            for (Object obj : arrayList) {
+                if (StringsKt.equals(((Exam) obj).getStatus(), status, true)) {
+                    arrayList2.add(obj);
+                }
+            }
+            arrayList = arrayList2;
+        }
+        if (!StringsKt.isBlank(query)) {
+            String lowerCase = query.toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            ArrayList arrayList3 = new ArrayList();
+            for (Object obj2 : arrayList) {
+                Exam exam = (Exam) obj2;
+                String lowerCase2 = exam.getSubject().toLowerCase(Locale.ROOT);
+                Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                String str = lowerCase;
+                if (!StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) str, false, 2, (Object) null)) {
+                    String lowerCase3 = exam.getTitle().toLowerCase(Locale.ROOT);
+                    Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                    z = StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) str, false, 2, (Object) null);
+                }
+                if (z) {
+                    arrayList3.add(obj2);
+                }
+            }
+            arrayList = arrayList3;
+        }
+        this.filteredExams.addAll(arrayList);
+        notifyDataSetChanged();
     }
 
     public final void notifyDataChanged(int position) {

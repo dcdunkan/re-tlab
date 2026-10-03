@@ -1,7 +1,6 @@
 package in.etuwa.app.ui.result.university.semlistdialog;
 
 import android.content.ComponentCallbacks;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,7 +20,6 @@ import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.evaluation.EvaluationFragment;
 import in.etuwa.app.ui.questionbank.QuestionBankFragment;
 import in.etuwa.app.ui.result.ResultFragment;
-import in.etuwa.app.ui.result.university.semlistdialog.SemListAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
@@ -224,10 +222,7 @@ public final class SemListDialog extends BaseDialog implements SemListAdapter.Se
         }
         getAdapter().setCallBack(this);
         listenSemResponse();
-        SemListDialogViewModel semListDialogViewModel = getSemListDialogViewModel();
-        Context contextRequireContext = requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        semListDialogViewModel.getSemester(contextRequireContext);
+        getSemListDialogViewModel().getSemester();
     }
 
     private final void listenSemResponse() {

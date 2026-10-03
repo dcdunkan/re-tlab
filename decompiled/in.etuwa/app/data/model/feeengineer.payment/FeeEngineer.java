@@ -2,6 +2,7 @@ package in.etuwa.app.data.model.feeengineer.payment;
 
 import java.util.ArrayList;
 import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: FeeEngineer.kt */
@@ -10,6 +11,10 @@ public final /* data */ class FeeEngineer {
     private final String installment_id;
     private final String installment_name;
     private final ArrayList<FeeEngineerInstallment> installments;
+
+    public FeeEngineer() {
+        this(null, null, null, 7, null);
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ FeeEngineer copy$default(FeeEngineer feeEngineer, String str, String str2, ArrayList arrayList, int i, Object obj) {
@@ -40,9 +45,6 @@ public final /* data */ class FeeEngineer {
     }
 
     public final FeeEngineer copy(String installment_id, String installment_name, ArrayList<FeeEngineerInstallment> installments) {
-        Intrinsics.checkNotNullParameter(installment_id, "installment_id");
-        Intrinsics.checkNotNullParameter(installment_name, "installment_name");
-        Intrinsics.checkNotNullParameter(installments, "installments");
         return new FeeEngineer(installment_id, installment_name, installments);
     }
 
@@ -58,20 +60,22 @@ public final /* data */ class FeeEngineer {
     }
 
     public int hashCode() {
-        return (((this.installment_id.hashCode() * 31) + this.installment_name.hashCode()) * 31) + this.installments.hashCode();
+        String str = this.installment_id;
+        int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.installment_name;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        ArrayList<FeeEngineerInstallment> arrayList = this.installments;
+        return iHashCode2 + (arrayList != null ? arrayList.hashCode() : 0);
     }
 
     public String toString() {
         return "FeeEngineer(installment_id=" + this.installment_id + ", installment_name=" + this.installment_name + ", installments=" + this.installments + ")";
     }
 
-    public FeeEngineer(String installment_id, String installment_name, ArrayList<FeeEngineerInstallment> installments) {
-        Intrinsics.checkNotNullParameter(installment_id, "installment_id");
-        Intrinsics.checkNotNullParameter(installment_name, "installment_name");
-        Intrinsics.checkNotNullParameter(installments, "installments");
-        this.installment_id = installment_id;
-        this.installment_name = installment_name;
-        this.installments = installments;
+    public FeeEngineer(String str, String str2, ArrayList<FeeEngineerInstallment> arrayList) {
+        this.installment_id = str;
+        this.installment_name = str2;
+        this.installments = arrayList;
     }
 
     public final String getInstallment_id() {
@@ -80,6 +84,10 @@ public final /* data */ class FeeEngineer {
 
     public final String getInstallment_name() {
         return this.installment_name;
+    }
+
+    public /* synthetic */ FeeEngineer(String str, String str2, ArrayList arrayList, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : str2, (i & 4) != 0 ? new ArrayList() : arrayList);
     }
 
     public final ArrayList<FeeEngineerInstallment> getInstallments() {

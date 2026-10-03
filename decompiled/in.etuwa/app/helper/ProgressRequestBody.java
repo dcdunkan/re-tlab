@@ -15,7 +15,7 @@ import okio.BufferedSink;
 import org.bouncycastle.cms.CMSAttributeTableGenerator;
 
 /* JADX INFO: compiled from: ProgressRequestBody.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: classes4.dex */
 public final class ProgressRequestBody extends RequestBody {
     private final int DEFAULT_BUFFER_SIZE;
     private final String contentType;
@@ -79,7 +79,13 @@ public final class ProgressRequestBody extends RequestBody {
             }
             Unit unit = Unit.INSTANCE;
             CloseableKt.closeFinally(fileInputStream, null);
-        } finally {
+        } catch (Throwable th) {
+            try {
+                throw th;
+            } catch (Throwable th2) {
+                CloseableKt.closeFinally(fileInputStream, th);
+                throw th2;
+            }
         }
     }
 }

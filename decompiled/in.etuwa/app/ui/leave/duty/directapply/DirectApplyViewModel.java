@@ -59,7 +59,7 @@ public final class DirectApplyViewModel extends ViewModel {
                 DirectApplyViewModel.getLeave$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.DirectApplyViewModel.getLeave.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.DirectApplyViewModel.getLeave.2
             {
                 super(1);
             }
@@ -78,7 +78,7 @@ public final class DirectApplyViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.DirectApplyViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                DirectApplyViewModel.getLeave$lambda$1(function12, obj);
+                DirectApplyViewModel.getLeave$lambda$1(function2, obj);
             }
         }));
     }
@@ -126,7 +126,7 @@ public final class DirectApplyViewModel extends ViewModel {
                 DirectApplyViewModel.deleteLeave$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.DirectApplyViewModel.deleteLeave.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.DirectApplyViewModel.deleteLeave.2
             {
                 super(1);
             }
@@ -145,7 +145,7 @@ public final class DirectApplyViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.DirectApplyViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                DirectApplyViewModel.deleteLeave$lambda$3(function12, obj);
+                DirectApplyViewModel.deleteLeave$lambda$3(function2, obj);
             }
         }));
     }

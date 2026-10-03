@@ -22,7 +22,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: ExamRegistrationMainNewViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamRegistrationMainNewViewModel extends ViewModel {
     private final MutableLiveData<Resource<AbcResponse>> abcViewResponse;
     private final CompositeDisposable compositeDisposable;
@@ -71,7 +71,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
                 ExamRegistrationMainNewViewModel.getExamData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamData.2
             {
                 super(1);
             }
@@ -90,7 +90,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ExamRegistrationMainNewViewModel.getExamData$lambda$1(function12, obj);
+                ExamRegistrationMainNewViewModel.getExamData$lambda$1(function2, obj);
             }
         }));
     }
@@ -138,7 +138,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
                 ExamRegistrationMainNewViewModel.getExamStatusData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamStatusData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamStatusData.2
             {
                 super(1);
             }
@@ -157,7 +157,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ExamRegistrationMainNewViewModel.getExamStatusData$lambda$3(function12, obj);
+                ExamRegistrationMainNewViewModel.getExamStatusData$lambda$3(function2, obj);
             }
         }));
     }
@@ -205,7 +205,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
                 ExamRegistrationMainNewViewModel.getExamDetails$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamDetails.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamDetails.2
             {
                 super(1);
             }
@@ -224,7 +224,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ExamRegistrationMainNewViewModel.getExamDetails$lambda$5(function12, obj);
+                ExamRegistrationMainNewViewModel.getExamDetails$lambda$5(function2, obj);
             }
         }));
     }
@@ -271,7 +271,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
                 ExamRegistrationMainNewViewModel.getExamReceiptData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamReceiptData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getExamReceiptData.2
             {
                 super(1);
             }
@@ -290,7 +290,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ExamRegistrationMainNewViewModel.getExamReceiptData$lambda$7(function12, obj);
+                ExamRegistrationMainNewViewModel.getExamReceiptData$lambda$7(function2, obj);
             }
         }));
     }
@@ -337,7 +337,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
                 ExamRegistrationMainNewViewModel.getAbcData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getAbcData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel.getAbcData.2
             {
                 super(1);
             }
@@ -356,7 +356,7 @@ public final class ExamRegistrationMainNewViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.ExamRegistrationMainNewViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ExamRegistrationMainNewViewModel.getAbcData$lambda$9(function12, obj);
+                ExamRegistrationMainNewViewModel.getAbcData$lambda$9(function2, obj);
             }
         }));
     }

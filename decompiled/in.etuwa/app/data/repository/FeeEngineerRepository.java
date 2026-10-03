@@ -43,6 +43,11 @@ public final class FeeEngineerRepository {
         return this.apiHelper.getEngineerFeePayUrlApiCall(FeeCollection);
     }
 
+    public final Single<FeeEngineerResponse> getFeeEngineerNewApiCall(String batchId) {
+        Intrinsics.checkNotNullParameter(batchId, "batchId");
+        return this.apiHelper.getFeeEngineerNewApiCall(batchId);
+    }
+
     public final Single<FeeEngineerResponse> getFeeKmeaEngineerApiCall(String batchId) {
         Intrinsics.checkNotNullParameter(batchId, "batchId");
         return this.apiHelper.getFeeKmeaEngineerApiCall(batchId);

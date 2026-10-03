@@ -69,7 +69,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
                 ApplySubjectRegistrationViewModel.getSemester$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getSemester.2
             {
                 super(1);
             }
@@ -88,7 +88,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplySubjectRegistrationViewModel.getSemester$lambda$1(function12, obj);
+                ApplySubjectRegistrationViewModel.getSemester$lambda$1(function2, obj);
             }
         }));
     }
@@ -136,7 +136,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
                 ApplySubjectRegistrationViewModel.getSpinnerData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getSpinnerData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getSpinnerData.2
             {
                 super(1);
             }
@@ -155,7 +155,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplySubjectRegistrationViewModel.getSpinnerData$lambda$3(function12, obj);
+                ApplySubjectRegistrationViewModel.getSpinnerData$lambda$3(function2, obj);
             }
         }));
     }
@@ -203,7 +203,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
                 ApplySubjectRegistrationViewModel.getRegisterData$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getRegisterData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getRegisterData.2
             {
                 super(1);
             }
@@ -222,7 +222,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplySubjectRegistrationViewModel.getRegisterData$lambda$5(function12, obj);
+                ApplySubjectRegistrationViewModel.getRegisterData$lambda$5(function2, obj);
             }
         }));
     }
@@ -270,7 +270,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
                 ApplySubjectRegistrationViewModel.getUpdateData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getUpdateData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getUpdateData.2
             {
                 super(1);
             }
@@ -289,7 +289,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplySubjectRegistrationViewModel.getUpdateData$lambda$7(function12, obj);
+                ApplySubjectRegistrationViewModel.getUpdateData$lambda$7(function2, obj);
             }
         }));
     }
@@ -337,7 +337,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
                 ApplySubjectRegistrationViewModel.getData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel.getData.2
             {
                 super(1);
             }
@@ -356,7 +356,7 @@ public final class ApplySubjectRegistrationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplySubjectRegistrationViewModel.getData$lambda$9(function12, obj);
+                ApplySubjectRegistrationViewModel.getData$lambda$9(function2, obj);
             }
         }));
     }

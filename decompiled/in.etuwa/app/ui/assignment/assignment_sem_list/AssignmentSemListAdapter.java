@@ -10,7 +10,6 @@ import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.Semester;
 import in.etuwa.app.helper.EmptyViewHolder;
-import in.etuwa.app.ui.assignment.assignment_sem_list.AssignmentSemListAdapter;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import java.util.ArrayList;
 import kotlin.Metadata;

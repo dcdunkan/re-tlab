@@ -3,10 +3,12 @@ package in.etuwa.app.ui.examregistration.examsubjects.detaildialog;
 import android.content.ComponentCallbacks;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentViewModelLazyKt;
@@ -15,6 +17,8 @@ import androidx.lifecycle.ViewModelStore;
 import androidx.lifecycle.ViewModelStoreOwner;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.itextpdf.svg.SvgConstants;
+import in.etuwa.app.R;
+import in.etuwa.app.data.model.examregister.ExamPay;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DialogExamSubjectDetailsBinding;
 import in.etuwa.app.helper.MainCallBackListener;
@@ -23,6 +27,7 @@ import in.etuwa.app.ui.examregistration.examsubjects.ExamSubjectFragment;
 import in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment;
 import in.etuwa.app.ui.examregistration.examsubjects.updateregister.UpdateRegisterFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
+import java.util.ArrayList;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
@@ -32,13 +37,14 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
+import kotlin.text.StringsKt;
 import org.koin.android.ext.android.AndroidKoinScopeExtKt;
 import org.koin.androidx.viewmodel.ext.android.GetViewModelFactoryKt;
 import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ExamSubjectDetailDialog.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamSubjectDetailDialog extends BaseDialog {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -50,6 +56,7 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
     private final Lazy examSubjectDetailViewModel;
     private String fine;
     private String fixedAmount;
+    private ArrayList<ExamPay> fixedHeads;
     private ExamDetailListner listener;
     private MainCallBackListener listener2;
 
@@ -64,8 +71,8 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
     }
 
     @JvmStatic
-    public static final ExamSubjectDetailDialog newInstance(String str, String str2, String str3, String str4, String str5) {
-        return INSTANCE.newInstance(str, str2, str3, str4, str5);
+    public static final ExamSubjectDetailDialog newInstance(String str, String str2, String str3, String str4, String str5, ArrayList<ExamPay> arrayList) {
+        return INSTANCE.newInstance(str, str2, str3, str4, str5, arrayList);
     }
 
     @Override // in.etuwa.app.ui.base.BaseDialog
@@ -150,7 +157,7 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
     }
 
     /* JADX INFO: compiled from: ExamSubjectDetailDialog.kt */
-    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J0\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0007¨\u0006\u000b"}, d2 = {"Lin/etuwa/app/ui/examregistration/examsubjects/detaildialog/ExamSubjectDetailDialog$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/examregistration/examsubjects/detaildialog/ExamSubjectDetailDialog;", ExamSubjectDetailDialogKt.ARG_AMOUNT, "", "fixedAmount", "fine", FeeConfirmDialogKt.ARG_TOTAL, "url", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002JN\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u00062\u001c\b\u0002\u0010\u000b\u001a\u0016\u0012\u0004\u0012\u00020\r\u0018\u00010\fj\n\u0012\u0004\u0012\u00020\r\u0018\u0001`\u000eH\u0007¨\u0006\u000f"}, d2 = {"Lin/etuwa/app/ui/examregistration/examsubjects/detaildialog/ExamSubjectDetailDialog$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/examregistration/examsubjects/detaildialog/ExamSubjectDetailDialog;", "amount", "", "fixedAmount", "fine", FeeConfirmDialogKt.ARG_TOTAL, "url", "fixedHeads", "Ljava/util/ArrayList;", "Lin/etuwa/app/data/model/examregister/ExamPay;", "Lkotlin/collections/ArrayList;", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -159,8 +166,16 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
         private Companion() {
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
+        public static /* synthetic */ ExamSubjectDetailDialog newInstance$default(Companion companion, String str, String str2, String str3, String str4, String str5, ArrayList arrayList, int i, Object obj) {
+            if ((i & 32) != 0) {
+                arrayList = null;
+            }
+            return companion.newInstance(str, str2, str3, str4, str5, arrayList);
+        }
+
         @JvmStatic
-        public final ExamSubjectDetailDialog newInstance(String amount, String fixedAmount, String fine, String total, String url) {
+        public final ExamSubjectDetailDialog newInstance(String amount, String fixedAmount, String fine, String total, String url, ArrayList<ExamPay> fixedHeads) {
             Intrinsics.checkNotNullParameter(amount, "amount");
             Intrinsics.checkNotNullParameter(fixedAmount, "fixedAmount");
             Intrinsics.checkNotNullParameter(fine, "fine");
@@ -168,11 +183,12 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
             Intrinsics.checkNotNullParameter(url, "url");
             ExamSubjectDetailDialog examSubjectDetailDialog = new ExamSubjectDetailDialog();
             Bundle bundle = new Bundle();
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, amount);
+            bundle.putString("amount", amount);
             bundle.putString("fixed", fixedAmount);
             bundle.putString("fine", fine);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_TOTAL, total);
+            bundle.putString("tot", total);
             bundle.putString("url", url);
+            bundle.putParcelableArrayList("fixed_heads", fixedHeads);
             examSubjectDetailDialog.setArguments(bundle);
             return examSubjectDetailDialog;
         }
@@ -180,14 +196,21 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
 
     @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public void onCreate(Bundle savedInstanceState) {
+        ArrayList<ExamPay> parcelableArrayList;
         super.onCreate(savedInstanceState);
         Bundle arguments = getArguments();
         if (arguments != null) {
-            this.amount = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.amount = arguments.getString("amount");
             this.fixedAmount = arguments.getString("fixed");
             this.fine = arguments.getString("fine");
-            this.total = arguments.getString(ExamSubjectDetailDialogKt.ARG_TOTAL);
+            this.total = arguments.getString("tot");
             this.url = String.valueOf(arguments.getString("url"));
+            if (Build.VERSION.SDK_INT >= 33) {
+                parcelableArrayList = arguments.getParcelableArrayList("fixed_heads", ExamPay.class);
+            } else {
+                parcelableArrayList = arguments.getParcelableArrayList("fixed_heads");
+            }
+            this.fixedHeads = parcelableArrayList;
         }
     }
 
@@ -220,6 +243,8 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
     @Override // in.etuwa.app.ui.base.BaseDialog
     protected void setUp() {
         TextView textView;
+        LinearLayout linearLayout;
+        LinearLayout linearLayout2;
         DialogExamSubjectDetailsBinding dialogExamSubjectDetailsBinding = get_binding();
         TextView textView2 = dialogExamSubjectDetailsBinding != null ? dialogExamSubjectDetailsBinding.tvFine : null;
         if (textView2 != null) {
@@ -241,19 +266,55 @@ public final class ExamSubjectDetailDialog extends BaseDialog {
             textView5.setText(this.total);
         }
         DialogExamSubjectDetailsBinding dialogExamSubjectDetailsBinding5 = get_binding();
-        if (dialogExamSubjectDetailsBinding5 == null || (textView = dialogExamSubjectDetailsBinding5.payNowBtn) == null) {
+        if (dialogExamSubjectDetailsBinding5 != null && (linearLayout2 = dialogExamSubjectDetailsBinding5.llFixedHeads) != null) {
+            linearLayout2.removeAllViews();
+        }
+        ArrayList<ExamPay> arrayList = this.fixedHeads;
+        if (arrayList != null) {
+            LayoutInflater layoutInflaterFrom = LayoutInflater.from(getContext());
+            for (ExamPay examPay : arrayList) {
+                String head = examPay.getHead();
+                if (head == null && (head = examPay.getCourse()) == null) {
+                    head = "";
+                }
+                String amount = examPay.getAmount();
+                if (amount == null) {
+                    amount = "0.00";
+                }
+                String str = head;
+                if (!StringsKt.isBlank(str)) {
+                    int i = R.layout.row_exam_fixed_head;
+                    DialogExamSubjectDetailsBinding dialogExamSubjectDetailsBinding6 = get_binding();
+                    View viewInflate = layoutInflaterFrom.inflate(i, (ViewGroup) (dialogExamSubjectDetailsBinding6 != null ? dialogExamSubjectDetailsBinding6.llFixedHeads : null), false);
+                    TextView textView6 = (TextView) viewInflate.findViewById(R.id.tv_head_name);
+                    TextView textView7 = (TextView) viewInflate.findViewById(R.id.tv_head_amount);
+                    if (textView6 != null) {
+                        textView6.setText(str);
+                    }
+                    if (textView7 != null) {
+                        textView7.setText(amount);
+                    }
+                    DialogExamSubjectDetailsBinding dialogExamSubjectDetailsBinding7 = get_binding();
+                    if (dialogExamSubjectDetailsBinding7 != null && (linearLayout = dialogExamSubjectDetailsBinding7.llFixedHeads) != null) {
+                        linearLayout.addView(viewInflate);
+                    }
+                }
+            }
+        }
+        DialogExamSubjectDetailsBinding dialogExamSubjectDetailsBinding8 = get_binding();
+        if (dialogExamSubjectDetailsBinding8 == null || (textView = dialogExamSubjectDetailsBinding8.payNowBtn) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialog$$ExternalSyntheticLambda0
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialog$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                ExamSubjectDetailDialog.setUp$lambda$1(this.f$0, view);
+                ExamSubjectDetailDialog.setUp$lambda$2(this.f$0, view);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$1(ExamSubjectDetailDialog this$0, View view) {
+    public static final void setUp$lambda$2(ExamSubjectDetailDialog this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         if (Intrinsics.areEqual(this$0.url, "")) {
             return;

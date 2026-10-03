@@ -33,7 +33,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddFundedResearchBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.profile.fundedresearch.FundedResearchFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -171,7 +170,7 @@ public final class AddFundedResearchDialog extends BaseDialog {
             }
         });
         final AddFundedResearchDialog addFundedResearchDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchDialog$spinnerAdapter2$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchDialog$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -193,7 +192,7 @@ public final class AddFundedResearchDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addFundedResearchDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -214,7 +213,7 @@ public final class AddFundedResearchDialog extends BaseDialog {
     }
 
     /* JADX INFO: compiled from: AddFundedResearchDialog.kt */
-    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J0\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0007¨\u0006\u000b"}, d2 = {"Lin/etuwa/app/ui/profile/fundedresearch/add/AddFundedResearchDialog$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/profile/fundedresearch/add/AddFundedResearchDialog;", "id", "", "title", "agency", ExamSubjectDetailDialogKt.ARG_AMOUNT, TypedValues.TransitionType.S_DURATION, "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J0\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0007¨\u0006\u000b"}, d2 = {"Lin/etuwa/app/ui/profile/fundedresearch/add/AddFundedResearchDialog$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/profile/fundedresearch/add/AddFundedResearchDialog;", "id", "", "title", "agency", "amount", TypedValues.TransitionType.S_DURATION, "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -233,7 +232,7 @@ public final class AddFundedResearchDialog extends BaseDialog {
             AddFundedResearchDialog addFundedResearchDialog = new AddFundedResearchDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, title);
+            bundle.putString("amount", title);
             bundle.putString("url", agency);
             bundle.putString("fine", amount);
             bundle.putString("fixed", duration);
@@ -248,7 +247,7 @@ public final class AddFundedResearchDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.title = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.title = arguments.getString("amount");
             this.agency = arguments.getString("url");
             this.amount = arguments.getString("fine");
             this.duration = arguments.getString("fixed");

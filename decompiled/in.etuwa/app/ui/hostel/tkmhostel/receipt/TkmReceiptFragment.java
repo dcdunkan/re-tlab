@@ -19,7 +19,6 @@ import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.hostel.receipt.HostelReceiptResponse;
 import in.etuwa.app.databinding.FragmentHostelReceiptBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.hostel.tkmhostel.receipt.TkmReceiptAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

@@ -33,7 +33,6 @@ import in.etuwa.app.databinding.QuestionDialogBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.exam.questions.QuestionAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
@@ -55,7 +54,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: QuestionDialog.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class QuestionDialog extends BaseDialog implements QuestionAdapter.QuestionListener {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

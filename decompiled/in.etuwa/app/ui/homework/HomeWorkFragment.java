@@ -39,7 +39,6 @@ import in.etuwa.app.databinding.HomeWorkFragmentBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.homework.HomeWorkAdapter;
 import in.etuwa.app.ui.homework.files.HomeWorkFilesDialog;
 import in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialog;
 import in.etuwa.app.utils.AppConstant;

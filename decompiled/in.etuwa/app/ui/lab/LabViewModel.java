@@ -67,7 +67,7 @@ public final class LabViewModel extends ViewModel {
                 LabViewModel.getSemester$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getSemester.2
             {
                 super(1);
             }
@@ -86,7 +86,7 @@ public final class LabViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.lab.LabViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                LabViewModel.getSemester$lambda$1(function12, obj);
+                LabViewModel.getSemester$lambda$1(function2, obj);
             }
         }));
     }
@@ -134,7 +134,7 @@ public final class LabViewModel extends ViewModel {
                 LabViewModel.getPractical$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getPractical.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getPractical.2
             {
                 super(1);
             }
@@ -153,7 +153,7 @@ public final class LabViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.lab.LabViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                LabViewModel.getPractical$lambda$3(function12, obj);
+                LabViewModel.getPractical$lambda$3(function2, obj);
             }
         }));
     }
@@ -200,7 +200,7 @@ public final class LabViewModel extends ViewModel {
                 LabViewModel.getLabDue$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getLabDue.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getLabDue.2
             {
                 super(1);
             }
@@ -219,7 +219,7 @@ public final class LabViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.lab.LabViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                LabViewModel.getLabDue$lambda$5(function12, obj);
+                LabViewModel.getLabDue$lambda$5(function2, obj);
             }
         }));
     }
@@ -266,7 +266,7 @@ public final class LabViewModel extends ViewModel {
                 LabViewModel.getLabList$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getLabList.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.lab.LabViewModel.getLabList.2
             {
                 super(1);
             }
@@ -285,7 +285,7 @@ public final class LabViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.lab.LabViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                LabViewModel.getLabList$lambda$7(function12, obj);
+                LabViewModel.getLabList$lambda$7(function2, obj);
             }
         }));
     }

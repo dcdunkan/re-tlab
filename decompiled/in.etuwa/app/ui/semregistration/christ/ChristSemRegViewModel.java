@@ -63,7 +63,7 @@ public final class ChristSemRegViewModel extends ViewModel {
                 ChristSemRegViewModel.getAddData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegViewModel.getAddData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegViewModel.getAddData.2
             {
                 super(1);
             }
@@ -82,7 +82,7 @@ public final class ChristSemRegViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ChristSemRegViewModel.getAddData$lambda$1(function12, obj);
+                ChristSemRegViewModel.getAddData$lambda$1(function2, obj);
             }
         }));
     }
@@ -129,7 +129,7 @@ public final class ChristSemRegViewModel extends ViewModel {
                 ChristSemRegViewModel.getSemester$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegViewModel.getSemester.2
             {
                 super(1);
             }
@@ -148,7 +148,7 @@ public final class ChristSemRegViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ChristSemRegViewModel.getSemester$lambda$3(function12, obj);
+                ChristSemRegViewModel.getSemester$lambda$3(function2, obj);
             }
         }));
     }

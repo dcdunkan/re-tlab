@@ -70,7 +70,7 @@ public final class CoursesAttendedViewModel extends ViewModel implements KoinCom
                 CoursesAttendedViewModel.getCoursesAttendedData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.coursesattended.CoursesAttendedViewModel.getCoursesAttendedData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.coursesattended.CoursesAttendedViewModel.getCoursesAttendedData.2
             {
                 super(1);
             }
@@ -89,7 +89,7 @@ public final class CoursesAttendedViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.coursesattended.CoursesAttendedViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                CoursesAttendedViewModel.getCoursesAttendedData$lambda$1(function12, obj);
+                CoursesAttendedViewModel.getCoursesAttendedData$lambda$1(function2, obj);
             }
         }));
     }
@@ -137,7 +137,7 @@ public final class CoursesAttendedViewModel extends ViewModel implements KoinCom
                 CoursesAttendedViewModel.deleteCourseData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.coursesattended.CoursesAttendedViewModel.deleteCourseData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.coursesattended.CoursesAttendedViewModel.deleteCourseData.2
             {
                 super(1);
             }
@@ -156,7 +156,7 @@ public final class CoursesAttendedViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.coursesattended.CoursesAttendedViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                CoursesAttendedViewModel.deleteCourseData$lambda$3(function12, obj);
+                CoursesAttendedViewModel.deleteCourseData$lambda$3(function2, obj);
             }
         }));
     }

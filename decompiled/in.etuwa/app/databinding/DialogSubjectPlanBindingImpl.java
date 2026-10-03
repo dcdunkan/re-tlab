@@ -63,7 +63,7 @@ public class DialogSubjectPlanBindingImpl extends DialogSubjectPlanBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (213 != variableId) {
+        if (219 != variableId) {
             return false;
         }
         setSubjectPlanViewModel((SubjectPlanViewModel) variable);

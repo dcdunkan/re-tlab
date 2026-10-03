@@ -19,6 +19,7 @@ import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.android.material.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.firebase.messaging.Constants;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.SuccessResponse;
@@ -29,7 +30,9 @@ import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import kotlin.Lazy;
 import kotlin.Metadata;
@@ -414,60 +417,37 @@ public final class ParentApproveDialog extends BottomSheetDialogFragment {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x004b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
+    /* JADX WARN: Code duplicated, block: B:20:0x004b  */
     public final void updateSelectAllCheckbox() {
-        /*
-            r5 = this;
-            in.etuwa.app.ui.hostel.attendance.parent.approveview.LeaveDateAdapter r0 = r5.dateAdapter
-            if (r0 != 0) goto La
-            java.lang.String r0 = "dateAdapter"
-            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r0)
-            r0 = 0
-        La:
-            java.util.List r0 = r0.getDateStates()
-            in.etuwa.app.databinding.DialogParentApproveBinding r1 = r5.getBinding()
-            com.google.android.material.checkbox.MaterialCheckBox r1 = r1.checkboxSelectAll
-            r2 = r0
-            java.util.Collection r2 = (java.util.Collection) r2
-            boolean r2 = r2.isEmpty()
-            r3 = 1
-            r2 = r2 ^ r3
-            r4 = 0
-            if (r2 == 0) goto L4b
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            boolean r2 = r0 instanceof java.util.Collection
-            if (r2 == 0) goto L31
-            r2 = r0
-            java.util.Collection r2 = (java.util.Collection) r2
-            boolean r2 = r2.isEmpty()
-            if (r2 == 0) goto L31
-        L2f:
-            r0 = 1
-            goto L48
-        L31:
-            java.util.Iterator r0 = r0.iterator()
-        L35:
-            boolean r2 = r0.hasNext()
-            if (r2 == 0) goto L2f
-            java.lang.Object r2 = r0.next()
-            in.etuwa.app.ui.hostel.attendance.parent.approveview.LeaveDateState r2 = (in.etuwa.app.ui.hostel.attendance.parent.approveview.LeaveDateState) r2
-            boolean r2 = r2.isChecked()
-            if (r2 != 0) goto L35
-            r0 = 0
-        L48:
-            if (r0 == 0) goto L4b
-            goto L4c
-        L4b:
-            r3 = 0
-        L4c:
-            r1.setChecked(r3)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.hostel.attendance.parent.approveview.ParentApproveDialog.updateSelectAllCheckbox():void");
+        boolean z;
+        boolean z2;
+        LeaveDateAdapter leaveDateAdapter = this.dateAdapter;
+        if (leaveDateAdapter == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("dateAdapter");
+            leaveDateAdapter = null;
+        }
+        List<LeaveDateState> dateStates = leaveDateAdapter.getDateStates();
+        MaterialCheckBox materialCheckBox = getBinding().checkboxSelectAll;
+        if (!dateStates.isEmpty()) {
+            List<LeaveDateState> list = dateStates;
+            if (!(list instanceof Collection) || !list.isEmpty()) {
+                Iterator<T> it = list.iterator();
+                while (true) {
+                    if (!it.hasNext()) {
+                        z2 = true;
+                        break;
+                    } else if (!((LeaveDateState) it.next()).isChecked()) {
+                        z2 = false;
+                        break;
+                    }
+                }
+            } else {
+                z2 = true;
+                break;
+            }
+            z = z2;
+        }
+        materialCheckBox.setChecked(z);
     }
 
     public final void setLeaveData(HostelAttParentView data) {

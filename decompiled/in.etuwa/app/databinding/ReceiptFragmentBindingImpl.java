@@ -63,7 +63,7 @@ public class ReceiptFragmentBindingImpl extends ReceiptFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (182 != variableId) {
+        if (186 != variableId) {
             return false;
         }
         setReceiptViewModel((ReceiptViewModel) variable);

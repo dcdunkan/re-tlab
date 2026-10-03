@@ -24,6 +24,7 @@ import in.etuwa.app.databinding.FragmentKmeaBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragmentKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import java.util.ArrayList;
@@ -323,7 +324,7 @@ public final class KmeaHostelFragment extends BaseDialog {
         Integer num8 = this$0.pos;
         Intrinsics.checkNotNull(num8);
         this$0.fineAmount = i3 + Integer.parseInt(arrayList8.get(num8.intValue()).getFine());
-        map3.put("payment", "1");
+        map3.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         map3.put("Transaction[method]", "5");
         map3.put("FeeReceipt[receipt_date]", this$0.date);
         int i4 = size - 1;

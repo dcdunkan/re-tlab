@@ -6,9 +6,12 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.Spinner;
+import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentViewModelLazyKt;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -19,6 +22,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.cli.HelpFormatter;
 import com.itextpdf.svg.SvgConstants;
+import in.etuwa.app.R;
 import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.data.model.fee.FeeGroups;
 import in.etuwa.app.data.model.fee.FeeResponse;
@@ -30,6 +34,7 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FeeFragmentBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -55,7 +60,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeFragment extends BaseFragment {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -179,7 +184,7 @@ public final class FeeFragment extends BaseFragment {
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -201,7 +206,7 @@ public final class FeeFragment extends BaseFragment {
             @Override // kotlin.jvm.functions.Function0
             public final FeeSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = feeFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -298,18 +303,119 @@ public final class FeeFragment extends BaseFragment {
         setUp();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0140  */
+    /* JADX WARN: Code duplicated, block: B:47:0x0140  */
+    /* JADX WARN: Code duplicated, block: B:49:0x0146  */
+    /* JADX WARN: Code duplicated, block: B:52:0x014b  */
     @Override // in.etuwa.app.ui.base.BaseFragment
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
     protected void setUp() {
-        /*
-            Method dump skipped, instruction units count: 353
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.fees.payment.FeeFragment.setUp():void");
+        TextView textView;
+        TextView textView2;
+        SwipeRefreshLayout swipeRefreshLayout;
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            activity.setTitle(getString(R.string.fee));
+        }
+        hideBaseView();
+        FeeFragmentBinding feeFragmentBinding = get_binding();
+        RecyclerView recyclerView = feeFragmentBinding != null ? feeFragmentBinding.rvFee : null;
+        if (recyclerView != null) {
+            recyclerView.setAdapter(getAdapter());
+        }
+        FeeFragmentBinding feeFragmentBinding2 = get_binding();
+        Spinner spinner = feeFragmentBinding2 != null ? feeFragmentBinding2.spinnerInstallment : null;
+        if (spinner != null) {
+            spinner.setAdapter((SpinnerAdapter) getSpinnerAdapter());
+        }
+        FeeFragmentBinding feeFragmentBinding3 = get_binding();
+        TextView textView3 = feeFragmentBinding3 != null ? feeFragmentBinding3.payNowBtn : null;
+        if (textView3 != null) {
+            textView3.setVisibility(8);
+        }
+        System.out.println((Object) ("================url==========" + getPreference().getBaseUrl()));
+        System.out.println((Object) ("===============pref===========" + getPreference().getPREF_BASE_URL()));
+        listenInstallmentResponse();
+        listenResponse();
+        getFeeViewModel().getInstallments();
+        getFeeViewModel().getFeesHead();
+        getFeeViewModel().getDashData("");
+        FeeFragmentBinding feeFragmentBinding4 = get_binding();
+        Spinner spinner2 = feeFragmentBinding4 != null ? feeFragmentBinding4.spinnerInstallment : null;
+        if (spinner2 != null) {
+            spinner2.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment.setUp.1
+                @Override // android.widget.AdapterView.OnItemSelectedListener
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+
+                @Override // android.widget.AdapterView.OnItemSelectedListener
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    FeeFragment feeFragment = FeeFragment.this;
+                    feeFragment.installmentId = feeFragment.getSpinnerAdapter().getInstallment(position).getId();
+                    FeeFragment.this.getFeeViewModel().getFees(FeeFragment.this.getSpinnerAdapter().getInstallment(position).getId());
+                    FeeFragment.this.type = position;
+                }
+            });
+        }
+        FeeFragmentBinding feeFragmentBinding5 = get_binding();
+        if (feeFragmentBinding5 != null && (swipeRefreshLayout = feeFragmentBinding5.swipeLayout) != null) {
+            swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$$ExternalSyntheticLambda4
+                @Override // androidx.swiperefreshlayout.widget.SwipeRefreshLayout.OnRefreshListener
+                public final void onRefresh() {
+                    FeeFragment.setUp$lambda$0(this.f$0);
+                }
+            });
+        }
+        String lowerCase = getPreference().getBaseUrl().toLowerCase();
+        Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+        if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "mace", false, 2, (Object) null)) {
+            FeeFragmentBinding feeFragmentBinding6 = get_binding();
+            if (feeFragmentBinding6 != null) {
+            }
+            if (textView != null) {
+                textView.setVisibility(0);
+            }
+        } else {
+            String lowerCase2 = getPreference().getBaseUrl().toLowerCase();
+            Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+            if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) "sctce", false, 2, (Object) null)) {
+                FeeFragmentBinding feeFragmentBinding7 = get_binding();
+                if (feeFragmentBinding7 != null) {
+                }
+                if (textView != null) {
+                    textView.setVisibility(0);
+                }
+            } else {
+                String lowerCase3 = getPreference().getBaseUrl().toLowerCase();
+                Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                if (StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) "kmeaarts", false, 2, (Object) null)) {
+                    FeeFragmentBinding feeFragmentBinding8 = get_binding();
+                    if (feeFragmentBinding8 != null) {
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(0);
+                    }
+                } else {
+                    String lowerCase4 = getPreference().getBaseUrl().toLowerCase();
+                    Intrinsics.checkNotNullExpressionValue(lowerCase4, "toLowerCase(...)");
+                    if (StringsKt.contains$default((CharSequence) lowerCase4, (CharSequence) "gcek", false, 2, (Object) null)) {
+                        FeeFragmentBinding feeFragmentBinding9 = get_binding();
+                        textView = feeFragmentBinding9 != null ? feeFragmentBinding9.payNowBtn : null;
+                        if (textView != null) {
+                            textView.setVisibility(0);
+                        }
+                    }
+                }
+            }
+        }
+        FeeFragmentBinding feeFragmentBinding10 = get_binding();
+        if (feeFragmentBinding10 == null || (textView2 = feeFragmentBinding10.payNowBtn) == null) {
+            return;
+        }
+        textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$$ExternalSyntheticLambda5
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                FeeFragment.setUp$lambda$15(this.f$0, view);
+            }
+        });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -328,7 +434,6 @@ public final class FeeFragment extends BaseFragment {
         String str6;
         String str7;
         String str8;
-        String str9;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.listenResponseBatchId();
         this$0.listenHeadResponse();
@@ -336,12 +441,12 @@ public final class FeeFragment extends BaseFragment {
         HashMap<String, String> map = new HashMap<>();
         String lowerCase = this$0.getPreference().getBaseUrl().toLowerCase();
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        String str10 = "][amount]";
+        String str9 = "][amount]";
         if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "sctce", false, 2, (Object) null)) {
             HashMap<String, String> map2 = map;
-            map2.put("payment", "1");
+            map2.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
             map2.put("batch_id", this$0.batchId);
-            map2.put("verify", "1");
+            map2.put("verify", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
             System.out.println((Object) ("====================" + this$0.type));
             HashMap<String, String> map3 = new HashMap<>();
             new HashMap();
@@ -364,19 +469,18 @@ public final class FeeFragment extends BaseFragment {
         }
         String lowerCase2 = this$0.getPreference().getBaseUrl().toLowerCase();
         Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-        String str11 = "][feeheadgroup_id]";
+        String str10 = "][feeheadgroup_id]";
         if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) "sctce", false, 2, (Object) null)) {
             str = "][feetype_id]";
             str2 = "][feehead_id]";
-            str3 = "the real feeheadGroup is ";
-            str4 = "][feegroup_id]";
+            str3 = "][feegroup_id]";
         } else {
             String lowerCase3 = this$0.getPreference().getBaseUrl().toLowerCase();
             Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
-            String str12 = "][feetype_id]";
-            String str13 = "][feegroup_id]";
-            String str14 = "][amount]";
-            String str15 = "][feehead_id]";
+            String str11 = "][feetype_id]";
+            String str12 = "][feegroup_id]";
+            String str13 = "][amount]";
+            String str14 = "][feehead_id]";
             if (!StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) "kmeaarts", false, 2, (Object) null)) {
                 String lowerCase4 = this$0.getPreference().getBaseUrl().toLowerCase();
                 Intrinsics.checkNotNullExpressionValue(lowerCase4, "toLowerCase(...)");
@@ -395,42 +499,42 @@ public final class FeeFragment extends BaseFragment {
                             String feeHeadId = feeGroups2.getFeeHeadId();
                             StringBuilder sb = new StringBuilder("FeeCollection[");
                             sb.append(feeHeadId);
-                            str7 = str14;
-                            sb.append(str7);
+                            str6 = str13;
+                            sb.append(str6);
                             map8.put(sb.toString(), feeGroups2.getBalance());
                             String feeHeadId2 = feeGroups2.getFeeHeadId();
                             StringBuilder sb2 = new StringBuilder("FeeCollection[");
                             sb2.append(feeHeadId2);
-                            str6 = str13;
-                            sb2.append(str6);
+                            str5 = str12;
+                            sb2.append(str5);
                             map8.put(sb2.toString(), feeGroups2.getFeeGroupId());
                             String feeHeadId3 = feeGroups2.getFeeHeadId();
                             StringBuilder sb3 = new StringBuilder("FeeCollection[");
                             sb3.append(feeHeadId3);
-                            str8 = str15;
-                            sb3.append(str8);
+                            str7 = str14;
+                            sb3.append(str7);
                             map8.put(sb3.toString(), feeGroups2.getFeeHeadId());
                             String feeHeadId4 = feeGroups2.getFeeHeadId();
                             StringBuilder sb4 = new StringBuilder("FeeCollection[");
                             sb4.append(feeHeadId4);
-                            str9 = str12;
-                            sb4.append(str9);
+                            str8 = str11;
+                            sb4.append(str8);
                             map8.put(sb4.toString(), feeGroups2.getFeeTypeId());
                             map8.put("FeeCollection[" + feeGroups2.getFeeHeadId() + "][student_id]", this$0.studentId);
                             map8.put("FeeCollection[" + feeGroups2.getFeeHeadId() + "][installment_id]", this$0.installmentId);
                         } else {
+                            str5 = str12;
                             str6 = str13;
                             str7 = str14;
-                            str8 = str15;
-                            str9 = str12;
+                            str8 = str11;
                         }
                         System.out.println((Object) ("the real feeheadGroup is " + this$0.batchId));
-                        str15 = str8;
-                        str12 = str9;
                         str14 = str7;
+                        str11 = str8;
                         str13 = str6;
+                        str12 = str5;
                     }
-                    this$0.getFeeViewModel().paySreeChitraFees(map6, map, map7, "1", this$0.installmentId);
+                    this$0.getFeeViewModel().paySreeChitraFees(map6, map, map7, StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, this$0.installmentId);
                     this$0.getFeeViewModel().getPayFeeSreeChitraResponse().observe(this$0.getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$$ExternalSyntheticLambda8
                         @Override // androidx.lifecycle.Observer
                         public final void onChanged(Object obj) {
@@ -440,27 +544,27 @@ public final class FeeFragment extends BaseFragment {
                     return;
                 }
                 HashMap<String, String> map9 = map;
-                map9.put("payment", "1");
+                map9.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                 map9.put("batch_id", this$0.batchId);
-                map9.put("verify", "1");
+                map9.put("verify", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                 System.out.println((Object) ("====================" + this$0.type));
                 HashMap<String, String> map10 = new HashMap<>();
                 new HashMap();
                 for (FeeGroups feeGroups3 : items) {
                     if (Intrinsics.areEqual(feeGroups3.getPaid(), "0")) {
                         HashMap<String, String> map11 = map10;
-                        map11.put("FeeCollection[" + feeGroups3.getFeeHeadGroupId() + str14, feeGroups3.getBalance());
+                        map11.put("FeeCollection[" + feeGroups3.getFeeHeadGroupId() + str13, feeGroups3.getBalance());
                         String feeHeadGroupId = feeGroups3.getFeeHeadGroupId();
                         StringBuilder sb5 = new StringBuilder("FeeCollection[");
                         sb5.append(feeHeadGroupId);
-                        str5 = str11;
-                        sb5.append(str5);
+                        str4 = str10;
+                        sb5.append(str4);
                         map11.put(sb5.toString(), feeGroups3.getFeeHeadGroupId());
                     } else {
-                        str5 = str11;
+                        str4 = str10;
                     }
                     System.out.println((Object) ("the real feeheadGroup is " + this$0.batchId));
-                    str11 = str5;
+                    str10 = str4;
                 }
                 this$0.getFeeViewModel().payFees(map10, map);
                 this$0.getFeeViewModel().getPayResponse().observe(this$0.getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$$ExternalSyntheticLambda9
@@ -471,11 +575,10 @@ public final class FeeFragment extends BaseFragment {
                 });
                 return;
             }
-            str4 = str13;
-            str10 = str14;
-            str3 = "the real feeheadGroup is ";
-            str2 = str15;
-            str = str12;
+            str3 = str12;
+            str9 = str13;
+            str2 = str14;
+            str = str11;
         }
         HashMap<String, String> map12 = map;
         map12.put("FeeReceipt[amount]", this$0.totalAmount);
@@ -487,16 +590,16 @@ public final class FeeFragment extends BaseFragment {
         for (FeeGroups feeGroups4 : items) {
             if (Intrinsics.areEqual(feeGroups4.getPaid(), "0")) {
                 HashMap<String, String> map15 = map13;
-                map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str10, feeGroups4.getBalance());
-                map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str4, feeGroups4.getFeeGroupId());
+                map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str9, feeGroups4.getBalance());
+                map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str3, feeGroups4.getFeeGroupId());
                 map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str2, feeGroups4.getFeeHeadId());
                 map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str, feeGroups4.getFeeTypeId());
                 map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + "][student_id]", this$0.studentId);
                 map15.put("FeeCollection[" + feeGroups4.getFeeHeadId() + str2, this$0.installmentId);
             }
-            System.out.println((Object) (str3 + this$0.batchId));
+            System.out.println((Object) ("the real feeheadGroup is " + this$0.batchId));
         }
-        this$0.getFeeViewModel().paySreeChitraFees(map13, map, map14, "1", this$0.installmentId);
+        this$0.getFeeViewModel().paySreeChitraFees(map13, map, map14, StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, this$0.installmentId);
         this$0.getFeeViewModel().getPayFeeSreeChitraResponse().observe(this$0.getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.fees.payment.FeeFragment$$ExternalSyntheticLambda7
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {

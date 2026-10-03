@@ -37,10 +37,8 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DialogApplyPreferenceSubRegBinding;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseDialog;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.subjectregistration.SubjectRegistrationFragment;
-import in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegAdapter;
-import in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegQuestionAdapter;
-import in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegSemQndAdapter;
 import in.etuwa.app.utils.CustomEditText;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -259,7 +257,7 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
         this.semesterArray = new ArrayList();
         this.semesterIdArray = new ArrayList();
         this.sgpaArray = new ArrayList();
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -281,10 +279,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefOneAdapter$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefOneAdapter$2
             {
                 super(0);
             }
@@ -306,10 +304,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final SubjectRegSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b5, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefTwoAdapter$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefTwoAdapter$2
             {
                 super(0);
             }
@@ -331,10 +329,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final SubjectRegSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b6, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b6, function3);
             }
         });
-        final Function0<ParametersHolder> function05 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefThreeAdapter$2
+        final Function0<ParametersHolder> function4 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefThreeAdapter$2
             {
                 super(0);
             }
@@ -356,10 +354,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final SubjectRegSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b7, function05);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b7, function4);
             }
         });
-        final Function0<ParametersHolder> function06 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefFourAdapter$2
+        final Function0<ParametersHolder> function5 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefFourAdapter$2
             {
                 super(0);
             }
@@ -381,10 +379,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final SubjectRegSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b8, function06);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b8, function5);
             }
         });
-        final Function0<ParametersHolder> function07 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefFiveAdapter$2
+        final Function0<ParametersHolder> function6 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$prefFiveAdapter$2
             {
                 super(0);
             }
@@ -406,10 +404,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final SubjectRegSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b9, function07);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SubjectRegSpinnerAdapter.class), b9, function6);
             }
         });
-        final Function0<ParametersHolder> function08 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$pathwayAdapter$2
+        final Function0<ParametersHolder> function7 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$pathwayAdapter$2
             {
                 super(0);
             }
@@ -431,10 +429,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final PathwaySpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(PathwaySpinnerAdapter.class), b10, function08);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(PathwaySpinnerAdapter.class), b10, function7);
             }
         });
-        final Function0<ParametersHolder> function09 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$categoryAdapter$2
+        final Function0<ParametersHolder> function8 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegDialog$categoryAdapter$2
             {
                 super(0);
             }
@@ -456,7 +454,7 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
             @Override // kotlin.jvm.functions.Function0
             public final PathwaySpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applyPreferenceSubRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(PathwaySpinnerAdapter.class), b11, function09);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(PathwaySpinnerAdapter.class), b11, function8);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode10 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -2083,7 +2081,7 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
         map2.put("sem_id", this$0.getPreference().getUserSemId());
         map2.put("pathway", this$0.pathwayId);
         map2.put("category", this$0.categoryId);
-        map2.put("register", "1");
+        map2.put("register", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         System.out.println(this$0.subjectsArray);
         List<String> list = this$0.subjectsArray;
         ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
@@ -2250,18 +2248,16 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
         if (arrayList != null) {
             this$0.getSpinnerAdapter().addItems(arrayList);
             int count = this$0.getSpinnerAdapter().getCount();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= count) {
-                    break;
-                }
+            for (int i2 = 0; i2 < count; i2++) {
                 if (Intrinsics.areEqual(this$0.getPreference().getUserSemId(), this$0.getSpinnerAdapter().getSemester(i2).getId())) {
                     DialogApplyPreferenceSubRegBinding dialogApplyPreferenceSubRegBinding2 = this$0.get_binding();
                     if (dialogApplyPreferenceSubRegBinding2 != null && (spinner = dialogApplyPreferenceSubRegBinding2.spinnerSemesterLastAttended) != null) {
                         spinner.setSelection(i2);
+                        break;
+                    } else {
+                        break;
+                        break;
                     }
-                } else {
-                    i2++;
                 }
             }
             this$0.semesterIdArray.clear();
@@ -2953,17 +2949,13 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listSubList, 10));
         for (String str : listSubList) {
             Iterator<T> it = subjects.iterator();
-            while (true) {
-                if (it.hasNext()) {
-                    next = it.next();
-                    if (Intrinsics.areEqual(((Subjects) next).getAns(), str)) {
-                        break;
-                    }
-                } else {
+            do {
+                if (!it.hasNext()) {
                     next = null;
                     break;
                 }
-            }
+                next = it.next();
+            } while (!Intrinsics.areEqual(((Subjects) next).getAns(), str));
             arrayList.add((Subjects) next);
         }
         ArrayList arrayList2 = arrayList;
@@ -3255,7 +3247,10 @@ public final class ApplyPreferenceSubRegDialog extends BaseDialog implements App
 
     public final String convertKey(String input) {
         Intrinsics.checkNotNullParameter(input, "input");
-        return StringsKt.startsWith$default(input, "minor_", false, 2, (Object) null) ? StringsKt.replaceFirst$default(input, "minor_", "m_", false, 4, (Object) null) : StringsKt.startsWith$default(input, "mdc_", false, 2, (Object) null) ? StringsKt.replaceFirst$default(input, "mdc_", "d_", false, 4, (Object) null) : input;
+        if (StringsKt.startsWith$default(input, "minor_", false, 2, (Object) null)) {
+            return StringsKt.replaceFirst$default(input, "minor_", "m_", false, 4, (Object) null);
+        }
+        return StringsKt.startsWith$default(input, "mdc_", false, 2, (Object) null) ? StringsKt.replaceFirst$default(input, "mdc_", "d_", false, 4, (Object) null) : input;
     }
 
     public final String convertKey2(String input) {

@@ -205,7 +205,7 @@ public final class MeaSemRegDialog extends BaseDialog {
         this.feeConcession = "Yes";
         this.feePaid = "Yes";
         this.semester_id = "";
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -227,7 +227,7 @@ public final class MeaSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CurrentSemSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = meaSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CurrentSemSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CurrentSemSpinnerAdapter.class), b4, function1);
             }
         });
     }
@@ -503,7 +503,6 @@ public final class MeaSemRegDialog extends BaseDialog {
     public static final void setUp$lambda$5(MeaSemRegDialog this$0, View view) {
         File file;
         File file2;
-        HashMap<String, RequestBody> map;
         TextInputEditText textInputEditText;
         TextInputEditText textInputEditText2;
         TextInputEditText textInputEditText3;
@@ -512,8 +511,6 @@ public final class MeaSemRegDialog extends BaseDialog {
         TextInputEditText textInputEditText6;
         TextInputEditText textInputEditText7;
         TextInputEditText textInputEditText8;
-        Object obj;
-        String str;
         TextView textView;
         TextInputEditText textInputEditText9;
         TextInputEditText textInputEditText10;
@@ -537,10 +534,10 @@ public final class MeaSemRegDialog extends BaseDialog {
         TextInputEditText textInputEditText23;
         TextInputEditText textInputEditText24;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        HashMap map2 = new HashMap();
-        HashMap<String, RequestBody> map3 = new HashMap<>();
+        HashMap map = new HashMap();
+        HashMap<String, RequestBody> map2 = new HashMap<>();
+        map.clear();
         map2.clear();
-        map3.clear();
         if (Intrinsics.areEqual(this$0.reg, "Yes")) {
             DialogMeaSemRegBinding dialogMeaSemRegBinding = this$0.get_binding();
             if (Intrinsics.areEqual(String.valueOf((dialogMeaSemRegBinding == null || (textInputEditText24 = dialogMeaSemRegBinding.etMonthYear) == null) ? null : textInputEditText24.getText()), "")) {
@@ -616,45 +613,40 @@ public final class MeaSemRegDialog extends BaseDialog {
             return;
         }
         if (Intrinsics.areEqual(this$0.feePaid, "No")) {
-            if (Intrinsics.areEqual(this$0.id, "")) {
-                obj = "";
-                str = "SemesterRegistration[payment_reference_no]";
-            } else {
-                obj = "";
-                String str2 = this$0.id;
-                Intrinsics.checkNotNull(str2);
-                str = "SemesterRegistration[payment_reference_no]";
-                map2.put("id", str2);
+            if (!Intrinsics.areEqual(this$0.id, "")) {
+                String str = this$0.id;
+                Intrinsics.checkNotNull(str);
+                map.put("id", str);
             }
-            HashMap map4 = map2;
-            map4.put("SemesterRegistration[semester_id]", this$0.semester_id);
-            map4.put("SemesterRegistration[exam_appear]", this$0.reg);
-            map4.put("SemesterRegistration[backpaper]", this$0.back);
+            HashMap map3 = map;
+            map3.put("SemesterRegistration[semester_id]", this$0.semester_id);
+            map3.put("SemesterRegistration[exam_appear]", this$0.reg);
+            map3.put("SemesterRegistration[backpaper]", this$0.back);
             if (Intrinsics.areEqual(this$0.reg, "Yes")) {
                 DialogMeaSemRegBinding dialogMeaSemRegBinding14 = this$0.get_binding();
-                map4.put("SemesterRegistration[exam_month_year]", String.valueOf((dialogMeaSemRegBinding14 == null || (textInputEditText16 = dialogMeaSemRegBinding14.etMonthYear) == null) ? null : textInputEditText16.getText()));
+                map3.put("SemesterRegistration[exam_month_year]", String.valueOf((dialogMeaSemRegBinding14 == null || (textInputEditText16 = dialogMeaSemRegBinding14.etMonthYear) == null) ? null : textInputEditText16.getText()));
             }
             if (Intrinsics.areEqual(this$0.back, "Yes")) {
                 DialogMeaSemRegBinding dialogMeaSemRegBinding15 = this$0.get_binding();
-                map4.put("SemesterRegistration[backlogs_count]", String.valueOf((dialogMeaSemRegBinding15 == null || (textInputEditText15 = dialogMeaSemRegBinding15.etBackPaperCount) == null) ? null : textInputEditText15.getText()));
+                map3.put("SemesterRegistration[backlogs_count]", String.valueOf((dialogMeaSemRegBinding15 == null || (textInputEditText15 = dialogMeaSemRegBinding15.etBackPaperCount) == null) ? null : textInputEditText15.getText()));
             }
-            map4.put("SemesterRegistration[fee_paid]", this$0.feePaid);
+            map3.put("SemesterRegistration[fee_paid]", this$0.feePaid);
             if (Intrinsics.areEqual(this$0.feePaid, "Yes")) {
                 DialogMeaSemRegBinding dialogMeaSemRegBinding16 = this$0.get_binding();
-                map4.put("SemesterRegistration[bank_name]", String.valueOf((dialogMeaSemRegBinding16 == null || (textInputEditText14 = dialogMeaSemRegBinding16.etBankName) == null) ? null : textInputEditText14.getText()));
+                map3.put("SemesterRegistration[bank_name]", String.valueOf((dialogMeaSemRegBinding16 == null || (textInputEditText14 = dialogMeaSemRegBinding16.etBankName) == null) ? null : textInputEditText14.getText()));
                 DialogMeaSemRegBinding dialogMeaSemRegBinding17 = this$0.get_binding();
-                map4.put("SemesterRegistration[amount_paid]", String.valueOf((dialogMeaSemRegBinding17 == null || (textInputEditText13 = dialogMeaSemRegBinding17.etAmountPaid) == null) ? null : textInputEditText13.getText()));
+                map3.put("SemesterRegistration[amount_paid]", String.valueOf((dialogMeaSemRegBinding17 == null || (textInputEditText13 = dialogMeaSemRegBinding17.etAmountPaid) == null) ? null : textInputEditText13.getText()));
                 DialogMeaSemRegBinding dialogMeaSemRegBinding18 = this$0.get_binding();
-                map4.put("SemesterRegistration[payment_date]", String.valueOf((dialogMeaSemRegBinding18 == null || (textInputEditText12 = dialogMeaSemRegBinding18.etDatePayment) == null) ? null : textInputEditText12.getText()));
+                map3.put("SemesterRegistration[payment_date]", String.valueOf((dialogMeaSemRegBinding18 == null || (textInputEditText12 = dialogMeaSemRegBinding18.etDatePayment) == null) ? null : textInputEditText12.getText()));
                 DialogMeaSemRegBinding dialogMeaSemRegBinding19 = this$0.get_binding();
-                map4.put("SemesterRegistration[payment_mode]", String.valueOf((dialogMeaSemRegBinding19 == null || (textInputEditText11 = dialogMeaSemRegBinding19.etModePayment) == null) ? null : textInputEditText11.getText()));
+                map3.put("SemesterRegistration[payment_mode]", String.valueOf((dialogMeaSemRegBinding19 == null || (textInputEditText11 = dialogMeaSemRegBinding19.etModePayment) == null) ? null : textInputEditText11.getText()));
                 DialogMeaSemRegBinding dialogMeaSemRegBinding20 = this$0.get_binding();
-                map4.put(str, String.valueOf((dialogMeaSemRegBinding20 == null || (textInputEditText10 = dialogMeaSemRegBinding20.etRefNo) == null) ? null : textInputEditText10.getText()));
+                map3.put("SemesterRegistration[payment_reference_no]", String.valueOf((dialogMeaSemRegBinding20 == null || (textInputEditText10 = dialogMeaSemRegBinding20.etRefNo) == null) ? null : textInputEditText10.getText()));
             }
-            map4.put("SemesterRegistration[fee_concession]", this$0.feeConcession);
+            map3.put("SemesterRegistration[fee_concession]", this$0.feeConcession);
             if (Intrinsics.areEqual(this$0.feeConcession, "Yes")) {
                 DialogMeaSemRegBinding dialogMeaSemRegBinding21 = this$0.get_binding();
-                map4.put("SemesterRegistration[fee_concession_category]", String.valueOf((dialogMeaSemRegBinding21 == null || (textInputEditText9 = dialogMeaSemRegBinding21.etConcessionDetails) == null) ? null : textInputEditText9.getText()));
+                map3.put("SemesterRegistration[fee_concession_category]", String.valueOf((dialogMeaSemRegBinding21 == null || (textInputEditText9 = dialogMeaSemRegBinding21.etConcessionDetails) == null) ? null : textInputEditText9.getText()));
             }
             if (Intrinsics.areEqual(this$0.feePaid, "No") && Intrinsics.areEqual(this$0.feeConcession, "No")) {
                 DialogMeaSemRegBinding dialogMeaSemRegBinding22 = this$0.get_binding();
@@ -664,80 +656,78 @@ public final class MeaSemRegDialog extends BaseDialog {
                 ToastExtKt.showErrorToast(textView, "You should either have concesion or fee sshould be paid. Both cannot be selected 'No' at the same time");
                 return;
             }
-            if (Intrinsics.areEqual(this$0.feePaid, "No") && !Intrinsics.areEqual(this$0.id, obj)) {
+            if (Intrinsics.areEqual(this$0.feePaid, "No") && !Intrinsics.areEqual(this$0.id, "")) {
                 MeaSemRegViewModel meaSemRegViewModel = this$0.getMeaSemRegViewModel();
-                String str3 = this$0.id;
-                Intrinsics.checkNotNull(str3);
-                meaSemRegViewModel.registerWithoutReceipt(str3, map4);
+                String str2 = this$0.id;
+                Intrinsics.checkNotNull(str2);
+                meaSemRegViewModel.registerWithoutReceipt(str2, map3);
                 return;
             }
-            System.out.println(map2);
-            this$0.getMeaSemRegViewModel().registerWithoutReceipt(map4);
+            System.out.println(map);
+            this$0.getMeaSemRegViewModel().registerWithoutReceipt(map3);
             return;
         }
-        HashMap<String, RequestBody> map5 = map3;
-        map5.put("SemesterRegistration[semester_id]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.semester_id));
-        map5.put("SemesterRegistration[exam_appear]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.reg));
-        map5.put("SemesterRegistration[backpaper]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.back));
+        HashMap<String, RequestBody> map4 = map2;
+        map4.put("SemesterRegistration[semester_id]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.semester_id));
+        map4.put("SemesterRegistration[exam_appear]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.reg));
+        map4.put("SemesterRegistration[backpaper]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.back));
         if (Intrinsics.areEqual(this$0.reg, "Yes")) {
             RequestBody.Companion companion = RequestBody.INSTANCE;
             MediaType mediaType = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding23 = this$0.get_binding();
-            map5.put("SemesterRegistration[exam_month_year]", companion.create(mediaType, String.valueOf((dialogMeaSemRegBinding23 == null || (textInputEditText8 = dialogMeaSemRegBinding23.etMonthYear) == null) ? null : textInputEditText8.getText())));
+            map4.put("SemesterRegistration[exam_month_year]", companion.create(mediaType, String.valueOf((dialogMeaSemRegBinding23 == null || (textInputEditText8 = dialogMeaSemRegBinding23.etMonthYear) == null) ? null : textInputEditText8.getText())));
         }
         if (Intrinsics.areEqual(this$0.back, "Yes")) {
             RequestBody.Companion companion2 = RequestBody.INSTANCE;
             MediaType mediaType2 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding24 = this$0.get_binding();
-            map5.put("SemesterRegistration[backlogs_count]", companion2.create(mediaType2, String.valueOf((dialogMeaSemRegBinding24 == null || (textInputEditText7 = dialogMeaSemRegBinding24.etBackPaperCount) == null) ? null : textInputEditText7.getText())));
+            map4.put("SemesterRegistration[backlogs_count]", companion2.create(mediaType2, String.valueOf((dialogMeaSemRegBinding24 == null || (textInputEditText7 = dialogMeaSemRegBinding24.etBackPaperCount) == null) ? null : textInputEditText7.getText())));
         }
-        map5.put("SemesterRegistration[fee_paid]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.feePaid));
+        map4.put("SemesterRegistration[fee_paid]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.feePaid));
         if (Intrinsics.areEqual(this$0.feePaid, "Yes")) {
             RequestBody.Companion companion3 = RequestBody.INSTANCE;
             MediaType mediaType3 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding25 = this$0.get_binding();
-            map5.put("SemesterRegistration[bank_name]", companion3.create(mediaType3, String.valueOf((dialogMeaSemRegBinding25 == null || (textInputEditText6 = dialogMeaSemRegBinding25.etBankName) == null) ? null : textInputEditText6.getText())));
+            map4.put("SemesterRegistration[bank_name]", companion3.create(mediaType3, String.valueOf((dialogMeaSemRegBinding25 == null || (textInputEditText6 = dialogMeaSemRegBinding25.etBankName) == null) ? null : textInputEditText6.getText())));
             RequestBody.Companion companion4 = RequestBody.INSTANCE;
             MediaType mediaType4 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding26 = this$0.get_binding();
-            map5.put("SemesterRegistration[amount_paid]", companion4.create(mediaType4, String.valueOf((dialogMeaSemRegBinding26 == null || (textInputEditText5 = dialogMeaSemRegBinding26.etAmountPaid) == null) ? null : textInputEditText5.getText())));
+            map4.put("SemesterRegistration[amount_paid]", companion4.create(mediaType4, String.valueOf((dialogMeaSemRegBinding26 == null || (textInputEditText5 = dialogMeaSemRegBinding26.etAmountPaid) == null) ? null : textInputEditText5.getText())));
             RequestBody.Companion companion5 = RequestBody.INSTANCE;
             MediaType mediaType5 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding27 = this$0.get_binding();
-            map5.put("SemesterRegistration[payment_date]", companion5.create(mediaType5, String.valueOf((dialogMeaSemRegBinding27 == null || (textInputEditText4 = dialogMeaSemRegBinding27.etDatePayment) == null) ? null : textInputEditText4.getText())));
+            map4.put("SemesterRegistration[payment_date]", companion5.create(mediaType5, String.valueOf((dialogMeaSemRegBinding27 == null || (textInputEditText4 = dialogMeaSemRegBinding27.etDatePayment) == null) ? null : textInputEditText4.getText())));
             RequestBody.Companion companion6 = RequestBody.INSTANCE;
             MediaType mediaType6 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding28 = this$0.get_binding();
-            map5.put("SemesterRegistration[payment_mode]", companion6.create(mediaType6, String.valueOf((dialogMeaSemRegBinding28 == null || (textInputEditText3 = dialogMeaSemRegBinding28.etModePayment) == null) ? null : textInputEditText3.getText())));
+            map4.put("SemesterRegistration[payment_mode]", companion6.create(mediaType6, String.valueOf((dialogMeaSemRegBinding28 == null || (textInputEditText3 = dialogMeaSemRegBinding28.etModePayment) == null) ? null : textInputEditText3.getText())));
             RequestBody.Companion companion7 = RequestBody.INSTANCE;
             MediaType mediaType7 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding29 = this$0.get_binding();
-            map5.put("SemesterRegistration[payment_reference_no]", companion7.create(mediaType7, String.valueOf((dialogMeaSemRegBinding29 == null || (textInputEditText2 = dialogMeaSemRegBinding29.etRefNo) == null) ? null : textInputEditText2.getText())));
+            map4.put("SemesterRegistration[payment_reference_no]", companion7.create(mediaType7, String.valueOf((dialogMeaSemRegBinding29 == null || (textInputEditText2 = dialogMeaSemRegBinding29.etRefNo) == null) ? null : textInputEditText2.getText())));
         }
-        map5.put("SemesterRegistration[fee_concession]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.feeConcession));
+        map4.put("SemesterRegistration[fee_concession]", RequestBody.INSTANCE.create(MultipartBody.FORM, this$0.feeConcession));
         if (Intrinsics.areEqual(this$0.feeConcession, "Yes")) {
             RequestBody.Companion companion8 = RequestBody.INSTANCE;
             MediaType mediaType8 = MultipartBody.FORM;
             DialogMeaSemRegBinding dialogMeaSemRegBinding30 = this$0.get_binding();
-            map5.put("SemesterRegistration[fee_concession_category]", companion8.create(mediaType8, String.valueOf((dialogMeaSemRegBinding30 == null || (textInputEditText = dialogMeaSemRegBinding30.etConcessionDetails) == null) ? null : textInputEditText.getText())));
+            map4.put("SemesterRegistration[fee_concession_category]", companion8.create(mediaType8, String.valueOf((dialogMeaSemRegBinding30 == null || (textInputEditText = dialogMeaSemRegBinding30.etConcessionDetails) == null) ? null : textInputEditText.getText())));
         }
         if (Intrinsics.areEqual(this$0.feePaid, "Yes") && !Intrinsics.areEqual(this$0.id, "")) {
             RequestBody.Companion companion9 = RequestBody.INSTANCE;
             MediaType mediaType9 = MultipartBody.FORM;
-            String str4 = this$0.id;
-            Intrinsics.checkNotNull(str4);
-            RequestBody requestBodyCreate = companion9.create(mediaType9, str4);
+            String str3 = this$0.id;
+            Intrinsics.checkNotNull(str3);
+            RequestBody requestBodyCreate = companion9.create(mediaType9, str3);
             MeaSemRegViewModel meaSemRegViewModel2 = this$0.getMeaSemRegViewModel();
             File file3 = this$0.pickFile;
             if (file3 == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("pickFile");
-                map = map3;
                 file2 = null;
             } else {
                 file2 = file3;
-                map = map3;
             }
-            meaSemRegViewModel2.registerWithReceipt(requestBodyCreate, map, file2);
+            meaSemRegViewModel2.registerWithReceipt(requestBodyCreate, map2, file2);
             return;
         }
         MeaSemRegViewModel meaSemRegViewModel3 = this$0.getMeaSemRegViewModel();
@@ -748,7 +738,7 @@ public final class MeaSemRegDialog extends BaseDialog {
         } else {
             file = file4;
         }
-        meaSemRegViewModel3.registerWithReceipt(map3, file);
+        meaSemRegViewModel3.registerWithReceipt(map2, file);
     }
 
     private final void listenViewResponse() {

@@ -122,7 +122,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addPositionHeldUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.addPositionHeldData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.addPositionHeldData.2
             {
                 super(1);
             }
@@ -141,10 +141,10 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.addPositionHeldData$lambda$1(function12, obj);
+                AddPositionHeldViewModel.addPositionHeldData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.addPositionHeldData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.addPositionHeldData.3
             {
                 super(1);
             }
@@ -167,7 +167,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.addPositionHeldData$lambda$2(function13, obj);
+                AddPositionHeldViewModel.addPositionHeldData$lambda$2(function3, obj);
             }
         }));
     }
@@ -229,7 +229,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updatePositionHeldUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.updatePositionHeldData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.updatePositionHeldData.2
             {
                 super(1);
             }
@@ -248,10 +248,10 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.updatePositionHeldData$lambda$4(function12, obj);
+                AddPositionHeldViewModel.updatePositionHeldData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.updatePositionHeldData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.updatePositionHeldData.3
             {
                 super(1);
             }
@@ -274,7 +274,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.updatePositionHeldData$lambda$5(function13, obj);
+                AddPositionHeldViewModel.updatePositionHeldData$lambda$5(function3, obj);
             }
         }));
     }
@@ -323,7 +323,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
                 AddPositionHeldViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -342,7 +342,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.getDropDownData$lambda$7(function12, obj);
+                AddPositionHeldViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -393,7 +393,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
                 AddPositionHeldViewModel.addPositionHeldData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.addPositionHeldData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.addPositionHeldData.5
             {
                 super(1);
             }
@@ -412,7 +412,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.addPositionHeldData$lambda$9(function12, obj);
+                AddPositionHeldViewModel.addPositionHeldData$lambda$9(function2, obj);
             }
         }));
     }
@@ -460,7 +460,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
                 AddPositionHeldViewModel.updatePositionHeldData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.updatePositionHeldData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.updatePositionHeldData.5
             {
                 super(1);
             }
@@ -479,7 +479,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.updatePositionHeldData$lambda$11(function12, obj);
+                AddPositionHeldViewModel.updatePositionHeldData$lambda$11(function2, obj);
             }
         }));
     }
@@ -523,7 +523,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
                 AddPositionHeldViewModel.deletePositionHeldData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.deletePositionHeldData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel.deletePositionHeldData.2
             {
                 super(1);
             }
@@ -542,7 +542,7 @@ public final class AddPositionHeldViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPositionHeldViewModel.deletePositionHeldData$lambda$13(function12, obj);
+                AddPositionHeldViewModel.deletePositionHeldData$lambda$13(function2, obj);
             }
         }));
     }

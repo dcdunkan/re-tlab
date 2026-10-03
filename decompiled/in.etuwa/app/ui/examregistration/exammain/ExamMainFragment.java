@@ -34,7 +34,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ExamMainFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamMainFragment extends BaseFragment {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -205,9 +205,9 @@ public final class ExamMainFragment extends BaseFragment {
         TabLayout tabLayout = fragmentExamMainBinding2 != null ? fragmentExamMainBinding2.tabs : null;
         Intrinsics.checkNotNull(tabLayout);
         FragmentExamMainBinding fragmentExamMainBinding3 = get_binding();
-        ViewPager2 viewPager22 = fragmentExamMainBinding3 != null ? fragmentExamMainBinding3.examPager : null;
-        Intrinsics.checkNotNull(viewPager22);
-        new TabLayoutMediator(tabLayout, viewPager22, new TabLayoutMediator.TabConfigurationStrategy() { // from class: in.etuwa.app.ui.examregistration.exammain.ExamMainFragment$$ExternalSyntheticLambda0
+        ViewPager2 viewPager3 = fragmentExamMainBinding3 != null ? fragmentExamMainBinding3.examPager : null;
+        Intrinsics.checkNotNull(viewPager3);
+        new TabLayoutMediator(tabLayout, viewPager3, new TabLayoutMediator.TabConfigurationStrategy() { // from class: in.etuwa.app.ui.examregistration.exammain.ExamMainFragment$$ExternalSyntheticLambda0
             @Override // com.google.android.material.tabs.TabLayoutMediator.TabConfigurationStrategy
             public final void onConfigureTab(TabLayout.Tab tab, int i) {
                 ExamMainFragment.setUp$lambda$0(this.f$0, tab, i);

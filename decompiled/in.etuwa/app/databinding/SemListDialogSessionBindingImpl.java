@@ -66,7 +66,7 @@ public class SemListDialogSessionBindingImpl extends SemListDialogSessionBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (200 != variableId) {
+        if (205 != variableId) {
             return false;
         }
         setSemListDialogViewModelTwo((SemListDialogViewModelTwo) variable);

@@ -46,7 +46,6 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.result.university.semlistdialog.SemListDialog;
-import in.etuwa.app.ui.studymaterials.MaterialAdapter;
 import in.etuwa.app.ui.studymaterials.download.MaterialDownloadDialog;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.RecycleExtKt;
@@ -202,7 +201,7 @@ public final class MaterialFragment extends BaseFragment implements MaterialAdap
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MaterialAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.studymaterials.MaterialFragment$spinnerFillAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.studymaterials.MaterialFragment$spinnerFillAdapter$2
             {
                 super(0);
             }
@@ -224,10 +223,10 @@ public final class MaterialFragment extends BaseFragment implements MaterialAdap
             @Override // kotlin.jvm.functions.Function0
             public final MaterialFilterAdapter invoke() {
                 ComponentCallbacks componentCallbacks = materialFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MaterialFilterAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MaterialFilterAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.studymaterials.MaterialFragment$spinnerModuleAdapter$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.studymaterials.MaterialFragment$spinnerModuleAdapter$2
             {
                 super(0);
             }
@@ -249,7 +248,7 @@ public final class MaterialFragment extends BaseFragment implements MaterialAdap
             @Override // kotlin.jvm.functions.Function0
             public final MaterialModuleAdapter invoke() {
                 ComponentCallbacks componentCallbacks = materialFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MaterialModuleAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MaterialModuleAdapter.class), b5, function2);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;

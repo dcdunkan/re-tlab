@@ -19,7 +19,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: TransportFeeViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class TransportFeeViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private final FeeEngineerRepository feeEngineerRepository;
@@ -62,7 +62,7 @@ public final class TransportFeeViewModel extends ViewModel {
                 TransportFeeViewModel.getTransportFeeYears$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel.getTransportFeeYears.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel.getTransportFeeYears.2
             {
                 super(1);
             }
@@ -81,7 +81,7 @@ public final class TransportFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportFeeViewModel.getTransportFeeYears$lambda$1(function12, obj);
+                TransportFeeViewModel.getTransportFeeYears$lambda$1(function2, obj);
             }
         }));
     }
@@ -129,7 +129,7 @@ public final class TransportFeeViewModel extends ViewModel {
                 TransportFeeViewModel.getTransportFees$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel.getTransportFees.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel.getTransportFees.2
             {
                 super(1);
             }
@@ -148,7 +148,7 @@ public final class TransportFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportFeeViewModel.getTransportFees$lambda$3(function12, obj);
+                TransportFeeViewModel.getTransportFees$lambda$3(function2, obj);
             }
         }));
     }
@@ -196,7 +196,7 @@ public final class TransportFeeViewModel extends ViewModel {
                 TransportFeeViewModel.getTransportFeesUrl$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel.getTransportFeesUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel.getTransportFeesUrl.2
             {
                 super(1);
             }
@@ -215,7 +215,7 @@ public final class TransportFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.transport.TransportFeeViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportFeeViewModel.getTransportFeesUrl$lambda$5(function12, obj);
+                TransportFeeViewModel.getTransportFeesUrl$lambda$5(function2, obj);
             }
         }));
     }

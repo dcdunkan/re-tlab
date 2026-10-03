@@ -60,7 +60,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
                 CommentReplyDialogViewModel.getReply$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.getReply.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.getReply.2
             {
                 super(1);
             }
@@ -79,7 +79,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                CommentReplyDialogViewModel.getReply$lambda$1(function12, obj);
+                CommentReplyDialogViewModel.getReply$lambda$1(function2, obj);
             }
         }));
     }
@@ -123,7 +123,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
                 CommentReplyDialogViewModel.setReply$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.setReply.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.setReply.2
             {
                 super(1);
             }
@@ -142,7 +142,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                CommentReplyDialogViewModel.setReply$lambda$3(function12, obj);
+                CommentReplyDialogViewModel.setReply$lambda$3(function2, obj);
             }
         }));
     }
@@ -185,7 +185,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
                 CommentReplyDialogViewModel.getParentReply$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.getParentReply.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.getParentReply.2
             {
                 super(1);
             }
@@ -204,7 +204,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                CommentReplyDialogViewModel.getParentReply$lambda$5(function12, obj);
+                CommentReplyDialogViewModel.getParentReply$lambda$5(function2, obj);
             }
         }));
     }
@@ -248,7 +248,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
                 CommentReplyDialogViewModel.setParentReply$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.setParentReply.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel.setParentReply.2
             {
                 super(1);
             }
@@ -267,7 +267,7 @@ public final class CommentReplyDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.chat.reply.CommentReplyDialogViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                CommentReplyDialogViewModel.setParentReply$lambda$7(function12, obj);
+                CommentReplyDialogViewModel.setParentReply$lambda$7(function2, obj);
             }
         }));
     }

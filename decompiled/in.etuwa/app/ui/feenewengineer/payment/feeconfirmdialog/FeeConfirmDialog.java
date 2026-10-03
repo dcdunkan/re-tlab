@@ -1,6 +1,7 @@
 package in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog;
 
 import android.content.ComponentCallbacks;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,6 +23,7 @@ import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
+import kotlin.Unit;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -33,12 +35,13 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeConfirmDialog.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeConfirmDialog extends BaseDialog {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     private DialogFeeConfirmBinding _binding;
+    private Function0<Unit> dismissListener;
 
     /* JADX INFO: renamed from: feeConfirmViewModel$delegate, reason: from kotlin metadata */
     private final Lazy feeConfirmViewModel;
@@ -174,6 +177,24 @@ public final class FeeConfirmDialog extends BaseDialog {
 
     public final void setUrl(String str) {
         this.url = str;
+    }
+
+    public final Function0<Unit> getDismissListener() {
+        return this.dismissListener;
+    }
+
+    public final void setDismissListener(Function0<Unit> function0) {
+        this.dismissListener = function0;
+    }
+
+    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    public void onDismiss(DialogInterface dialog) {
+        Intrinsics.checkNotNullParameter(dialog, "dialog");
+        super.onDismiss(dialog);
+        Function0<Unit> function0 = this.dismissListener;
+        if (function0 != null) {
+            function0.invoke();
+        }
     }
 
     /* JADX INFO: compiled from: FeeConfirmDialog.kt */

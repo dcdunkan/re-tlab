@@ -86,6 +86,7 @@ public final /* data */ class ViewSubjectRegistrationResponse {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v13, types: [int] */
     /* JADX WARN: Type inference failed for: r1v11, types: [int] */
     /* JADX WARN: Type inference failed for: r1v16 */
     /* JADX WARN: Type inference failed for: r1v17 */

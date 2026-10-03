@@ -69,7 +69,7 @@ public class FragmentRevaluationUpdateBindingImpl extends FragmentRevaluationUpd
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (192 != variableId) {
+        if (196 != variableId) {
             return false;
         }
         setRevaluationUpdateViewModel((RevaluationUpdateViewModel) variable);

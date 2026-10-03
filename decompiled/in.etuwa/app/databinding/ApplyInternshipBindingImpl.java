@@ -2,6 +2,7 @@ package in.etuwa.app.databinding;
 
 import android.util.SparseIntArray;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
@@ -32,29 +33,30 @@ public class ApplyInternshipBindingImpl extends ApplyInternshipBinding {
         SparseIntArray sparseIntArray = new SparseIntArray();
         sViewsWithIds = sparseIntArray;
         sparseIntArray.put(R.id.apply_company_layout, 3);
-        sparseIntArray.put(R.id.spinner_company_names, 4);
-        sparseIntArray.put(R.id.add_company_btn, 5);
-        sparseIntArray.put(R.id.other_company_layout, 6);
-        sparseIntArray.put(R.id.et_company, 7);
-        sparseIntArray.put(R.id.close_company_btn, 8);
-        sparseIntArray.put(R.id.internshipFromDate, 9);
-        sparseIntArray.put(R.id.internshipToDate, 10);
-        sparseIntArray.put(R.id.apply_internship_btn, 11);
-        sparseIntArray.put(R.id.add_company_layout, 12);
-        sparseIntArray.put(R.id.et_company_name, 13);
-        sparseIntArray.put(R.id.comnt_layout, 14);
-        sparseIntArray.put(R.id.et_company_address, 15);
-        sparseIntArray.put(R.id.verified_layout, 16);
-        sparseIntArray.put(R.id.cancel_btn, 17);
-        sparseIntArray.put(R.id.add_btn, 18);
+        sparseIntArray.put(R.id.et_assigned_to, 4);
+        sparseIntArray.put(R.id.spinner_company_names, 5);
+        sparseIntArray.put(R.id.add_company_btn, 6);
+        sparseIntArray.put(R.id.other_company_layout, 7);
+        sparseIntArray.put(R.id.et_company, 8);
+        sparseIntArray.put(R.id.close_company_btn, 9);
+        sparseIntArray.put(R.id.internshipFromDate, 10);
+        sparseIntArray.put(R.id.internshipToDate, 11);
+        sparseIntArray.put(R.id.apply_internship_btn, 12);
+        sparseIntArray.put(R.id.add_company_layout, 13);
+        sparseIntArray.put(R.id.et_company_name, 14);
+        sparseIntArray.put(R.id.comnt_layout, 15);
+        sparseIntArray.put(R.id.et_company_address, 16);
+        sparseIntArray.put(R.id.verified_layout, 17);
+        sparseIntArray.put(R.id.cancel_btn, 18);
+        sparseIntArray.put(R.id.add_btn, 19);
     }
 
     public ApplyInternshipBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 19, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 20, sIncludes, sViewsWithIds));
     }
 
     private ApplyInternshipBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (MaterialButton) bindings[18], (MaterialButton) bindings[5], (LinearLayout) bindings[12], (LinearLayout) bindings[3], (MaterialButton) bindings[11], (MaterialButton) bindings[17], (MaterialButton) bindings[8], (TextInputLayout) bindings[14], (TextInputEditText) bindings[7], (TextInputEditText) bindings[15], (TextInputEditText) bindings[13], (TextView) bindings[9], (TextView) bindings[10], (LinearLayout) bindings[6], (Spinner) bindings[4], (LinearLayout) bindings[16]);
+        super(bindingComponent, root, 0, (MaterialButton) bindings[19], (MaterialButton) bindings[6], (LinearLayout) bindings[13], (LinearLayout) bindings[3], (MaterialButton) bindings[12], (MaterialButton) bindings[18], (MaterialButton) bindings[9], (TextInputLayout) bindings[15], (EditText) bindings[4], (TextInputEditText) bindings[8], (TextInputEditText) bindings[16], (TextInputEditText) bindings[14], (TextView) bindings[10], (TextView) bindings[11], (LinearLayout) bindings[7], (Spinner) bindings[5], (LinearLayout) bindings[17]);
         this.mDirtyFlags = -1L;
         FrameLayout frameLayout = (FrameLayout) bindings[0];
         this.mboundView0 = frameLayout;
@@ -85,7 +87,7 @@ public class ApplyInternshipBindingImpl extends ApplyInternshipBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (25 != variableId) {
+        if (24 != variableId) {
             return false;
         }
         setApplyInternshipViewModel((ApplyInternshipViewModel) variable);

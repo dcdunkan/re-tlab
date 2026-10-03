@@ -23,9 +23,6 @@ import in.etuwa.app.data.model.examregister.RevaluationStatusResponse;
 import in.etuwa.app.databinding.FragmentExamSubjectBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.examregistration.examsubjects.ExamSubjectAdapter;
-import in.etuwa.app.ui.examregistration.examsubjects.ExamSubjectAdapter2;
-import in.etuwa.app.ui.examregistration.examsubjects.ExamSubjectAdapter3;
 import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
@@ -48,7 +45,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ExamSubject2Fragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamSubject2Fragment extends BaseFragment implements ExamSubjectAdapter.CallBack, ExamSubjectDetailDialog.ExamDetailListner, ExamSubjectAdapter2.CallBack, ExamSubjectAdapter3.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

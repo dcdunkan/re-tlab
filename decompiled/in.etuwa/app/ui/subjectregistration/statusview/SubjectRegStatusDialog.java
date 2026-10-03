@@ -22,7 +22,6 @@ import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.subjectregistration.SubjectRegistrationFragment;
 import in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog;
-import in.etuwa.app.ui.subjectregistration.statusview.SubjectRegStatusAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;

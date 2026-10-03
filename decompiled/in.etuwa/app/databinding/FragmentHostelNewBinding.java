@@ -25,6 +25,7 @@ public abstract class FragmentHostelNewBinding extends ViewDataBinding {
     public final MaterialButton receiptBtn;
     public final RecyclerView rvAdmission;
     public final RecyclerView rvAdmissionHistory;
+    public final RecyclerView rvAdmissionPartial;
     public final RecyclerView rvMonthly;
     public final RecyclerView rvMonthlyHistory;
     public final RecyclerView rvReceipts;
@@ -35,7 +36,7 @@ public abstract class FragmentHostelNewBinding extends ViewDataBinding {
 
     public abstract void setHostelNewViewModel(HostelNewViewModel hostelNewViewModel);
 
-    protected FragmentHostelNewBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialCardView payBtnLyt, MaterialButton payFeeEngnrBtn, MaterialButton payOnlineBtn, MaterialButton receiptBtn, RecyclerView rvAdmission, RecyclerView rvAdmissionHistory, RecyclerView rvMonthly, RecyclerView rvMonthlyHistory, RecyclerView rvReceipts, SwipeRefreshLayout swipeLayout, SwipeRefreshLayout swipeLayoutHistory, SwipeRefreshLayout swipeReceiptLayout, TextView tvFeeEngnrTotal) {
+    protected FragmentHostelNewBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialCardView payBtnLyt, MaterialButton payFeeEngnrBtn, MaterialButton payOnlineBtn, MaterialButton receiptBtn, RecyclerView rvAdmission, RecyclerView rvAdmissionHistory, RecyclerView rvAdmissionPartial, RecyclerView rvMonthly, RecyclerView rvMonthlyHistory, RecyclerView rvReceipts, SwipeRefreshLayout swipeLayout, SwipeRefreshLayout swipeLayoutHistory, SwipeRefreshLayout swipeReceiptLayout, TextView tvFeeEngnrTotal) {
         super(_bindingComponent, _root, _localFieldCount);
         this.payBtnLyt = payBtnLyt;
         this.payFeeEngnrBtn = payFeeEngnrBtn;
@@ -43,6 +44,7 @@ public abstract class FragmentHostelNewBinding extends ViewDataBinding {
         this.receiptBtn = receiptBtn;
         this.rvAdmission = rvAdmission;
         this.rvAdmissionHistory = rvAdmissionHistory;
+        this.rvAdmissionPartial = rvAdmissionPartial;
         this.rvMonthly = rvMonthly;
         this.rvMonthlyHistory = rvMonthlyHistory;
         this.rvReceipts = rvReceipts;

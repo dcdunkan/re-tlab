@@ -75,7 +75,7 @@ public class StoreDialogBindingImpl extends StoreDialogBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (210 != variableId) {
+        if (215 != variableId) {
             return false;
         }
         setStoreDialogViewModel((StoreDialogViewModel) variable);

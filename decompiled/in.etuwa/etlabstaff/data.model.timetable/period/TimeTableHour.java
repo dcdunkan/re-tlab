@@ -79,6 +79,7 @@ public final /* data */ class TimeTableHour {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v9, types: [int] */
     /* JADX WARN: Type inference failed for: r1v7, types: [int] */
     /* JADX WARN: Type inference failed for: r1v8 */
     /* JADX WARN: Type inference failed for: r1v9 */

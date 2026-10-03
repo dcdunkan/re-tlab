@@ -19,6 +19,7 @@ import in.etuwa.app.helper.ValidChecker$$ExternalSyntheticApiModelOutline0;
 import in.etuwa.app.ui.login.LoginActivity;
 import in.etuwa.app.ui.main.MainActivity;
 import in.etuwa.app.ui.push.NotificationActivity;
+import java.util.Map;
 import java.util.Random;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -40,7 +41,7 @@ import org.koin.core.scope.Scope;
 import org.koin.mp.KoinPlatformTools;
 
 /* JADX INFO: compiled from: MyFirebaseMessagingService.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: classes4.dex */
 public final class MyFirebaseMessagingService extends FirebaseMessagingService implements KoinComponent {
 
     /* JADX INFO: renamed from: dataBase$delegate, reason: from kotlin metadata */
@@ -126,8 +127,9 @@ public final class MyFirebaseMessagingService extends FirebaseMessagingService i
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public void onMessageReceived(RemoteMessage remoteMessage) {
         Intrinsics.checkNotNullParameter(remoteMessage, "remoteMessage");
-        Intrinsics.checkNotNullExpressionValue(remoteMessage.getData(), "remoteMessage.data");
-        if (!r0.isEmpty()) {
+        Map<String, String> data = remoteMessage.getData();
+        Intrinsics.checkNotNullExpressionValue(data, "remoteMessage.data");
+        if (!data.isEmpty()) {
             try {
                 handleMessage(new JSONObject(remoteMessage.getData().toString()));
                 return;
@@ -168,7 +170,7 @@ public final class MyFirebaseMessagingService extends FirebaseMessagingService i
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.app.NotificationManager");
         NotificationManager notificationManager = (NotificationManager) systemService;
         if (Build.VERSION.SDK_INT >= 26) {
-            ValidChecker$$ExternalSyntheticApiModelOutline0.m604m();
+            ValidChecker$$ExternalSyntheticApiModelOutline0.m605m();
             NotificationChannel notificationChannelM = ValidChecker$$ExternalSyntheticApiModelOutline0.m(this.NOTIFICATION_CHANNEL_ID, "NOTIFICATION_CHANNEL_NAME", 4);
             notificationChannelM.enableLights(true);
             notificationChannelM.setLightColor(SupportMenu.CATEGORY_MASK);
@@ -191,7 +193,7 @@ public final class MyFirebaseMessagingService extends FirebaseMessagingService i
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.app.NotificationManager");
         NotificationManager notificationManager = (NotificationManager) systemService;
         if (Build.VERSION.SDK_INT >= 26) {
-            ValidChecker$$ExternalSyntheticApiModelOutline0.m604m();
+            ValidChecker$$ExternalSyntheticApiModelOutline0.m605m();
             NotificationChannel notificationChannelM = ValidChecker$$ExternalSyntheticApiModelOutline0.m(this.NOTIFICATION_CHANNEL_ID, "NOTIFICATION_CHANNEL_NAME", 4);
             notificationChannelM.enableLights(true);
             notificationChannelM.setLightColor(SupportMenu.CATEGORY_MASK);

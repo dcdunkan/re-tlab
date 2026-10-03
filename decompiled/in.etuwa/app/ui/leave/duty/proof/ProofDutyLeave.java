@@ -29,6 +29,7 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.databinding.DialogDutyLeaveBinding;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.leave.duty.DutyLeaveFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -169,7 +170,7 @@ public final class ProofDutyLeave extends BaseDialog {
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ProofDutyLeaveAdapter.class), b2, b3);
             }
         });
-        this.leaveList = CollectionsKt.arrayListOf("1", ExifInterface.GPS_MEASUREMENT_2D, ExifInterface.GPS_MEASUREMENT_3D, "4");
+        this.leaveList = CollectionsKt.arrayListOf(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "2", ExifInterface.GPS_MEASUREMENT_3D, "4");
     }
 
     private final ProofDutyLeaveViewModel getProofDutyLeaveViewModel() {

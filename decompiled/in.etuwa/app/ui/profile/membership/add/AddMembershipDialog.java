@@ -33,7 +33,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddMembershipBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialogKt;
 import in.etuwa.app.ui.profile.membership.MembershipFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
@@ -175,7 +174,7 @@ public final class AddMembershipDialog extends BaseDialog {
             }
         });
         final AddMembershipDialog addMembershipDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -197,10 +196,10 @@ public final class AddMembershipDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addMembershipDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipDialog$spinnerAdapter2$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipDialog$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -222,7 +221,7 @@ public final class AddMembershipDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addMembershipDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function2);
             }
         });
     }
@@ -266,7 +265,7 @@ public final class AddMembershipDialog extends BaseDialog {
             AddMembershipDialog addMembershipDialog = new AddMembershipDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, name);
+            bundle.putString("amount", name);
             bundle.putString("fine", membershipId);
             bundle.putString(FullDayDialogKt.ARG_BTN, description);
             addMembershipDialog.setArguments(bundle);
@@ -280,7 +279,7 @@ public final class AddMembershipDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.name = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.name = arguments.getString("amount");
             this.membershipId = arguments.getString("fine");
             this.description = arguments.getString(FullDayDialogKt.ARG_BTN);
         }

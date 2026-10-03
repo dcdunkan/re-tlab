@@ -13,7 +13,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.PushModel;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.push.PushAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;

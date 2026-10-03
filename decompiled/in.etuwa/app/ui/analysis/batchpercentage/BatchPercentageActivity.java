@@ -24,6 +24,7 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.network.CallBackResponse;
 import in.etuwa.app.ui.analysis.AnalysisTask;
 import in.etuwa.app.ui.analysis.subjectattendance.AnalysisSubAttendanceActivity;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -148,7 +149,7 @@ public final class BatchPercentageActivity extends AppCompatActivity {
                     lineDataSet.setColor(ContextCompat.getColor(BatchPercentageActivity.this, R.color.sem4));
                     lineDataSet.setValueTextColor(ContextCompat.getColor(BatchPercentageActivity.this, R.color.sem3));
                     XAxis xAxis = lineChart.getXAxis();
-                    final String[] strArr = {"1", ExifInterface.GPS_MEASUREMENT_2D, ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6", "7", "8"};
+                    final String[] strArr = {StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "2", ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6", "7", "8"};
                     XAxis xAxis2 = lineChart.getXAxis();
                     xAxis2.setLabelCount(BatchPercentageActivity.this.getEntries().size());
                     xAxis2.setPosition(XAxis.XAxisPosition.BOTTOM);

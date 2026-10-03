@@ -28,7 +28,6 @@ import in.etuwa.app.databinding.LabPracticalFragmentBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.lab.practical.LabPracticalAdapter;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
@@ -170,7 +169,7 @@ public final class LabPracticalFragment extends BaseFragment implements LabPract
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(LabPracticalAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.lab.practical.LabPracticalFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.lab.practical.LabPracticalFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -192,7 +191,7 @@ public final class LabPracticalFragment extends BaseFragment implements LabPract
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = labPracticalFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;

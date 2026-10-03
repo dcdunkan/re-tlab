@@ -23,9 +23,11 @@ import in.etuwa.app.ui.fees.FeeMainNewViewModel;
 public abstract class FragmentFeeMainNewBinding extends ViewDataBinding {
     public final FrameLayout feeArtsLyt;
     public final FrameLayout feeEngineerLyt;
+    public final FrameLayout feePartialLyt;
     public final FrameLayout feeReceiptLyt;
     public final TextView feesBtn;
     public final MaterialCardView fineLayout;
+    public final TextView headLbl;
     public final HorizontalScrollView hrView;
 
     @Bindable
@@ -34,9 +36,12 @@ public abstract class FragmentFeeMainNewBinding extends ViewDataBinding {
     public final MaterialCardView payBtnLyt;
     public final MaterialButton payFeeArtsBtn;
     public final MaterialButton payFeeEngnrBtn;
+    public final MaterialButton payFeePartialEngnrBtn;
+    public final MaterialCardView payPartialBtnLyt;
     public final TextView receiptBtn;
     public final RecyclerView rvFeeArts;
     public final RecyclerView rvFeeEngnr;
+    public final RecyclerView rvFeePartialEngnr;
     public final RecyclerView rvFeeReceipt;
     public final CardView searchCard;
     public final EditText searchInput;
@@ -46,26 +51,32 @@ public abstract class FragmentFeeMainNewBinding extends ViewDataBinding {
     public final TextView toolbar;
     public final TextView tvFeeArtsTotal;
     public final TextView tvFeeEngnrTotal;
+    public final TextView tvFeePartialEngnrTotal;
     public final TextView tvFine;
     public final TextView tvSubtotal;
 
     public abstract void setFeeMainNewViewModel(FeeMainNewViewModel feeMainNewViewModel);
 
-    protected FragmentFeeMainNewBinding(Object _bindingComponent, View _root, int _localFieldCount, FrameLayout feeArtsLyt, FrameLayout feeEngineerLyt, FrameLayout feeReceiptLyt, TextView feesBtn, MaterialCardView fineLayout, HorizontalScrollView hrView, LinearLayout mainLyt, MaterialCardView payBtnLyt, MaterialButton payFeeArtsBtn, MaterialButton payFeeEngnrBtn, TextView receiptBtn, RecyclerView rvFeeArts, RecyclerView rvFeeEngnr, RecyclerView rvFeeReceipt, CardView searchCard, EditText searchInput, MaterialCardView seriesLayout, Spinner spinnerSem, LinearLayout swipeLayout, TextView toolbar, TextView tvFeeArtsTotal, TextView tvFeeEngnrTotal, TextView tvFine, TextView tvSubtotal) {
+    protected FragmentFeeMainNewBinding(Object _bindingComponent, View _root, int _localFieldCount, FrameLayout feeArtsLyt, FrameLayout feeEngineerLyt, FrameLayout feePartialLyt, FrameLayout feeReceiptLyt, TextView feesBtn, MaterialCardView fineLayout, TextView headLbl, HorizontalScrollView hrView, LinearLayout mainLyt, MaterialCardView payBtnLyt, MaterialButton payFeeArtsBtn, MaterialButton payFeeEngnrBtn, MaterialButton payFeePartialEngnrBtn, MaterialCardView payPartialBtnLyt, TextView receiptBtn, RecyclerView rvFeeArts, RecyclerView rvFeeEngnr, RecyclerView rvFeePartialEngnr, RecyclerView rvFeeReceipt, CardView searchCard, EditText searchInput, MaterialCardView seriesLayout, Spinner spinnerSem, LinearLayout swipeLayout, TextView toolbar, TextView tvFeeArtsTotal, TextView tvFeeEngnrTotal, TextView tvFeePartialEngnrTotal, TextView tvFine, TextView tvSubtotal) {
         super(_bindingComponent, _root, _localFieldCount);
         this.feeArtsLyt = feeArtsLyt;
         this.feeEngineerLyt = feeEngineerLyt;
+        this.feePartialLyt = feePartialLyt;
         this.feeReceiptLyt = feeReceiptLyt;
         this.feesBtn = feesBtn;
         this.fineLayout = fineLayout;
+        this.headLbl = headLbl;
         this.hrView = hrView;
         this.mainLyt = mainLyt;
         this.payBtnLyt = payBtnLyt;
         this.payFeeArtsBtn = payFeeArtsBtn;
         this.payFeeEngnrBtn = payFeeEngnrBtn;
+        this.payFeePartialEngnrBtn = payFeePartialEngnrBtn;
+        this.payPartialBtnLyt = payPartialBtnLyt;
         this.receiptBtn = receiptBtn;
         this.rvFeeArts = rvFeeArts;
         this.rvFeeEngnr = rvFeeEngnr;
+        this.rvFeePartialEngnr = rvFeePartialEngnr;
         this.rvFeeReceipt = rvFeeReceipt;
         this.searchCard = searchCard;
         this.searchInput = searchInput;
@@ -75,6 +86,7 @@ public abstract class FragmentFeeMainNewBinding extends ViewDataBinding {
         this.toolbar = toolbar;
         this.tvFeeArtsTotal = tvFeeArtsTotal;
         this.tvFeeEngnrTotal = tvFeeEngnrTotal;
+        this.tvFeePartialEngnrTotal = tvFeePartialEngnrTotal;
         this.tvFine = tvFine;
         this.tvSubtotal = tvSubtotal;
     }

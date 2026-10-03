@@ -60,7 +60,7 @@ public final class OrderPageViewModel extends ViewModel {
                 OrderPageViewModel.getStationaryList$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.stationary.booking.orderpage.OrderPageViewModel.getStationaryList.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.stationary.booking.orderpage.OrderPageViewModel.getStationaryList.2
             {
                 super(1);
             }
@@ -79,7 +79,7 @@ public final class OrderPageViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.stationary.booking.orderpage.OrderPageViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                OrderPageViewModel.getStationaryList$lambda$1(function12, obj);
+                OrderPageViewModel.getStationaryList$lambda$1(function2, obj);
             }
         }));
     }
@@ -127,7 +127,7 @@ public final class OrderPageViewModel extends ViewModel {
                 OrderPageViewModel.getAdvancePaymentUrl$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.stationary.booking.orderpage.OrderPageViewModel.getAdvancePaymentUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.stationary.booking.orderpage.OrderPageViewModel.getAdvancePaymentUrl.2
             {
                 super(1);
             }
@@ -146,7 +146,7 @@ public final class OrderPageViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.stationary.booking.orderpage.OrderPageViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                OrderPageViewModel.getAdvancePaymentUrl$lambda$3(function12, obj);
+                OrderPageViewModel.getAdvancePaymentUrl$lambda$3(function2, obj);
             }
         }));
     }

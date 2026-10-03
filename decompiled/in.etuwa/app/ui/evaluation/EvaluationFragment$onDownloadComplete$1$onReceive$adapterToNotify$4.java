@@ -9,7 +9,7 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
 /* JADX INFO: loaded from: classes4.dex */
 /* synthetic */ class EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$4 extends FunctionReferenceImpl implements Function1<Integer, Unit> {
     EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$4(Object obj) {
-        super(1, obj, EvaluationHomeworkAdapter.class, "notifyDataChanged", "notifyDataChanged(I)V", 0);
+        super(1, obj, EvaluationTutorialAdapter.class, "notifyDataChanged", "notifyDataChanged(I)V", 0);
     }
 
     @Override // kotlin.jvm.functions.Function1
@@ -19,6 +19,6 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
     }
 
     public final void invoke(int i) {
-        ((EvaluationHomeworkAdapter) this.receiver).notifyDataChanged(i);
+        ((EvaluationTutorialAdapter) this.receiver).notifyDataChanged(i);
     }
 }

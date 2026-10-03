@@ -65,7 +65,7 @@ public class FragmentQualifiedExaminationBindingImpl extends FragmentQualifiedEx
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (176 != variableId) {
+        if (180 != variableId) {
             return false;
         }
         setQualifiedExaminationViewModel((QualifiedExaminationViewModel) variable);

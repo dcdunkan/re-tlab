@@ -16,7 +16,6 @@ import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.exam.ExamListener;
-import in.etuwa.app.ui.exam.module.ModuleTestAdapter;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import kotlin.Metadata;
@@ -25,7 +24,7 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: ModuleTestAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ModuleTestAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private final ArrayList<Exam> exams = new ArrayList<>();
     private ExamListener listener;

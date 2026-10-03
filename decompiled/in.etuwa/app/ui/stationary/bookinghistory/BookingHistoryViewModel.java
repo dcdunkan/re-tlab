@@ -56,7 +56,7 @@ public final class BookingHistoryViewModel extends ViewModel {
                 BookingHistoryViewModel.getStationaryReceipt$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.stationary.bookinghistory.BookingHistoryViewModel.getStationaryReceipt.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.stationary.bookinghistory.BookingHistoryViewModel.getStationaryReceipt.2
             {
                 super(1);
             }
@@ -75,7 +75,7 @@ public final class BookingHistoryViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.stationary.bookinghistory.BookingHistoryViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                BookingHistoryViewModel.getStationaryReceipt$lambda$1(function12, obj);
+                BookingHistoryViewModel.getStationaryReceipt$lambda$1(function2, obj);
             }
         }));
     }

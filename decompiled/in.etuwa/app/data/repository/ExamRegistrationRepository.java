@@ -7,6 +7,7 @@ import in.etuwa.app.data.model.examregister.ExamMessageResponse;
 import in.etuwa.app.data.model.examregister.ExamPayResponse;
 import in.etuwa.app.data.model.examregister.ExamReceiptResponse;
 import in.etuwa.app.data.model.examregister.ExamRegisterResponse;
+import in.etuwa.app.data.model.examregister.ExamSettingsFlagsResponse;
 import in.etuwa.app.data.model.examregister.ExamUpdateResponse;
 import in.etuwa.app.data.model.examregister.ExamViewResponse;
 import in.etuwa.app.data.model.examregister.RegistrationSlipResponse;
@@ -74,6 +75,11 @@ public final class ExamRegistrationRepository {
     public final Single<ExamMessageResponse> getScStPayUrlApiCall(Map<String, String> FeeCollection) {
         Intrinsics.checkNotNullParameter(FeeCollection, "FeeCollection");
         return this.apiHelper.getScStPayUrlApiCall(FeeCollection);
+    }
+
+    public final Single<ExamSettingsFlagsResponse> getExamSettingsFlagsApiCall(String examId) {
+        Intrinsics.checkNotNullParameter(examId, "examId");
+        return this.apiHelper.getExamSettingsFlagsApiCall(examId);
     }
 
     public final Single<UniversityResultResponse> getExamResult(String id) {

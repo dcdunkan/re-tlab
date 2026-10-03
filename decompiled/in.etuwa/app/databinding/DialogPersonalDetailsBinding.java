@@ -3,6 +3,8 @@ package in.etuwa.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.databinding.Bindable;
 import androidx.databinding.DataBindingUtil;
@@ -14,9 +16,11 @@ import in.etuwa.app.ui.profile.personaldetails.PersonalDetailsViewModel;
 public abstract class DialogPersonalDetailsBinding extends ViewDataBinding {
     public final TextView aadharNo;
     public final TextView abcId;
+    public final LinearLayout abcIdBtn;
     public final TextView admissionNo;
     public final TextView bloodGroup;
     public final TextView dob;
+    public final ImageView editBtn;
     public final TextView gender;
 
     @Bindable
@@ -25,13 +29,15 @@ public abstract class DialogPersonalDetailsBinding extends ViewDataBinding {
 
     public abstract void setPersonalDetailsViewModel(PersonalDetailsViewModel personalDetailsViewModel);
 
-    protected DialogPersonalDetailsBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView aadharNo, TextView abcId, TextView admissionNo, TextView bloodGroup, TextView dob, TextView gender, TextView regNo) {
+    protected DialogPersonalDetailsBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView aadharNo, TextView abcId, LinearLayout abcIdBtn, TextView admissionNo, TextView bloodGroup, TextView dob, ImageView editBtn, TextView gender, TextView regNo) {
         super(_bindingComponent, _root, _localFieldCount);
         this.aadharNo = aadharNo;
         this.abcId = abcId;
+        this.abcIdBtn = abcIdBtn;
         this.admissionNo = admissionNo;
         this.bloodGroup = bloodGroup;
         this.dob = dob;
+        this.editBtn = editBtn;
         this.gender = gender;
         this.regNo = regNo;
     }

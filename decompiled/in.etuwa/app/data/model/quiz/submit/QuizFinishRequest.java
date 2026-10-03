@@ -1,5 +1,6 @@
 package in.etuwa.app.data.model.quiz.submit;
 
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -74,7 +75,7 @@ public final /* data */ class QuizFinishRequest {
     }
 
     public /* synthetic */ QuizFinishRequest(String str, String str2, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(str, str2, (i & 4) != 0 ? "1" : str3);
+        this(str, str2, (i & 4) != 0 ? StudentLeaveAdapter.LEAVE_TYPE_ADVANCE : str3);
     }
 
     public final String getQno() {

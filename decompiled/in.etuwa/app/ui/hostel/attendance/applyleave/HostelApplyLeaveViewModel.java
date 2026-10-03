@@ -59,7 +59,7 @@ public final class HostelApplyLeaveViewModel extends ViewModel {
                 HostelApplyLeaveViewModel.getHostelLeaveType$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel.getHostelLeaveType.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel.getHostelLeaveType.2
             {
                 super(1);
             }
@@ -78,7 +78,7 @@ public final class HostelApplyLeaveViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelApplyLeaveViewModel.getHostelLeaveType$lambda$1(function12, obj);
+                HostelApplyLeaveViewModel.getHostelLeaveType$lambda$1(function2, obj);
             }
         }));
     }
@@ -129,7 +129,7 @@ public final class HostelApplyLeaveViewModel extends ViewModel {
                 HostelApplyLeaveViewModel.applyHostelLeave$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel.applyHostelLeave.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel.applyHostelLeave.2
             {
                 super(1);
             }
@@ -148,7 +148,7 @@ public final class HostelApplyLeaveViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelApplyLeaveViewModel.applyHostelLeave$lambda$3(function12, obj);
+                HostelApplyLeaveViewModel.applyHostelLeave$lambda$3(function2, obj);
             }
         }));
     }
@@ -197,7 +197,7 @@ public final class HostelApplyLeaveViewModel extends ViewModel {
                 HostelApplyLeaveViewModel.applyHostelLeaveNew$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel.applyHostelLeaveNew.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel.applyHostelLeaveNew.2
             {
                 super(1);
             }
@@ -216,7 +216,7 @@ public final class HostelApplyLeaveViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelApplyLeaveViewModel.applyHostelLeaveNew$lambda$5(function12, obj);
+                HostelApplyLeaveViewModel.applyHostelLeaveNew$lambda$5(function2, obj);
             }
         }));
     }

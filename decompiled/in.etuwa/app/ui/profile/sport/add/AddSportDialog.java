@@ -36,9 +36,9 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddSportBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragmentKt;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.ui.profile.sport.SportFragment;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -194,7 +194,7 @@ public final class AddSportDialog extends BaseDialog {
         this.months = "";
         this.days = "";
         final AddSportDialog addSportDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterN$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterN$2
             {
                 super(0);
             }
@@ -216,10 +216,10 @@ public final class AddSportDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addSportDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterT$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterT$2
             {
                 super(0);
             }
@@ -241,10 +241,10 @@ public final class AddSportDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addSportDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterL$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterL$2
             {
                 super(0);
             }
@@ -266,10 +266,10 @@ public final class AddSportDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addSportDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b4, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b4, function3);
             }
         });
-        final Function0<ParametersHolder> function05 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterY$2
+        final Function0<ParametersHolder> function4 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.sport.add.AddSportDialog$spinnerAdapterY$2
             {
                 super(0);
             }
@@ -291,7 +291,7 @@ public final class AddSportDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addSportDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b5, function05);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b5, function4);
             }
         });
     }
@@ -346,7 +346,7 @@ public final class AddSportDialog extends BaseDialog {
             AddSportDialog addSportDialog = new AddSportDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, name);
+            bundle.putString("amount", name);
             bundle.putString("fine", organised);
             bundle.putString(FullDayDialogKt.ARG_BTN, date);
             bundle.putString("cat", award);
@@ -361,7 +361,7 @@ public final class AddSportDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.name = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.name = arguments.getString("amount");
             this.organised = arguments.getString("fine");
             this.date = arguments.getString(FullDayDialogKt.ARG_BTN);
             this.award = arguments.getString("cat");
@@ -590,12 +590,12 @@ public final class AddSportDialog extends BaseDialog {
         TextView textView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i4 = i2 + 1;
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.months = StringsKt.padStart(String.valueOf(i4), 2, '0');
         } else {
             this$0.months = String.valueOf(i4);
         }
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.days = StringsKt.padStart(String.valueOf(i3), 2, '0');
         } else {
             this$0.days = String.valueOf(i3);

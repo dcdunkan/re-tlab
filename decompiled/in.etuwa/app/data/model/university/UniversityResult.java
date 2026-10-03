@@ -17,6 +17,7 @@ public final /* data */ class UniversityResult {
     private final String program;
     private final String reg_no;
     private final String semester;
+    private final boolean withheld;
 
     /* JADX INFO: renamed from: component1, reason: from getter */
     public final String getName() {
@@ -26,6 +27,11 @@ public final /* data */ class UniversityResult {
     /* JADX INFO: renamed from: component10, reason: from getter */
     public final String getPass_status() {
         return this.pass_status;
+    }
+
+    /* JADX INFO: renamed from: component11, reason: from getter */
+    public final boolean getWithheld() {
+        return this.withheld;
     }
 
     /* JADX INFO: renamed from: component2, reason: from getter */
@@ -68,7 +74,7 @@ public final /* data */ class UniversityResult {
         return this.reg_no;
     }
 
-    public final UniversityResult copy(String name, String branch, String program, String semester, String code, String grade, String credit, String month_year, String reg_no, String pass_status) {
+    public final UniversityResult copy(String name, String branch, String program, String semester, String code, String grade, String credit, String month_year, String reg_no, String pass_status, boolean withheld) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(branch, "branch");
         Intrinsics.checkNotNullParameter(program, "program");
@@ -79,7 +85,7 @@ public final /* data */ class UniversityResult {
         Intrinsics.checkNotNullParameter(month_year, "month_year");
         Intrinsics.checkNotNullParameter(reg_no, "reg_no");
         Intrinsics.checkNotNullParameter(pass_status, "pass_status");
-        return new UniversityResult(name, branch, program, semester, code, grade, credit, month_year, reg_no, pass_status);
+        return new UniversityResult(name, branch, program, semester, code, grade, credit, month_year, reg_no, pass_status, withheld);
     }
 
     public boolean equals(Object other) {
@@ -90,18 +96,29 @@ public final /* data */ class UniversityResult {
             return false;
         }
         UniversityResult universityResult = (UniversityResult) other;
-        return Intrinsics.areEqual(this.name, universityResult.name) && Intrinsics.areEqual(this.branch, universityResult.branch) && Intrinsics.areEqual(this.program, universityResult.program) && Intrinsics.areEqual(this.semester, universityResult.semester) && Intrinsics.areEqual(this.code, universityResult.code) && Intrinsics.areEqual(this.grade, universityResult.grade) && Intrinsics.areEqual(this.credit, universityResult.credit) && Intrinsics.areEqual(this.month_year, universityResult.month_year) && Intrinsics.areEqual(this.reg_no, universityResult.reg_no) && Intrinsics.areEqual(this.pass_status, universityResult.pass_status);
+        return Intrinsics.areEqual(this.name, universityResult.name) && Intrinsics.areEqual(this.branch, universityResult.branch) && Intrinsics.areEqual(this.program, universityResult.program) && Intrinsics.areEqual(this.semester, universityResult.semester) && Intrinsics.areEqual(this.code, universityResult.code) && Intrinsics.areEqual(this.grade, universityResult.grade) && Intrinsics.areEqual(this.credit, universityResult.credit) && Intrinsics.areEqual(this.month_year, universityResult.month_year) && Intrinsics.areEqual(this.reg_no, universityResult.reg_no) && Intrinsics.areEqual(this.pass_status, universityResult.pass_status) && this.withheld == universityResult.withheld;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v21, types: [int] */
+    /* JADX WARN: Type inference failed for: r1v19, types: [int] */
+    /* JADX WARN: Type inference failed for: r1v20 */
+    /* JADX WARN: Type inference failed for: r1v21 */
     public int hashCode() {
-        return (((((((((((((((((this.name.hashCode() * 31) + this.branch.hashCode()) * 31) + this.program.hashCode()) * 31) + this.semester.hashCode()) * 31) + this.code.hashCode()) * 31) + this.grade.hashCode()) * 31) + this.credit.hashCode()) * 31) + this.month_year.hashCode()) * 31) + this.reg_no.hashCode()) * 31) + this.pass_status.hashCode();
+        int iHashCode = ((((((((((((((((((this.name.hashCode() * 31) + this.branch.hashCode()) * 31) + this.program.hashCode()) * 31) + this.semester.hashCode()) * 31) + this.code.hashCode()) * 31) + this.grade.hashCode()) * 31) + this.credit.hashCode()) * 31) + this.month_year.hashCode()) * 31) + this.reg_no.hashCode()) * 31) + this.pass_status.hashCode()) * 31;
+        boolean z = this.withheld;
+        ?? r1 = z;
+        if (z) {
+            r1 = 1;
+        }
+        return iHashCode + r1;
     }
 
     public String toString() {
-        return "UniversityResult(name=" + this.name + ", branch=" + this.branch + ", program=" + this.program + ", semester=" + this.semester + ", code=" + this.code + ", grade=" + this.grade + ", credit=" + this.credit + ", month_year=" + this.month_year + ", reg_no=" + this.reg_no + ", pass_status=" + this.pass_status + ")";
+        return "UniversityResult(name=" + this.name + ", branch=" + this.branch + ", program=" + this.program + ", semester=" + this.semester + ", code=" + this.code + ", grade=" + this.grade + ", credit=" + this.credit + ", month_year=" + this.month_year + ", reg_no=" + this.reg_no + ", pass_status=" + this.pass_status + ", withheld=" + this.withheld + ")";
     }
 
-    public UniversityResult(String name, String branch, String program, String semester, String code, String grade, String credit, String month_year, String reg_no, String pass_status) {
+    public UniversityResult(String name, String branch, String program, String semester, String code, String grade, String credit, String month_year, String reg_no, String pass_status, boolean z) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(branch, "branch");
         Intrinsics.checkNotNullParameter(program, "program");
@@ -122,6 +139,7 @@ public final /* data */ class UniversityResult {
         this.month_year = month_year;
         this.reg_no = reg_no;
         this.pass_status = pass_status;
+        this.withheld = z;
     }
 
     public final String getName() {
@@ -162,5 +180,9 @@ public final /* data */ class UniversityResult {
 
     public final String getPass_status() {
         return this.pass_status;
+    }
+
+    public final boolean getWithheld() {
+        return this.withheld;
     }
 }

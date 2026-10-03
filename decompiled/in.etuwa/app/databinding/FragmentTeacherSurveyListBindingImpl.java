@@ -79,7 +79,7 @@ public class FragmentTeacherSurveyListBindingImpl extends FragmentTeacherSurveyL
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (222 != variableId) {
+        if (228 != variableId) {
             return false;
         }
         setTeacherSurveyViewModel((TeacherSurveyViewModel) variable);

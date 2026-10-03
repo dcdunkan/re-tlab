@@ -17,7 +17,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: RevaluationReceiptAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class RevaluationReceiptAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private Context context;
     private final ArrayList<RevaluationReceipt> list = new ArrayList<>();

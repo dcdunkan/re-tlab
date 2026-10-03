@@ -16,24 +16,27 @@ import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineer;
+import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerInstallment;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DialogEngineerFeeEtailBinding;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.feemedical.FeeMedicalFragment;
 import in.etuwa.app.ui.feenewengineer.payment.FeeEngineerFragment;
-import in.etuwa.app.ui.feenewengineer.payment.dialog.FeeDetailAdapter;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragmentKt;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeesAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
 import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
@@ -47,7 +50,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeDetailDialog.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeDetailDialog extends BaseDialog implements HostelFeesAdapter.CallBack, FeeDetailAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -286,13 +289,109 @@ public final class FeeDetailDialog extends BaseDialog implements HostelFeesAdapt
             recyclerView.setAdapter(getAdapter());
         }
         getAdapter().setCallBack(this);
-        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "kmea", false, 2, (Object) null)) {
+        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "christ", false, 2, (Object) null)) {
+            getFeeDetailViewModelViewModel().getFeesNew(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+            listenNewResponse();
+        } else if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "kmea", false, 2, (Object) null)) {
             getFeeDetailViewModelViewModel().getFeesKmea(getPreference().getBatchId());
             listenKmeaResponse();
         } else {
             getFeeDetailViewModelViewModel().getFees();
             listenResponse();
         }
+    }
+
+    private final void listenNewResponse() {
+        getFeeDetailViewModelViewModel().getNewResponse().observe(getViewLifecycleOwner(), new FeeDetailDialog$sam$androidx_lifecycle_Observer$0(new Function1<Resource<? extends FeeEngineerResponse>, Unit>() { // from class: in.etuwa.app.ui.feenewengineer.payment.dialog.FeeDetailDialog.listenNewResponse.1
+
+            /* JADX INFO: renamed from: in.etuwa.app.ui.feenewengineer.payment.dialog.FeeDetailDialog$listenNewResponse$1$WhenMappings */
+            /* JADX INFO: compiled from: FeeDetailDialog.kt */
+            @Metadata(k = 3, mv = {1, 8, 0}, xi = 48)
+            public /* synthetic */ class WhenMappings {
+                public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+                static {
+                    int[] iArr = new int[Status.values().length];
+                    try {
+                        iArr[Status.SUCCESS.ordinal()] = 1;
+                    } catch (NoSuchFieldError unused) {
+                    }
+                    try {
+                        iArr[Status.LOADING.ordinal()] = 2;
+                    } catch (NoSuchFieldError unused2) {
+                    }
+                    try {
+                        iArr[Status.ERROR.ordinal()] = 3;
+                    } catch (NoSuchFieldError unused3) {
+                    }
+                    try {
+                        iArr[Status.EXCEPTION.ordinal()] = 4;
+                    } catch (NoSuchFieldError unused4) {
+                    }
+                    $EnumSwitchMapping$0 = iArr;
+                }
+            }
+
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Resource<? extends FeeEngineerResponse> resource) {
+                invoke2((Resource<FeeEngineerResponse>) resource);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Resource<FeeEngineerResponse> resource) {
+                int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+                if (i != 1) {
+                    if (i == 2) {
+                        FeeDetailDialog.this.showProgress();
+                        return;
+                    } else if (i == 3) {
+                        FeeDetailDialog.this.hideProgress();
+                        return;
+                    } else {
+                        if (i != 4) {
+                            return;
+                        }
+                        FeeDetailDialog.this.hideProgress();
+                        return;
+                    }
+                }
+                FeeDetailDialog.this.hideProgress();
+                FeeEngineerResponse data = resource.getData();
+                if (data != null) {
+                    FeeDetailDialog feeDetailDialog = FeeDetailDialog.this;
+                    FeeDetailAdapter adapter = feeDetailDialog.getAdapter();
+                    ArrayList<FeeEngineer> fees = data.getFees();
+                    Integer pos = feeDetailDialog.getPos();
+                    FeeEngineer feeEngineer = (FeeEngineer) CollectionsKt.getOrNull(fees, pos != null ? pos.intValue() : 0);
+                    ArrayList<FeeEngineerInstallment> installments = feeEngineer != null ? feeEngineer.getInstallments() : null;
+                    if (installments == null) {
+                        installments = CollectionsKt.emptyList();
+                    }
+                    ArrayList<FeeEngineerInstallment> arrayList = new ArrayList<>((Collection<? extends FeeEngineerInstallment>) installments);
+                    Integer pos2 = feeDetailDialog.getPos();
+                    adapter.addItems(arrayList, Integer.valueOf(pos2 != null ? pos2.intValue() : 0), feeDetailDialog.getPreference().getBaseUrl());
+                    System.out.println((Object) "=======testing========");
+                    ArrayList<FeeEngineer> fees2 = data.getFees();
+                    Integer pos3 = feeDetailDialog.getPos();
+                    Intrinsics.checkNotNull(pos3);
+                    System.out.println(fees2.get(pos3.intValue()));
+                    DialogEngineerFeeEtailBinding dialogEngineerFeeEtailBinding = feeDetailDialog.get_binding();
+                    TextView textView = dialogEngineerFeeEtailBinding != null ? dialogEngineerFeeEtailBinding.monthLbl : null;
+                    if (textView == null) {
+                        return;
+                    }
+                    ArrayList<FeeEngineer> fees3 = data.getFees();
+                    Integer pos4 = feeDetailDialog.getPos();
+                    Intrinsics.checkNotNull(pos4);
+                    textView.setText(fees3.get(pos4.intValue()).getInstallment_name());
+                }
+            }
+        }));
     }
 
     private final void listenResponse() {
@@ -361,22 +460,28 @@ public final class FeeDetailDialog extends BaseDialog implements HostelFeesAdapt
                     FeeDetailAdapter adapter = feeDetailDialog.getAdapter();
                     ArrayList<FeeEngineer> fees = data.getFees();
                     Integer pos = feeDetailDialog.getPos();
-                    Intrinsics.checkNotNull(pos);
-                    adapter.addItems(fees.get(pos.intValue()).getInstallments(), feeDetailDialog.getPos(), feeDetailDialog.getPreference().getBaseUrl());
+                    FeeEngineer feeEngineer = (FeeEngineer) CollectionsKt.getOrNull(fees, pos != null ? pos.intValue() : 0);
+                    ArrayList<FeeEngineerInstallment> installments = feeEngineer != null ? feeEngineer.getInstallments() : null;
+                    if (installments == null) {
+                        installments = CollectionsKt.emptyList();
+                    }
+                    ArrayList<FeeEngineerInstallment> arrayList = new ArrayList<>((Collection<? extends FeeEngineerInstallment>) installments);
+                    Integer pos2 = feeDetailDialog.getPos();
+                    adapter.addItems(arrayList, Integer.valueOf(pos2 != null ? pos2.intValue() : 0), feeDetailDialog.getPreference().getBaseUrl());
                     System.out.println((Object) "=======testing========");
                     ArrayList<FeeEngineer> fees2 = data.getFees();
-                    Integer pos2 = feeDetailDialog.getPos();
-                    Intrinsics.checkNotNull(pos2);
-                    System.out.println(fees2.get(pos2.intValue()));
+                    Integer pos3 = feeDetailDialog.getPos();
+                    Intrinsics.checkNotNull(pos3);
+                    System.out.println(fees2.get(pos3.intValue()));
                     DialogEngineerFeeEtailBinding dialogEngineerFeeEtailBinding = feeDetailDialog.get_binding();
                     TextView textView = dialogEngineerFeeEtailBinding != null ? dialogEngineerFeeEtailBinding.monthLbl : null;
                     if (textView == null) {
                         return;
                     }
                     ArrayList<FeeEngineer> fees3 = data.getFees();
-                    Integer pos3 = feeDetailDialog.getPos();
-                    Intrinsics.checkNotNull(pos3);
-                    textView.setText(fees3.get(pos3.intValue()).getInstallment_name());
+                    Integer pos4 = feeDetailDialog.getPos();
+                    Intrinsics.checkNotNull(pos4);
+                    textView.setText(fees3.get(pos4.intValue()).getInstallment_name());
                 }
             }
         }));
@@ -448,22 +553,28 @@ public final class FeeDetailDialog extends BaseDialog implements HostelFeesAdapt
                     FeeDetailAdapter adapter = feeDetailDialog.getAdapter();
                     ArrayList<FeeEngineer> fees = data.getFees();
                     Integer pos = feeDetailDialog.getPos();
-                    Intrinsics.checkNotNull(pos);
-                    adapter.addItems(fees.get(pos.intValue()).getInstallments(), feeDetailDialog.getPos(), feeDetailDialog.getPreference().getBaseUrl());
+                    FeeEngineer feeEngineer = (FeeEngineer) CollectionsKt.getOrNull(fees, pos != null ? pos.intValue() : 0);
+                    ArrayList<FeeEngineerInstallment> installments = feeEngineer != null ? feeEngineer.getInstallments() : null;
+                    if (installments == null) {
+                        installments = CollectionsKt.emptyList();
+                    }
+                    ArrayList<FeeEngineerInstallment> arrayList = new ArrayList<>((Collection<? extends FeeEngineerInstallment>) installments);
+                    Integer pos2 = feeDetailDialog.getPos();
+                    adapter.addItems(arrayList, Integer.valueOf(pos2 != null ? pos2.intValue() : 0), feeDetailDialog.getPreference().getBaseUrl());
                     System.out.println((Object) "=======testing========");
                     ArrayList<FeeEngineer> fees2 = data.getFees();
-                    Integer pos2 = feeDetailDialog.getPos();
-                    Intrinsics.checkNotNull(pos2);
-                    System.out.println(fees2.get(pos2.intValue()));
+                    Integer pos3 = feeDetailDialog.getPos();
+                    Intrinsics.checkNotNull(pos3);
+                    System.out.println(fees2.get(pos3.intValue()));
                     DialogEngineerFeeEtailBinding dialogEngineerFeeEtailBinding = feeDetailDialog.get_binding();
                     TextView textView = dialogEngineerFeeEtailBinding != null ? dialogEngineerFeeEtailBinding.monthLbl : null;
                     if (textView == null) {
                         return;
                     }
                     ArrayList<FeeEngineer> fees3 = data.getFees();
-                    Integer pos3 = feeDetailDialog.getPos();
-                    Intrinsics.checkNotNull(pos3);
-                    textView.setText(fees3.get(pos3.intValue()).getInstallment_name());
+                    Integer pos4 = feeDetailDialog.getPos();
+                    Intrinsics.checkNotNull(pos4);
+                    textView.setText(fees3.get(pos4.intValue()).getInstallment_name());
                 }
             }
         }));

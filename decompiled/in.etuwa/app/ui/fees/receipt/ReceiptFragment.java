@@ -38,7 +38,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ReceiptFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ReceiptFragment extends BaseFragment {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

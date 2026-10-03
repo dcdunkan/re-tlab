@@ -6,22 +6,27 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.ranges.IntRange;
+import kotlin.ranges.RangesKt;
 
 /* JADX INFO: compiled from: TeacherSurveyQuestionAdapter.kt */
 /* JADX INFO: loaded from: classes5.dex */
 public final class TeacherSurveyQuestionAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private Integer i;
+    private boolean isReady;
     private boolean isSurveyFlag;
     private Integer j;
     private SurveyCallBack listener;
@@ -33,6 +38,15 @@ public final class TeacherSurveyQuestionAdapter extends RecyclerView.Adapter<Bas
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\b"}, d2 = {"Lin/etuwa/app/ui/survey/teachersurvey/teachersurveyquestions/TeacherSurveyQuestionAdapter$SurveyCallBack;", "", "doTheSurvey", "", "qNo", "", "j", "", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public interface SurveyCallBack {
         void doTheSurvey(String qNo, int j);
+    }
+
+    /* JADX INFO: renamed from: isReady, reason: from getter */
+    public final boolean getIsReady() {
+        return this.isReady;
+    }
+
+    public final void setReady(boolean z) {
+        this.isReady = z;
     }
 
     /* JADX INFO: renamed from: isSurveyFlag, reason: from getter */
@@ -93,6 +107,8 @@ public final class TeacherSurveyQuestionAdapter extends RecyclerView.Adapter<Bas
             super.onBind(position);
             try {
                 this.questionNumber.setText(String.valueOf(position + 1));
+                this.questionNumber.setAlpha(this.this$0.getIsReady() ? 1.0f : 0.4f);
+                this.questionNumber.setClickable(this.this$0.getIsReady());
                 Integer num = this.this$0.i;
                 if (num == null || position != num.intValue()) {
                     Integer num2 = this.this$0.i;
@@ -123,7 +139,7 @@ public final class TeacherSurveyQuestionAdapter extends RecyclerView.Adapter<Bas
                 textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter$ViewHolder$$ExternalSyntheticLambda0
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        TeacherSurveyQuestionAdapter.ViewHolder.onBind$lambda$1(teacherSurveyQuestionAdapter, position, this, view);
+                        TeacherSurveyQuestionAdapter.ViewHolder.onBind$lambda$1(teacherSurveyQuestionAdapter, this, position, view);
                     }
                 });
             } catch (Exception e) {
@@ -132,20 +148,75 @@ public final class TeacherSurveyQuestionAdapter extends RecyclerView.Adapter<Bas
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Removed duplicated region for block: B:23:0x006f  */
-        /* JADX WARN: Removed duplicated region for block: B:28:0x0086  */
-        /* JADX WARN: Removed duplicated region for block: B:41:0x008b A[EDGE_INSN: B:41:0x008b->B:32:0x008b BREAK  A[LOOP:0: B:11:0x002d->B:44:?], SYNTHETIC] */
-        /* JADX WARN: Removed duplicated region for block: B:44:? A[LOOP:0: B:11:0x002d->B:44:?, LOOP_END, SYNTHETIC] */
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public static final void onBind$lambda$1(in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter r6, int r7, in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter.ViewHolder r8, android.view.View r9) {
-            /*
-                Method dump skipped, instruction units count: 219
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter.ViewHolder.onBind$lambda$1(in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter, int, in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionAdapter$ViewHolder, android.view.View):void");
+        /* JADX WARN: Code duplicated, block: B:27:0x0087  */
+        /* JADX WARN: Code duplicated, block: B:32:0x009e  */
+        public static final void onBind$lambda$1(TeacherSurveyQuestionAdapter this$0, ViewHolder this$1, int i, View view) {
+            IntRange intRangeUntil;
+            Integer next;
+            boolean z;
+            boolean z2;
+            Intrinsics.checkNotNullParameter(this$0, "this$0");
+            Intrinsics.checkNotNullParameter(this$1, "this$1");
+            if (this$0.getIsReady()) {
+                Integer num = this$0.i;
+                if (num != null) {
+                    int iIntValue = num.intValue();
+                    if (this$0.getIsSurveyFlag() && i != iIntValue) {
+                        if (i > iIntValue) {
+                            intRangeUntil = RangesKt.until(iIntValue, i);
+                        } else {
+                            intRangeUntil = RangesKt.until(i, iIntValue);
+                        }
+                        Iterator<Integer> it = intRangeUntil.iterator();
+                        do {
+                            if (!it.hasNext()) {
+                                next = null;
+                                break;
+                            }
+                            next = it.next();
+                            int iIntValue2 = next.intValue();
+                            if (Intrinsics.areEqual(CollectionsKt.getOrNull(this$0.manQstn, iIntValue2), "true")) {
+                                String str = (String) CollectionsKt.getOrNull(this$0.questionNo, iIntValue2);
+                                if (str == null) {
+                                    z2 = false;
+                                } else {
+                                    if (str.length() == 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                }
+                                if (z2 && Intrinsics.areEqual(CollectionsKt.getOrNull(this$0.attendedOrNot, iIntValue2), "NOT")) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                            } else {
+                                z = false;
+                            }
+                        } while (!z);
+                        Integer num2 = next;
+                        if (num2 != null) {
+                            Toast.makeText(this$1.itemView.getContext(), "Question " + (num2.intValue() + 1) + " is mandatory. Please answer and save it before jumping.", 0).show();
+                            return;
+                        }
+                    }
+                    Integer num3 = this$0.j;
+                    if (num3 != null) {
+                        int iIntValue3 = num3.intValue();
+                        this$0.i = Integer.valueOf(i);
+                        SurveyCallBack surveyCallBack = this$0.listener;
+                        if (surveyCallBack != null) {
+                            surveyCallBack.doTheSurvey(String.valueOf(this$0.i), iIntValue3);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            Toast.makeText(this$1.itemView.getContext(), "Please wait...", 0).show();
         }
     }
 

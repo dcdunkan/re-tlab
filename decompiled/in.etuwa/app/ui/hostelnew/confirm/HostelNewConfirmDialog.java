@@ -18,6 +18,7 @@ import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
 import in.etuwa.app.ui.hostelnew.HostelNewFragment;
+import in.etuwa.app.ui.hostelnew.partialpayment.HostelNewPartialFragment;
 import kotlin.Lazy;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
@@ -271,6 +272,11 @@ public final class HostelNewConfirmDialog extends BaseDialog {
     }
 
     public final void setCallBack(HostelNewFragment context) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        this.listener = context;
+    }
+
+    public final void setCallBack2(HostelNewPartialFragment context) {
         Intrinsics.checkNotNullParameter(context, "context");
         this.listener = context;
     }

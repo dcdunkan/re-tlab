@@ -25,8 +25,9 @@ public final class InternshipRepository {
         return this.apiHelper.getInternshipRequestApiCall();
     }
 
-    public final Single<SuccessResponse> applyInternshipApiCall(String name, String fromDate, String toDate) {
-        return this.apiHelper.applyInternshipApiCall(name, fromDate, toDate);
+    public final Single<SuccessResponse> applyInternshipApiCall(String name, String fromDate, String toDate, String assignedTo) {
+        Intrinsics.checkNotNullParameter(assignedTo, "assignedTo");
+        return this.apiHelper.applyInternshipApiCall(name, fromDate, toDate, assignedTo);
     }
 
     public final Observable<SuccessResponse> uploadInternshipApiCall(RequestBody id, MultipartBody.Part file) {

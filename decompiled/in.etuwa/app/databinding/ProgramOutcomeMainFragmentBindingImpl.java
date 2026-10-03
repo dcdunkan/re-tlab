@@ -60,7 +60,7 @@ public class ProgramOutcomeMainFragmentBindingImpl extends ProgramOutcomeMainFra
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (168 != variableId) {
+        if (172 != variableId) {
             return false;
         }
         setProgramOutcomeMainViewModel((ProgramOutcomeMainViewModel) variable);

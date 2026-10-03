@@ -19,7 +19,6 @@ import in.etuwa.app.data.model.homework.HomeWork;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.homework.HomeWorkAdapter;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import kotlin.Metadata;
@@ -301,7 +300,7 @@ public final class HomeWorkAdapter extends RecyclerView.Adapter<BaseViewHolder> 
         public static final void onBind$lambda$4(ViewHolder this$0, View view) {
             Intrinsics.checkNotNullParameter(this$0, "this$0");
             if (this$0.hwDetailsLayout.getVisibility() == 0) {
-                this$0.hwDetailsLayout.setVisibility(0);
+                this$0.hwDetailsLayout.setVisibility(8);
             } else {
                 this$0.hwDetailsLayout.setVisibility(0);
             }

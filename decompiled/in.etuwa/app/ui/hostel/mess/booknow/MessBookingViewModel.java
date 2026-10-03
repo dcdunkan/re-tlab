@@ -65,7 +65,7 @@ public final class MessBookingViewModel extends ViewModel {
                 MessBookingViewModel.getMessBookingResponse$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel.getMessBookingResponse.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel.getMessBookingResponse.2
             {
                 super(1);
             }
@@ -84,7 +84,7 @@ public final class MessBookingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessBookingViewModel.getMessBookingResponse$lambda$1(function12, obj);
+                MessBookingViewModel.getMessBookingResponse$lambda$1(function2, obj);
             }
         }));
     }
@@ -132,7 +132,7 @@ public final class MessBookingViewModel extends ViewModel {
                 MessBookingViewModel.getMessMenuType$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel.getMessMenuType.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel.getMessMenuType.2
             {
                 super(1);
             }
@@ -151,7 +151,7 @@ public final class MessBookingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessBookingViewModel.getMessMenuType$lambda$3(function12, obj);
+                MessBookingViewModel.getMessMenuType$lambda$3(function2, obj);
             }
         }));
     }
@@ -198,7 +198,7 @@ public final class MessBookingViewModel extends ViewModel {
                 MessBookingViewModel.getMessType$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel.getMessType.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel.getMessType.2
             {
                 super(1);
             }
@@ -217,7 +217,7 @@ public final class MessBookingViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessBookingViewModel.getMessType$lambda$5(function12, obj);
+                MessBookingViewModel.getMessType$lambda$5(function2, obj);
             }
         }));
     }

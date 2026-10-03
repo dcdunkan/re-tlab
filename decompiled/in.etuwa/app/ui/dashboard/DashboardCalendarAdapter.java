@@ -13,7 +13,6 @@ import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.dashboard.DashboardCalendarAdapter;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;

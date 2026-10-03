@@ -17,7 +17,6 @@ import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.leavemanagement.LeaveManagementResponse;
 import in.etuwa.app.databinding.FragmentLeaveManagementBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.leavemanagement.LeaveManagementAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

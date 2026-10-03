@@ -127,7 +127,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addMoocCoursesUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate5, requestBodyCreate6, requestBodyCreate3, requestBodyCreate4, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.addMoocCourseData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.addMoocCourseData.2
             {
                 super(1);
             }
@@ -146,10 +146,10 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.addMoocCourseData$lambda$1(function12, obj);
+                AddMoocCourseViewModel.addMoocCourseData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.addMoocCourseData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.addMoocCourseData.3
             {
                 super(1);
             }
@@ -172,7 +172,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.addMoocCourseData$lambda$2(function13, obj);
+                AddMoocCourseViewModel.addMoocCourseData$lambda$2(function3, obj);
             }
         }));
     }
@@ -238,7 +238,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updateMoocCoursesUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate6, requestBodyCreate7, requestBodyCreate4, requestBodyCreate5, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.updateMoocCourseData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.updateMoocCourseData.2
             {
                 super(1);
             }
@@ -257,10 +257,10 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.updateMoocCourseData$lambda$4(function12, obj);
+                AddMoocCourseViewModel.updateMoocCourseData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.updateMoocCourseData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.updateMoocCourseData.3
             {
                 super(1);
             }
@@ -283,7 +283,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.updateMoocCourseData$lambda$5(function13, obj);
+                AddMoocCourseViewModel.updateMoocCourseData$lambda$5(function3, obj);
             }
         }));
     }
@@ -332,7 +332,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
                 AddMoocCourseViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -351,7 +351,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.getDropDownData$lambda$7(function12, obj);
+                AddMoocCourseViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -404,7 +404,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
                 AddMoocCourseViewModel.addMoocCourseData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.addMoocCourseData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.addMoocCourseData.5
             {
                 super(1);
             }
@@ -423,7 +423,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.addMoocCourseData$lambda$9(function12, obj);
+                AddMoocCourseViewModel.addMoocCourseData$lambda$9(function2, obj);
             }
         }));
     }
@@ -473,7 +473,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
                 AddMoocCourseViewModel.updateMoocCourseData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.updateMoocCourseData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.updateMoocCourseData.5
             {
                 super(1);
             }
@@ -492,7 +492,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.updateMoocCourseData$lambda$11(function12, obj);
+                AddMoocCourseViewModel.updateMoocCourseData$lambda$11(function2, obj);
             }
         }));
     }
@@ -536,7 +536,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
                 AddMoocCourseViewModel.deleteMoocCourseData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.deleteMoocCourseData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel.deleteMoocCourseData.2
             {
                 super(1);
             }
@@ -555,7 +555,7 @@ public final class AddMoocCourseViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.mooccourse.add.AddMoocCourseViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMoocCourseViewModel.deleteMoocCourseData$lambda$13(function12, obj);
+                AddMoocCourseViewModel.deleteMoocCourseData$lambda$13(function2, obj);
             }
         }));
     }

@@ -161,10 +161,10 @@ public final class UniversityExamAdapter extends RecyclerView.Adapter<BaseViewHo
                 String str2 = (String) pair.component2();
                 this.status.setBackgroundColor(Color.parseColor(str));
                 this.status.setTextColor(Color.parseColor(str2));
-                Result.m1430constructorimpl(Unit.INSTANCE);
+                Result.m1488constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.INSTANCE;
-                Result.m1430constructorimpl(ResultKt.createFailure(th));
+                Result.m1488constructorimpl(ResultKt.createFailure(th));
             }
         }
     }

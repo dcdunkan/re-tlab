@@ -17,7 +17,6 @@ import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.dashboard.DashBoardThreeAdapter;
 import in.etuwa.app.utils.DashboardItems;
 import java.util.ArrayList;
 import kotlin.Lazy;

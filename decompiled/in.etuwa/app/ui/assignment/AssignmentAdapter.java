@@ -19,23 +19,38 @@ import com.google.firebase.sessions.settings.RemoteSettings;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.assignment.Assignment;
+import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.helper.EmptyViewHolder;
-import in.etuwa.app.ui.assignment.AssignmentAdapter;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
+import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Reflection;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import org.bouncycastle.i18n.ErrorBundle;
+import org.koin.core.Koin;
+import org.koin.core.component.KoinComponent;
+import org.koin.core.component.KoinScopeComponent;
+import org.koin.core.parameter.ParametersHolder;
+import org.koin.core.qualifier.Qualifier;
+import org.koin.core.scope.Scope;
+import org.koin.mp.KoinPlatformTools;
 
 /* JADX INFO: compiled from: AssignmentAdapter.kt */
 /* JADX INFO: loaded from: classes4.dex */
-public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder> {
-    private final ArrayList<Assignment> assignments = new ArrayList<>();
+public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder> implements KoinComponent {
+    private final ArrayList<Assignment> assignments;
     private Boolean flag;
     private AssignmentListener listener;
+
+    /* JADX INFO: renamed from: preference$delegate, reason: from kotlin metadata */
+    private final Lazy preference;
 
     /* JADX INFO: compiled from: AssignmentAdapter.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0003H&J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0005H&J \u0010\n\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0006\u001a\u00020\u0003H&J\u0010\u0010\u000e\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0005H&¨\u0006\u000f"}, d2 = {"Lin/etuwa/app/ui/assignment/AssignmentAdapter$AssignmentListener;", "", "checkFileExistence", "", "fileName", "", "flag", "deleteAssignment", "", "id", "downloadFile", "url", CommonCssConstants.POSITION, "", "onPickDoc", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
@@ -47,6 +62,45 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
         void downloadFile(String url, int position, boolean flag);
 
         void onPickDoc(String id);
+    }
+
+    public AssignmentAdapter() {
+        final AssignmentAdapter assignmentAdapter = this;
+        LazyThreadSafetyMode lazyThreadSafetyModeDefaultLazyMode = KoinPlatformTools.INSTANCE.defaultLazyMode();
+        final Qualifier qualifier = null;
+        final byte b = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyModeDefaultLazyMode, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.assignment.AssignmentAdapter$special$$inlined$inject$default$1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v5, types: [in.etuwa.app.data.preference.SharedPrefManager, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final SharedPrefManager invoke() {
+                Scope rootScope;
+                KoinComponent koinComponent = assignmentAdapter;
+                Qualifier qualifier2 = qualifier;
+                Function0<? extends ParametersHolder> function0 = b;
+                if (koinComponent instanceof KoinScopeComponent) {
+                    rootScope = ((KoinScopeComponent) koinComponent).getScope();
+                } else {
+                    rootScope = koinComponent.getKoin().getScopeRegistry().getRootScope();
+                }
+                return rootScope.get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), qualifier2, function0);
+            }
+        });
+        this.assignments = new ArrayList<>();
+    }
+
+    @Override // org.koin.core.component.KoinComponent
+    public Koin getKoin() {
+        return KoinComponent.DefaultImpls.getKoin(this);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final SharedPrefManager getPreference() {
+        return (SharedPrefManager) this.preference.getValue();
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
@@ -136,21 +190,27 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
             this.deleteCv = (MaterialCardView) itemView.findViewById(R.id.deleteCv);
         }
 
+        /* JADX WARN: Code duplicated, block: B:75:0x0236  */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
         public void onBind(final int position) {
+            String strSubstringAfterLast$default;
+            String strSubstringAfterLast$default2;
+            boolean z;
             super.onBind(position);
             try {
                 Object obj = this.this$0.assignments.get(position);
                 Intrinsics.checkNotNullExpressionValue(obj, "assignments[position]");
                 final Assignment assignment = (Assignment) obj;
+                boolean z2 = true;
                 this.sub.setText(StringsKt.trim((CharSequence) StringsKt.split$default((CharSequence) assignment.getSubject(), new String[]{HelpFormatter.DEFAULT_OPT_PREFIX}, false, 0, 6, (Object) null).get(1)).toString());
                 this.title.setText(assignment.getTitle());
                 this.issueDate.setText(assignment.getIssueDate());
                 this.lastDate.setText(assignment.getLastDate());
-                if (Intrinsics.areEqual((Object) this.this$0.flag, (Object) true) && !Intrinsics.areEqual(assignment.getLink(), "")) {
+                String link = assignment.getLink();
+                if (!(link == null || StringsKt.isBlank(link))) {
                     this.linkTV.setText(assignment.getLink());
                     this.linkTV.setVisibility(0);
-                    this.linkTV.setTextColor(-16776961);
+                    this.linkTV.setTextColor(Color.parseColor("#1976D2"));
                     this.linkTV.getPaint().setUnderlineText(true);
                 } else {
                     this.linkTV.setVisibility(8);
@@ -201,21 +261,24 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
                 });
                 Regex regex = new Regex("[^A-Za-z0-9.]");
                 String url = assignment.getUrl();
-                Intrinsics.checkNotNull(url);
-                String strReplace = regex.replace(StringsKt.substringAfterLast$default(url, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null), "");
+                if (url == null || (strSubstringAfterLast$default = StringsKt.substringAfterLast$default(url, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null)) == null) {
+                    strSubstringAfterLast$default = "";
+                }
+                String strReplace = regex.replace(strSubstringAfterLast$default, "");
                 String uploadedFile = assignment.getUploadedFile();
-                Intrinsics.checkNotNull(uploadedFile);
-                String strReplace2 = regex.replace(StringsKt.substringAfterLast$default(uploadedFile, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null), "");
-                if (assignment.getUrl().length() == 0) {
+                if (uploadedFile == null || (strSubstringAfterLast$default2 = StringsKt.substringAfterLast$default(uploadedFile, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null)) == null) {
+                    strSubstringAfterLast$default2 = "";
+                }
+                String strReplace2 = regex.replace(strSubstringAfterLast$default2, "");
+                String url2 = assignment.getUrl();
+                if (url2 == null || url2.length() == 0) {
                     this.downBtn.setVisibility(8);
                     this.downloadCv.setVisibility(8);
                 } else {
                     this.downBtn.setVisibility(0);
                     this.downloadCv.setVisibility(0);
                     AssignmentListener assignmentListener = this.this$0.listener;
-                    Boolean boolValueOf = assignmentListener != null ? Boolean.valueOf(assignmentListener.checkFileExistence(strReplace, true)) : null;
-                    Intrinsics.checkNotNull(boolValueOf);
-                    if (boolValueOf.booleanValue()) {
+                    if (assignmentListener != null && assignmentListener.checkFileExistence(strReplace, true)) {
                         this.downBtn.setText("Open");
                     } else {
                         this.downBtn.setText("Download");
@@ -229,15 +292,27 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
                         AssignmentAdapter.ViewHolder.onBind$lambda$3(assignment, assignmentAdapter2, position, this, view);
                     }
                 });
-                if (assignment.getUpload()) {
+                if (StringsKt.contains((CharSequence) this.this$0.getPreference().getBaseUrl(), (CharSequence) "cempunnapra", true)) {
+                    String link2 = assignment.getLink();
+                    if (link2 == null || StringsKt.isBlank(link2)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                } else {
+                    z = false;
+                }
+                if (assignment.getUpload() && !z) {
                     this.upBtn.setVisibility(0);
                     this.uploadCv.setVisibility(0);
                     if (Intrinsics.areEqual(assignment.getStatus(), "SUBMITTED")) {
-                        if (!Intrinsics.areEqual(assignment.getUploadedFile(), "")) {
+                        String uploadedFile2 = assignment.getUploadedFile();
+                        if (!(uploadedFile2 == null || uploadedFile2.length() == 0)) {
                             AssignmentListener assignmentListener2 = this.this$0.listener;
-                            Boolean boolValueOf2 = assignmentListener2 != null ? Boolean.valueOf(assignmentListener2.checkFileExistence(strReplace2, false)) : null;
-                            Intrinsics.checkNotNull(boolValueOf2);
-                            if (boolValueOf2.booleanValue()) {
+                            if (assignmentListener2 == null || !assignmentListener2.checkFileExistence(strReplace2, false)) {
+                                z2 = false;
+                            }
+                            if (z2) {
                                 this.upBtn.setText("Open Submitted File");
                                 this.upBtn.setBackgroundTintList(ContextCompat.getColorStateList(this.itemView.getContext(), R.color.colorAssignmentOpen));
                             } else {
@@ -252,6 +327,9 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
                         this.upBtn.setText("Upload");
                         this.upBtn.setBackgroundTintList(ContextCompat.getColorStateList(this.itemView.getContext(), R.color.colorAssignmentUpload));
                     }
+                } else {
+                    this.upBtn.setVisibility(8);
+                    this.uploadCv.setVisibility(8);
                 }
                 TextView textView3 = this.upBtn;
                 final AssignmentAdapter assignmentAdapter3 = this.this$0;
@@ -273,9 +351,23 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final void onBind$lambda$0(Assignment assignment, ViewHolder this$0, View view) {
+            String string;
             Intrinsics.checkNotNullParameter(assignment, "$assignment");
             Intrinsics.checkNotNullParameter(this$0, "this$0");
-            this$0.itemView.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse(assignment.getLink())));
+            try {
+                String link = assignment.getLink();
+                if (link == null || (string = StringsKt.trim((CharSequence) link).toString()) == null) {
+                    string = "";
+                }
+                if (string.length() > 0) {
+                    if (!StringsKt.startsWith$default(string, "http://", false, 2, (Object) null) && !StringsKt.startsWith$default(string, "https://", false, 2, (Object) null)) {
+                        string = "https://" + string;
+                    }
+                    this$0.itemView.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse(string)));
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -309,7 +401,11 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
             if (assignment.getCanDownload()) {
                 AssignmentListener assignmentListener = this$0.listener;
                 if (assignmentListener != null) {
-                    assignmentListener.downloadFile(assignment.getUrl(), i, true);
+                    String url = assignment.getUrl();
+                    if (url == null) {
+                        url = "";
+                    }
+                    assignmentListener.downloadFile(url, i, true);
                     return;
                 }
                 return;
@@ -327,7 +423,11 @@ public final class AssignmentAdapter extends RecyclerView.Adapter<BaseViewHolder
             if (!Intrinsics.areEqual(assignment.getStatus(), "NOT SUBMITTED")) {
                 AssignmentListener assignmentListener = this$0.listener;
                 if (assignmentListener != null) {
-                    assignmentListener.downloadFile(assignment.getUploadedFile(), i, false);
+                    String uploadedFile = assignment.getUploadedFile();
+                    if (uploadedFile == null) {
+                        uploadedFile = "";
+                    }
+                    assignmentListener.downloadFile(uploadedFile, i, false);
                     return;
                 }
                 return;

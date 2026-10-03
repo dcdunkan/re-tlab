@@ -29,8 +29,8 @@ import in.etuwa.app.databinding.FragmentHostelFeeTkmBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.hostel.tkmhostel.fee.HostelMonthAdapter;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -389,7 +389,7 @@ public final class HostelFeeTkmFragment extends BaseFragment implements HostelMo
                     if (Intrinsics.areEqual(this$0.selected.get(i2), "true")) {
                         ArrayList<HostelFee> payment = this$0.hostel.get(i2).getPayment();
                         int size2 = payment.size();
-                        feeReceipt.put("payment", "1");
+                        feeReceipt.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                         feeReceipt.put("Transaction[method]", "5");
                         feeReceipt.put("FeeReceipt[receipt_date]", this$0.date);
                         feeReceipt.put("FeeReceipt[fine_amount]", String.valueOf(((double) ((int) payment.get(i2).getAmount())) - (payment.get(i2).getPayable() + ((double) payment.get(i2).getPaid()))));

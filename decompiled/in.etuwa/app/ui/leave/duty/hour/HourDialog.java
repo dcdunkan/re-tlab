@@ -18,14 +18,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.app.NotificationCompat;
 import androidx.core.view.ViewCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.DialogFragment;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.network.CallBackResponse;
 import in.etuwa.app.ui.leave.duty.DutyLeaveTask;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialogKt;
-import in.etuwa.app.ui.leave.duty.hour.HourDialog;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -281,11 +280,11 @@ public final class HourDialog extends DialogFragment {
                             textView.setTextColor(-1);
                             textView.setTextSize(20.0f);
                             textView.setGravity(17);
-                            if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), ExifInterface.GPS_MEASUREMENT_2D)) {
+                            if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), "2")) {
                                 textView.setBackgroundResource(R.color.colorGreen);
                             } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), "0")) {
                                 textView.setBackgroundResource(R.color.colorRed);
-                            } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), "1")) {
+                            } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                                 textView.setBackgroundResource(R.color.colorLightGrey);
                             }
                             TableRow tableRow3 = tableRowArr[i];
@@ -333,7 +332,7 @@ public final class HourDialog extends DialogFragment {
         try {
             Context contextRequireContext = requireContext();
             Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-            new DutyLeaveTask(contextRequireContext).applyBtnDutyHour(new C05291(date), this.id, date);
+            new DutyLeaveTask(contextRequireContext).applyBtnDutyHour(new C05501(date), this.id, date);
         } catch (Exception unused) {
         }
     }
@@ -341,10 +340,10 @@ public final class HourDialog extends DialogFragment {
     /* JADX INFO: renamed from: in.etuwa.app.ui.leave.duty.hour.HourDialog$loadViewAply$1, reason: invalid class name and case insensitive filesystem */
     /* JADX INFO: compiled from: HourDialog.kt */
     @Metadata(d1 = {"\u0000\u0017\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016¨\u0006\u0006"}, d2 = {"in/etuwa/app/ui/leave/duty/hour/HourDialog$loadViewAply$1", "Lin/etuwa/app/data/network/CallBackResponse;", "serverResponse", "", "response", "", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    public static final class C05291 implements CallBackResponse {
+    public static final class C05501 implements CallBackResponse {
         final /* synthetic */ String $date;
 
-        C05291(String str) {
+        C05501(String str) {
             this.$date = str;
         }
 
@@ -418,7 +417,7 @@ public final class HourDialog extends DialogFragment {
                         textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.leave.duty.hour.HourDialog$loadViewAply$1$$ExternalSyntheticLambda0
                             @Override // android.view.View.OnClickListener
                             public final void onClick(View view) {
-                                HourDialog.C05291.serverResponse$lambda$0(hourDialog, i2, str, textView2, view);
+                                HourDialog.C05501.serverResponse$lambda$0(hourDialog, i2, str, textView2, view);
                             }
                         });
                         TableRow tableRow7 = tableRowArr2[i2];

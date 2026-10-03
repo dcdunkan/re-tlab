@@ -22,7 +22,6 @@ import in.etuwa.app.data.model.centralizedinfo.CentralizedInfoResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.CentralizedInfoFragmentBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.centralizedinfo.CentralizedInfoAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

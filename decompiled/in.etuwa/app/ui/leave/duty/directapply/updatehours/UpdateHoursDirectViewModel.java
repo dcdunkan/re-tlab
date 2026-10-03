@@ -66,7 +66,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
                 UpdateHoursDirectViewModel.getDates$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.getDates.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.getDates.2
             {
                 super(1);
             }
@@ -85,7 +85,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateHoursDirectViewModel.getDates$lambda$1(function12, obj);
+                UpdateHoursDirectViewModel.getDates$lambda$1(function2, obj);
             }
         }));
     }
@@ -133,7 +133,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
                 UpdateHoursDirectViewModel.getHours$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.getHours.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.getHours.2
             {
                 super(1);
             }
@@ -152,7 +152,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateHoursDirectViewModel.getHours$lambda$3(function12, obj);
+                UpdateHoursDirectViewModel.getHours$lambda$3(function2, obj);
             }
         }));
     }
@@ -202,7 +202,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
                 UpdateHoursDirectViewModel.addHour$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.addHour.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.addHour.2
             {
                 super(1);
             }
@@ -221,7 +221,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateHoursDirectViewModel.addHour$lambda$5(function12, obj);
+                UpdateHoursDirectViewModel.addHour$lambda$5(function2, obj);
             }
         }));
     }
@@ -271,7 +271,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
                 UpdateHoursDirectViewModel.removeHour$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.removeHour.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.removeHour.2
             {
                 super(1);
             }
@@ -290,7 +290,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateHoursDirectViewModel.removeHour$lambda$7(function12, obj);
+                UpdateHoursDirectViewModel.removeHour$lambda$7(function2, obj);
             }
         }));
     }
@@ -339,7 +339,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
                 UpdateHoursDirectViewModel.removeDateHour$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.removeDateHour.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel.removeDateHour.2
             {
                 super(1);
             }
@@ -358,7 +358,7 @@ public final class UpdateHoursDirectViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.updatehours.UpdateHoursDirectViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateHoursDirectViewModel.removeDateHour$lambda$9(function12, obj);
+                UpdateHoursDirectViewModel.removeDateHour$lambda$9(function2, obj);
             }
         }));
     }

@@ -36,7 +36,6 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveDialog;
-import in.etuwa.app.ui.hostel.attendance.viewleave.HostelViewLeaveAdapter;
 import in.etuwa.app.ui.hostel.attendance.viewleave.qrdialog.SecurityQrDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

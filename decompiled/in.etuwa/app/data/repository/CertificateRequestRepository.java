@@ -4,6 +4,7 @@ import in.etuwa.app.data.model.Semester;
 import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.certificaterequest.CertificateRequestResponse;
 import in.etuwa.app.data.model.certificaterequest.CertificateTypeResponse;
+import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.data.network.ApiHelper;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -13,6 +14,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: CertificateRequestRepository.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -22,6 +24,10 @@ public final class CertificateRequestRepository {
     public CertificateRequestRepository(ApiHelper apiHelper) {
         Intrinsics.checkNotNullParameter(apiHelper, "apiHelper");
         this.apiHelper = apiHelper;
+    }
+
+    public final Single<Response<DashResponse>> getDashApiCall(String etag) {
+        return this.apiHelper.getDashApiCall(etag);
     }
 
     public final Single<CertificateRequestResponse> getCertificateRequestApiCall() {

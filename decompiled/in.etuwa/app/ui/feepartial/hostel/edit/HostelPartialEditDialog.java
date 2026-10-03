@@ -20,7 +20,6 @@ import in.etuwa.app.data.model.hostel.partial.admission.HostelPartialAdmission;
 import in.etuwa.app.data.model.hostel.partial.admission.HostelPartialPayment;
 import in.etuwa.app.databinding.DialogHostelPartialEditBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.feepartial.hostel.edit.HostelPartialEditAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Lazy;
@@ -38,7 +37,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: HostelPartialEditDialog.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class HostelPartialEditDialog extends BaseDialog implements HostelPartialEditAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

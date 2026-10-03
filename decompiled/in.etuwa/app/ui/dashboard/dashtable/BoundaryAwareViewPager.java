@@ -72,14 +72,15 @@ public final class BoundaryAwareViewPager extends ViewPager {
             this.downX = ev.getX();
         } else if (action == 1) {
             float x = ev.getX() - this.downX;
-            if (x > this.SWIPE_THRESHOLD && this.isAtStart) {
+            int i = this.SWIPE_THRESHOLD;
+            if (x > i && this.isAtStart) {
                 BoundaryCallback boundaryCallback = this.boundaryCallback;
                 if (boundaryCallback != null) {
                     boundaryCallback.onSwipePastStart();
                 }
                 return true;
             }
-            if (x < (-r2) && this.isAtEnd) {
+            if (x < (-i) && this.isAtEnd) {
                 BoundaryCallback boundaryCallback2 = this.boundaryCallback;
                 if (boundaryCallback2 != null) {
                     boundaryCallback2.onSwipePastEnd();

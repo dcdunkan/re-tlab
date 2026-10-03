@@ -12,7 +12,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.survey.courseevaluation.CourseSurvey;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.survey.coursesurvey.CourseEvaluationSurveyAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

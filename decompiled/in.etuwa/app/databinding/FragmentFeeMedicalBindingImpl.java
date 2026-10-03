@@ -29,18 +29,21 @@ public class FragmentFeeMedicalBindingImpl extends FragmentFeeMedicalBinding {
     static {
         SparseIntArray sparseIntArray = new SparseIntArray();
         sViewsWithIds = sparseIntArray;
-        sparseIntArray.put(R.id.swipe_layout, 3);
-        sparseIntArray.put(R.id.rv_fee_medical, 4);
-        sparseIntArray.put(R.id.tv_fee_medical_total, 5);
-        sparseIntArray.put(R.id.pay_fee_medical_btn, 6);
+        sparseIntArray.put(R.id.toolbar, 3);
+        sparseIntArray.put(R.id.error_lyt, 4);
+        sparseIntArray.put(R.id.errorTv, 5);
+        sparseIntArray.put(R.id.swipe_layout, 6);
+        sparseIntArray.put(R.id.rv_fee_medical, 7);
+        sparseIntArray.put(R.id.tv_fee_medical_total, 8);
+        sparseIntArray.put(R.id.pay_fee_medical_btn, 9);
     }
 
     public FragmentFeeMedicalBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 7, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 10, sIncludes, sViewsWithIds));
     }
 
     private FragmentFeeMedicalBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (TextView) bindings[6], (RecyclerView) bindings[4], (LinearLayout) bindings[3], (TextView) bindings[5]);
+        super(bindingComponent, root, 0, (FrameLayout) bindings[4], (TextView) bindings[5], (TextView) bindings[9], (RecyclerView) bindings[7], (LinearLayout) bindings[6], (TextView) bindings[3], (TextView) bindings[8]);
         this.mDirtyFlags = -1L;
         FrameLayout frameLayout = (FrameLayout) bindings[0];
         this.mboundView0 = frameLayout;

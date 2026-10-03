@@ -1,8 +1,6 @@
 package in.etuwa.app.data.network;
 
-import in.etuwa.app.EtlabApp;
 import in.etuwa.app.data.preference.SharedPrefManager;
-import java.io.File;
 import java.util.concurrent.TimeUnit;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -11,7 +9,6 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
-import okhttp3.Cache;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -33,9 +30,6 @@ import retrofit2.converter.gson.GsonConverterFactory;
 /* JADX INFO: loaded from: classes3.dex */
 public final class ApiClient implements KoinComponent {
     public static final ApiClient INSTANCE;
-    private static final Cache cache;
-    private static volatile ApiService cachedApiService;
-    private static volatile String cachedBaseUrl;
     private static final HttpLoggingInterceptor logger;
     private static final OkHttpClient okHttpClient;
 
@@ -80,9 +74,7 @@ public final class ApiClient implements KoinComponent {
         });
         HttpLoggingInterceptor level = new HttpLoggingInterceptor(0 == true ? 1 : 0, 1, 0 == true ? 1 : 0).setLevel(HttpLoggingInterceptor.Level.BODY);
         logger = level;
-        Cache cache2 = new Cache(new File(EtlabApp.INSTANCE.get().getCacheDir(), "http_cache"), 10485760L);
-        cache = cache2;
-        okHttpClient = new OkHttpClient.Builder().cache(cache2).connectTimeout(30L, TimeUnit.SECONDS).readTimeout(60L, TimeUnit.SECONDS).writeTimeout(60L, TimeUnit.SECONDS).addInterceptor(level).addInterceptor(new Interceptor() { // from class: in.etuwa.app.data.network.ApiClient$special$$inlined$-addInterceptor$1
+        okHttpClient = new OkHttpClient.Builder().connectTimeout(20L, TimeUnit.MINUTES).readTimeout(20L, TimeUnit.MINUTES).writeTimeout(20L, TimeUnit.MINUTES).addInterceptor(level).addInterceptor(new Interceptor() { // from class: in.etuwa.app.data.network.ApiClient$special$$inlined$-addInterceptor$1
             @Override // okhttp3.Interceptor
             public final Response intercept(Interceptor.Chain chain) {
                 Request.Builder builderUrl;
@@ -105,21 +97,8 @@ public final class ApiClient implements KoinComponent {
     }
 
     public final ApiService getInstance() {
-        String baseUrl = getPreferenceManager().getBaseUrl();
-        ApiService apiService = cachedApiService;
-        if (apiService != null && Intrinsics.areEqual(cachedBaseUrl, baseUrl)) {
-            return apiService;
-        }
-        synchronized (this) {
-            ApiService apiService2 = cachedApiService;
-            if (apiService2 != null && Intrinsics.areEqual(cachedBaseUrl, baseUrl)) {
-                return apiService2;
-            }
-            ApiService newService = (ApiService) new Retrofit.Builder().baseUrl(baseUrl).addConverterFactory(GsonConverterFactory.create()).addCallAdapterFactory(RxJava2CallAdapterFactory.create()).client(okHttpClient).build().create(ApiService.class);
-            cachedBaseUrl = baseUrl;
-            cachedApiService = newService;
-            Intrinsics.checkNotNullExpressionValue(newService, "newService");
-            return newService;
-        }
+        Object objCreate = new Retrofit.Builder().baseUrl(getPreferenceManager().getBaseUrl()).addConverterFactory(GsonConverterFactory.create()).addCallAdapterFactory(RxJava2CallAdapterFactory.create()).client(okHttpClient).build().create(ApiService.class);
+        Intrinsics.checkNotNullExpressionValue(objCreate, "retrofit.create(ApiService::class.java)");
+        return (ApiService) objCreate;
     }
 }

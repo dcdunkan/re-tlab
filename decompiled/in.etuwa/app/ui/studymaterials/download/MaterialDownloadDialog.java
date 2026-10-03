@@ -28,7 +28,6 @@ import in.etuwa.app.databinding.DialogMaterialDownloadBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.studymaterials.download.MaterialDownloadAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

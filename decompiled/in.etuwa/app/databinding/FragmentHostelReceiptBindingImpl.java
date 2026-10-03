@@ -63,7 +63,7 @@ public class FragmentHostelReceiptBindingImpl extends FragmentHostelReceiptBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (225 != variableId) {
+        if (231 != variableId) {
             return false;
         }
         setTkmReceiptViewModel((TkmReceiptViewModel) variable);

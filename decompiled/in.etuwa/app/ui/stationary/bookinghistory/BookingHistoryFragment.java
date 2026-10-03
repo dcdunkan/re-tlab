@@ -19,7 +19,6 @@ import in.etuwa.app.data.model.stationary.StationaryReceiptResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentBookingHistoryBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.stationary.bookinghistory.BookingHistoryAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;

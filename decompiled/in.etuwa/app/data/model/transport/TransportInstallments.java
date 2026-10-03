@@ -1,6 +1,5 @@
 package in.etuwa.app.data.model.transport;
 
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -9,7 +8,7 @@ import kotlin.jvm.internal.Intrinsics;
 public final /* data */ class TransportInstallments {
     private final String adjustment;
     private final String amount;
-    private final int balance;
+    private int balance;
     private final boolean fullpaid;
     private final String head_id;
     private final String installment_id;
@@ -84,6 +83,7 @@ public final /* data */ class TransportInstallments {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v11, types: [int] */
     /* JADX WARN: Type inference failed for: r1v14 */
     /* JADX WARN: Type inference failed for: r1v15 */
     /* JADX WARN: Type inference failed for: r1v8, types: [int] */
@@ -137,6 +137,10 @@ public final /* data */ class TransportInstallments {
 
     public final int getBalance() {
         return this.balance;
+    }
+
+    public final void setBalance(int i) {
+        this.balance = i;
     }
 
     public final boolean getFullpaid() {

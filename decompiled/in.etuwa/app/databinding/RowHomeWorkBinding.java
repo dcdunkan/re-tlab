@@ -15,6 +15,7 @@ import in.etuwa.app.R;
 /* JADX INFO: loaded from: classes3.dex */
 public final class RowHomeWorkBinding implements ViewBinding {
     public final MaterialButton deleteHomeWork;
+    public final TextView details;
     public final LinearLayout expandHwLayout;
     public final MaterialButton homeWorkDownload;
     public final TextView homeWorkIssueDate;
@@ -35,9 +36,10 @@ public final class RowHomeWorkBinding implements ViewBinding {
     private final MaterialCardView rootView;
     public final View submittedViewHome;
 
-    private RowHomeWorkBinding(MaterialCardView rootView, MaterialButton deleteHomeWork, LinearLayout expandHwLayout, MaterialButton homeWorkDownload, TextView homeWorkIssueDate, TextView homeWorkLastDate, TextView homeWorkLateDate, TextView homeWorkLateStatus, TextView homeWorkSem, TextView homeWorkSubject, TextView homeWorkTitle, MaterialButton homeWorkUploadBtn, LinearLayout hwDetailLayout, ExpandableTextView hwDetails, LinearLayout hwDetailsLayout, LinearLayout hwFeedbackLayout, TextView hwTeacherFeedback, TextView hwToggle, LinearLayout lateLayout, View submittedViewHome) {
+    private RowHomeWorkBinding(MaterialCardView rootView, MaterialButton deleteHomeWork, TextView details, LinearLayout expandHwLayout, MaterialButton homeWorkDownload, TextView homeWorkIssueDate, TextView homeWorkLastDate, TextView homeWorkLateDate, TextView homeWorkLateStatus, TextView homeWorkSem, TextView homeWorkSubject, TextView homeWorkTitle, MaterialButton homeWorkUploadBtn, LinearLayout hwDetailLayout, ExpandableTextView hwDetails, LinearLayout hwDetailsLayout, LinearLayout hwFeedbackLayout, TextView hwTeacherFeedback, TextView hwToggle, LinearLayout lateLayout, View submittedViewHome) {
         this.rootView = rootView;
         this.deleteHomeWork = deleteHomeWork;
+        this.details = details;
         this.expandHwLayout = expandHwLayout;
         this.homeWorkDownload = homeWorkDownload;
         this.homeWorkIssueDate = homeWorkIssueDate;
@@ -80,58 +82,62 @@ public final class RowHomeWorkBinding implements ViewBinding {
         int i = R.id.delete_home_work;
         MaterialButton materialButton = (MaterialButton) ViewBindings.findChildViewById(rootView, i);
         if (materialButton != null) {
-            i = R.id.expand_hw_layout;
-            LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
-            if (linearLayout != null) {
-                i = R.id.home_work_download;
-                MaterialButton materialButton2 = (MaterialButton) ViewBindings.findChildViewById(rootView, i);
-                if (materialButton2 != null) {
-                    i = R.id.home_work_issue_date;
-                    TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
-                    if (textView != null) {
-                        i = R.id.home_work_last_date;
+            i = R.id.details;
+            TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
+            if (textView != null) {
+                i = R.id.expand_hw_layout;
+                LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
+                if (linearLayout != null) {
+                    i = R.id.home_work_download;
+                    MaterialButton materialButton2 = (MaterialButton) ViewBindings.findChildViewById(rootView, i);
+                    if (materialButton2 != null) {
+                        i = R.id.home_work_issue_date;
                         TextView textView2 = (TextView) ViewBindings.findChildViewById(rootView, i);
                         if (textView2 != null) {
-                            i = R.id.home_work_late_date;
+                            i = R.id.home_work_last_date;
                             TextView textView3 = (TextView) ViewBindings.findChildViewById(rootView, i);
                             if (textView3 != null) {
-                                i = R.id.home_work_late_status;
+                                i = R.id.home_work_late_date;
                                 TextView textView4 = (TextView) ViewBindings.findChildViewById(rootView, i);
                                 if (textView4 != null) {
-                                    i = R.id.home_work_sem;
+                                    i = R.id.home_work_late_status;
                                     TextView textView5 = (TextView) ViewBindings.findChildViewById(rootView, i);
                                     if (textView5 != null) {
-                                        i = R.id.home_work_subject;
+                                        i = R.id.home_work_sem;
                                         TextView textView6 = (TextView) ViewBindings.findChildViewById(rootView, i);
                                         if (textView6 != null) {
-                                            i = R.id.home_work_title;
+                                            i = R.id.home_work_subject;
                                             TextView textView7 = (TextView) ViewBindings.findChildViewById(rootView, i);
                                             if (textView7 != null) {
-                                                i = R.id.home_work_upload_btn;
-                                                MaterialButton materialButton3 = (MaterialButton) ViewBindings.findChildViewById(rootView, i);
-                                                if (materialButton3 != null) {
-                                                    i = R.id.hw_detail_layout;
-                                                    LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
-                                                    if (linearLayout2 != null) {
-                                                        i = R.id.hw_details;
-                                                        ExpandableTextView expandableTextView = (ExpandableTextView) ViewBindings.findChildViewById(rootView, i);
-                                                        if (expandableTextView != null) {
-                                                            i = R.id.hw_details_layout;
-                                                            LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
-                                                            if (linearLayout3 != null) {
-                                                                i = R.id.hw_feedback_layout;
-                                                                LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
-                                                                if (linearLayout4 != null) {
-                                                                    i = R.id.hw_teacher_feedback;
-                                                                    TextView textView8 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                                                                    if (textView8 != null) {
-                                                                        i = R.id.hw_toggle;
+                                                i = R.id.home_work_title;
+                                                TextView textView8 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                                                if (textView8 != null) {
+                                                    i = R.id.home_work_upload_btn;
+                                                    MaterialButton materialButton3 = (MaterialButton) ViewBindings.findChildViewById(rootView, i);
+                                                    if (materialButton3 != null) {
+                                                        i = R.id.hw_detail_layout;
+                                                        LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
+                                                        if (linearLayout2 != null) {
+                                                            i = R.id.hw_details;
+                                                            ExpandableTextView expandableTextView = (ExpandableTextView) ViewBindings.findChildViewById(rootView, i);
+                                                            if (expandableTextView != null) {
+                                                                i = R.id.hw_details_layout;
+                                                                LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
+                                                                if (linearLayout3 != null) {
+                                                                    i = R.id.hw_feedback_layout;
+                                                                    LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
+                                                                    if (linearLayout4 != null) {
+                                                                        i = R.id.hw_teacher_feedback;
                                                                         TextView textView9 = (TextView) ViewBindings.findChildViewById(rootView, i);
                                                                         if (textView9 != null) {
-                                                                            i = R.id.late_layout;
-                                                                            LinearLayout linearLayout5 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
-                                                                            if (linearLayout5 != null && (viewFindChildViewById = ViewBindings.findChildViewById(rootView, (i = R.id.submitted_view_home))) != null) {
-                                                                                return new RowHomeWorkBinding((MaterialCardView) rootView, materialButton, linearLayout, materialButton2, textView, textView2, textView3, textView4, textView5, textView6, textView7, materialButton3, linearLayout2, expandableTextView, linearLayout3, linearLayout4, textView8, textView9, linearLayout5, viewFindChildViewById);
+                                                                            i = R.id.hw_toggle;
+                                                                            TextView textView10 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                                                                            if (textView10 != null) {
+                                                                                i = R.id.late_layout;
+                                                                                LinearLayout linearLayout5 = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
+                                                                                if (linearLayout5 != null && (viewFindChildViewById = ViewBindings.findChildViewById(rootView, (i = R.id.submitted_view_home))) != null) {
+                                                                                    return new RowHomeWorkBinding((MaterialCardView) rootView, materialButton, textView, linearLayout, materialButton2, textView2, textView3, textView4, textView5, textView6, textView7, textView8, materialButton3, linearLayout2, expandableTextView, linearLayout3, linearLayout4, textView9, textView10, linearLayout5, viewFindChildViewById);
+                                                                                }
                                                                             }
                                                                         }
                                                                     }

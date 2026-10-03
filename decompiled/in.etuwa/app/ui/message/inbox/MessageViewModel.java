@@ -78,7 +78,7 @@ public final class MessageViewModel extends ViewModel {
                 MessageViewModel.getInboxMsg$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.getInboxMsg.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.getInboxMsg.2
             {
                 super(1);
             }
@@ -97,7 +97,7 @@ public final class MessageViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessageViewModel.getInboxMsg$lambda$1(function12, obj);
+                MessageViewModel.getInboxMsg$lambda$1(function2, obj);
             }
         }));
     }
@@ -118,7 +118,7 @@ public final class MessageViewModel extends ViewModel {
         Intrinsics.checkNotNullParameter(id, "id");
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.msgRepository.readMsgApiCall(new MsgHandleRequest(id)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final C05491 c05491 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.readMsg.1
+        final C05701 c05701 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.readMsg.1
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(SuccessResponse successResponse) {
             }
@@ -132,10 +132,10 @@ public final class MessageViewModel extends ViewModel {
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessageViewModel.readMsg$lambda$2(c05491, obj);
+                MessageViewModel.readMsg$lambda$2(c05701, obj);
             }
         };
-        final C05502 c05502 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.readMsg.2
+        final C05712 c05712 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.readMsg.2
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(Throwable th) {
             }
@@ -149,7 +149,7 @@ public final class MessageViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessageViewModel.readMsg$lambda$3(c05502, obj);
+                MessageViewModel.readMsg$lambda$3(c05712, obj);
             }
         }));
     }
@@ -193,7 +193,7 @@ public final class MessageViewModel extends ViewModel {
                 MessageViewModel.deleteMsg$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.deleteMsg.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.deleteMsg.2
             {
                 super(1);
             }
@@ -212,7 +212,7 @@ public final class MessageViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessageViewModel.deleteMsg$lambda$5(function12, obj);
+                MessageViewModel.deleteMsg$lambda$5(function2, obj);
             }
         }));
     }
@@ -259,7 +259,7 @@ public final class MessageViewModel extends ViewModel {
                 MessageViewModel.getOutboxMsg$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.getOutboxMsg.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel.getOutboxMsg.2
             {
                 super(1);
             }
@@ -278,7 +278,7 @@ public final class MessageViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.message.inbox.MessageViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MessageViewModel.getOutboxMsg$lambda$7(function12, obj);
+                MessageViewModel.getOutboxMsg$lambda$7(function2, obj);
             }
         }));
     }

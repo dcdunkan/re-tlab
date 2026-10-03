@@ -24,7 +24,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentRevaluationViewBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.examregistration.revaluation.view.RevaluationViewAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -47,7 +46,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: RevaluationViewFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class RevaluationViewFragment extends BaseFragment implements RevaluationViewAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -349,6 +348,7 @@ public final class RevaluationViewFragment extends BaseFragment implements Reval
     /* JADX WARN: Multi-variable type inference failed */
     public static final void listenResponse$lambda$4(RevaluationViewFragment this$0, Resource resource) {
         RecyclerView rvExamRevaluation;
+        RecyclerView rvExamRevaluation2;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -390,17 +390,17 @@ public final class RevaluationViewFragment extends BaseFragment implements Reval
                     this$0 = Unit.INSTANCE;
                 } else {
                     FragmentRevaluationViewBinding fragmentRevaluationViewBinding2 = this$0.get_binding();
-                    this$0 = this$0;
-                    if (fragmentRevaluationViewBinding2 != null) {
-                        RecyclerView rvExamRevaluation2 = fragmentRevaluationViewBinding2.rvExamRevaluation;
+                    if (fragmentRevaluationViewBinding2 != null && (rvExamRevaluation2 = fragmentRevaluationViewBinding2.rvExamRevaluation) != null) {
                         this$0 = this$0;
-                        if (rvExamRevaluation2 != null) {
-                            Intrinsics.checkNotNullExpressionValue(rvExamRevaluation2, "rvExamRevaluation");
-                            ToastExtKt.showErrorToast(rvExamRevaluation2, "No Data Found");
-                            this$0 = Unit.INSTANCE;
-                        }
+                        this$0 = this$0;
+                        Intrinsics.checkNotNullExpressionValue(rvExamRevaluation2, "rvExamRevaluation");
+                        ToastExtKt.showErrorToast(rvExamRevaluation2, "No Data Found");
+                        this$0 = Unit.INSTANCE;
                     }
                 }
+                this$0 = this$0;
+                this$0 = this$0;
+                this$0 = this$0;
             } catch (NullPointerException unused) {
                 FragmentRevaluationViewBinding fragmentRevaluationViewBinding3 = this$0.get_binding();
                 if (fragmentRevaluationViewBinding3 == null || (rvExamRevaluation = fragmentRevaluationViewBinding3.rvExamRevaluation) == null) {

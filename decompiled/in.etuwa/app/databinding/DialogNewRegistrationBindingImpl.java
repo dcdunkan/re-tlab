@@ -85,7 +85,7 @@ public class DialogNewRegistrationBindingImpl extends DialogNewRegistrationBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (149 != variableId) {
+        if (150 != variableId) {
             return false;
         }
         setNewRegistrationViewModel((NewRegistrationViewModel) variable);

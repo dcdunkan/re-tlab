@@ -12,7 +12,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.exam.ExamFiles;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.homework.files.HomeWorkFilesAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

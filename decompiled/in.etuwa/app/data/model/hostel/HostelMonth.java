@@ -1,7 +1,6 @@
 package in.etuwa.app.data.model.hostel;
 
 import com.itextpdf.svg.SvgConstants;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -105,6 +104,7 @@ public final /* data */ class HostelMonth {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v21, types: [int] */
     /* JADX WARN: Type inference failed for: r1v16, types: [int] */
     /* JADX WARN: Type inference failed for: r1v19 */
     /* JADX WARN: Type inference failed for: r1v20 */

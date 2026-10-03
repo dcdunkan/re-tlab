@@ -26,7 +26,6 @@ import in.etuwa.app.databinding.HomeWorkFilesDialogBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.homework.files.HomeWorkFilesAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;

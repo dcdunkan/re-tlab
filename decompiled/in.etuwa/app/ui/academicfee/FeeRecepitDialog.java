@@ -15,7 +15,6 @@ import androidx.fragment.app.DialogFragment;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import in.etuwa.app.R;
 import in.etuwa.app.data.preference.SharedPrefManager;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
@@ -78,7 +77,7 @@ public final class FeeRecepitDialog extends DialogFragment {
             linearLayout.setVisibility(4);
         } else {
             textView.setText(arguments.getString("receipt_no"));
-            textView2.setText(arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT));
+            textView2.setText(arguments.getString("amount"));
             textView3.setText(arguments.getString("batch"));
             textView4.setText(arguments.getString("date"));
             textView5.setText(arguments.getString(FirebaseAnalytics.Param.METHOD));

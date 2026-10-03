@@ -14,7 +14,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.feemedical.FeesMed;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.feemedical.FeeMedicalAdapter;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +22,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 
 /* JADX INFO: compiled from: FeeMedicalAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeMedicalAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private Context context;
     private CallBack listener;

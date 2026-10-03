@@ -23,8 +23,7 @@ import in.etuwa.app.data.model.examregister.RevaluationApplyResponse;
 import in.etuwa.app.databinding.FragmentRevaluationFeeBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
-import in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -48,7 +47,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: RevaluationFeeFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class RevaluationFeeFragment extends BaseFragment implements RevaluationFeeAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -278,7 +277,7 @@ public final class RevaluationFeeFragment extends BaseFragment implements Revalu
         Intrinsics.checkNotNull(arrayList2);
         System.out.println(arrayList2);
         this.revaluationCollection.clear();
-        this.revaluationCollection.put("exam_id", "1");
+        this.revaluationCollection.put("exam_id", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         ArrayList<String> arrayList3 = this.id;
         Intrinsics.checkNotNull(arrayList3);
         int size = arrayList3.size() - 1;
@@ -369,7 +368,7 @@ public final class RevaluationFeeFragment extends BaseFragment implements Revalu
         String str3 = this$0.amount;
         Intrinsics.checkNotNull(str3);
         map3.put("UniversityExamRevaluation[sub_total]", str3);
-        this$0.revaluationCollection.put("Payment", "1");
+        this$0.revaluationCollection.put("Payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         System.out.println(this$0.revaluationCollection);
         if (Intrinsics.areEqual((Object) this$0.flag, (Object) true)) {
             this$0.getRevaluationFeeViewModel().getExamRevaluationPay(this$0.revaluationCollection);

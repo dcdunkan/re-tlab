@@ -2,6 +2,8 @@ package in.etuwa.app.databinding;
 
 import android.util.SparseIntArray;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.databinding.DataBindingComponent;
@@ -30,15 +32,17 @@ public class DialogPersonalDetailsBindingImpl extends DialogPersonalDetailsBindi
         sparseIntArray.put(R.id.reg_no, 4);
         sparseIntArray.put(R.id.blood_group, 5);
         sparseIntArray.put(R.id.aadhar_no, 6);
-        sparseIntArray.put(R.id.abc_id, 7);
+        sparseIntArray.put(R.id.abc_id_btn, 7);
+        sparseIntArray.put(R.id.abc_id, 8);
+        sparseIntArray.put(R.id.edit_btn, 9);
     }
 
     public DialogPersonalDetailsBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 8, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 10, sIncludes, sViewsWithIds));
     }
 
     private DialogPersonalDetailsBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (TextView) bindings[6], (TextView) bindings[7], (TextView) bindings[1], (TextView) bindings[5], (TextView) bindings[3], (TextView) bindings[2], (TextView) bindings[4]);
+        super(bindingComponent, root, 0, (TextView) bindings[6], (TextView) bindings[8], (LinearLayout) bindings[7], (TextView) bindings[1], (TextView) bindings[5], (TextView) bindings[3], (ImageView) bindings[9], (TextView) bindings[2], (TextView) bindings[4]);
         this.mDirtyFlags = -1L;
         ScrollView scrollView = (ScrollView) bindings[0];
         this.mboundView0 = scrollView;
@@ -64,7 +68,7 @@ public class DialogPersonalDetailsBindingImpl extends DialogPersonalDetailsBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (162 != variableId) {
+        if (163 != variableId) {
             return false;
         }
         setPersonalDetailsViewModel((PersonalDetailsViewModel) variable);

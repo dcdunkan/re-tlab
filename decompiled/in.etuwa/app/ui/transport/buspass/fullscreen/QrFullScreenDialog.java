@@ -29,7 +29,6 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
@@ -177,7 +176,7 @@ public final class QrFullScreenDialog extends BaseDialog {
             QrFullScreenDialog qrFullScreenDialog = new QrFullScreenDialog();
             Bundle bundle = new Bundle();
             bundle.putString("url", url);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, downloadUrl);
+            bundle.putString("amount", downloadUrl);
             qrFullScreenDialog.setArguments(bundle);
             return qrFullScreenDialog;
         }
@@ -189,7 +188,7 @@ public final class QrFullScreenDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.url = arguments.getString("url");
-            this.downloadUrl = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.downloadUrl = arguments.getString("amount");
         }
     }
 

@@ -77,7 +77,7 @@ public class SubjectFragmentBindingImpl extends SubjectFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (216 != variableId) {
+        if (222 != variableId) {
             return false;
         }
         setSubjectViewModel((SubjectViewModel) variable);

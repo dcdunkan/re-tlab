@@ -63,7 +63,7 @@ public final class BookRecordViewModel extends ViewModel implements KoinComponen
                 BookRecordViewModel.getBooksData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.etlabstaff.ui.library.bookrecord.BookRecordViewModel.getBooksData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.etlabstaff.ui.library.bookrecord.BookRecordViewModel.getBooksData.2
             {
                 super(1);
             }
@@ -82,7 +82,7 @@ public final class BookRecordViewModel extends ViewModel implements KoinComponen
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.etlabstaff.ui.library.bookrecord.BookRecordViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                BookRecordViewModel.getBooksData$lambda$1(function12, obj);
+                BookRecordViewModel.getBooksData$lambda$1(function2, obj);
             }
         }));
     }

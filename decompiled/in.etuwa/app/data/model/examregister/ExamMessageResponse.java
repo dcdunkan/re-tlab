@@ -4,6 +4,7 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.messaging.Constants;
 import java.util.ArrayList;
 import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: ExamMessageResponse.kt */
@@ -75,7 +76,6 @@ public final /* data */ class ExamMessageResponse {
     public final ExamMessageResponse copy(boolean login, boolean is_registered, String error, boolean success, String message, ArrayList<ExamMessage> exam) {
         Intrinsics.checkNotNullParameter(error, "error");
         Intrinsics.checkNotNullParameter(message, "message");
-        Intrinsics.checkNotNullParameter(exam, "exam");
         return new ExamMessageResponse(login, is_registered, error, success, message, exam);
     }
 
@@ -94,9 +94,11 @@ public final /* data */ class ExamMessageResponse {
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
     /* JADX WARN: Type inference failed for: r0v12 */
     /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v7, types: [int] */
     /* JADX WARN: Type inference failed for: r1v0 */
     /* JADX WARN: Type inference failed for: r1v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v6 */
+    /* JADX WARN: Type inference failed for: r1v8 */
     /* JADX WARN: Type inference failed for: r2v1, types: [int] */
     /* JADX WARN: Type inference failed for: r2v5 */
     /* JADX WARN: Type inference failed for: r2v6 */
@@ -114,23 +116,28 @@ public final /* data */ class ExamMessageResponse {
         }
         int iHashCode = (((i + r2) * 31) + this.error.hashCode()) * 31;
         boolean z3 = this.success;
-        return ((((iHashCode + (z3 ? 1 : z3)) * 31) + this.message.hashCode()) * 31) + this.exam.hashCode();
+        int iHashCode2 = (((iHashCode + (z3 ? 1 : z3)) * 31) + this.message.hashCode()) * 31;
+        ArrayList<ExamMessage> arrayList = this.exam;
+        return iHashCode2 + (arrayList == null ? 0 : arrayList.hashCode());
     }
 
     public String toString() {
         return "ExamMessageResponse(login=" + this.login + ", is_registered=" + this.is_registered + ", error=" + this.error + ", success=" + this.success + ", message=" + this.message + ", exam=" + this.exam + ")";
     }
 
-    public ExamMessageResponse(boolean z, boolean z2, String error, boolean z3, String message, ArrayList<ExamMessage> exam) {
+    public ExamMessageResponse(boolean z, boolean z2, String error, boolean z3, String message, ArrayList<ExamMessage> arrayList) {
         Intrinsics.checkNotNullParameter(error, "error");
         Intrinsics.checkNotNullParameter(message, "message");
-        Intrinsics.checkNotNullParameter(exam, "exam");
         this.login = z;
         this.is_registered = z2;
         this.error = error;
         this.success = z3;
         this.message = message;
-        this.exam = exam;
+        this.exam = arrayList;
+    }
+
+    public /* synthetic */ ExamMessageResponse(boolean z, boolean z2, String str, boolean z3, String str2, ArrayList arrayList, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(z, z2, str, z3, str2, (i & 32) != 0 ? null : arrayList);
     }
 
     public final boolean getLogin() {

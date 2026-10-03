@@ -66,7 +66,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ModuleTestFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ModuleTestFragment extends BaseFragment implements ExamListener {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

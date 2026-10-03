@@ -12,7 +12,6 @@ import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.activitypoint.manage.ActivityBatch;
 import in.etuwa.app.helper.EmptyViewHolder;
-import in.etuwa.app.ui.activitypoint.manage.ManageActivityAdapter;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import java.util.ArrayList;
 import kotlin.Metadata;

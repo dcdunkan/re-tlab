@@ -142,8 +142,11 @@ public final /* data */ class ExamCourseResponse {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
     /* JADX WARN: Type inference failed for: r0v34 */
     /* JADX WARN: Type inference failed for: r0v35 */
+    /* JADX WARN: Type inference failed for: r0v5, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v7, types: [int] */
     /* JADX WARN: Type inference failed for: r1v0 */
     /* JADX WARN: Type inference failed for: r1v1, types: [int] */
     /* JADX WARN: Type inference failed for: r1v28 */
@@ -167,11 +170,11 @@ public final /* data */ class ExamCourseResponse {
         }
         int i2 = (i + r2) * 31;
         boolean z3 = this.can_update;
-        ?? r22 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r22 = 1;
+            r3 = 1;
         }
-        int i3 = (i2 + r22) * 31;
+        int i3 = (i2 + r3) * 31;
         boolean z4 = this.registration_slip;
         return ((((((((((((((((((((((((((i3 + (z4 ? 1 : z4)) * 31) + this.name.hashCode()) * 31) + this.degree.hashCode()) * 31) + this.semester.hashCode()) * 31) + this.start_date.hashCode()) * 31) + this.end_date.hashCode()) * 31) + this.academicyear.hashCode()) * 31) + this.month.hashCode()) * 31) + this.exam_year.hashCode()) * 31) + this.category.hashCode()) * 31) + this.batch_id.hashCode()) * 31) + this.admission_no.hashCode()) * 31) + this.error.hashCode()) * 31) + this.course.hashCode();
     }

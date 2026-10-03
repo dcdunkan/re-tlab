@@ -69,7 +69,7 @@ public final class ManageActivityViewModel extends ViewModel {
                 ManageActivityViewModel.getActivities$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel.getActivities.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel.getActivities.2
             {
                 super(1);
             }
@@ -88,7 +88,7 @@ public final class ManageActivityViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ManageActivityViewModel.getActivities$lambda$1(function12, obj);
+                ManageActivityViewModel.getActivities$lambda$1(function2, obj);
             }
         }));
     }
@@ -132,7 +132,7 @@ public final class ManageActivityViewModel extends ViewModel {
                 ManageActivityViewModel.requestActivities$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel.requestActivities.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel.requestActivities.2
             {
                 super(1);
             }
@@ -151,7 +151,7 @@ public final class ManageActivityViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ManageActivityViewModel.requestActivities$lambda$3(function12, obj);
+                ManageActivityViewModel.requestActivities$lambda$3(function2, obj);
             }
         }));
     }
@@ -195,7 +195,7 @@ public final class ManageActivityViewModel extends ViewModel {
                 ManageActivityViewModel.deleteRequestActivities$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel.deleteRequestActivities.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel.deleteRequestActivities.2
             {
                 super(1);
             }
@@ -214,7 +214,7 @@ public final class ManageActivityViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.activitypoint.manage.ManageActivityViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ManageActivityViewModel.deleteRequestActivities$lambda$5(function12, obj);
+                ManageActivityViewModel.deleteRequestActivities$lambda$5(function2, obj);
             }
         }));
     }

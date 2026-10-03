@@ -65,7 +65,7 @@ public class FragmentRevaluationReceiptBindingImpl extends FragmentRevaluationRe
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (191 != variableId) {
+        if (195 != variableId) {
             return false;
         }
         setRevaluationReceiptViewModel((RevaluationReceiptViewModel) variable);

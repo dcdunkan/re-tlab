@@ -27,18 +27,19 @@ public class DialogExamSubjectDetailsBindingImpl extends DialogExamSubjectDetail
         sViewsWithIds = sparseIntArray;
         sparseIntArray.put(R.id.due_layout, 1);
         sparseIntArray.put(R.id.tv_amount, 2);
-        sparseIntArray.put(R.id.tv_fixed, 3);
-        sparseIntArray.put(R.id.tv_fine, 4);
-        sparseIntArray.put(R.id.tv_total, 5);
-        sparseIntArray.put(R.id.pay_now_btn, 6);
+        sparseIntArray.put(R.id.ll_fixed_heads, 3);
+        sparseIntArray.put(R.id.tv_fixed, 4);
+        sparseIntArray.put(R.id.tv_fine, 5);
+        sparseIntArray.put(R.id.tv_total, 6);
+        sparseIntArray.put(R.id.pay_now_btn, 7);
     }
 
     public DialogExamSubjectDetailsBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 7, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 8, sIncludes, sViewsWithIds));
     }
 
     private DialogExamSubjectDetailsBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (LinearLayout) bindings[1], (TextView) bindings[6], (TextView) bindings[2], (TextView) bindings[4], (TextView) bindings[3], (TextView) bindings[5]);
+        super(bindingComponent, root, 0, (LinearLayout) bindings[1], (LinearLayout) bindings[3], (TextView) bindings[7], (TextView) bindings[2], (TextView) bindings[5], (TextView) bindings[4], (TextView) bindings[6]);
         this.mDirtyFlags = -1L;
         FrameLayout frameLayout = (FrameLayout) bindings[0];
         this.mboundView0 = frameLayout;

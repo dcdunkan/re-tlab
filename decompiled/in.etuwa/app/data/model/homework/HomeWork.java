@@ -146,6 +146,7 @@ public final /* data */ class HomeWork {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v25, types: [int] */
     /* JADX WARN: Type inference failed for: r1v23, types: [int] */
     /* JADX WARN: Type inference failed for: r1v28 */
     /* JADX WARN: Type inference failed for: r1v29 */

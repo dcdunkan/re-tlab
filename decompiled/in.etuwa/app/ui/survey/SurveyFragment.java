@@ -15,7 +15,6 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import androidx.cardview.widget.CardView;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentViewModelLazyKt;
@@ -35,7 +34,7 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentSurveyBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.survey.SurveyAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -502,11 +501,7 @@ public final class SurveyFragment extends BaseFragment implements SurveyAdapter.
             this$0.getAdapter().addItems(arrayList);
             SurveyAdapter.applyCombinedFilter$default(this$0.getAdapter(), null, 1, null);
             int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    break;
-                }
+            for (int i2 = 0; i2 < size; i2++) {
                 String lowerCase = arrayList.get(i2).getBtnStatus().toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
                 if (!Intrinsics.areEqual(lowerCase, "completed")) {
@@ -518,7 +513,6 @@ public final class SurveyFragment extends BaseFragment implements SurveyAdapter.
                     }
                 }
                 this$0.flag = true;
-                i2++;
             }
             if (this$0.flag && this$0.i == 1 && (mainCallBackListener = this$0.listener) != null) {
                 mainCallBackListener.onSurveyFullyCompleted(true, "");
@@ -700,25 +694,36 @@ public final class SurveyFragment extends BaseFragment implements SurveyAdapter.
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(surveyName, "surveyName");
-        if (Intrinsics.areEqual(type, ExifInterface.GPS_MEASUREMENT_2D)) {
-            MainCallBackListener mainCallBackListener = this.listener;
-            if (mainCallBackListener != null) {
-                mainCallBackListener.doGeneralSurvey(id, surveyName);
+        int iHashCode = type.hashCode();
+        if (iHashCode != 49) {
+            if (iHashCode != 50) {
+                if (iHashCode == 53 && type.equals("5")) {
+                    MainCallBackListener mainCallBackListener = this.listener;
+                    if (mainCallBackListener != null) {
+                        mainCallBackListener.doCourseSurvey(id, surveyName);
+                        return;
+                    }
+                    return;
+                }
+            } else if (type.equals("2")) {
+                MainCallBackListener mainCallBackListener2 = this.listener;
+                if (mainCallBackListener2 != null) {
+                    mainCallBackListener2.doGeneralSurvey(id, surveyName);
+                    return;
+                }
+                return;
+            }
+        } else if (type.equals(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
+            MainCallBackListener mainCallBackListener3 = this.listener;
+            if (mainCallBackListener3 != null) {
+                mainCallBackListener3.showTeacherSurveyList(id);
                 return;
             }
             return;
         }
-        if (Intrinsics.areEqual(type, "1")) {
-            MainCallBackListener mainCallBackListener2 = this.listener;
-            if (mainCallBackListener2 != null) {
-                mainCallBackListener2.showTeacherSurveyList(id);
-                return;
-            }
-            return;
-        }
-        MainCallBackListener mainCallBackListener3 = this.listener;
-        if (mainCallBackListener3 != null) {
-            mainCallBackListener3.doGeneralSurvey(id, surveyName);
+        MainCallBackListener mainCallBackListener4 = this.listener;
+        if (mainCallBackListener4 != null) {
+            mainCallBackListener4.doGeneralSurvey(id, surveyName);
         }
     }
 

@@ -126,7 +126,7 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
                 ApplyDirectDutyLeaveViewModel.getHeadTypeData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.getHeadTypeData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.getHeadTypeData.2
             {
                 super(1);
             }
@@ -145,7 +145,7 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplyDirectDutyLeaveViewModel.getHeadTypeData$lambda$1(function12, obj);
+                ApplyDirectDutyLeaveViewModel.getHeadTypeData$lambda$1(function2, obj);
             }
         }));
     }
@@ -203,7 +203,7 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.leaveRepository.applyDutyLeaveDirectViewApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall.2
             {
                 super(1);
             }
@@ -222,10 +222,10 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall$lambda$3(function12, obj);
+                ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall$lambda$3(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall.3
             {
                 super(1);
             }
@@ -248,7 +248,7 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall$lambda$4(function13, obj);
+                ApplyDirectDutyLeaveViewModel.applyDutyLeaveApiCall$lambda$4(function3, obj);
             }
         }));
     }
@@ -310,7 +310,7 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.leaveRepository.updateDutyLeaveDirectViewApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall.2
             {
                 super(1);
             }
@@ -329,10 +329,10 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall$lambda$6(function12, obj);
+                ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall$lambda$6(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall.3
             {
                 super(1);
             }
@@ -355,7 +355,7 @@ public final class ApplyDirectDutyLeaveViewModel extends ViewModel implements Ko
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.duty.directapply.apply.ApplyDirectDutyLeaveViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall$lambda$7(function13, obj);
+                ApplyDirectDutyLeaveViewModel.updateDutyLeaveApiCall$lambda$7(function3, obj);
             }
         }));
     }

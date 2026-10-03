@@ -77,7 +77,7 @@ public class VideoClassFragmentBindingImpl extends VideoClassFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (243 != variableId) {
+        if (249 != variableId) {
             return false;
         }
         setVideoClassViewModel((VideoClassViewModel) variable);

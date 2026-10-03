@@ -48,7 +48,6 @@ import in.etuwa.app.databinding.AssignmentFragmentBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.helper.ValidChecker;
-import in.etuwa.app.ui.assignment.AssignmentAdapter;
 import in.etuwa.app.ui.assignment.upload.UploadAssignmentDialog;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.result.session.semlistdialogsession.SemListDialogTwo;
@@ -201,7 +200,7 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
             }
         });
         this.downList = new ArrayList<>();
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.assignment.AssignmentFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.assignment.AssignmentFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -223,7 +222,7 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = assignmentFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -242,7 +241,7 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b5, b6);
             }
         });
-        this.current = "";
+        this.current = getPreference().getUserSemId();
         this.semId = getPreference().getUserSemId();
         this.onDownloadComplete = new BroadcastReceiver() { // from class: in.etuwa.app.ui.assignment.AssignmentFragment$onDownloadComplete$1
             @Override // android.content.BroadcastReceiver
@@ -740,12 +739,15 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
             if (assignmentResponse != null) {
                 this$0.showBaseView();
                 if (assignmentResponse.getLogin()) {
-                    this$0.flaglink = Boolean.valueOf(assignmentResponse.getSubmit_by_link());
+                    boolean submit_by_link = assignmentResponse.getSubmit_by_link();
+                    if (submit_by_link == null) {
+                        submit_by_link = false;
+                    }
+                    this$0.flaglink = submit_by_link;
                     AssignmentAdapter adapter = this$0.getAdapter();
                     ArrayList<Assignment> assignments = assignmentResponse.getAssignments();
                     Boolean bool = this$0.flaglink;
-                    Intrinsics.checkNotNull(bool);
-                    adapter.addItems(assignments, bool.booleanValue());
+                    adapter.addItems(assignments, bool != null ? bool.booleanValue() : false);
                     return;
                 }
                 return;
@@ -771,9 +773,12 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
         if (assignmentFragmentBinding == null || (recyclerView = assignmentFragmentBinding.rvAssignment) == null) {
             return;
         }
+        RecyclerView recyclerView2 = recyclerView;
         String message = resource.getMessage();
-        Intrinsics.checkNotNull(message);
-        ToastExtKt.showErrorToast(recyclerView, message);
+        if (message == null) {
+            message = "Unknown error";
+        }
+        ToastExtKt.showErrorToast(recyclerView2, message);
     }
 
     @Override // in.etuwa.app.ui.assignment.AssignmentAdapter.AssignmentListener
@@ -793,8 +798,7 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
         Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
         UploadAssignmentDialog.Companion companion = UploadAssignmentDialog.INSTANCE;
         Boolean bool = this.flaglink;
-        Intrinsics.checkNotNull(bool);
-        UploadAssignmentDialog uploadAssignmentDialogNewInstance = companion.newInstance(id, bool.booleanValue());
+        UploadAssignmentDialog uploadAssignmentDialogNewInstance = companion.newInstance(id, bool != null ? bool.booleanValue() : false);
         uploadAssignmentDialogNewInstance.setUploadCallBack(this);
         uploadAssignmentDialogNewInstance.show(childFragmentManager, (String) null);
     }
@@ -1018,7 +1022,8 @@ public final class AssignmentFragment extends BaseFragment implements Assignment
     public void loadSelectedSem(String id, String sem) {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(sem, "sem");
-        getAssignmentViewModel().getAssignment("", "", id);
+        this.current = id;
         this.semId = id;
+        getAssignmentViewModel().getAssignment("", "", id);
     }
 }

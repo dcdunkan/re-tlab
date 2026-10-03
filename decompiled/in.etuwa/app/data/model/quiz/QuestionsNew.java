@@ -120,6 +120,7 @@ public final /* data */ class QuestionsNew {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v14, types: [int] */
     /* JADX WARN: Type inference failed for: r2v15, types: [int] */
     /* JADX WARN: Type inference failed for: r2v25 */
     /* JADX WARN: Type inference failed for: r2v30 */

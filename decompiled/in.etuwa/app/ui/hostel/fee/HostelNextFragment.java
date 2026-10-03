@@ -210,7 +210,7 @@ public final class HostelNextFragment extends Fragment {
             Intrinsics.checkNotNull(string2);
             setYear(string2);
             String string3 = arguments.getString(FirebaseAnalytics.Param.METHOD);
-            if (Intrinsics.areEqual(string3, ExifInterface.GPS_MEASUREMENT_2D)) {
+            if (Intrinsics.areEqual(string3, "2")) {
                 getMethod().setText("FEDPAY(DEBIT/CREDIT/UPI)");
             } else if (Intrinsics.areEqual(string3, ExifInterface.GPS_MEASUREMENT_3D)) {
                 getMethod().setText("SBIEPAY(NETBANKING)");

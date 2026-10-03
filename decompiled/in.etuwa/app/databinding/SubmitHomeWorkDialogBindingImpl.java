@@ -67,7 +67,7 @@ public class SubmitHomeWorkDialogBindingImpl extends SubmitHomeWorkDialogBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (218 != variableId) {
+        if (224 != variableId) {
             return false;
         }
         setSubmitHomeWorkDialogViewModel((SubmitHomeWorkDialogViewModel) variable);

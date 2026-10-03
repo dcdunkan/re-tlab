@@ -67,7 +67,7 @@ public class UniversityFragmentBindingImpl extends UniversityFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (237 != variableId) {
+        if (243 != variableId) {
             return false;
         }
         setUniversityViewModel((UniversityViewModel) variable);

@@ -1,6 +1,5 @@
 package in.etuwa.app.ui.assignment.assignment_sem_list;
 
-import in.etuwa.app.ui.assignment.assignment_sem_list.AssignmentSemListAdapter;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 

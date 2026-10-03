@@ -68,7 +68,7 @@ public class FragmentStoreBindingImpl extends FragmentStoreBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (211 != variableId) {
+        if (216 != variableId) {
             return false;
         }
         setStoreViewModel((StoreViewModel) variable);

@@ -33,7 +33,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ExamRegistrationMainFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamRegistrationMainFragment extends Fragment {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

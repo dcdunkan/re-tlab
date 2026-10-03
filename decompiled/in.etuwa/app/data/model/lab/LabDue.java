@@ -2,7 +2,6 @@ package in.etuwa.app.data.model.lab;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 

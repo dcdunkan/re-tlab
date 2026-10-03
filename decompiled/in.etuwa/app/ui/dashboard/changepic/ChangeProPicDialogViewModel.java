@@ -7,7 +7,6 @@ import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.data.repository.DashRepository;
 import in.etuwa.app.helper.ProgressRequestBody;
-import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -35,6 +34,7 @@ import org.koin.core.parameter.ParametersHolder;
 import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 import org.koin.mp.KoinPlatformTools;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: ChangeProPicDialogViewModel.kt */
 /* JADX INFO: loaded from: classes4.dex */
@@ -111,7 +111,8 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
         return this.dashResponse;
     }
 
-    private final SharedPrefManager getPreference() {
+    /* JADX INFO: Access modifiers changed from: private */
+    public final SharedPrefManager getPreference() {
         return (SharedPrefManager) this.preference.getValue();
     }
 
@@ -128,32 +129,60 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
     }
 
     public final void getDashData(String hostel) {
-        this.dashResponse.postValue(Resource.INSTANCE.loading(null));
+        final String str = "cache_dash";
+        String eTag = getPreference().getETag("cache_dash");
+        final DashResponse dashCache = getPreference().getDashCache();
+        this.dashResponse.postValue(Resource.INSTANCE.loading(dashCache));
         CompositeDisposable compositeDisposable = this.compositeDisposable;
-        Single<DashResponse> singleObserveOn = this.dashRepository.getDashApiCall().subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<DashResponse, Unit> function1 = new Function1<DashResponse, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.getDashData.1
+        Single<Response<DashResponse>> singleObserveOn = this.dashRepository.getDashApiCall(eTag).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<Response<DashResponse>, Unit> function1 = new Function1<Response<DashResponse>, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.getDashData.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
             @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(DashResponse dashResponse) {
-                invoke2(dashResponse);
+            public /* bridge */ /* synthetic */ Unit invoke(Response<DashResponse> response) {
+                invoke2(response);
                 return Unit.INSTANCE;
             }
 
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-            public final void invoke2(DashResponse dashResponse) {
-                ChangeProPicDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.success(dashResponse));
+            public final void invoke2(Response<DashResponse> response) {
+                int iCode = response.code();
+                if (iCode == 200) {
+                    DashResponse dashResponseBody = response.body();
+                    String str2 = response.headers().get("ETag");
+                    if (str2 != null) {
+                        ChangeProPicDialogViewModel.this.getPreference().saveETag(str, str2);
+                    }
+                    if (dashResponseBody != null) {
+                        ChangeProPicDialogViewModel.this.getPreference().setDashCache(dashResponseBody);
+                        ChangeProPicDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.success(dashResponseBody));
+                        return;
+                    }
+                    return;
+                }
+                if (iCode == 304) {
+                    if (dashCache != null) {
+                        ChangeProPicDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.success(dashCache));
+                        return;
+                    } else {
+                        ChangeProPicDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.exception("No cache"));
+                        return;
+                    }
+                }
+                ChangeProPicDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.exception("Error " + response.code()));
             }
         };
-        Consumer<? super DashResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda0
+        Consumer<? super Response<DashResponse>> consumer = new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda0
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 ChangeProPicDialogViewModel.getDashData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.getDashData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.getDashData.2
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
@@ -166,13 +195,17 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
 
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(Throwable th) {
-                ChangeProPicDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+                if (dashCache != null) {
+                    this.getDashResponse().postValue(Resource.INSTANCE.success(dashCache));
+                } else {
+                    this.getDashResponse().postValue(Resource.INSTANCE.exception(th.getMessage()));
+                }
             }
         };
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ChangeProPicDialogViewModel.getDashData$lambda$1(function12, obj);
+                ChangeProPicDialogViewModel.getDashData$lambda$1(function2, obj);
             }
         }));
     }
@@ -223,7 +256,7 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
             });
             CompositeDisposable compositeDisposable = this.compositeDisposable;
             Observable<SuccessResponse> observableObserveOn = this.dashRepository.updateProPicApiCall(partCreateFormData, null).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-            final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadProPic.2
+            final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadProPic.2
                 {
                     super(1);
                 }
@@ -242,10 +275,10 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
             Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda3
                 @Override // io.reactivex.functions.Consumer
                 public final void accept(Object obj) {
-                    ChangeProPicDialogViewModel.uploadProPic$lambda$3(function12, obj);
+                    ChangeProPicDialogViewModel.uploadProPic$lambda$3(function2, obj);
                 }
             };
-            final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadProPic.3
+            final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadProPic.3
                 {
                     super(1);
                 }
@@ -268,7 +301,7 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
             compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda4
                 @Override // io.reactivex.functions.Consumer
                 public final void accept(Object obj) {
-                    ChangeProPicDialogViewModel.uploadProPic$lambda$4(function13, obj);
+                    ChangeProPicDialogViewModel.uploadProPic$lambda$4(function3, obj);
                 }
             }));
         } catch (Exception unused) {
@@ -323,7 +356,7 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
             });
             CompositeDisposable compositeDisposable = this.compositeDisposable;
             Observable<SuccessResponse> observableObserveOn = this.dashRepository.updateProPicApiCall(null, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-            final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadSignPic.2
+            final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadSignPic.2
                 {
                     super(1);
                 }
@@ -342,10 +375,10 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
             Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda6
                 @Override // io.reactivex.functions.Consumer
                 public final void accept(Object obj) {
-                    ChangeProPicDialogViewModel.uploadSignPic$lambda$6(function12, obj);
+                    ChangeProPicDialogViewModel.uploadSignPic$lambda$6(function2, obj);
                 }
             };
-            final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadSignPic.3
+            final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel.uploadSignPic.3
                 {
                     super(1);
                 }
@@ -368,7 +401,7 @@ public final class ChangeProPicDialogViewModel extends ViewModel implements Koin
             compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialogViewModel$$ExternalSyntheticLambda7
                 @Override // io.reactivex.functions.Consumer
                 public final void accept(Object obj) {
-                    ChangeProPicDialogViewModel.uploadSignPic$lambda$7(function13, obj);
+                    ChangeProPicDialogViewModel.uploadSignPic$lambda$7(function3, obj);
                 }
             }));
         } catch (Exception unused) {

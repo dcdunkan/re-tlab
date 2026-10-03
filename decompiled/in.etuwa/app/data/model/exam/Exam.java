@@ -126,6 +126,9 @@ public final /* data */ class Exam {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v15, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v17, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v23, types: [int] */
     /* JADX WARN: Type inference failed for: r1v13, types: [int] */
     /* JADX WARN: Type inference failed for: r1v15, types: [int] */
     /* JADX WARN: Type inference failed for: r1v21 */
@@ -144,11 +147,11 @@ public final /* data */ class Exam {
         }
         int i = (iHashCode + r1) * 31;
         boolean z2 = this.canSubmit;
-        ?? r12 = z2;
+        ?? r2 = z2;
         if (z2) {
-            r12 = 1;
+            r2 = 1;
         }
-        int iHashCode2 = (((((i + r12) * 31) + this.files.hashCode()) * 31) + this.uploadedFile.hashCode()) * 31;
+        int iHashCode2 = (((((i + r2) * 31) + this.files.hashCode()) * 31) + this.uploadedFile.hashCode()) * 31;
         boolean z3 = this.isDelete;
         return iHashCode2 + (z3 ? 1 : z3);
     }

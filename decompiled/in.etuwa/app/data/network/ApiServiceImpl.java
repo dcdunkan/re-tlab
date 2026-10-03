@@ -40,6 +40,7 @@ import in.etuwa.app.data.model.dash.MaintenanceResponse;
 import in.etuwa.app.data.model.dash.PendingSurvey;
 import in.etuwa.app.data.model.dash.ProfileResponse;
 import in.etuwa.app.data.model.dash.daywisetimetaable.DayWiseResponse;
+import in.etuwa.app.data.model.downloads.DownloadsResponse;
 import in.etuwa.app.data.model.due.DueResponse;
 import in.etuwa.app.data.model.due.duepay.DuePayUrl;
 import in.etuwa.app.data.model.due.duepay.NoDueCertificateResponse;
@@ -51,6 +52,7 @@ import in.etuwa.app.data.model.examregister.ExamMessageResponse;
 import in.etuwa.app.data.model.examregister.ExamPayResponse;
 import in.etuwa.app.data.model.examregister.ExamReceiptResponse;
 import in.etuwa.app.data.model.examregister.ExamRegisterResponse;
+import in.etuwa.app.data.model.examregister.ExamSettingsFlagsResponse;
 import in.etuwa.app.data.model.examregister.ExamUpdateResponse;
 import in.etuwa.app.data.model.examregister.ExamViewResponse;
 import in.etuwa.app.data.model.examregister.RegistrationSlipResponse;
@@ -120,6 +122,8 @@ import in.etuwa.app.data.model.leave.duty.DutyLeaveDirectApplyResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveHeadResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveViewRequest;
 import in.etuwa.app.data.model.leave.medical.MedicalLeave;
+import in.etuwa.app.data.model.leave.student.ApplyStudentLeaveResponse;
+import in.etuwa.app.data.model.leave.student.StudentLeaveResponse;
 import in.etuwa.app.data.model.leavemanagement.LeaveManagementResponse;
 import in.etuwa.app.data.model.library.BookRecordResponse;
 import in.etuwa.app.data.model.library.BooksResponse;
@@ -152,6 +156,10 @@ import in.etuwa.app.data.model.noticeboard.NoticeResponse;
 import in.etuwa.app.data.model.onlineclass.OnlineClassResponse;
 import in.etuwa.app.data.model.placement.Placement;
 import in.etuwa.app.data.model.placement.PlacementRequest;
+import in.etuwa.app.data.model.placementsurvey.PlacementSurveyListResponse;
+import in.etuwa.app.data.model.placementsurvey.PlacementSurveyQuestionsResponse;
+import in.etuwa.app.data.model.placementsurvey.SubmitPlacementFeedbackRequest;
+import in.etuwa.app.data.model.placementsurvey.SubmitPlacementFeedbackResponse;
 import in.etuwa.app.data.model.profileasiet.achievements.AchievementsResponse;
 import in.etuwa.app.data.model.profileasiet.coursesattended.CoursesAttendedResponse;
 import in.etuwa.app.data.model.profileasiet.fundedresearch.FundedResearchResponse;
@@ -178,11 +186,13 @@ import in.etuwa.app.data.model.resetpassword.ResetPassword;
 import in.etuwa.app.data.model.result.ResultAssignment;
 import in.etuwa.app.data.model.result.ResultInternal;
 import in.etuwa.app.data.model.result.ResultSeasonal;
+import in.etuwa.app.data.model.result.ResultSelfStudy;
 import in.etuwa.app.data.model.result.SeasonRequest;
 import in.etuwa.app.data.model.result.moduletest.ResultModuleTestResponse;
 import in.etuwa.app.data.model.result.tutorial.TutorialResultResponse;
 import in.etuwa.app.data.model.result.univ.UnivResponse;
 import in.etuwa.app.data.model.result.univ.UnivTotalResponse;
+import in.etuwa.app.data.model.selfstudy.SelfStudyResponse;
 import in.etuwa.app.data.model.semregistration.AcademicYearResponse;
 import in.etuwa.app.data.model.semregistration.SemRegViewResponse;
 import in.etuwa.app.data.model.semregistration.list.SemRegisterListResponse;
@@ -228,7 +238,6 @@ import in.etuwa.app.data.model.university.UniversityResultResponse;
 import in.etuwa.app.data.model.updateprofile.UpdateProfile;
 import in.etuwa.app.data.model.video.VideoResponse;
 import in.etuwa.app.ui.dashboard.dashtable.TimeTableMonthlyNewResponse;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -240,6 +249,7 @@ import kotlin.jvm.internal.Intrinsics;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import org.bouncycastle.i18n.ErrorBundle;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: ApiServiceImpl.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -273,8 +283,8 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<AttendanceDetails> getAttendanceDetails() {
-        return ApiClient.INSTANCE.getInstance().getAttendanceDetails();
+    public Single<Response<AttendanceDetails>> getAttendanceDetails(String etag) {
+        return ApiClient.INSTANCE.getInstance().getAttendanceDetails(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -301,8 +311,8 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<CalendarResponse> getCalendarEventApiCall() {
-        return ApiClient.INSTANCE.getInstance().getCalendarEventApiCall();
+    public Single<Response<CalendarResponse>> getCalendarEventApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getCalendarEventApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -334,8 +344,8 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<DashResponse> getDashApiCall() {
-        return ApiClient.INSTANCE.getInstance().getDashApiCall();
+    public Single<Response<DashResponse>> getDashApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getDashApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -354,8 +364,8 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<NoticeResponse> getNoticeClassApiCall() {
-        return ApiClient.INSTANCE.getInstance().getNoticeClassApiCall();
+    public Single<Response<NoticeResponse>> getNoticeClassApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getNoticeClassApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -376,6 +386,11 @@ public final class ApiServiceImpl implements ApiService {
     @Override // in.etuwa.app.data.network.ApiService
     public Single<ArrayList<Circular>> getCircularsApiCall() {
         return ApiClient.INSTANCE.getInstance().getCircularsApiCall();
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<DownloadsResponse> getDownloadsApiCall() {
+        return ApiClient.INSTANCE.getInstance().getDownloadsApiCall();
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -431,21 +446,21 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<AttendanceResponse> getAttendanceBySubjectApiCall(AttendanceRequest request) {
+    public Single<Response<AttendanceResponse>> getAttendanceBySubjectApiCall(String etag, AttendanceRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return ApiClient.INSTANCE.getInstance().getAttendanceBySubjectApiCall(request);
+        return ApiClient.INSTANCE.getInstance().getAttendanceBySubjectApiCall(etag, request);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<AttendanceNewResponse> getAttendanceByDayNewApiCall(AttendanceRequestNew request) {
+    public Single<Response<AttendanceNewResponse>> getAttendanceByDayNewApiCall(String etag, AttendanceRequestNew request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return ApiClient.INSTANCE.getInstance().getAttendanceByDayNewApiCall(request);
+        return ApiClient.INSTANCE.getInstance().getAttendanceByDayNewApiCall(etag, request);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<AttendanceDayResponse> getAttendanceByDayApiCall(AttendanceDayRequest request) {
+    public Single<Response<AttendanceDayResponse>> getAttendanceByDayApiCall(String etag, AttendanceDayRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return ApiClient.INSTANCE.getInstance().getAttendanceByDayApiCall(request);
+        return ApiClient.INSTANCE.getInstance().getAttendanceByDayApiCall(etag, request);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -570,6 +585,40 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
+    public Single<SubmitTeacherResponse> submitTeacherSurveyApiCall2(String questionId, String optionId, String teacherId, String subjectId, String sessionId) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        return ApiClient.INSTANCE.getInstance().submitTeacherSurveyApiCall2(questionId, optionId, teacherId, subjectId, sessionId);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<SubmitTeacherResponse> submitTeacherSurveyApiCall3(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        return ApiClient.INSTANCE.getInstance().submitTeacherSurveyApiCall3(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<SubmitTeacherResponse> submitTeacherSurveyApiCall4(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        return ApiClient.INSTANCE.getInstance().submitTeacherSurveyApiCall4(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
     public Single<ArrayList<TeacherList>> getSurveyTeachersApiCall(GenSurveyQuestionRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
         return ApiClient.INSTANCE.getInstance().getSurveyTeachersApiCall(request);
@@ -606,6 +655,12 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
+    public Single<ArrayList<ResultSelfStudy>> getResultSelfStudyApiCall(AttendanceRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return ApiClient.INSTANCE.getInstance().getResultSelfStudyApiCall(request);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
     public Single<ArrayList<ResultSeasonal>> getResultSeasonalApiCall(SeasonRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
         return ApiClient.INSTANCE.getInstance().getResultSeasonalApiCall(request);
@@ -636,13 +691,27 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<UnivTotalResponse> getResultUnivApiCall() {
-        return ApiClient.INSTANCE.getInstance().getResultUnivApiCall();
+    public Single<Response<UnivTotalResponse>> getResultUnivApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getResultUnivApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
     public Single<ArrayList<MedicalLeave>> getMedicalLeaveApiCall() {
         return ApiClient.INSTANCE.getInstance().getMedicalLeaveApiCall();
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<StudentLeaveResponse> getStudentLeaveApiCall() {
+        return ApiClient.INSTANCE.getInstance().getStudentLeaveApiCall();
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<ApplyStudentLeaveResponse> applyStudentLeaveApiCall(String startDate, String endDate, String reason, String type) {
+        Intrinsics.checkNotNullParameter(startDate, "startDate");
+        Intrinsics.checkNotNullParameter(endDate, "endDate");
+        Intrinsics.checkNotNullParameter(reason, "reason");
+        Intrinsics.checkNotNullParameter(type, "type");
+        return ApiClient.INSTANCE.getInstance().applyStudentLeaveApiCall(startDate, endDate, reason, type);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -688,6 +757,18 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
+    public Single<SelfStudyResponse> getSelfStudyApiCall(AssignmentRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return ApiClient.INSTANCE.getInstance().getSelfStudyApiCall(request);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<SuccessResponse> deleteSelfStudyApiCall(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        return ApiClient.INSTANCE.getInstance().deleteSelfStudyApiCall(id);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
     public Single<SuccessResponse> deleteSeriesExamApiCall(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         return ApiClient.INSTANCE.getInstance().deleteSeriesExamApiCall(id);
@@ -706,6 +787,15 @@ public final class ApiServiceImpl implements ApiService {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(link, "link");
         return ApiClient.INSTANCE.getInstance().uploadAssignmentApiCall(username, password, id, link, file);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Observable<SuccessResponse> uploadSelfStudyApiCall(RequestBody username, RequestBody password, RequestBody id, RequestBody link, MultipartBody.Part file) {
+        Intrinsics.checkNotNullParameter(username, "username");
+        Intrinsics.checkNotNullParameter(password, "password");
+        Intrinsics.checkNotNullParameter(id, "id");
+        Intrinsics.checkNotNullParameter(link, "link");
+        return ApiClient.INSTANCE.getInstance().uploadSelfStudyApiCall(username, password, id, link, file);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -1103,8 +1193,9 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<SuccessResponse> applyInternshipApiCall(String name, String fromDate, String toDate) {
-        return ApiClient.INSTANCE.getInstance().applyInternshipApiCall(name, fromDate, toDate);
+    public Single<SuccessResponse> applyInternshipApiCall(String name, String fromDate, String toDate, String assignedTo) {
+        Intrinsics.checkNotNullParameter(assignedTo, "assignedTo");
+        return ApiClient.INSTANCE.getInstance().applyInternshipApiCall(name, fromDate, toDate, assignedTo);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -1187,6 +1278,12 @@ public final class ApiServiceImpl implements ApiService {
     @Override // in.etuwa.app.data.network.ApiService
     public Single<FeeEngineerResponse> getFeeEngineerApiCall() {
         return ApiClient.INSTANCE.getInstance().getFeeEngineerApiCall();
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<FeeEngineerResponse> getFeeEngineerNewApiCall(String batchId) {
+        Intrinsics.checkNotNullParameter(batchId, "batchId");
+        return ApiClient.INSTANCE.getInstance().getFeeEngineerNewApiCall(batchId);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -1387,6 +1484,12 @@ public final class ApiServiceImpl implements ApiService {
     public Single<ExamMessageResponse> getScStPayUrlApiCall(Map<String, String> FeeCollection) {
         Intrinsics.checkNotNullParameter(FeeCollection, "FeeCollection");
         return ApiClient.INSTANCE.getInstance().getScStPayUrlApiCall(FeeCollection);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<ExamSettingsFlagsResponse> getExamSettingsFlagsApiCall(String examId) {
+        Intrinsics.checkNotNullParameter(examId, "examId");
+        return ApiClient.INSTANCE.getInstance().getExamSettingsFlagsApiCall(examId);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -1818,14 +1921,14 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<TimeTableMonthlyNewResponse> getTimeTableMonthlyApiCall(String date) {
+    public Single<Response<TimeTableMonthlyNewResponse>> getTimeTableMonthlyApiCall(String etag, String date) {
         Intrinsics.checkNotNullParameter(date, "date");
-        return ApiClient.INSTANCE.getInstance().getTimeTableMonthlyApiCall(date);
+        return ApiClient.INSTANCE.getInstance().getTimeTableMonthlyApiCall(etag, date);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<MaintenanceResponse> getMaintenanceUrl() {
-        return ApiClient.INSTANCE.getInstance().getMaintenanceUrl();
+    public Single<Response<MaintenanceResponse>> getMaintenanceUrl(String etag) {
+        return ApiClient.INSTANCE.getInstance().getMaintenanceUrl(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -2572,23 +2675,23 @@ public final class ApiServiceImpl implements ApiService {
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<SurveyPending> getSurveyPendingStatusUrlApiCall() {
-        return ApiClient.INSTANCE.getInstance().getSurveyPendingStatusUrlApiCall();
+    public Single<Response<SurveyPending>> getSurveyPendingStatusUrlApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getSurveyPendingStatusUrlApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<POSurveyPending> getPoSurveyPendingStatusUrlApiCall() {
-        return ApiClient.INSTANCE.getInstance().getPoSurveyPendingStatusUrlApiCall();
+    public Single<Response<POSurveyPending>> getPoSurveyPendingStatusUrlApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getPoSurveyPendingStatusUrlApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<CourseSurveyPending> getCourseSurveyPendingStatusUrlApiCall() {
-        return ApiClient.INSTANCE.getInstance().getCourseSurveyPendingStatusUrlApiCall();
+    public Single<Response<CourseSurveyPending>> getCourseSurveyPendingStatusUrlApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getCourseSurveyPendingStatusUrlApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
-    public Single<SurveyMandatory> getSurveyMandatoryStatusUrlApiCall() {
-        return ApiClient.INSTANCE.getInstance().getSurveyMandatoryStatusUrlApiCall();
+    public Single<Response<SurveyMandatory>> getSurveyMandatoryStatusUrlApiCall(String etag) {
+        return ApiClient.INSTANCE.getInstance().getSurveyMandatoryStatusUrlApiCall(etag);
     }
 
     @Override // in.etuwa.app.data.network.ApiService
@@ -2600,5 +2703,22 @@ public final class ApiServiceImpl implements ApiService {
     public Single<SubjectsListResponse> getSubjectsRegListApiCall(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         return ApiClient.INSTANCE.getInstance().getSubjectsRegListApiCall(id);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<PlacementSurveyListResponse> getPlacementTrainingFeedbackListApiCall() {
+        return ApiClient.INSTANCE.getInstance().getPlacementTrainingFeedbackListApiCall();
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<PlacementSurveyQuestionsResponse> getPlacementTrainingFeedbackQuestionsApiCall(String trainingId) {
+        Intrinsics.checkNotNullParameter(trainingId, "trainingId");
+        return ApiClient.INSTANCE.getInstance().getPlacementTrainingFeedbackQuestionsApiCall(trainingId);
+    }
+
+    @Override // in.etuwa.app.data.network.ApiService
+    public Single<SubmitPlacementFeedbackResponse> submitPlacementTrainingFeedbackApiCall(SubmitPlacementFeedbackRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return ApiClient.INSTANCE.getInstance().submitPlacementTrainingFeedbackApiCall(request);
     }
 }

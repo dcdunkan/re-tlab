@@ -3,7 +3,6 @@ package in.etuwa.app.data.model.fee.receipts;
 import androidx.core.app.NotificationCompat;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.annotations.SerializedName;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -88,6 +87,7 @@ public final /* data */ class Receipt {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v13, types: [int] */
     /* JADX WARN: Type inference failed for: r1v11, types: [int] */
     /* JADX WARN: Type inference failed for: r1v14 */
     /* JADX WARN: Type inference failed for: r1v15 */

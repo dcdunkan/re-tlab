@@ -109,7 +109,7 @@ public final class LeaveFragment extends BaseFragment {
             }
         });
         final LeaveFragment leaveFragment2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.leave.LeaveFragment$adapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.leave.LeaveFragment$adapter$2
             {
                 super(0);
             }
@@ -131,7 +131,7 @@ public final class LeaveFragment extends BaseFragment {
             @Override // kotlin.jvm.functions.Function0
             public final LeaveAdapter invoke() {
                 ComponentCallbacks componentCallbacks = leaveFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(LeaveAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(LeaveAdapter.class), b2, function1);
             }
         });
     }

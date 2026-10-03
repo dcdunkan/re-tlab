@@ -10,6 +10,8 @@ import in.etuwa.app.EtlabApp;
 import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.data.model.dash.LibraryResponse;
 import in.etuwa.app.utils.AppConstant;
+import java.util.Calendar;
+import java.util.TimeZone;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -24,6 +26,11 @@ public final class SharedPrefManager implements SharedPrefManagerHelper {
     private final String PREF_COLLEGE_ID;
     private final String PREF_END_YEAR;
     private final String PREF_FEE_STATUS;
+    private final String PREF_HAS_ABC_EDIT;
+    private final String PREF_HAS_ACADEMIC_PARTIAL;
+    private final String PREF_HAS_HOSTEL_PARTIAL;
+    private final String PREF_HAS_TRANSPORT_PARTIAL;
+    private final String PREF_IS_STUDENT_LEAVE;
     private final String PREF_LOGIN;
     private final String PREF_LOGIN_STATUS;
     private final String PREF_NEW_LOGIN;
@@ -93,6 +100,11 @@ public final class SharedPrefManager implements SharedPrefManagerHelper {
         this.PREF_SURVEY_STATUS = "survey";
         this.PREF_VERSION_CODE = "version_code";
         this.PREF_USER_TYPE_NEW = "user_type_new";
+        this.PREF_HAS_ABC_EDIT = "has_abc_edit";
+        this.PREF_HAS_ACADEMIC_PARTIAL = "has_academic_partial";
+        this.PREF_HAS_TRANSPORT_PARTIAL = "has_transport_partial";
+        this.PREF_HAS_HOSTEL_PARTIAL = "has_hostel_partial";
+        this.PREF_IS_STUDENT_LEAVE = "is_student_leave";
         SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(app);
         Intrinsics.checkNotNullExpressionValue(defaultSharedPreferences, "getDefaultSharedPreferences(app)");
         this.prefernce = defaultSharedPreferences;
@@ -241,6 +253,26 @@ public final class SharedPrefManager implements SharedPrefManagerHelper {
 
     public final String getPREF_USER_TYPE_NEW() {
         return this.PREF_USER_TYPE_NEW;
+    }
+
+    public final String getPREF_HAS_ABC_EDIT() {
+        return this.PREF_HAS_ABC_EDIT;
+    }
+
+    public final String getPREF_HAS_ACADEMIC_PARTIAL() {
+        return this.PREF_HAS_ACADEMIC_PARTIAL;
+    }
+
+    public final String getPREF_HAS_TRANSPORT_PARTIAL() {
+        return this.PREF_HAS_TRANSPORT_PARTIAL;
+    }
+
+    public final String getPREF_HAS_HOSTEL_PARTIAL() {
+        return this.PREF_HAS_HOSTEL_PARTIAL;
+    }
+
+    public final String getPREF_IS_STUDENT_LEAVE() {
+        return this.PREF_IS_STUDENT_LEAVE;
     }
 
     @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
@@ -628,6 +660,66 @@ public final class SharedPrefManager implements SharedPrefManagerHelper {
     }
 
     @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public boolean getHasAbcEdit() {
+        return this.prefernce.getBoolean(this.PREF_HAS_ABC_EDIT, false);
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public void setAbcEdit(boolean status) {
+        SharedPreferences.Editor editorEdit = this.prefernce.edit();
+        editorEdit.putBoolean(this.PREF_HAS_ABC_EDIT, status);
+        editorEdit.apply();
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public boolean getHasAcademicPartial() {
+        return this.prefernce.getBoolean(this.PREF_HAS_ACADEMIC_PARTIAL, false);
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public void setAcademicPartial(boolean status) {
+        SharedPreferences.Editor editorEdit = this.prefernce.edit();
+        editorEdit.putBoolean(this.PREF_HAS_ACADEMIC_PARTIAL, status);
+        editorEdit.apply();
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public boolean getHasTransportPartial() {
+        return this.prefernce.getBoolean(this.PREF_HAS_TRANSPORT_PARTIAL, false);
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public void setTransportPartial(boolean status) {
+        SharedPreferences.Editor editorEdit = this.prefernce.edit();
+        editorEdit.putBoolean(this.PREF_HAS_TRANSPORT_PARTIAL, status);
+        editorEdit.apply();
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public boolean getHasHostelPartial() {
+        return this.prefernce.getBoolean(this.PREF_HAS_HOSTEL_PARTIAL, false);
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public void setHostelPartial(boolean status) {
+        SharedPreferences.Editor editorEdit = this.prefernce.edit();
+        editorEdit.putBoolean(this.PREF_HAS_HOSTEL_PARTIAL, status);
+        editorEdit.apply();
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public boolean getIsStudentLeave() {
+        return this.prefernce.getBoolean(this.PREF_IS_STUDENT_LEAVE, false);
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
+    public void setIsStudentLeave(boolean status) {
+        SharedPreferences.Editor editorEdit = this.prefernce.edit();
+        editorEdit.putBoolean(this.PREF_IS_STUDENT_LEAVE, status);
+        editorEdit.apply();
+    }
+
+    @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper
     public boolean getFeeStatus() {
         return this.prefernce.getBoolean(this.PREF_FEE_STATUS, false);
     }
@@ -678,6 +770,20 @@ public final class SharedPrefManager implements SharedPrefManagerHelper {
         Intrinsics.checkNotNullParameter(key, "key");
         long longData = getLongData(key + "_time");
         return longData != 0 && System.currentTimeMillis() - longData < 86400000;
+    }
+
+    public final boolean isCacheValidForTodayIST(String key) {
+        Intrinsics.checkNotNullParameter(key, "key");
+        long longData = getLongData(key + "_time");
+        if (longData == 0) {
+            return false;
+        }
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"));
+        calendar.set(11, 0);
+        calendar.set(12, 0);
+        calendar.set(13, 0);
+        calendar.set(14, 0);
+        return longData >= calendar.getTimeInMillis();
     }
 
     public final void saveCache(String key, String json) {
@@ -781,6 +887,17 @@ public final class SharedPrefManager implements SharedPrefManagerHelper {
         Intrinsics.checkNotNullParameter(key, "key");
         long cacheTime = getCacheTime(key);
         return cacheTime != 0 && System.currentTimeMillis() - cacheTime < durationMillis;
+    }
+
+    public final void saveETag(String key, String etag) {
+        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(etag, "etag");
+        this.prefernce.edit().putString(key + "_etag", etag).apply();
+    }
+
+    public final String getETag(String key) {
+        Intrinsics.checkNotNullParameter(key, "key");
+        return this.prefernce.getString(key + "_etag", null);
     }
 
     @Override // in.etuwa.app.data.preference.SharedPrefManagerHelper

@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
@@ -17,13 +18,13 @@ public final class RowTransportBinding implements ViewBinding {
     private final MaterialCardView rootView;
     public final TextView transportAdjustmentTv;
     public final TextView transportAmountTv;
-    public final TextView transportBalanceTv;
+    public final EditText transportBalanceTv;
     public final TextView transportPaidTv;
     public final TextView transportParticularTv;
     public final TextView transportParticularTvPaid;
     public final TextView transportStatusTv;
 
-    private RowTransportBinding(MaterialCardView rootView, CheckBox feeTransportCheckBox, MaterialCardView linearHost, TextView transportAdjustmentTv, TextView transportAmountTv, TextView transportBalanceTv, TextView transportPaidTv, TextView transportParticularTv, TextView transportParticularTvPaid, TextView transportStatusTv) {
+    private RowTransportBinding(MaterialCardView rootView, CheckBox feeTransportCheckBox, MaterialCardView linearHost, TextView transportAdjustmentTv, TextView transportAmountTv, EditText transportBalanceTv, TextView transportPaidTv, TextView transportParticularTv, TextView transportParticularTvPaid, TextView transportStatusTv) {
         this.rootView = rootView;
         this.feeTransportCheckBox = feeTransportCheckBox;
         this.linearHost = linearHost;
@@ -65,21 +66,21 @@ public final class RowTransportBinding implements ViewBinding {
                 TextView textView2 = (TextView) ViewBindings.findChildViewById(rootView, i);
                 if (textView2 != null) {
                     i = R.id.transport_balance_tv;
-                    TextView textView3 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                    if (textView3 != null) {
+                    EditText editText = (EditText) ViewBindings.findChildViewById(rootView, i);
+                    if (editText != null) {
                         i = R.id.transport_paid_tv;
-                        TextView textView4 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                        if (textView4 != null) {
+                        TextView textView3 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                        if (textView3 != null) {
                             i = R.id.transport_particular_tv;
-                            TextView textView5 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                            if (textView5 != null) {
+                            TextView textView4 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                            if (textView4 != null) {
                                 i = R.id.transport_particular_tv_paid;
-                                TextView textView6 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                                if (textView6 != null) {
+                                TextView textView5 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                                if (textView5 != null) {
                                     i = R.id.transport_status_tv;
-                                    TextView textView7 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                                    if (textView7 != null) {
-                                        return new RowTransportBinding(materialCardView, checkBox, materialCardView, textView, textView2, textView3, textView4, textView5, textView6, textView7);
+                                    TextView textView6 = (TextView) ViewBindings.findChildViewById(rootView, i);
+                                    if (textView6 != null) {
+                                        return new RowTransportBinding(materialCardView, checkBox, materialCardView, textView, textView2, editText, textView3, textView4, textView5, textView6);
                                     }
                                 }
                             }

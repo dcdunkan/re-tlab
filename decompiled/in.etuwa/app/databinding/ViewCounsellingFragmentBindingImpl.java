@@ -76,7 +76,7 @@ public class ViewCounsellingFragmentBindingImpl extends ViewCounsellingFragmentB
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (244 != variableId) {
+        if (250 != variableId) {
             return false;
         }
         setViewCounsellingViewModel((ViewCounsellingViewModel) variable);

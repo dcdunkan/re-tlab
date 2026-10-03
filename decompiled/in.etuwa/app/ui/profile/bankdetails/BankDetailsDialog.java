@@ -924,23 +924,21 @@ public final class BankDetailsDialog extends BaseDialog {
         return spannableString;
     }
 
+    /* JADX WARN: Code duplicated, block: B:23:? A[RETURN, SYNTHETIC] */
     private final boolean isValidIndianBankAccount(String accountNumber) {
         boolean z;
         int length = accountNumber.length();
         if (9 <= length && length < 19) {
             String str = accountNumber;
-            int i = 0;
-            while (true) {
-                if (i >= str.length()) {
-                    z = true;
-                    break;
-                }
+            for (int i = 0; i < str.length(); i++) {
                 if (!Character.isDigit(str.charAt(i))) {
                     z = false;
-                    break;
+                    if (z) {
+                        return true;
+                    }
                 }
-                i++;
             }
+            z = true;
             if (z) {
                 return true;
             }

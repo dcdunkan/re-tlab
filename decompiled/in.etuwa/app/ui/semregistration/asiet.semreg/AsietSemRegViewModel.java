@@ -73,7 +73,7 @@ public final class AsietSemRegViewModel extends ViewModel {
                 AsietSemRegViewModel.getData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel.getData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel.getData.2
             {
                 super(1);
             }
@@ -92,7 +92,7 @@ public final class AsietSemRegViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AsietSemRegViewModel.getData$lambda$1(function12, obj);
+                AsietSemRegViewModel.getData$lambda$1(function2, obj);
             }
         }));
     }
@@ -135,7 +135,7 @@ public final class AsietSemRegViewModel extends ViewModel {
                 AsietSemRegViewModel.getSemRegStatus$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel.getSemRegStatus.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel.getSemRegStatus.2
             {
                 super(1);
             }
@@ -154,7 +154,7 @@ public final class AsietSemRegViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AsietSemRegViewModel.getSemRegStatus$lambda$3(function12, obj);
+                AsietSemRegViewModel.getSemRegStatus$lambda$3(function2, obj);
             }
         }));
     }
@@ -202,7 +202,7 @@ public final class AsietSemRegViewModel extends ViewModel {
                 AsietSemRegViewModel.addSemRegResponse$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel.addSemRegResponse.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel.addSemRegResponse.2
             {
                 super(1);
             }
@@ -221,7 +221,7 @@ public final class AsietSemRegViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AsietSemRegViewModel.addSemRegResponse$lambda$5(function12, obj);
+                AsietSemRegViewModel.addSemRegResponse$lambda$5(function2, obj);
             }
         }));
     }

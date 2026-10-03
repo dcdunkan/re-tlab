@@ -65,7 +65,7 @@ public class RemarkFragmentBindingImpl extends RemarkFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (184 != variableId) {
+        if (188 != variableId) {
             return false;
         }
         setRemarkViewModel((RemarkViewModel) variable);

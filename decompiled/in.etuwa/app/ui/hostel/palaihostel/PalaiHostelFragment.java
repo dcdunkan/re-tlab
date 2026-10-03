@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import com.itextpdf.svg.SvgConstants;
+import in.etuwa.app.data.model.hostel.HostelFee;
 import in.etuwa.app.data.model.hostel.HostelFeePalaiResponse;
 import in.etuwa.app.data.model.hostel.HostelMonth;
 import in.etuwa.app.data.model.hostel.HostelMonthResponse;
@@ -34,16 +35,16 @@ import in.etuwa.app.databinding.FragmentHostelFeePalaiBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.hostel.palaihostel.PalaiHostelAdapter;
-import in.etuwa.app.ui.hostel.palaihostel.PalaiHostelAdmissionAdapter;
 import in.etuwa.app.ui.hostel.palaihostel.confirmpage.PalaiHostelFeeConfirmDialog;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
@@ -153,7 +154,7 @@ public final class PalaiHostelFragment extends BaseFragment implements PalaiHost
             }
         });
         final PalaiHostelFragment palaiHostelFragment2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.palaihostel.PalaiHostelFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.palaihostel.PalaiHostelFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -175,7 +176,7 @@ public final class PalaiHostelFragment extends BaseFragment implements PalaiHost
             @Override // kotlin.jvm.functions.Function0
             public final HostelPalaiSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = palaiHostelFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelPalaiSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelPalaiSpinnerAdapter.class), b2, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode2 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -548,20 +549,369 @@ public final class PalaiHostelFragment extends BaseFragment implements PalaiHost
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x05a8 A[LOOP:2: B:10:0x00af->B:31:0x05a8, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0ac7 A[LOOP:1: B:43:0x06a0->B:55:0x0ac7, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0af5 A[EDGE_INSN: B:64:0x0af5->B:58:0x0af5 BREAK  A[LOOP:1: B:43:0x06a0->B:55:0x0ac7], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x05ce A[EDGE_INSN: B:65:0x05ce->B:33:0x05ce BREAK  A[LOOP:2: B:10:0x00af->B:31:0x05a8], SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public static final void setUp$lambda$0(java.util.HashMap r35, java.util.HashMap r36, in.etuwa.app.ui.hostel.palaihostel.PalaiHostelFragment r37, android.view.View r38) {
-        /*
-            Method dump skipped, instruction units count: 2878
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.hostel.palaihostel.PalaiHostelFragment.setUp$lambda$0(java.util.HashMap, java.util.HashMap, in.etuwa.app.ui.hostel.palaihostel.PalaiHostelFragment, android.view.View):void");
+    /* JADX WARN: Code duplicated, block: B:31:0x05a8 A[LOOP:2: B:10:0x00af->B:31:0x05a8, LOOP_END] */
+    /* JADX WARN: Code duplicated, block: B:55:0x0ac7 A[LOOP:1: B:43:0x06a0->B:55:0x0ac7, LOOP_END] */
+    /* JADX WARN: Code duplicated, block: B:64:0x0af5 A[EDGE_INSN: B:64:0x0af5->B:58:0x0af5 BREAK  A[LOOP:1: B:43:0x06a0->B:55:0x0ac7], SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:65:0x05ce A[EDGE_INSN: B:65:0x05ce->B:33:0x05ce BREAK  A[LOOP:2: B:10:0x00af->B:31:0x05a8], SYNTHETIC] */
+    public static final void setUp$lambda$0(HashMap feeCollection, HashMap map, PalaiHostelFragment palaiHostelFragment, View view) {
+        ArrayList<HostelMonth> arrayList;
+        String str;
+        int i;
+        String str2;
+        String str3;
+        String str4;
+        int i2;
+        String str5;
+        String str6;
+        String str7;
+        String str8;
+        String str9;
+        String str10;
+        String str11;
+        Map<String, String> feeReceipt = map;
+        PalaiHostelFragment this$0 = palaiHostelFragment;
+        Intrinsics.checkNotNullParameter(feeCollection, "$feeCollection");
+        Intrinsics.checkNotNullParameter(feeReceipt, "$feeReceipt");
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        feeCollection.clear();
+        map.clear();
+        System.out.println((Object) "===============================================");
+        System.out.println(this$0.selected);
+        System.out.println(this$0.hostel);
+        Integer num = this$0.type;
+        String str12 = "HostelFeeReceipt[fine_amount]";
+        String str13 = "Total";
+        String str14 = "Sub Total";
+        String str15 = "Fine";
+        String str16 = " is ";
+        String str17 = "amount at ";
+        String str18 = "list is below";
+        String str19 = "HostelFeeReceipt[receipt_date]";
+        String str20 = "Transaction[method]";
+        String str21 = "][amount]";
+        String str22 = "payment";
+        String str23 = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
+        String str24 = "HostelFeeReceipt[amount]";
+        String str25 = "HostelFeeCollection[";
+        String str26 = "][";
+        if (num != null) {
+            String str27 = "][";
+            if (num.intValue() == 2) {
+                ArrayList<HostelMonth> items = palaiHostelFragment.getAdapter().getItems();
+                String str28 = "HostelFeeReceipt[total_amount]";
+                System.out.println((Object) "list2");
+                System.out.println(items);
+                System.out.println((Object) "list2");
+                System.out.println(items);
+                int size = items.size() - 1;
+                if (size >= 0) {
+                    int i3 = 0;
+                    while (true) {
+                        if (items.get(i3).is_selected()) {
+                            arrayList = items;
+                            ArrayList<HostelFee> payment = items.get(i3).getPayment();
+                            int size2 = payment.size();
+                            i = size;
+                            Map<String, String> map2 = feeReceipt;
+                            map2.put("payment", str23);
+                            str2 = str23;
+                            map2.put("Transaction[method]", "5");
+                            map2.put(str19, this$0.date);
+                            System.out.println((Object) str18);
+                            System.out.println(payment);
+                            str = str18;
+                            System.out.println((Object) (str17 + i3 + str16 + payment.get(0).getAmount()));
+                            System.out.println(payment.get(0).getPayable());
+                            System.out.println(payment.get(0).getPaid());
+                            int i4 = size2 + (-1);
+                            if (i4 >= 0) {
+                                int i5 = 0;
+                                while (true) {
+                                    if (Intrinsics.areEqual(payment.get(i5).getName(), str15) || Intrinsics.areEqual(payment.get(i5).getName(), str14) || Intrinsics.areEqual(payment.get(i5).getName(), str13)) {
+                                        feeCollection = feeCollection;
+                                        str25 = str25;
+                                        str28 = str28;
+                                        str3 = str21;
+                                        str4 = str24;
+                                        str27 = str27;
+                                    } else {
+                                        map2.put(str12, String.valueOf(((double) ((int) payment.get(i5).getAmount())) - (payment.get(i5).getPayable() + ((double) payment.get(i5).getPaid()))));
+                                        String str29 = str28;
+                                        map2.put(str29, String.valueOf(payment.get(i5).getAmount()));
+                                        String str30 = str24;
+                                        map2.put(str30, String.valueOf(payment.get(i5).getBalance()));
+                                        feeCollection = feeCollection;
+                                        HashMap map3 = feeCollection;
+                                        String year = this$0.hostel.get(i3).getYear();
+                                        str4 = str30;
+                                        String month = this$0.hostel.get(i3).getMonth();
+                                        str28 = str29;
+                                        String feehead_id = payment.get(i5).getFeehead_id();
+                                        str25 = str25;
+                                        StringBuilder sb = new StringBuilder(str25);
+                                        sb.append(year);
+                                        str27 = str27;
+                                        sb.append(str27);
+                                        sb.append(month);
+                                        sb.append(str27);
+                                        sb.append(feehead_id);
+                                        String str31 = str21;
+                                        sb.append(str31);
+                                        map3.put(sb.toString(), String.valueOf(payment.get(i5).getAmount()));
+                                        str3 = str31;
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][feegroup_id]", payment.get(i5).getFeeheadgroup_id());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][feehead_id]", payment.get(i5).getFeehead_id());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][tenant_id]", payment.get(i5).getTenant_id());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][installment]", String.valueOf(payment.get(i5).getInstallment()));
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][user_id]", payment.get(i5).getUser_id());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][status]", String.valueOf(payment.get(i5).getStatus()));
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][feetype]", payment.get(i5).getFeetype());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][hostel_id]", payment.get(i5).getHostel_id());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][month]", this$0.hostel.get(i3).getMonth());
+                                        map3.put(str25 + this$0.hostel.get(i3).getYear() + str27 + this$0.hostel.get(i3).getMonth() + str27 + payment.get(i5).getFeehead_id() + "][year]", this$0.hostel.get(i3).getYear());
+                                    }
+                                    if (i5 == i4) {
+                                        break;
+                                    }
+                                    i5++;
+                                    str27 = str27;
+                                    str19 = str19;
+                                    map2 = map2;
+                                    str21 = str3;
+                                    str24 = str4;
+                                    str13 = str13;
+                                    str12 = str12;
+                                    str14 = str14;
+                                    str28 = str28;
+                                    str16 = str16;
+                                    str2 = str2;
+                                    str25 = str25;
+                                    str17 = str17;
+                                    str15 = str15;
+                                }
+                            } else {
+                                str2 = str2;
+                            }
+                            i2 = i;
+                            if (i3 != i2) {
+                                break;
+                            }
+                            i3++;
+                            feeReceipt = map;
+                            str27 = str27;
+                            str19 = str19;
+                            str21 = str3;
+                            str24 = str4;
+                            str13 = str13;
+                            items = arrayList;
+                            str12 = str12;
+                            str14 = str14;
+                            str18 = str;
+                            str28 = str28;
+                            str16 = str16;
+                            size = i2;
+                            str23 = str2;
+                            str25 = str25;
+                            str17 = str17;
+                            str15 = str15;
+                        } else {
+                            arrayList = items;
+                            str = str18;
+                            i = size;
+                            str2 = str23;
+                        }
+                        str3 = str21;
+                        str4 = str24;
+                        str19 = str19;
+                        i2 = i;
+                        if (i3 != i2) {
+                            break;
+                            break;
+                        }
+                        i3++;
+                        feeReceipt = map;
+                        str27 = str27;
+                        str19 = str19;
+                        str21 = str3;
+                        str24 = str4;
+                        str13 = str13;
+                        items = arrayList;
+                        str12 = str12;
+                        str14 = str14;
+                        str18 = str;
+                        str28 = str28;
+                        str16 = str16;
+                        size = i2;
+                        str23 = str2;
+                        str25 = str25;
+                        str17 = str17;
+                        str15 = str15;
+                    }
+                } else {
+                    feeCollection = feeCollection;
+                }
+                feeReceipt = map;
+                palaiHostelFragment.getPalaiHostelViewModel().getHostelFee(feeCollection, feeReceipt);
+                palaiHostelFragment.listenUrlResponse();
+            } else {
+                str26 = str27;
+            }
+            System.out.println(palaiHostelFragment.getAdapter2().getItems());
+            System.out.println(feeCollection);
+            System.out.println(feeReceipt);
+        }
+        feeCollection = feeCollection;
+        String str32 = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
+        String str33 = str21;
+        String str34 = "HostelFeeReceipt[receipt_date]";
+        ArrayList<HostelPalaiAdmission> items2 = palaiHostelFragment.getAdapter2().getItems();
+        int size3 = items2.size() - 1;
+        if (size3 >= 0) {
+            int i6 = 0;
+            while (true) {
+                if (items2.get(i6).is_selected()) {
+                    ArrayList<HostelFee> payment2 = items2.get(i6).getPayment();
+                    int size4 = payment2.size();
+                    Map<String, String> map4 = feeReceipt;
+                    map4.put(str22, str32);
+                    map4.put("fee_group_type", str32);
+                    str5 = str22;
+                    map4.put("fine_" + this$0.date, String.valueOf(items2.get(i6).getFine()));
+                    map4.put(str20, "4");
+                    str6 = str34;
+                    map4.put(str6, this$0.date);
+                    str9 = str18;
+                    System.out.println((Object) str9);
+                    System.out.println(payment2);
+                    String str35 = str26;
+                    double amount = payment2.get(0).getAmount();
+                    str10 = str20;
+                    StringBuilder sb2 = new StringBuilder("amount at ");
+                    sb2.append(i6);
+                    String str36 = str16;
+                    sb2.append(str36);
+                    sb2.append(amount);
+                    System.out.println((Object) sb2.toString());
+                    int i7 = size4 - 1;
+                    if (i7 >= 0) {
+                        int i8 = 0;
+                        while (true) {
+                            str15 = str15;
+                            if (Intrinsics.areEqual(payment2.get(i8).getName(), str15)) {
+                                str16 = str36;
+                            } else {
+                                str16 = str36;
+                                String str37 = str14;
+                                if (!Intrinsics.areEqual(payment2.get(i8).getName(), str37)) {
+                                    str14 = str37;
+                                    String str38 = str13;
+                                    if (Intrinsics.areEqual(payment2.get(i8).getName(), str38)) {
+                                        str13 = str38;
+                                    } else {
+                                        str13 = str38;
+                                        map4.put("HostelFeeReceipt[fine_amount]", String.valueOf(((double) ((int) payment2.get(i8).getAmount())) - (payment2.get(i8).getPayable() + ((double) payment2.get(i8).getPaid()))));
+                                        map4.put("HostelFeeReceipt[total_amount]", String.valueOf(payment2.get(i8).getAmount()));
+                                        String str39 = str24;
+                                        map4.put(str39, String.valueOf(payment2.get(i8).getBalance()));
+                                        HashMap map5 = feeCollection;
+                                        String y = items2.get(i6).getY();
+                                        String m = items2.get(i6).getM();
+                                        String feehead_id2 = payment2.get(i8).getFeehead_id();
+                                        StringBuilder sb3 = new StringBuilder(str25);
+                                        sb3.append(y);
+                                        str11 = str35;
+                                        sb3.append(str11);
+                                        sb3.append(m);
+                                        sb3.append(str11);
+                                        sb3.append(feehead_id2);
+                                        String str40 = str33;
+                                        sb3.append(str40);
+                                        map5.put(sb3.toString(), String.valueOf(payment2.get(i8).getAmount()));
+                                        str7 = str40;
+                                        str8 = str39;
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][feegroup_id]", payment2.get(i8).getFeeheadgroup_id());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][feehead_id]", payment2.get(i8).getFeehead_id());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][tenant_id]", payment2.get(i8).getTenant_id());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][installment]", String.valueOf(payment2.get(i8).getInstallment()));
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][user_id]", payment2.get(i8).getUser_id());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][status]", String.valueOf(payment2.get(i8).getStatus()));
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][feetype]", payment2.get(i8).getFeetype());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][hostel_id]", payment2.get(i8).getHostel_id());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][month]", items2.get(i6).getM());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][year]", items2.get(i6).getY());
+                                        map5.put(str25 + items2.get(i6).getY() + str11 + items2.get(i6).getM() + str11 + payment2.get(i8).getFeehead_id() + "][scholarship_amount]", payment2.get(i6).getScholarship());
+                                    }
+                                    if (i8 != i7) {
+                                        break;
+                                    }
+                                    i8++;
+                                    map4 = map4;
+                                    str36 = str16;
+                                    str6 = str6;
+                                    str24 = str8;
+                                    str33 = str7;
+                                    str35 = str11;
+                                    str32 = str32;
+                                } else {
+                                    str14 = str37;
+                                }
+                            }
+                            str11 = str35;
+                            str7 = str33;
+                            str8 = str24;
+                            if (i8 != i7) {
+                                break;
+                                break;
+                            }
+                            i8++;
+                            map4 = map4;
+                            str36 = str16;
+                            str6 = str6;
+                            str24 = str8;
+                            str33 = str7;
+                            str35 = str11;
+                            str32 = str32;
+                        }
+                    } else {
+                        str16 = str36;
+                        str6 = str6;
+                        str32 = str32;
+                        str11 = str35;
+                        str7 = str33;
+                        str8 = str24;
+                    }
+                } else {
+                    str5 = str22;
+                    str6 = str34;
+                    str7 = str33;
+                    str8 = str24;
+                    str9 = str18;
+                    str10 = str20;
+                    str32 = str32;
+                    str11 = str26;
+                }
+                if (i6 == size3) {
+                    break;
+                }
+                i6++;
+                this$0 = palaiHostelFragment;
+                str26 = str11;
+                str20 = str10;
+                str22 = str5;
+                str24 = str8;
+                str33 = str7;
+                str32 = str32;
+                str34 = str6;
+                str18 = str9;
+            }
+        }
+        palaiHostelFragment.getPalaiHostelViewModel().getHostelFee(feeCollection, feeReceipt);
+        palaiHostelFragment.listenUrlResponse();
+        System.out.println(feeReceipt);
+        System.out.println(feeReceipt);
+        System.out.println(palaiHostelFragment.getAdapter2().getItems());
+        System.out.println(feeCollection);
+        System.out.println(feeReceipt);
     }
 
     private final void listenResponse() {

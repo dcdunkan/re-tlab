@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel;
 import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.data.repository.DashRepository;
-import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import io.reactivex.Single;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -28,6 +27,7 @@ import org.koin.core.parameter.ParametersHolder;
 import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 import org.koin.mp.KoinPlatformTools;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: MissionDialogViewModel.kt */
 /* JADX INFO: loaded from: classes4.dex */
@@ -82,7 +82,8 @@ public final class MissionDialogViewModel extends ViewModel implements KoinCompo
         return this.dashResponse;
     }
 
-    private final SharedPrefManager getPreference() {
+    /* JADX INFO: Access modifiers changed from: private */
+    public final SharedPrefManager getPreference() {
         return (SharedPrefManager) this.preference.getValue();
     }
 
@@ -99,32 +100,60 @@ public final class MissionDialogViewModel extends ViewModel implements KoinCompo
     }
 
     public final void getDashData(String hostel) {
-        this.dashResponse.postValue(Resource.INSTANCE.loading(null));
+        final String str = "cache_dash";
+        String eTag = getPreference().getETag("cache_dash");
+        final DashResponse dashCache = getPreference().getDashCache();
+        this.dashResponse.postValue(Resource.INSTANCE.loading(dashCache));
         CompositeDisposable compositeDisposable = this.compositeDisposable;
-        Single<DashResponse> singleObserveOn = this.dashRepository.getDashApiCall().subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<DashResponse, Unit> function1 = new Function1<DashResponse, Unit>() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel.getDashData.1
+        Single<Response<DashResponse>> singleObserveOn = this.dashRepository.getDashApiCall(eTag).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<Response<DashResponse>, Unit> function1 = new Function1<Response<DashResponse>, Unit>() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel.getDashData.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
             @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(DashResponse dashResponse) {
-                invoke2(dashResponse);
+            public /* bridge */ /* synthetic */ Unit invoke(Response<DashResponse> response) {
+                invoke2(response);
                 return Unit.INSTANCE;
             }
 
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-            public final void invoke2(DashResponse dashResponse) {
-                MissionDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.success(dashResponse));
+            public final void invoke2(Response<DashResponse> response) {
+                int iCode = response.code();
+                if (iCode == 200) {
+                    DashResponse dashResponseBody = response.body();
+                    String str2 = response.headers().get("ETag");
+                    if (str2 != null) {
+                        MissionDialogViewModel.this.getPreference().saveETag(str, str2);
+                    }
+                    if (dashResponseBody != null) {
+                        MissionDialogViewModel.this.getPreference().setDashCache(dashResponseBody);
+                        MissionDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.success(dashResponseBody));
+                        return;
+                    }
+                    return;
+                }
+                if (iCode == 304) {
+                    if (dashCache != null) {
+                        MissionDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.success(dashCache));
+                        return;
+                    } else {
+                        MissionDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.exception("No cache"));
+                        return;
+                    }
+                }
+                MissionDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.exception("Error " + response.code()));
             }
         };
-        Consumer<? super DashResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel$$ExternalSyntheticLambda0
+        Consumer<? super Response<DashResponse>> consumer = new Consumer() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel$$ExternalSyntheticLambda0
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 MissionDialogViewModel.getDashData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel.getDashData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel.getDashData.2
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
@@ -137,13 +166,17 @@ public final class MissionDialogViewModel extends ViewModel implements KoinCompo
 
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(Throwable th) {
-                MissionDialogViewModel.this.getDashResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+                if (dashCache != null) {
+                    this.getDashResponse().postValue(Resource.INSTANCE.success(dashCache));
+                } else {
+                    this.getDashResponse().postValue(Resource.INSTANCE.exception(th.getMessage()));
+                }
             }
         };
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.dashboard.missiondialog.MissionDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MissionDialogViewModel.getDashData$lambda$1(function12, obj);
+                MissionDialogViewModel.getDashData$lambda$1(function2, obj);
             }
         }));
     }

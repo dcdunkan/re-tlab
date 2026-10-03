@@ -103,7 +103,7 @@ public final class PublicationViewModel extends ViewModel implements KoinCompone
                 PublicationViewModel.getPublicationData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.PublicationViewModel.getPublicationData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.PublicationViewModel.getPublicationData.2
             {
                 super(1);
             }
@@ -122,7 +122,7 @@ public final class PublicationViewModel extends ViewModel implements KoinCompone
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.PublicationViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                PublicationViewModel.getPublicationData$lambda$1(function12, obj);
+                PublicationViewModel.getPublicationData$lambda$1(function2, obj);
             }
         }));
     }
@@ -170,7 +170,7 @@ public final class PublicationViewModel extends ViewModel implements KoinCompone
                 PublicationViewModel.deletePublicationData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.PublicationViewModel.deletePublicationData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.PublicationViewModel.deletePublicationData.2
             {
                 super(1);
             }
@@ -189,7 +189,7 @@ public final class PublicationViewModel extends ViewModel implements KoinCompone
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.PublicationViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                PublicationViewModel.deletePublicationData$lambda$3(function12, obj);
+                PublicationViewModel.deletePublicationData$lambda$3(function2, obj);
             }
         }));
     }

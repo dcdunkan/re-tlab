@@ -12,6 +12,7 @@ import io.reactivex.Single;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: AttendanceRepository.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -27,18 +28,18 @@ public final class AttendanceRepository {
         return this.apiHelper.getSemestersApiCall();
     }
 
-    public final Single<AttendanceResponse> getAttendanceBySubjectApiCall(AttendanceRequest request) {
+    public final Single<Response<AttendanceResponse>> getAttendanceWithETag(String etag, AttendanceRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return this.apiHelper.getAttendanceBySubjectApiCall(request);
+        return this.apiHelper.getAttendanceBySubjectApiCall(etag, request);
     }
 
-    public final Single<AttendanceNewResponse> getAttendanceByDayNewApiCall(AttendanceRequestNew request) {
+    public final Single<Response<AttendanceNewResponse>> getAttendanceByDayNewApiCall(String etag, AttendanceRequestNew request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return this.apiHelper.getAttendanceByDayNewApiCall(request);
+        return this.apiHelper.getAttendanceByDayNewApiCall(etag, request);
     }
 
-    public final Single<AttendanceDayResponse> getAttendanceByDayApiCall(AttendanceDayRequest request) {
+    public final Single<Response<AttendanceDayResponse>> getAttendanceByDayApiCall(String etag, AttendanceDayRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return this.apiHelper.getAttendanceByDayApiCall(request);
+        return this.apiHelper.getAttendanceByDayApiCall(etag, request);
     }
 }

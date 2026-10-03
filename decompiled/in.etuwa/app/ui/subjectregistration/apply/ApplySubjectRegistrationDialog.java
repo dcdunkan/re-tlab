@@ -29,6 +29,7 @@ import in.etuwa.app.databinding.DialogApplySubjectRegistrationBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseDialog;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.subjectregistration.SubjectRegistrationFragment;
 import in.etuwa.app.ui.subjectregistration.view.ViewSubjectRegistrationDialog;
 import in.etuwa.app.utils.Resource;
@@ -280,7 +281,7 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -302,10 +303,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerHonourAdapter$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerHonourAdapter$2
             {
                 super(0);
             }
@@ -327,10 +328,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b5, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMinor1Adapter$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMinor1Adapter$2
             {
                 super(0);
             }
@@ -352,10 +353,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b6, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b6, function3);
             }
         });
-        final Function0<ParametersHolder> function05 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMinor2Adapter$2
+        final Function0<ParametersHolder> function4 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMinor2Adapter$2
             {
                 super(0);
             }
@@ -377,10 +378,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b7, function05);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b7, function4);
             }
         });
-        final Function0<ParametersHolder> function06 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMinor3Adapter$2
+        final Function0<ParametersHolder> function5 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMinor3Adapter$2
             {
                 super(0);
             }
@@ -402,10 +403,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b8, function06);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b8, function5);
             }
         });
-        final Function0<ParametersHolder> function07 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerElective1Adapter$2
+        final Function0<ParametersHolder> function6 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerElective1Adapter$2
             {
                 super(0);
             }
@@ -427,10 +428,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b9, function07);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b9, function6);
             }
         });
-        final Function0<ParametersHolder> function08 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerElective2Adapter$2
+        final Function0<ParametersHolder> function7 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerElective2Adapter$2
             {
                 super(0);
             }
@@ -452,10 +453,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b10, function08);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b10, function7);
             }
         });
-        final Function0<ParametersHolder> function09 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerElective3Adapter$2
+        final Function0<ParametersHolder> function8 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerElective3Adapter$2
             {
                 super(0);
             }
@@ -477,10 +478,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b11, function09);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b11, function8);
             }
         });
-        final Function0<ParametersHolder> function010 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerGlobalElectiveAdapter$2
+        final Function0<ParametersHolder> function9 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerGlobalElectiveAdapter$2
             {
                 super(0);
             }
@@ -502,10 +503,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b12, function010);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b12, function9);
             }
         });
-        final Function0<ParametersHolder> function011 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdditionalElective1Adapter$2
+        final Function0<ParametersHolder> function10 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdditionalElective1Adapter$2
             {
                 super(0);
             }
@@ -527,10 +528,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b13, function011);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b13, function10);
             }
         });
-        final Function0<ParametersHolder> function012 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdditionalElective2Adapter$2
+        final Function0<ParametersHolder> function11 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdditionalElective2Adapter$2
             {
                 super(0);
             }
@@ -552,10 +553,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b14, function012);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b14, function11);
             }
         });
-        final Function0<ParametersHolder> function013 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdditionalElective3Adapter$2
+        final Function0<ParametersHolder> function12 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAdditionalElective3Adapter$2
             {
                 super(0);
             }
@@ -577,10 +578,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b15, function013);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b15, function12);
             }
         });
-        final Function0<ParametersHolder> function014 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMdc1Adapter$2
+        final Function0<ParametersHolder> function13 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMdc1Adapter$2
             {
                 super(0);
             }
@@ -602,10 +603,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b16, function014);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b16, function13);
             }
         });
-        final Function0<ParametersHolder> function015 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMdc2Adapter$2
+        final Function0<ParametersHolder> function14 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMdc2Adapter$2
             {
                 super(0);
             }
@@ -627,10 +628,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b17, function015);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b17, function14);
             }
         });
-        final Function0<ParametersHolder> function016 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMdc3Adapter$2
+        final Function0<ParametersHolder> function15 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerMdc3Adapter$2
             {
                 super(0);
             }
@@ -652,10 +653,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b18, function016);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b18, function15);
             }
         });
-        final Function0<ParametersHolder> function017 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerDsc1Adapter$2
+        final Function0<ParametersHolder> function16 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerDsc1Adapter$2
             {
                 super(0);
             }
@@ -677,10 +678,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b19, function017);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b19, function16);
             }
         });
-        final Function0<ParametersHolder> function018 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerDsc2Adapter$2
+        final Function0<ParametersHolder> function17 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerDsc2Adapter$2
             {
                 super(0);
             }
@@ -702,10 +703,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b20, function018);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b20, function17);
             }
         });
-        final Function0<ParametersHolder> function019 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerDsc3Adapter$2
+        final Function0<ParametersHolder> function18 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerDsc3Adapter$2
             {
                 super(0);
             }
@@ -727,10 +728,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b21, function019);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b21, function18);
             }
         });
-        final Function0<ParametersHolder> function020 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAec1Adapter$2
+        final Function0<ParametersHolder> function19 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAec1Adapter$2
             {
                 super(0);
             }
@@ -752,10 +753,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b22, function020);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b22, function19);
             }
         });
-        final Function0<ParametersHolder> function021 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAec2Adapter$2
+        final Function0<ParametersHolder> function20 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAec2Adapter$2
             {
                 super(0);
             }
@@ -777,10 +778,10 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b23, function021);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b23, function20);
             }
         });
-        final Function0<ParametersHolder> function022 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAec3Adapter$2
+        final Function0<ParametersHolder> function21 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.subjectregistration.apply.ApplySubjectRegistrationDialog$spinnerAec3Adapter$2
             {
                 super(0);
             }
@@ -802,7 +803,7 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final ApplySubjectRegistrationSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = applySubjectRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b24, function022);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(ApplySubjectRegistrationSpinnerAdapter.class), b24, function21);
             }
         });
         this.honour = "00000";
@@ -1884,7 +1885,7 @@ public final class ApplySubjectRegistrationDialog extends BaseDialog {
             map.put("sem_id", this$0.semId);
         }
         HashMap map2 = map;
-        map2.put("register", "1");
+        map2.put("register", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         if (!Intrinsics.areEqual(this$0.minor, "00000")) {
             map2.put("subject[minor][1]", this$0.minor);
         }

@@ -1,8 +1,12 @@
 package in.etuwa.app.ui.notice;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -11,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import at.blogc.android.views.ExpandableTextView;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.sessions.settings.RemoteSettings;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.noticeboard.Notice;
@@ -21,6 +26,7 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: NoticeMainAdapter.kt */
@@ -98,18 +104,97 @@ public final class NoticeMainAdapter extends RecyclerView.Adapter<BaseViewHolder
             this.viewBtn = (MaterialButton) itemView.findViewById(R.id.view_btn_hr);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:48:0x01ac A[Catch: Exception -> 0x01ee, TryCatch #0 {Exception -> 0x01ee, blocks: (B:3:0x000d, B:6:0x0062, B:8:0x006c, B:10:0x00c4, B:11:0x00c9, B:13:0x00fd, B:15:0x0105, B:18:0x0115, B:20:0x011d, B:28:0x012c, B:30:0x013c, B:38:0x0155, B:49:0x01e1, B:39:0x015e, B:41:0x0165, B:43:0x016d, B:47:0x0176, B:48:0x01ac, B:7:0x0069), top: B:54:0x000d }] */
+        /* JADX WARN: Code duplicated, block: B:48:0x01ac A[Catch: Exception -> 0x01ee, TryCatch #0 {Exception -> 0x01ee, blocks: (B:3:0x000d, B:6:0x0062, B:8:0x006c, B:10:0x00c4, B:11:0x00c9, B:13:0x00fd, B:15:0x0105, B:18:0x0115, B:20:0x011d, B:28:0x012c, B:30:0x013c, B:38:0x0155, B:49:0x01e1, B:39:0x015e, B:41:0x0165, B:43:0x016d, B:47:0x0176, B:48:0x01ac, B:7:0x0069), top: B:54:0x000d }] */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public void onBind(final int r15) {
-            /*
-                Method dump skipped, instruction units count: 499
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.notice.NoticeMainAdapter.ViewHolder.onBind(int):void");
+        public void onBind(final int position) {
+            String strReplace;
+            String strSubstringAfterLast$default;
+            super.onBind(position);
+            try {
+                Object obj = this.this$0.notices.get(position);
+                Intrinsics.checkNotNullExpressionValue(obj, "notices[position]");
+                final Notice notice = (Notice) obj;
+                this.accentBar.setBackgroundColor(Color.parseColor((String) this.this$0.accentColors.get(position % this.this$0.accentColors.size())));
+                this.heading.setText(notice.getHeading());
+                String content = notice.getContent();
+                ExpandableTextView expandableTextView = this.content;
+                boolean z = false;
+                String str = "";
+                if (StringsKt.contains$default((CharSequence) content, (CharSequence) "&nbsp;", false, 2, (Object) null)) {
+                    strReplace = StringsKt.replace(content, "&nbsp;", "", true);
+                } else {
+                    strReplace = content;
+                }
+                expandableTextView.setText(strReplace);
+                this.time.setText("Date: " + notice.getCreatedTime());
+                this.by.setText(notice.getCreateBy());
+                this.content.setAnimationDuration(350L);
+                this.content.setInterpolator(new OvershootInterpolator());
+                this.content.setExpandInterpolator(new OvershootInterpolator());
+                this.content.setCollapseInterpolator(new OvershootInterpolator());
+                if (this.content.isExpanded()) {
+                    this.content.collapse();
+                }
+                this.toggleLabel.setText("Read more");
+                this.toggleChevron.setRotation(0.0f);
+                this.toggleRow.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.notice.NoticeMainAdapter$ViewHolder$$ExternalSyntheticLambda0
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        NoticeMainAdapter.ViewHolder.onBind$lambda$0(this.f$0, view);
+                    }
+                });
+                Log.e("DOC_CHECK", "doc = " + notice.getDocument());
+                String document = notice.getDocument();
+                if (document != null && (strSubstringAfterLast$default = StringsKt.substringAfterLast$default(document, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null)) != null) {
+                    String strReplace2 = new Regex("[^A-Za-z0-9.]").replace(strSubstringAfterLast$default, "");
+                    if (strReplace2 != null) {
+                        str = strReplace2;
+                    }
+                }
+                String document2 = notice.getDocument();
+                boolean z2 = !(document2 == null || StringsKt.isBlank(document2));
+                boolean z3 = StringsKt.contains((CharSequence) notice.getContent(), (CharSequence) "ATTACHED", true) || StringsKt.contains((CharSequence) notice.getContent(), (CharSequence) "attachment", true);
+                if (z2 || z3) {
+                    this.viewBtn.setVisibility(0);
+                    if (z2) {
+                        NoticeListener noticeListener = this.this$0.listener;
+                        if (noticeListener != null && noticeListener.checkFileExistence(str)) {
+                            z = true;
+                        }
+                        if (z) {
+                            this.viewBtn.setText("Open");
+                            this.viewBtn.setIconResource(R.drawable.ic_eye);
+                            this.viewBtn.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#E1F5EE")));
+                            this.viewBtn.setTextColor(Color.parseColor("#0F6E56"));
+                            this.viewBtn.setIconTint(ColorStateList.valueOf(Color.parseColor("#0F6E56")));
+                        } else {
+                            this.viewBtn.setText("Download");
+                            this.viewBtn.setIconResource(R.drawable.ic_download);
+                            this.viewBtn.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#545996")));
+                            this.viewBtn.setTextColor(Color.parseColor("#FFFFFF"));
+                            this.viewBtn.setIconTint(ColorStateList.valueOf(Color.parseColor("#FFFFFF")));
+                        }
+                    } else {
+                        this.viewBtn.setText("Download");
+                        this.viewBtn.setIconResource(R.drawable.ic_download);
+                        this.viewBtn.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#545996")));
+                        this.viewBtn.setTextColor(Color.parseColor("#FFFFFF"));
+                        this.viewBtn.setIconTint(ColorStateList.valueOf(Color.parseColor("#FFFFFF")));
+                    }
+                } else {
+                    this.viewBtn.setVisibility(8);
+                }
+                MaterialButton materialButton = this.viewBtn;
+                final NoticeMainAdapter noticeMainAdapter = this.this$0;
+                materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.notice.NoticeMainAdapter$ViewHolder$$ExternalSyntheticLambda1
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        NoticeMainAdapter.ViewHolder.onBind$lambda$1(notice, noticeMainAdapter, position, this, view);
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         /* JADX INFO: Access modifiers changed from: private */

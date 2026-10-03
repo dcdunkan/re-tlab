@@ -13,14 +13,13 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.NotificationCompat;
 import androidx.core.view.ViewCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 import in.etuwa.app.R;
 import in.etuwa.app.data.network.CallBackResponse;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.leave.duty.DutyLeaveTask;
-import in.etuwa.app.ui.leave.duty.fullday.FullDayDialog;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -163,9 +162,9 @@ public final class FullDayDialog extends DialogFragment {
                                 textView.setGravity(17);
                                 if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), "0")) {
                                     textView.setBackgroundResource(R.color.colorRed);
-                                } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), "1")) {
+                                } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                                     textView.setBackgroundResource(R.color.colorLightGrey);
-                                } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), ExifInterface.GPS_MEASUREMENT_2D)) {
+                                } else if (Intrinsics.areEqual(jSONObject.getString(NotificationCompat.CATEGORY_STATUS), "2")) {
                                     textView.setBackgroundResource(R.color.colorGreen);
                                 }
                                 TableRow tableRow3 = tableRowArr[i2];
@@ -227,7 +226,7 @@ public final class FullDayDialog extends DialogFragment {
             showProgress();
             Context contextRequireContext = requireContext();
             Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-            new DutyLeaveTask(contextRequireContext).applyBtnDutyFull(new C05251(), this.id);
+            new DutyLeaveTask(contextRequireContext).applyBtnDutyFull(new C05461(), this.id);
         } catch (Exception unused) {
         }
     }
@@ -235,8 +234,8 @@ public final class FullDayDialog extends DialogFragment {
     /* JADX INFO: renamed from: in.etuwa.app.ui.leave.duty.fullday.FullDayDialog$loadApply$1, reason: invalid class name and case insensitive filesystem */
     /* JADX INFO: compiled from: FullDayDialog.kt */
     @Metadata(d1 = {"\u0000\u0017\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016¨\u0006\u0006"}, d2 = {"in/etuwa/app/ui/leave/duty/fullday/FullDayDialog$loadApply$1", "Lin/etuwa/app/data/network/CallBackResponse;", "serverResponse", "", "response", "", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    public static final class C05251 implements CallBackResponse {
-        C05251() {
+    public static final class C05461 implements CallBackResponse {
+        C05461() {
         }
 
         @Override // in.etuwa.app.data.network.CallBackResponse
@@ -286,7 +285,7 @@ public final class FullDayDialog extends DialogFragment {
                         textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.leave.duty.fullday.FullDayDialog$loadApply$1$$ExternalSyntheticLambda0
                             @Override // android.view.View.OnClickListener
                             public final void onClick(View view) {
-                                FullDayDialog.C05251.serverResponse$lambda$0(fullDayDialog, i2, textView, view);
+                                FullDayDialog.C05461.serverResponse$lambda$0(fullDayDialog, i2, textView, view);
                             }
                         });
                         TableRow tableRow3 = tableRowArr[i2];
@@ -389,7 +388,7 @@ public final class FullDayDialog extends DialogFragment {
                     try {
                         if (new JSONObject(response).getBoolean("response")) {
                             textView.setBackgroundResource(R.drawable.shape_sharp_corner_fill_blue);
-                            ((DutyStatusBeanFull) this.list.get(i)).setStatus("1");
+                            ((DutyStatusBeanFull) this.list.get(i)).setStatus(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                             this.hideProgress();
                         }
                     } catch (Exception unused) {

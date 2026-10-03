@@ -32,7 +32,7 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentPoQuestionsNewBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.survey.posurvey.questionsnew.PoSurveyQuestionsNewAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
@@ -393,9 +393,9 @@ public final class PoSurveyQuestionsNewFragment extends BaseFragment implements 
             this$0.option = "0";
             System.out.println();
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_2) {
-            this$0.option = "1";
+            this$0.option = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_3) {
-            this$0.option = ExifInterface.GPS_MEASUREMENT_2D;
+            this$0.option = "2";
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_4) {
             this$0.option = ExifInterface.GPS_MEASUREMENT_3D;
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_5) {
@@ -811,13 +811,13 @@ public final class PoSurveyQuestionsNewFragment extends BaseFragment implements 
             if (radioButton != null) {
                 radioButton.setChecked(true);
             }
-        } else if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), "1")) {
+        } else if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             FragmentPoQuestionsNewBinding fragmentPoQuestionsNewBinding63 = this$0.get_binding();
             radioButton = fragmentPoQuestionsNewBinding63 != null ? fragmentPoQuestionsNewBinding63.option2 : null;
             if (radioButton != null) {
                 radioButton.setChecked(true);
             }
-        } else if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), ExifInterface.GPS_MEASUREMENT_2D)) {
+        } else if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), "2")) {
             FragmentPoQuestionsNewBinding fragmentPoQuestionsNewBinding64 = this$0.get_binding();
             radioButton = fragmentPoQuestionsNewBinding64 != null ? fragmentPoQuestionsNewBinding64.option3 : null;
             if (radioButton != null) {
@@ -1261,7 +1261,7 @@ public final class PoSurveyQuestionsNewFragment extends BaseFragment implements 
             radioButton.setChecked(true);
             return;
         }
-        if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), "1")) {
+        if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             FragmentPoQuestionsNewBinding fragmentPoQuestionsNewBinding64 = this$0.get_binding();
             radioButton = fragmentPoQuestionsNewBinding64 != null ? fragmentPoQuestionsNewBinding64.option2 : null;
             if (radioButton == null) {
@@ -1270,7 +1270,7 @@ public final class PoSurveyQuestionsNewFragment extends BaseFragment implements 
             radioButton.setChecked(true);
             return;
         }
-        if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(this$0.surveyAnswers.get(this$0.i), "2")) {
             FragmentPoQuestionsNewBinding fragmentPoQuestionsNewBinding65 = this$0.get_binding();
             radioButton = fragmentPoQuestionsNewBinding65 != null ? fragmentPoQuestionsNewBinding65.option3 : null;
             if (radioButton == null) {
@@ -1304,18 +1304,12 @@ public final class PoSurveyQuestionsNewFragment extends BaseFragment implements 
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         System.out.println(this$0.surveyAnswers);
         int size = this$0.surveyAnswers.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                break;
-            }
+        for (int i = 0; i < size; i++) {
             if (Intrinsics.areEqual(this$0.surveyAnswers.get(i), "") && Intrinsics.areEqual(this$0.mandatoryQuestions.get(i), "true")) {
                 this$0.mandatoryFlag = false;
                 break;
-            } else {
-                this$0.mandatoryFlag = true;
-                i++;
             }
+            this$0.mandatoryFlag = true;
         }
         if (this$0.mandatoryFlag) {
             this$0.submitAnswer.clear();
@@ -2428,13 +2422,13 @@ public final class PoSurveyQuestionsNewFragment extends BaseFragment implements 
             if (radioButton != null) {
                 radioButton.setChecked(true);
             }
-        } else if (Intrinsics.areEqual(this.surveyAnswers.get(this.i), "1")) {
+        } else if (Intrinsics.areEqual(this.surveyAnswers.get(this.i), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             FragmentPoQuestionsNewBinding fragmentPoQuestionsNewBinding68 = get_binding();
             radioButton = fragmentPoQuestionsNewBinding68 != null ? fragmentPoQuestionsNewBinding68.option2 : null;
             if (radioButton != null) {
                 radioButton.setChecked(true);
             }
-        } else if (Intrinsics.areEqual(this.surveyAnswers.get(this.i), ExifInterface.GPS_MEASUREMENT_2D)) {
+        } else if (Intrinsics.areEqual(this.surveyAnswers.get(this.i), "2")) {
             FragmentPoQuestionsNewBinding fragmentPoQuestionsNewBinding69 = get_binding();
             radioButton = fragmentPoQuestionsNewBinding69 != null ? fragmentPoQuestionsNewBinding69.option3 : null;
             if (radioButton != null) {

@@ -22,7 +22,6 @@ import in.etuwa.app.data.model.mess.OrderHistoryResponse;
 import in.etuwa.app.databinding.FragmentOrderHistoryBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.hostel.mess.orderhistory.OrderHistoryAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

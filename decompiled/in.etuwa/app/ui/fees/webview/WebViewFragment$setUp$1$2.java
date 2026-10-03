@@ -11,7 +11,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: WebViewFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class WebViewFragment$setUp$1$2 extends WebViewClient {
     final /* synthetic */ WebView $this_apply;
     final /* synthetic */ WebViewFragment this$0;

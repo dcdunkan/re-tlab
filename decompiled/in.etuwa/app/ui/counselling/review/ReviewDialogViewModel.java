@@ -58,7 +58,7 @@ public final class ReviewDialogViewModel extends ViewModel {
                 ReviewDialogViewModel.reviewCounselling$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.review.ReviewDialogViewModel.reviewCounselling.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.counselling.review.ReviewDialogViewModel.reviewCounselling.2
             {
                 super(1);
             }
@@ -77,7 +77,7 @@ public final class ReviewDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.counselling.review.ReviewDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ReviewDialogViewModel.reviewCounselling$lambda$1(function12, obj);
+                ReviewDialogViewModel.reviewCounselling$lambda$1(function2, obj);
             }
         }));
     }

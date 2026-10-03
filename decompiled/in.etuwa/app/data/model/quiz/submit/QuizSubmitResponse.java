@@ -71,6 +71,9 @@ public final /* data */ class QuizSubmitResponse {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v5, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v7, types: [int] */
     /* JADX WARN: Type inference failed for: r0v8 */
     /* JADX WARN: Type inference failed for: r0v9 */
     /* JADX WARN: Type inference failed for: r1v0 */
@@ -96,11 +99,11 @@ public final /* data */ class QuizSubmitResponse {
         }
         int i2 = (i + r2) * 31;
         boolean z3 = this.success;
-        ?? r22 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r22 = 1;
+            r3 = 1;
         }
-        int i3 = (i2 + r22) * 31;
+        int i3 = (i2 + r3) * 31;
         boolean z4 = this.is_finished;
         return i3 + (z4 ? 1 : z4);
     }

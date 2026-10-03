@@ -38,10 +38,10 @@ import android.widget.TextView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.core.view.ViewCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentViewModelLazyKt;
@@ -52,19 +52,28 @@ import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.viewpager.widget.ViewPager;
 import at.grabner.circleprogress.CircleProgressView;
 import com.google.android.gms.common.Scopes;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.imageview.ShapeableImageView;
+import com.google.android.material.tabs.TabLayout;
 import com.google.common.reflect.TypeToken;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.cli.HelpFormatter;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
 import com.google.firebase.sessions.settings.RemoteSettings;
 import com.google.gson.Gson;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import com.itextpdf.svg.SvgConstants;
 import com.squareup.picasso.Picasso;
 import com.squareup.picasso.RequestCreator;
+import in.etuwa.app.BuildConfig;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.Semester;
 import in.etuwa.app.data.model.calendar.AttendanceDetails;
@@ -86,16 +95,6 @@ import in.etuwa.app.databinding.FragmentDashboardBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.ValidChecker$$ExternalSyntheticApiModelOutline0;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.dashboard.DashBoardFiveAdapter;
-import in.etuwa.app.ui.dashboard.DashBoardFourAdapter;
-import in.etuwa.app.ui.dashboard.DashBoardSixAdapter;
-import in.etuwa.app.ui.dashboard.DashBoardThreeAdapter;
-import in.etuwa.app.ui.dashboard.DashBoardTwoAdapter;
-import in.etuwa.app.ui.dashboard.DashBoardViewAllAdapter;
-import in.etuwa.app.ui.dashboard.DashboardAdapter;
-import in.etuwa.app.ui.dashboard.DashboardCalendarAdapter;
-import in.etuwa.app.ui.dashboard.DashboardFragment;
-import in.etuwa.app.ui.dashboard.DashboardOneAdapter;
 import in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialog;
 import in.etuwa.app.ui.dashboard.dashtable.BoundaryAwareViewPager;
 import in.etuwa.app.ui.dashboard.dashtable.DashTimeTableAdapter;
@@ -127,9 +126,11 @@ import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
+import kotlin.TuplesKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.IntIterator;
+import kotlin.collections.MapsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
@@ -250,12 +251,12 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean showUpdateDialog$lambda$31(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+    public static final boolean showUpdateDialog$lambda$32(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
         return i == 4;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean showUpdateDialog2$lambda$28(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+    public static final boolean showUpdateDialog2$lambda$29(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
         return i == 4;
     }
 
@@ -851,7 +852,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
             }
         }
         Integer intOrNull = StringsKt.toIntOrNull(getPreference().getVersionCode());
-        if (intOrNull == null || 405 >= intOrNull.intValue()) {
+        if (intOrNull == null || 443 >= intOrNull.intValue()) {
             return;
         }
         showUpdateDialog2();
@@ -906,18 +907,745 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         setUp();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x027e  */
     @Override // in.etuwa.app.ui.base.BaseFragment
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
     protected void setUp() {
-        /*
-            Method dump skipped, instruction units count: 2616
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.dashboard.DashboardFragment.setUp():void");
+        ImageView imageView;
+        ImageView imageView2;
+        ImageView imageView3;
+        ImageView imageView4;
+        ImageView imageView5;
+        ImageView imageView6;
+        SwipeRefreshLayout swipeRefreshLayout;
+        TabLayout tabLayout;
+        TextView textView;
+        TextView textView2;
+        TextView textView3;
+        TextView textView4;
+        TextView textView5;
+        TextView textView6;
+        ImageView imageView7;
+        ImageView imageView8;
+        CardView cardView;
+        ImageView imageView9;
+        ImageView imageView10;
+        ImageView imageView11;
+        ImageView imageView12;
+        RecyclerView recyclerView;
+        RecyclerView recyclerView2;
+        TextView textView7;
+        BoundaryAwareViewPager boundaryAwareViewPager;
+        CardView cardView2;
+        CardView cardView3;
+        CardView cardView4;
+        CardView cardView5;
+        CardView cardView6;
+        TextView textView8;
+        CardView cardView7;
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            activity.setTitle(getString(R.string.home));
+        }
+        FragmentDashboardBinding fragmentDashboardBinding = get_binding();
+        RecyclerView recyclerView3 = fragmentDashboardBinding != null ? fragmentDashboardBinding.rvCalender : null;
+        if (recyclerView3 != null) {
+            recyclerView3.setAdapter(getAdapterCalendar());
+        }
+        getAdapterCalendar().setCalendarCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding2 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding2);
+        TextView textView9 = fragmentDashboardBinding2.academicsBtn;
+        Intrinsics.checkNotNullExpressionValue(textView9, "binding!!.academicsBtn");
+        FragmentDashboardBinding fragmentDashboardBinding3 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding3);
+        TextView textView10 = fragmentDashboardBinding3.feesBtn;
+        Intrinsics.checkNotNullExpressionValue(textView10, "binding!!.feesBtn");
+        FragmentDashboardBinding fragmentDashboardBinding4 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding4);
+        TextView textView11 = fragmentDashboardBinding4.informationBtn;
+        Intrinsics.checkNotNullExpressionValue(textView11, "binding!!.informationBtn");
+        FragmentDashboardBinding fragmentDashboardBinding5 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding5);
+        TextView textView12 = fragmentDashboardBinding5.officeBtn;
+        Intrinsics.checkNotNullExpressionValue(textView12, "binding!!.officeBtn");
+        FragmentDashboardBinding fragmentDashboardBinding6 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding6);
+        TextView textView13 = fragmentDashboardBinding6.placementBtn;
+        Intrinsics.checkNotNullExpressionValue(textView13, "binding!!.placementBtn");
+        this.tabs = CollectionsKt.listOf((Object[]) new TextView[]{textView9, textView10, textView11, textView12, textView13});
+        Log.d("DashboardFragment", "setUp() called");
+        checkFirebaseForceUpdate();
+        List<String> listListOf = CollectionsKt.listOf("The department intends to enable the students to become leaders in the industry and academia.Our programs aim to meet the nation’s growing demand in AI and Data Science. We nurture innovation, creativity, and excellence in every student., Join us to build a smarter, data-driven future together.");
+        FragmentDashboardBinding fragmentDashboardBinding7 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding7);
+        ScrollView scrollView = fragmentDashboardBinding7.noticeScrollView;
+        Intrinsics.checkNotNullExpressionValue(scrollView, "binding!!.noticeScrollView");
+        FragmentDashboardBinding fragmentDashboardBinding8 = get_binding();
+        Intrinsics.checkNotNull(fragmentDashboardBinding8);
+        LinearLayout linearLayout = fragmentDashboardBinding8.noticeContainer;
+        Intrinsics.checkNotNullExpressionValue(linearLayout, "binding!!.noticeContainer");
+        setupAutoScrollingNotices(scrollView, linearLayout, listListOf);
+        FragmentDashboardBinding fragmentDashboardBinding9 = get_binding();
+        RecyclerView recyclerView4 = fragmentDashboardBinding9 != null ? fragmentDashboardBinding9.rvDashPlacement : null;
+        if (recyclerView4 != null) {
+            recyclerView4.setAdapter(getAdapterDashPlacement());
+        }
+        getAdapterDashPlacement().setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding10 = get_binding();
+        RecyclerView recyclerView5 = fragmentDashboardBinding10 != null ? fragmentDashboardBinding10.rvDashFees : null;
+        if (recyclerView5 != null) {
+            recyclerView5.setAdapter(getAdapterDashFees());
+        }
+        getAdapterDashFees().setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding11 = get_binding();
+        RecyclerView recyclerView6 = fragmentDashboardBinding11 != null ? fragmentDashboardBinding11.rvDashInfo : null;
+        if (recyclerView6 != null) {
+            recyclerView6.setAdapter(getAdapterDashInfo());
+        }
+        getAdapterDashInfo().setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding12 = get_binding();
+        RecyclerView recyclerView7 = fragmentDashboardBinding12 != null ? fragmentDashboardBinding12.rvDashOffice : null;
+        if (recyclerView7 != null) {
+            recyclerView7.setAdapter(getAdapterDashOffice());
+        }
+        getAdapterDashOffice().setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding13 = get_binding();
+        RecyclerView recyclerView8 = fragmentDashboardBinding13 != null ? fragmentDashboardBinding13.rvDashAcademics : null;
+        if (recyclerView8 != null) {
+            recyclerView8.setAdapter(getAdapterDashAcademics());
+        }
+        getAdapterDashAcademics().setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding14 = get_binding();
+        RecyclerView recyclerView9 = fragmentDashboardBinding14 != null ? fragmentDashboardBinding14.rvDashAll : null;
+        if (recyclerView9 != null) {
+            recyclerView9.setAdapter(getAdapterDashAll());
+        }
+        getAdapterDashAll().setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding15 = get_binding();
+        RecyclerView recyclerView10 = fragmentDashboardBinding15 != null ? fragmentDashboardBinding15.rvDashOne : null;
+        if (recyclerView10 != null) {
+            recyclerView10.setAdapter(getAdapterDashOne());
+        }
+        getAdapterDashOne().setCallBack(this);
+        LocalDate localDateNow = LocalDate.now();
+        Intrinsics.checkNotNullExpressionValue(localDateNow, "now()");
+        this.currentDate = localDateNow;
+        DateTimeFormatter dateTimeFormatterOfPattern = DateTimeFormatter.ofPattern("MM");
+        LocalDate localDate = this.currentDate;
+        if (localDate == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+            localDate = null;
+        }
+        this.currentMonth = localDate.format(dateTimeFormatterOfPattern);
+        DateTimeFormatter dateTimeFormatterOfPattern2 = DateTimeFormatter.ofPattern(CalendarAdapter.YEAR_FORMAT);
+        LocalDate localDate2 = this.currentDate;
+        if (localDate2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+            localDate2 = null;
+        }
+        this.currentYear = localDate2.format(dateTimeFormatterOfPattern2);
+        LocalDate localDateNow2 = LocalDate.now();
+        Intrinsics.checkNotNullExpressionValue(localDateNow2, "now()");
+        System.out.println(generateDaysInMonth(localDateNow2));
+        FragmentDashboardBinding fragmentDashboardBinding16 = get_binding();
+        RecyclerView recyclerView11 = fragmentDashboardBinding16 != null ? fragmentDashboardBinding16.rvCalender : null;
+        if (recyclerView11 != null) {
+            recyclerView11.setLayoutManager(new GridLayoutManager(requireContext(), 7));
+        }
+        DateTimeFormatter dateTimeFormatterOfPattern3 = DateTimeFormatter.ofPattern("MMMM yyyy");
+        LocalDate localDate3 = this.currentDate;
+        if (localDate3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("currentDate");
+            localDate3 = null;
+        }
+        String str = localDate3.format(dateTimeFormatterOfPattern3);
+        FragmentDashboardBinding fragmentDashboardBinding17 = get_binding();
+        TextView textView14 = fragmentDashboardBinding17 != null ? fragmentDashboardBinding17.monthTv : null;
+        if (textView14 != null) {
+            textView14.setText(str);
+        }
+        listenExamStatusResponse();
+        listenEventsResponse();
+        listenSemResponse();
+        listenAttResponse();
+        FragmentDashboardBinding fragmentDashboardBinding18 = get_binding();
+        if (fragmentDashboardBinding18 != null && (cardView7 = fragmentDashboardBinding18.resultCard) != null) {
+            cardView7.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda32
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$1(this.f$0, view);
+                }
+            });
+            Unit unit = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding19 = get_binding();
+        if (fragmentDashboardBinding19 != null && (textView8 = fragmentDashboardBinding19.btnMission) != null) {
+            textView8.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda33
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$2(this.f$0, view);
+                }
+            });
+            Unit unit2 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding20 = get_binding();
+        if (fragmentDashboardBinding20 != null && (cardView6 = fragmentDashboardBinding20.cardLiveTv) != null) {
+            cardView6.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda13
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$3(this.f$0, view);
+                }
+            });
+            Unit unit3 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding21 = get_binding();
+        if (fragmentDashboardBinding21 != null && (cardView5 = fragmentDashboardBinding21.notificationBtn) != null) {
+            cardView5.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda14
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$4(this.f$0, view);
+                }
+            });
+            Unit unit4 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding22 = get_binding();
+        if (fragmentDashboardBinding22 != null && (cardView4 = fragmentDashboardBinding22.previousBtn) != null) {
+            cardView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda15
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$5(this.f$0, view);
+                }
+            });
+            Unit unit5 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding23 = get_binding();
+        if (fragmentDashboardBinding23 != null && (cardView3 = fragmentDashboardBinding23.nextBtn) != null) {
+            cardView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda16
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$6(this.f$0, view);
+                }
+            });
+            Unit unit6 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding24 = get_binding();
+        if (fragmentDashboardBinding24 != null && (cardView2 = fragmentDashboardBinding24.attendanceCv) != null) {
+            cardView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda17
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$7(this.f$0, view);
+                }
+            });
+            Unit unit7 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding25 = get_binding();
+        if (fragmentDashboardBinding25 != null && (boundaryAwareViewPager = fragmentDashboardBinding25.timetablePagerHome) != null) {
+            boundaryAwareViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment.setUp.8
+                @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+                public void onPageScrollStateChanged(int state) {
+                }
+
+                @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+                public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                }
+
+                @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+                public void onPageSelected(int position) {
+                    System.out.println(position);
+                    String str2 = DashboardFragment.this.getTitle().get(position);
+                    Intrinsics.checkNotNullExpressionValue(str2, "title[position]");
+                    String str3 = str2;
+                    System.out.println((Object) ("selected date is " + str3));
+                    DashboardFragment.this.updateDateUI(str3);
+                }
+            });
+            Unit unit8 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding26 = get_binding();
+        if (fragmentDashboardBinding26 != null && (textView7 = fragmentDashboardBinding26.btnVision) != null) {
+            textView7.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda18
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$8(this.f$0, view);
+                }
+            });
+            Unit unit9 = Unit.INSTANCE;
+        }
+        if (!getPreference().getLogin()) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+            builder.setMessage("This application is going to logout, Please Re-login again\n If you don't remember your login details please contact collage etlab admin");
+            builder.setPositiveButton("Okay", new DialogInterface.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda19
+                @Override // android.content.DialogInterface.OnClickListener
+                public final void onClick(DialogInterface dialogInterface, int i) {
+                    DashboardFragment.setUp$lambda$9(this.f$0, dialogInterface, i);
+                }
+            });
+            builder.setCancelable(false);
+            builder.show();
+        }
+        this.gestureDetector = new GestureDetector(requireContext(), new GestureDetector.SimpleOnGestureListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment.setUp.11
+            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+            public boolean onFling(MotionEvent p0, MotionEvent p1, float p2, float p3) {
+                Intrinsics.checkNotNullParameter(p1, "p1");
+                if (p0 == null) {
+                    return false;
+                }
+                float x = p1.getX() - p0.getX();
+                if (Math.abs(x) <= Math.abs(p1.getY() - p0.getY()) || Math.abs(x) <= 100.0f || Math.abs(p2) <= 100.0f) {
+                    return false;
+                }
+                if (x > 0.0f) {
+                    DashboardFragment.this.onSwipeRight();
+                    return true;
+                }
+                DashboardFragment.this.onSwipeLeft();
+                return true;
+            }
+        });
+        FragmentDashboardBinding fragmentDashboardBinding27 = get_binding();
+        if (fragmentDashboardBinding27 != null && (recyclerView2 = fragmentDashboardBinding27.rvDashOne) != null) {
+            recyclerView2.setOnTouchListener(new View.OnTouchListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment.setUp.12
+                @Override // android.view.View.OnTouchListener
+                public boolean onTouch(View v, MotionEvent event) {
+                    Intrinsics.checkNotNullParameter(event, "event");
+                    int action = event.getAction();
+                    if (action == 0) {
+                        DashboardFragment.this.startX = event.getX();
+                        DashboardFragment.this.startY = event.getY();
+                        return false;
+                    }
+                    if (action != 1) {
+                        return false;
+                    }
+                    float x = event.getX();
+                    float y = event.getY();
+                    float f = x - DashboardFragment.this.startX;
+                    if (Math.abs(f) <= Math.abs(y - DashboardFragment.this.startY) || Math.abs(f) <= DashboardFragment.this.SWIPE_THRESHOLD) {
+                        return false;
+                    }
+                    if (f > 0.0f) {
+                        DashboardFragment.this.onSwipeRight();
+                    } else {
+                        DashboardFragment.this.onSwipeLeft();
+                    }
+                    return true;
+                }
+            });
+            Unit unit10 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding28 = get_binding();
+        if (fragmentDashboardBinding28 != null && (recyclerView = fragmentDashboardBinding28.rvDashOne) != null) {
+            recyclerView.setOnTouchListener(new View.OnTouchListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda20
+                @Override // android.view.View.OnTouchListener
+                public final boolean onTouch(View view, MotionEvent motionEvent) {
+                    return DashboardFragment.setUp$lambda$10(this.f$0, view, motionEvent);
+                }
+            });
+            Unit unit11 = Unit.INSTANCE;
+        }
+        if (Intrinsics.areEqual(this.mainView, "one")) {
+            FragmentDashboardBinding fragmentDashboardBinding29 = get_binding();
+            RecyclerView recyclerView12 = fragmentDashboardBinding29 != null ? fragmentDashboardBinding29.rvDashOne : null;
+            if (recyclerView12 != null) {
+                recyclerView12.setVisibility(0);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding30 = get_binding();
+            LinearLayout linearLayout2 = fragmentDashboardBinding30 != null ? fragmentDashboardBinding30.rvDashTwo : null;
+            if (linearLayout2 != null) {
+                linearLayout2.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding31 = get_binding();
+            RecyclerView recyclerView13 = fragmentDashboardBinding31 != null ? fragmentDashboardBinding31.rvDashAll : null;
+            if (recyclerView13 != null) {
+                recyclerView13.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding32 = get_binding();
+            HorizontalScrollView horizontalScrollView = fragmentDashboardBinding32 != null ? fragmentDashboardBinding32.hrView : null;
+            if (horizontalScrollView != null) {
+                horizontalScrollView.setVisibility(0);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding33 = get_binding();
+            if (fragmentDashboardBinding33 != null && (imageView12 = fragmentDashboardBinding33.viewOneBtn) != null) {
+                imageView12.setBackgroundResource(R.drawable.round_white_backgroundd);
+                Unit unit12 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding34 = get_binding();
+            if (fragmentDashboardBinding34 != null && (imageView11 = fragmentDashboardBinding34.viewTwoBtn) != null) {
+                imageView11.setBackgroundResource(R.color.transparent);
+                Unit unit13 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding35 = get_binding();
+            if (fragmentDashboardBinding35 != null && (imageView10 = fragmentDashboardBinding35.viewThreeBtn) != null) {
+                imageView10.setBackgroundResource(R.color.transparent);
+                Unit unit14 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding36 = get_binding();
+            ImageView imageView13 = fragmentDashboardBinding36 != null ? fragmentDashboardBinding36.viewOneBtn : null;
+            if (imageView13 != null) {
+                imageView13.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorBlack)));
+            }
+            FragmentDashboardBinding fragmentDashboardBinding37 = get_binding();
+            ImageView imageView14 = fragmentDashboardBinding37 != null ? fragmentDashboardBinding37.viewTwoBtn : null;
+            if (imageView14 != null) {
+                imageView14.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorWhite)));
+            }
+            FragmentDashboardBinding fragmentDashboardBinding38 = get_binding();
+            ImageView imageView15 = fragmentDashboardBinding38 != null ? fragmentDashboardBinding38.viewThreeBtn : null;
+            if (imageView15 != null) {
+                imageView15.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorWhite)));
+            }
+            if (Intrinsics.areEqual(this.subView, "one")) {
+                updateDataForTab(0);
+            } else if (Intrinsics.areEqual(this.subView, "two")) {
+                updateDataForTab(1);
+            } else if (Intrinsics.areEqual(this.subView, "three")) {
+                updateDataForTab(2);
+            } else if (Intrinsics.areEqual(this.subView, "four")) {
+                updateDataForTab(3);
+            } else if (Intrinsics.areEqual(this.subView, "five")) {
+                updateDataForTab(4);
+            } else {
+                updateDataForTab(0);
+            }
+        } else if (Intrinsics.areEqual(this.mainView, "two")) {
+            FragmentDashboardBinding fragmentDashboardBinding39 = get_binding();
+            RecyclerView recyclerView14 = fragmentDashboardBinding39 != null ? fragmentDashboardBinding39.rvDashOne : null;
+            if (recyclerView14 != null) {
+                recyclerView14.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding40 = get_binding();
+            LinearLayout linearLayout3 = fragmentDashboardBinding40 != null ? fragmentDashboardBinding40.rvDashTwo : null;
+            if (linearLayout3 != null) {
+                linearLayout3.setVisibility(0);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding41 = get_binding();
+            RecyclerView recyclerView15 = fragmentDashboardBinding41 != null ? fragmentDashboardBinding41.rvDashAll : null;
+            if (recyclerView15 != null) {
+                recyclerView15.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding42 = get_binding();
+            HorizontalScrollView horizontalScrollView2 = fragmentDashboardBinding42 != null ? fragmentDashboardBinding42.hrView : null;
+            if (horizontalScrollView2 != null) {
+                horizontalScrollView2.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding43 = get_binding();
+            if (fragmentDashboardBinding43 != null && (imageView6 = fragmentDashboardBinding43.viewTwoBtn) != null) {
+                imageView6.setBackgroundResource(R.drawable.round_white_backgroundd);
+                Unit unit15 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding44 = get_binding();
+            if (fragmentDashboardBinding44 != null && (imageView5 = fragmentDashboardBinding44.viewOneBtn) != null) {
+                imageView5.setBackgroundResource(R.color.transparent);
+                Unit unit16 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding45 = get_binding();
+            if (fragmentDashboardBinding45 != null && (imageView4 = fragmentDashboardBinding45.viewThreeBtn) != null) {
+                imageView4.setBackgroundResource(R.color.transparent);
+                Unit unit17 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding46 = get_binding();
+            ImageView imageView16 = fragmentDashboardBinding46 != null ? fragmentDashboardBinding46.viewTwoBtn : null;
+            if (imageView16 != null) {
+                imageView16.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorBlack)));
+            }
+            FragmentDashboardBinding fragmentDashboardBinding47 = get_binding();
+            ImageView imageView17 = fragmentDashboardBinding47 != null ? fragmentDashboardBinding47.viewOneBtn : null;
+            if (imageView17 != null) {
+                imageView17.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorWhite)));
+            }
+            FragmentDashboardBinding fragmentDashboardBinding48 = get_binding();
+            ImageView imageView18 = fragmentDashboardBinding48 != null ? fragmentDashboardBinding48.viewThreeBtn : null;
+            if (imageView18 != null) {
+                imageView18.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorWhite)));
+            }
+        } else if (Intrinsics.areEqual(this.mainView, "three")) {
+            FragmentDashboardBinding fragmentDashboardBinding49 = get_binding();
+            RecyclerView recyclerView16 = fragmentDashboardBinding49 != null ? fragmentDashboardBinding49.rvDashOne : null;
+            if (recyclerView16 != null) {
+                recyclerView16.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding50 = get_binding();
+            LinearLayout linearLayout4 = fragmentDashboardBinding50 != null ? fragmentDashboardBinding50.rvDashTwo : null;
+            if (linearLayout4 != null) {
+                linearLayout4.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding51 = get_binding();
+            RecyclerView recyclerView17 = fragmentDashboardBinding51 != null ? fragmentDashboardBinding51.rvDashAll : null;
+            if (recyclerView17 != null) {
+                recyclerView17.setVisibility(0);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding52 = get_binding();
+            HorizontalScrollView horizontalScrollView3 = fragmentDashboardBinding52 != null ? fragmentDashboardBinding52.hrView : null;
+            if (horizontalScrollView3 != null) {
+                horizontalScrollView3.setVisibility(8);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding53 = get_binding();
+            if (fragmentDashboardBinding53 != null && (imageView3 = fragmentDashboardBinding53.viewThreeBtn) != null) {
+                imageView3.setBackgroundResource(R.drawable.round_white_backgroundd);
+                Unit unit18 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding54 = get_binding();
+            if (fragmentDashboardBinding54 != null && (imageView2 = fragmentDashboardBinding54.viewTwoBtn) != null) {
+                imageView2.setBackgroundResource(R.color.transparent);
+                Unit unit19 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding55 = get_binding();
+            if (fragmentDashboardBinding55 != null && (imageView = fragmentDashboardBinding55.viewOneBtn) != null) {
+                imageView.setBackgroundResource(R.color.transparent);
+                Unit unit20 = Unit.INSTANCE;
+            }
+            FragmentDashboardBinding fragmentDashboardBinding56 = get_binding();
+            ImageView imageView19 = fragmentDashboardBinding56 != null ? fragmentDashboardBinding56.viewThreeBtn : null;
+            if (imageView19 != null) {
+                imageView19.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorBlack)));
+            }
+            FragmentDashboardBinding fragmentDashboardBinding57 = get_binding();
+            ImageView imageView20 = fragmentDashboardBinding57 != null ? fragmentDashboardBinding57.viewTwoBtn : null;
+            if (imageView20 != null) {
+                imageView20.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorWhite)));
+            }
+            FragmentDashboardBinding fragmentDashboardBinding58 = get_binding();
+            ImageView imageView21 = fragmentDashboardBinding58 != null ? fragmentDashboardBinding58.viewOneBtn : null;
+            if (imageView21 != null) {
+                imageView21.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorWhite)));
+            }
+        }
+        FragmentDashboardBinding fragmentDashboardBinding59 = get_binding();
+        if (fragmentDashboardBinding59 != null && (imageView9 = fragmentDashboardBinding59.viewOneBtn) != null) {
+            imageView9.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda21
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$11(this.f$0, view);
+                }
+            });
+            Unit unit21 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding60 = get_binding();
+        if (fragmentDashboardBinding60 != null && (cardView = fragmentDashboardBinding60.noticeBtn) != null) {
+            cardView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda22
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$12(this.f$0, view);
+                }
+            });
+            Unit unit22 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding61 = get_binding();
+        if (fragmentDashboardBinding61 != null && (imageView8 = fragmentDashboardBinding61.viewTwoBtn) != null) {
+            imageView8.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda23
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$13(this.f$0, view);
+                }
+            });
+            Unit unit23 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding62 = get_binding();
+        if (fragmentDashboardBinding62 != null && (imageView7 = fragmentDashboardBinding62.viewThreeBtn) != null) {
+            imageView7.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda24
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$14(this.f$0, view);
+                }
+            });
+            Unit unit24 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding63 = get_binding();
+        if (fragmentDashboardBinding63 != null && (textView6 = fragmentDashboardBinding63.academicsBtn) != null) {
+            textView6.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda25
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$15(this.f$0, view);
+                }
+            });
+            Unit unit25 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding64 = get_binding();
+        if (fragmentDashboardBinding64 != null && (textView5 = fragmentDashboardBinding64.feesBtn) != null) {
+            textView5.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda26
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$16(this.f$0, view);
+                }
+            });
+            Unit unit26 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding65 = get_binding();
+        if (fragmentDashboardBinding65 != null && (textView4 = fragmentDashboardBinding65.informationBtn) != null) {
+            textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda27
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$17(this.f$0, view);
+                }
+            });
+            Unit unit27 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding66 = get_binding();
+        if (fragmentDashboardBinding66 != null && (textView3 = fragmentDashboardBinding66.dateTv) != null) {
+            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda28
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$18(this.f$0, view);
+                }
+            });
+            Unit unit28 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding67 = get_binding();
+        if (fragmentDashboardBinding67 != null && (textView2 = fragmentDashboardBinding67.officeBtn) != null) {
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda29
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$19(this.f$0, view);
+                }
+            });
+            Unit unit29 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding68 = get_binding();
+        if (fragmentDashboardBinding68 != null && (textView = fragmentDashboardBinding68.placementBtn) != null) {
+            textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda30
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.setUp$lambda$20(this.f$0, view);
+                }
+            });
+            Unit unit30 = Unit.INSTANCE;
+        }
+        listenResponse2();
+        listenTableResponse();
+        Calendar calendar = Calendar.getInstance();
+        int i = calendar.get(1);
+        int i2 = calendar.get(2);
+        String str2 = i + HelpFormatter.DEFAULT_OPT_PREFIX + (i2 + 1) + HelpFormatter.DEFAULT_OPT_PREFIX + calendar.get(5);
+        LocalDate localDateNow3 = LocalDate.now();
+        DateTimeFormatter dateTimeFormatterOfPattern4 = DateTimeFormatter.ofPattern("EEEE, yyyy-MM-dd");
+        FragmentDashboardBinding fragmentDashboardBinding69 = get_binding();
+        TextView textView15 = fragmentDashboardBinding69 != null ? fragmentDashboardBinding69.dateTv : null;
+        if (textView15 != null) {
+            textView15.setText(localDateNow3.format(dateTimeFormatterOfPattern4));
+        }
+        final String outputDateStr = new SimpleDateFormat("yyyy-MM-dd").format(new SimpleDateFormat("yyyy-M-d").parse(str2));
+        Intrinsics.checkNotNullExpressionValue(outputDateStr, "outputDateStr");
+        this.date = outputDateStr;
+        DashboardViewModel.loadDashboardSequentially$default(getDashboardViewModel(), outputDateStr, null, false, 4, null);
+        DashboardViewModel.getAttDetails$default(getDashboardViewModel(), false, 1, null);
+        FragmentDashboardBinding fragmentDashboardBinding70 = get_binding();
+        TextView textView16 = fragmentDashboardBinding70 != null ? fragmentDashboardBinding70.dashUserName : null;
+        if (textView16 != null) {
+            textView16.setText(getPreference().getUserProName());
+        }
+        FragmentDashboardBinding fragmentDashboardBinding71 = get_binding();
+        TextView textView17 = fragmentDashboardBinding71 != null ? fragmentDashboardBinding71.dashUserSem : null;
+        if (textView17 != null) {
+            textView17.setText(getPreference().getUserSem());
+        }
+        FragmentDashboardBinding fragmentDashboardBinding72 = get_binding();
+        TextView textView18 = fragmentDashboardBinding72 != null ? fragmentDashboardBinding72.dashUserDept : null;
+        if (textView18 != null) {
+            textView18.setText(getPreference().getUserCourse());
+        }
+        System.out.println((Object) getPreference().getUserProName());
+        if (Intrinsics.areEqual(getPreference().getUserType(), "2")) {
+            getAdapter().addItems(DashboardItems.INSTANCE.getTitleParent(), DashboardItems.INSTANCE.getIconsParents());
+        } else if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "tkmce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sahrdaya", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "uat", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "baselius", false, 2, (Object) null)) {
+            getAdapter().addItems(DashboardItems.INSTANCE.getTitleTkm(), DashboardItems.INSTANCE.getIconsTkm());
+        } else {
+            getAdapter().addItems(DashboardItems.INSTANCE.getTitle(), DashboardItems.INSTANCE.getIcons());
+        }
+        getAdapter().setCallBack(this);
+        FragmentManager childFragmentManager = getChildFragmentManager();
+        Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
+        DashTimeTableAdapter dashTimeTableAdapter = new DashTimeTableAdapter(childFragmentManager);
+        this.tableAdapter = dashTimeTableAdapter;
+        dashTimeTableAdapter.setCallBack(this);
+        FragmentDashboardBinding fragmentDashboardBinding73 = get_binding();
+        BoundaryAwareViewPager boundaryAwareViewPager2 = fragmentDashboardBinding73 != null ? fragmentDashboardBinding73.timetablePagerHome : null;
+        if (boundaryAwareViewPager2 != null) {
+            DashTimeTableAdapter dashTimeTableAdapter2 = this.tableAdapter;
+            if (dashTimeTableAdapter2 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("tableAdapter");
+                dashTimeTableAdapter2 = null;
+            }
+            boundaryAwareViewPager2.setAdapter(dashTimeTableAdapter2);
+        }
+        FragmentDashboardBinding fragmentDashboardBinding74 = get_binding();
+        BoundaryAwareViewPager boundaryAwareViewPager3 = fragmentDashboardBinding74 != null ? fragmentDashboardBinding74.timetablePagerHome : null;
+        if (boundaryAwareViewPager3 != null) {
+            boundaryAwareViewPager3.setSaveEnabled(false);
+        }
+        FragmentDashboardBinding fragmentDashboardBinding75 = get_binding();
+        BoundaryAwareViewPager boundaryAwareViewPager4 = fragmentDashboardBinding75 != null ? fragmentDashboardBinding75.timetablePagerHome : null;
+        if (boundaryAwareViewPager4 != null) {
+            boundaryAwareViewPager4.setOffscreenPageLimit(6);
+        }
+        FragmentDashboardBinding fragmentDashboardBinding76 = get_binding();
+        if (fragmentDashboardBinding76 != null && (tabLayout = fragmentDashboardBinding76.tabs) != null) {
+            FragmentDashboardBinding fragmentDashboardBinding77 = get_binding();
+            tabLayout.setupWithViewPager(fragmentDashboardBinding77 != null ? fragmentDashboardBinding77.timetablePagerHome : null);
+            Unit unit31 = Unit.INSTANCE;
+        }
+        FragmentDashboardBinding fragmentDashboardBinding78 = get_binding();
+        BoundaryAwareViewPager boundaryAwareViewPager5 = fragmentDashboardBinding78 != null ? fragmentDashboardBinding78.timetablePagerHome : null;
+        if (!(boundaryAwareViewPager5 instanceof BoundaryAwareViewPager)) {
+            boundaryAwareViewPager5 = null;
+        }
+        if (boundaryAwareViewPager5 != null) {
+            boundaryAwareViewPager5.setBoundaryCallback(new BoundaryAwareViewPager.BoundaryCallback() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment.setUp.24
+                @Override // in.etuwa.app.ui.dashboard.dashtable.BoundaryAwareViewPager.BoundaryCallback
+                public void onSwipePastStart() {
+                    if (DashboardFragment.this.isLoadingWeek) {
+                        return;
+                    }
+                    DashboardFragment.this.isLoadingWeek = true;
+                    DashboardFragment.this.navigationDirection = -1;
+                    DashboardFragment.this.shiftWeek(-7);
+                }
+
+                @Override // in.etuwa.app.ui.dashboard.dashtable.BoundaryAwareViewPager.BoundaryCallback
+                public void onSwipePastEnd() {
+                    if (DashboardFragment.this.isLoadingWeek) {
+                        return;
+                    }
+                    DashboardFragment.this.isLoadingWeek = true;
+                    DashboardFragment.this.navigationDirection = 1;
+                    DashboardFragment.this.shiftWeek(7);
+                }
+            });
+        }
+        if (getPreference().getNewLogin()) {
+            this.i = 0;
+            listenSurveyStatus();
+            listenPoSurveyStatus();
+            listenCourseSurveyStatus();
+            listenSurveyMandatoryStatus();
+            DashboardViewModel.getSurveyMandatoryStatus$default(getDashboardViewModel(), false, 1, null);
+        } else {
+            this.i = 0;
+            listenSurveyStatus();
+            listenPoSurveyStatus();
+            listenCourseSurveyStatus();
+            listenSurveyMandatoryStatus();
+            DashboardViewModel.getSurveyMandatoryStatus$default(getDashboardViewModel(), false, 1, null);
+            try {
+                if (getPreference().getUserImg().length() > 0) {
+                    RequestCreator requestCreatorCenterCrop = Picasso.get().load(getPreference().getUserImg()).placeholder(R.drawable.ic_user_profile).error(R.drawable.ic_user_profile).resize(90, 90).centerCrop();
+                    FragmentDashboardBinding fragmentDashboardBinding79 = get_binding();
+                    ShapeableImageView shapeableImageView = fragmentDashboardBinding79 != null ? fragmentDashboardBinding79.userIcon : null;
+                    Intrinsics.checkNotNull(shapeableImageView);
+                    requestCreatorCenterCrop.into(shapeableImageView);
+                }
+            } catch (NumberFormatException unused) {
+            }
+        }
+        FragmentDashboardBinding fragmentDashboardBinding80 = get_binding();
+        if (fragmentDashboardBinding80 == null || (swipeRefreshLayout = fragmentDashboardBinding80.swipeLayout) == null) {
+            return;
+        }
+        swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda31
+            @Override // androidx.swiperefreshlayout.widget.SwipeRefreshLayout.OnRefreshListener
+            public final void onRefresh() {
+                DashboardFragment.setUp$lambda$21(this.f$0, outputDateStr);
+            }
+        });
+        Unit unit32 = Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1700,7 +2428,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         DashboardViewModel dashboardViewModel = this$0.getDashboardViewModel();
         Intrinsics.checkNotNullExpressionValue(outputDateStr, "outputDateStr");
-        dashboardViewModel.loadDashboardSequentially(outputDateStr, null);
+        DashboardViewModel.loadDashboardSequentially$default(dashboardViewModel, outputDateStr, null, false, 4, null);
         FragmentDashboardBinding fragmentDashboardBinding = this$0.get_binding();
         SwipeRefreshLayout swipeRefreshLayout = fragmentDashboardBinding != null ? fragmentDashboardBinding.swipeLayout : null;
         if (swipeRefreshLayout == null) {
@@ -1866,10 +2594,43 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
 
     private final void forceupdate(int versionCode) {
         System.out.println(versionCode);
-        System.out.println(405);
-        System.out.println(405);
-        if (405 < versionCode) {
+        System.out.println(BuildConfig.VERSION_CODE);
+        System.out.println(BuildConfig.VERSION_CODE);
+        if (443 < versionCode) {
             showUpdateDialog2();
+        }
+    }
+
+    private final void checkFirebaseForceUpdate() {
+        try {
+            final FirebaseRemoteConfig firebaseRemoteConfig = FirebaseRemoteConfig.getInstance();
+            Intrinsics.checkNotNullExpressionValue(firebaseRemoteConfig, "getInstance()");
+            FirebaseRemoteConfigSettings firebaseRemoteConfigSettingsBuild = new FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(0L).build();
+            Intrinsics.checkNotNullExpressionValue(firebaseRemoteConfigSettingsBuild, "Builder()\n              …\n                .build()");
+            firebaseRemoteConfig.setConfigSettingsAsync(firebaseRemoteConfigSettingsBuild);
+            firebaseRemoteConfig.setDefaultsAsync(MapsKt.mapOf(TuplesKt.to("min_version_code", 443L)));
+            firebaseRemoteConfig.fetchAndActivate().addOnCompleteListener(new OnCompleteListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda38
+                @Override // com.google.android.gms.tasks.OnCompleteListener
+                public final void onComplete(Task task) {
+                    DashboardFragment.checkFirebaseForceUpdate$lambda$22(this.f$0, firebaseRemoteConfig, task);
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void checkFirebaseForceUpdate$lambda$22(DashboardFragment this$0, FirebaseRemoteConfig remoteConfig, Task task) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(remoteConfig, "$remoteConfig");
+        Intrinsics.checkNotNullParameter(task, "task");
+        if (task.isSuccessful() && this$0.isAdded() && this$0.getActivity() != null) {
+            long j = remoteConfig.getLong("min_version_code");
+            Log.d("RemoteConfig", "Current: 443, Required: " + j);
+            if (443 < j) {
+                this$0.showUpdateDialog2();
+            }
         }
     }
 
@@ -1905,14 +2666,14 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         getDashboardViewModel().getDashResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda7
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                DashboardFragment.listenResponse$lambda$26(this.f$0, (Resource) obj);
+                DashboardFragment.listenResponse$lambda$27(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    public static final void listenResponse$lambda$26(DashboardFragment this$0, Resource resource) {
+    public static final void listenResponse$lambda$27(DashboardFragment this$0, Resource resource) {
         MainCallBackListener mainCallBackListener;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -1939,9 +2700,15 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         if (dashResponse != null) {
             try {
                 this$0.getDashboardViewModel().storeUpdateResponse(dashResponse.getBatchId(), dashResponse.getSemId(), dashResponse.getCurnt_sem(), dashResponse.getHostelStatus(), dashResponse.getHostel(), dashResponse.getCourse(), dashResponse.getUrl(), dashResponse.getLogout_status());
+                this$0.getPreference().setAcademicPartial(dashResponse.getAcademic_partial());
+                this$0.getPreference().setTransportPartial(dashResponse.getTransport_partial());
+                this$0.getPreference().setHostelPartial(dashResponse.getHostel_partial());
+                SharedPrefManager preference = this$0.getPreference();
+                Boolean boolIsStudentLeave = dashResponse.isStudentLeave();
+                preference.setIsStudentLeave(boolIsStudentLeave != null ? boolIsStudentLeave.booleanValue() : false);
                 this$0.isEngnr = Boolean.valueOf(dashResponse.isEngnr());
                 String baseUrl = this$0.getPreference().getBaseUrl();
-                Boolean boolValueOf = Boolean.valueOf(StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sahrdaya", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "uat", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "vjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "jecc", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "demo", false, 2, (Object) null));
+                Boolean boolValueOf = Boolean.valueOf(StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "tkmce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sahrdaya", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "sjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "uat", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "vjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "jecc", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "demo", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "baselius", false, 2, (Object) null));
                 this$0.isExam = boolValueOf;
                 if (Intrinsics.areEqual((Object) boolValueOf, (Object) true)) {
                     DashBoardViewAllAdapter adapterDashAll = this$0.getAdapterDashAll();
@@ -2156,7 +2923,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
                 }
             } catch (Exception unused) {
             }
-            if (405 < dashResponse.getCurrentVersion()) {
+            if (443 < dashResponse.getCurrentVersion()) {
                 this$0.showUpdateDialog();
                 return;
             }
@@ -2527,7 +3294,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
                     AttendanceDetails data = resource.getData();
                     if (data != null) {
                         DashboardFragment dashboardFragment = DashboardFragment.this;
-                        if (Intrinsics.areEqual(data.getAttendance_forthesem(), "N/A")) {
+                        if (Intrinsics.areEqual(data.getAttendance_forthesem(), "N/A") || Intrinsics.areEqual(data.getAttendance_forthesem(), HelpFormatter.DEFAULT_OPT_PREFIX)) {
                             return;
                         }
                         FragmentDashboardBinding fragmentDashboardBinding = dashboardFragment.get_binding();
@@ -2798,68 +3565,46 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         }));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x000d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
+    /* JADX WARN: Code duplicated, block: B:7:0x000d  */
     private final void showUpdateDialog2() {
-        /*
-            r5 = this;
-            com.google.android.material.bottomsheet.BottomSheetDialog r0 = r5.forceUpdateDialog
-            r1 = 0
-            if (r0 == 0) goto Ld
-            boolean r0 = r0.isShowing()
-            r2 = 1
-            if (r0 != r2) goto Ld
-            goto Le
-        Ld:
-            r2 = 0
-        Le:
-            if (r2 == 0) goto L11
-            return
-        L11:
-            com.google.android.material.bottomsheet.BottomSheetDialog r0 = new com.google.android.material.bottomsheet.BottomSheetDialog
-            android.content.Context r2 = r5.requireContext()
-            int r3 = in.etuwa.app.R.style.TransparentBottomSheetDialog
-            r0.<init>(r2, r3)
-            android.view.LayoutInflater r2 = r5.getLayoutInflater()
-            int r3 = in.etuwa.app.R.layout.bottom_sheet_force_update
-            r4 = 0
-            android.view.View r2 = r2.inflate(r3, r4)
-            r0.setContentView(r2)
-            r0.setCancelable(r1)
-            r0.setCanceledOnTouchOutside(r1)
-            int r3 = com.google.android.material.R.id.design_bottom_sheet
-            android.view.View r3 = r0.findViewById(r3)
-            android.widget.FrameLayout r3 = (android.widget.FrameLayout) r3
-            if (r3 == 0) goto L4c
-            android.view.View r3 = (android.view.View) r3
-            com.google.android.material.bottomsheet.BottomSheetBehavior r3 = com.google.android.material.bottomsheet.BottomSheetBehavior.from(r3)
-            java.lang.String r4 = "from(it)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r4)
-            r3.setDraggable(r1)
-            r1 = 3
-            r3.setState(r1)
-        L4c:
-            in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda34 r1 = new in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda34
-            r1.<init>()
-            r0.setOnKeyListener(r1)
-            int r1 = in.etuwa.app.R.id.btnUpdate
-            android.view.View r1 = r2.findViewById(r1)
-            android.widget.TextView r1 = (android.widget.TextView) r1
-            in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda35 r2 = new in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda35
-            r2.<init>()
-            r1.setOnClickListener(r2)
-            r0.show()
-            r5.forceUpdateDialog = r0
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.dashboard.DashboardFragment.showUpdateDialog2():void");
+        boolean z;
+        BottomSheetDialog bottomSheetDialog = this.forceUpdateDialog;
+        if (bottomSheetDialog != null) {
+            z = bottomSheetDialog.isShowing();
+        }
+        if (z) {
+            return;
+        }
+        BottomSheetDialog bottomSheetDialog2 = new BottomSheetDialog(requireContext(), R.style.TransparentBottomSheetDialog);
+        View viewInflate = getLayoutInflater().inflate(R.layout.bottom_sheet_force_update, (ViewGroup) null);
+        bottomSheetDialog2.setContentView(viewInflate);
+        bottomSheetDialog2.setCancelable(false);
+        bottomSheetDialog2.setCanceledOnTouchOutside(false);
+        FrameLayout frameLayout = (FrameLayout) bottomSheetDialog2.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+        if (frameLayout != null) {
+            BottomSheetBehavior bottomSheetBehaviorFrom = BottomSheetBehavior.from(frameLayout);
+            Intrinsics.checkNotNullExpressionValue(bottomSheetBehaviorFrom, "from(it)");
+            bottomSheetBehaviorFrom.setDraggable(false);
+            bottomSheetBehaviorFrom.setState(3);
+        }
+        bottomSheetDialog2.setOnKeyListener(new DialogInterface.OnKeyListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda34
+            @Override // android.content.DialogInterface.OnKeyListener
+            public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+                return DashboardFragment.showUpdateDialog2$lambda$29(dialogInterface, i, keyEvent);
+            }
+        });
+        ((TextView) viewInflate.findViewById(R.id.btnUpdate)).setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda35
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                DashboardFragment.showUpdateDialog2$lambda$30(this.f$0, view);
+            }
+        });
+        bottomSheetDialog2.show();
+        this.forceUpdateDialog = bottomSheetDialog2;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showUpdateDialog2$lambda$29(DashboardFragment this$0, View view) {
+    public static final void showUpdateDialog2$lambda$30(DashboardFragment this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.gotToPlaystore2();
     }
@@ -2892,7 +3637,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     /* JADX INFO: renamed from: in.etuwa.app.ui.dashboard.DashboardFragment$listenTableResponse$1, reason: invalid class name and case insensitive filesystem */
     /* JADX INFO: compiled from: DashboardFragment.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u001a\u0010\u0002\u001a\u0016\u0012\u0004\u0012\u00020\u0004 \u0005*\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "it", "Lin/etuwa/app/utils/Resource;", "Lin/etuwa/app/ui/dashboard/dashtable/TimeTableMonthlyNewResponse;", "kotlin.jvm.PlatformType", "invoke"}, k = 3, mv = {1, 8, 0}, xi = 48)
-    static final class C02211 extends Lambda implements Function1<Resource<? extends TimeTableMonthlyNewResponse>, Unit> {
+    static final class C02191 extends Lambda implements Function1<Resource<? extends TimeTableMonthlyNewResponse>, Unit> {
 
         /* JADX INFO: renamed from: in.etuwa.app.ui.dashboard.DashboardFragment$listenTableResponse$1$WhenMappings */
         /* JADX INFO: compiled from: DashboardFragment.kt */
@@ -2922,7 +3667,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
             }
         }
 
-        C02211() {
+        C02191() {
             super(1);
         }
 
@@ -2954,10 +3699,10 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
                         dashboardFragment.getTitle().addAll(dashboardFragment.getSelected());
                         FragmentDashboardBinding fragmentDashboardBinding = dashboardFragment.get_binding();
                         if (fragmentDashboardBinding != null && (boundaryAwareViewPager = fragmentDashboardBinding.timetablePagerHome) != null) {
-                            boundaryAwareViewPager.post(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$listenTableResponse$1$$ExternalSyntheticLambda0
+                            boundaryAwareViewPager.post(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$listenTableResponse$1$$ExternalSyntheticLambda3
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    DashboardFragment.C02211.invoke$lambda$5$lambda$4(dashboardFragment, data);
+                                    DashboardFragment.C02191.invoke$lambda$10$lambda$9(dashboardFragment, data);
                                 }
                             });
                         }
@@ -2977,12 +3722,20 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
             if (i == 2) {
                 DashboardFragment.this.showProgress();
                 if (!DashboardFragment.this.isLoadingWeek) {
-                    FragmentDashboardBinding fragmentDashboardBinding3 = DashboardFragment.this.get_binding();
-                    BoundaryAwareViewPager boundaryAwareViewPager2 = fragmentDashboardBinding3 != null ? fragmentDashboardBinding3.timetablePagerHome : null;
-                    if (boundaryAwareViewPager2 == null) {
+                    DashTimeTableAdapter dashTimeTableAdapter = DashboardFragment.this.tableAdapter;
+                    if (dashTimeTableAdapter == null) {
+                        Intrinsics.throwUninitializedPropertyAccessException("tableAdapter");
+                        dashTimeTableAdapter = null;
+                    }
+                    if (dashTimeTableAdapter.getCount() == 0) {
+                        FragmentDashboardBinding fragmentDashboardBinding3 = DashboardFragment.this.get_binding();
+                        BoundaryAwareViewPager boundaryAwareViewPager2 = fragmentDashboardBinding3 != null ? fragmentDashboardBinding3.timetablePagerHome : null;
+                        if (boundaryAwareViewPager2 == null) {
+                            return;
+                        }
+                        boundaryAwareViewPager2.setVisibility(8);
                         return;
                     }
-                    boundaryAwareViewPager2.setVisibility(8);
                     return;
                 }
                 DashboardFragment.showTimetableLoading$default(DashboardFragment.this, null, 1, null);
@@ -3041,22 +3794,165 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Removed duplicated region for block: B:40:0x00ab  */
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        public static final void invoke$lambda$5$lambda$4(in.etuwa.app.ui.dashboard.DashboardFragment r7, in.etuwa.app.ui.dashboard.dashtable.TimeTableMonthlyNewResponse r8) {
-            /*
-                Method dump skipped, instruction units count: 336
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.dashboard.DashboardFragment.C02211.invoke$lambda$5$lambda$4(in.etuwa.app.ui.dashboard.DashboardFragment, in.etuwa.app.ui.dashboard.dashtable.TimeTableMonthlyNewResponse):void");
+        /* JADX WARN: Code duplicated, block: B:22:0x0062  */
+        /* JADX WARN: Code duplicated, block: B:33:0x007f  */
+        /* JADX WARN: Code duplicated, block: B:86:0x014e  */
+        public static final void invoke$lambda$10$lambda$9(DashboardFragment this$0, TimeTableMonthlyNewResponse response) {
+            BoundaryAwareViewPager boundaryAwareViewPager;
+            BoundaryAwareViewPager boundaryAwareViewPager2;
+            ViewPropertyAnimator viewPropertyAnimatorAnimate;
+            ViewPropertyAnimator viewPropertyAnimatorAlpha;
+            ViewPropertyAnimator duration;
+            BoundaryAwareViewPager boundaryAwareViewPager3;
+            LocalDate localDate;
+            LocalDate localDate2;
+            LocalDate localDate3;
+            String str;
+            Intrinsics.checkNotNullParameter(this$0, "this$0");
+            Intrinsics.checkNotNullParameter(response, "$response");
+            DashTimeTableAdapter dashTimeTableAdapter = this$0.tableAdapter;
+            if (dashTimeTableAdapter == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("tableAdapter");
+                dashTimeTableAdapter = null;
+            }
+            dashTimeTableAdapter.addItems(response.getTimetable(), this$0.getTitle(), this$0.getDate(), this$0.getId());
+            if (response.getTimetable().isEmpty()) {
+                this$0.hideTimetableLoading();
+                try {
+                    String date = this$0.getDate();
+                    localDate = date != null ? LocalDate.parse(date) : null;
+                } catch (Exception unused) {
+                }
+                try {
+                    String semester_start_date = response.getSemester_start_date();
+                    if (semester_start_date == null) {
+                        localDate2 = null;
+                    } else {
+                        if (!(!StringsKt.isBlank(semester_start_date))) {
+                            semester_start_date = null;
+                        }
+                        if (semester_start_date != null) {
+                            localDate2 = LocalDate.parse(semester_start_date);
+                        } else {
+                            localDate2 = null;
+                        }
+                    }
+                } catch (Exception unused2) {
+                }
+                try {
+                    String semester_end_date = response.getSemester_end_date();
+                    if (semester_end_date == null) {
+                        localDate3 = null;
+                    } else {
+                        if (!(true ^ StringsKt.isBlank(semester_end_date))) {
+                            semester_end_date = null;
+                        }
+                        if (semester_end_date != null) {
+                            localDate3 = LocalDate.parse(semester_end_date);
+                        } else {
+                            localDate3 = null;
+                        }
+                    }
+                } catch (Exception unused3) {
+                }
+                DateTimeFormatter dateTimeFormatterOfPattern = DateTimeFormatter.ofPattern("dd MMM yyyy");
+                if (localDate != null && localDate2 != null && localDate.isBefore(ValidChecker$$ExternalSyntheticApiModelOutline0.m602m((Object) localDate2))) {
+                    str = "Semester hasn’t started yet\nStarts on " + localDate2.format(dateTimeFormatterOfPattern);
+                } else if (localDate == null || localDate3 == null || !localDate.isAfter(ValidChecker$$ExternalSyntheticApiModelOutline0.m602m((Object) localDate3))) {
+                    str = "No timetable available for this date";
+                } else {
+                    str = "Semester has ended\nEnded on " + localDate3.format(dateTimeFormatterOfPattern);
+                }
+                FragmentDashboardBinding fragmentDashboardBinding = this$0.get_binding();
+                TextView textView = fragmentDashboardBinding != null ? fragmentDashboardBinding.noTimetableTv : null;
+                if (textView != null) {
+                    textView.setText(str);
+                }
+                FragmentDashboardBinding fragmentDashboardBinding2 = this$0.get_binding();
+                TextView textView2 = fragmentDashboardBinding2 != null ? fragmentDashboardBinding2.noTimetableTv : null;
+                if (textView2 != null) {
+                    textView2.setVisibility(0);
+                }
+                FragmentDashboardBinding fragmentDashboardBinding3 = this$0.get_binding();
+                boundaryAwareViewPager = fragmentDashboardBinding3 != null ? fragmentDashboardBinding3.timetablePagerHome : null;
+                if (boundaryAwareViewPager == null) {
+                    return;
+                }
+                boundaryAwareViewPager.setVisibility(8);
+                return;
+            }
+            int iIntValue = -1;
+            if (this$0.pendingScrollToDate == null) {
+                if (this$0.navigationDirection == -1) {
+                    DashTimeTableAdapter dashTimeTableAdapter2 = this$0.tableAdapter;
+                    if (dashTimeTableAdapter2 == null) {
+                        Intrinsics.throwUninitializedPropertyAccessException("tableAdapter");
+                        dashTimeTableAdapter2 = null;
+                    }
+                    iIntValue = dashTimeTableAdapter2.getCount() - 1;
+                } else if (this$0.navigationDirection == 1) {
+                    iIntValue = 0;
+                } else {
+                    String str2 = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+                    Iterator<String> it = this$0.getSelected().iterator();
+                    int i = 0;
+                    while (it.hasNext()) {
+                        if (Intrinsics.areEqual(it.next(), str2)) {
+                            iIntValue = i;
+                            break;
+                        }
+                        i++;
+                    }
+                    Integer numValueOf = Integer.valueOf(iIntValue);
+                    if (!(numValueOf.intValue() >= 0)) {
+                        numValueOf = null;
+                    }
+                    if (numValueOf != null) {
+                        iIntValue = numValueOf.intValue();
+                    } else {
+                        iIntValue = 0;
+                    }
+                }
+            } else {
+                Iterator<String> it2 = this$0.getSelected().iterator();
+                int i2 = 0;
+                while (it2.hasNext()) {
+                    if (Intrinsics.areEqual(it2.next(), this$0.pendingScrollToDate)) {
+                        iIntValue = i2;
+                        break;
+                    }
+                    i2++;
+                }
+                this$0.pendingScrollToDate = null;
+                if (iIntValue < 0) {
+                    iIntValue = 0;
+                }
+            }
+            FragmentDashboardBinding fragmentDashboardBinding4 = this$0.get_binding();
+            if (fragmentDashboardBinding4 != null && (boundaryAwareViewPager3 = fragmentDashboardBinding4.timetablePagerHome) != null) {
+                boundaryAwareViewPager3.setCurrentItem(iIntValue, false);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding5 = this$0.get_binding();
+            BoundaryAwareViewPager boundaryAwareViewPager4 = fragmentDashboardBinding5 != null ? fragmentDashboardBinding5.timetablePagerHome : null;
+            if (boundaryAwareViewPager4 != null) {
+                boundaryAwareViewPager4.setAlpha(0.0f);
+            }
+            FragmentDashboardBinding fragmentDashboardBinding6 = this$0.get_binding();
+            boundaryAwareViewPager = fragmentDashboardBinding6 != null ? fragmentDashboardBinding6.timetablePagerHome : null;
+            if (boundaryAwareViewPager != null) {
+                boundaryAwareViewPager.setVisibility(0);
+            }
+            this$0.hideTimetableLoading();
+            FragmentDashboardBinding fragmentDashboardBinding7 = this$0.get_binding();
+            if (fragmentDashboardBinding7 != null && (boundaryAwareViewPager2 = fragmentDashboardBinding7.timetablePagerHome) != null && (viewPropertyAnimatorAnimate = boundaryAwareViewPager2.animate()) != null && (viewPropertyAnimatorAlpha = viewPropertyAnimatorAnimate.alpha(1.0f)) != null && (duration = viewPropertyAnimatorAlpha.setDuration(300L)) != null) {
+                duration.start();
+            }
+            this$0.navigationDirection = 0;
         }
     }
 
     private final void listenTableResponse() {
-        getDashboardViewModel().getResponse().observe(getViewLifecycleOwner(), new DashboardFragment$sam$androidx_lifecycle_Observer$0(new C02211()));
+        getDashboardViewModel().getResponse().observe(getViewLifecycleOwner(), new DashboardFragment$sam$androidx_lifecycle_Observer$0(new C02191()));
     }
 
     private final void listenSurveyMandatoryStatus() {
@@ -3451,69 +4347,54 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x000d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
+    /* JADX WARN: Code duplicated, block: B:7:0x000d  */
     private final void showUpdateDialog() {
-        /*
-            r5 = this;
-            com.google.android.material.bottomsheet.BottomSheetDialog r0 = r5.forceUpdateDialog     // Catch: java.lang.Exception -> L69
-            r1 = 0
-            if (r0 == 0) goto Ld
-            boolean r0 = r0.isShowing()     // Catch: java.lang.Exception -> L69
-            r2 = 1
-            if (r0 != r2) goto Ld
-            goto Le
-        Ld:
-            r2 = 0
-        Le:
-            if (r2 == 0) goto L11
-            return
-        L11:
-            com.google.android.material.bottomsheet.BottomSheetDialog r0 = new com.google.android.material.bottomsheet.BottomSheetDialog     // Catch: java.lang.Exception -> L69
-            android.content.Context r2 = r5.requireContext()     // Catch: java.lang.Exception -> L69
-            int r3 = in.etuwa.app.R.style.TransparentBottomSheetDialog     // Catch: java.lang.Exception -> L69
-            r0.<init>(r2, r3)     // Catch: java.lang.Exception -> L69
-            android.view.LayoutInflater r2 = r5.getLayoutInflater()     // Catch: java.lang.Exception -> L69
-            int r3 = in.etuwa.app.R.layout.bottom_sheet_force_update     // Catch: java.lang.Exception -> L69
-            r4 = 0
-            android.view.View r2 = r2.inflate(r3, r4)     // Catch: java.lang.Exception -> L69
-            r0.setContentView(r2)     // Catch: java.lang.Exception -> L69
-            r0.setCancelable(r1)     // Catch: java.lang.Exception -> L69
-            r0.setCanceledOnTouchOutside(r1)     // Catch: java.lang.Exception -> L69
-            int r3 = com.google.android.material.R.id.design_bottom_sheet     // Catch: java.lang.Exception -> L69
-            android.view.View r3 = r0.findViewById(r3)     // Catch: java.lang.Exception -> L69
-            android.widget.FrameLayout r3 = (android.widget.FrameLayout) r3     // Catch: java.lang.Exception -> L69
-            if (r3 == 0) goto L4c
-            android.view.View r3 = (android.view.View) r3     // Catch: java.lang.Exception -> L69
-            com.google.android.material.bottomsheet.BottomSheetBehavior r3 = com.google.android.material.bottomsheet.BottomSheetBehavior.from(r3)     // Catch: java.lang.Exception -> L69
-            java.lang.String r4 = "from(it)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r4)     // Catch: java.lang.Exception -> L69
-            r3.setDraggable(r1)     // Catch: java.lang.Exception -> L69
-            r1 = 3
-            r3.setState(r1)     // Catch: java.lang.Exception -> L69
-        L4c:
-            in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda36 r1 = new in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda36     // Catch: java.lang.Exception -> L69
-            r1.<init>()     // Catch: java.lang.Exception -> L69
-            r0.setOnKeyListener(r1)     // Catch: java.lang.Exception -> L69
-            int r1 = in.etuwa.app.R.id.btnUpdate     // Catch: java.lang.Exception -> L69
-            android.view.View r1 = r2.findViewById(r1)     // Catch: java.lang.Exception -> L69
-            android.widget.Button r1 = (android.widget.Button) r1     // Catch: java.lang.Exception -> L69
-            in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda37 r2 = new in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda37     // Catch: java.lang.Exception -> L69
-            r2.<init>()     // Catch: java.lang.Exception -> L69
-            r1.setOnClickListener(r2)     // Catch: java.lang.Exception -> L69
-            r0.show()     // Catch: java.lang.Exception -> L69
-            r5.forceUpdateDialog = r0     // Catch: java.lang.Exception -> L69
-        L69:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.dashboard.DashboardFragment.showUpdateDialog():void");
+        boolean z;
+        try {
+            BottomSheetDialog bottomSheetDialog = this.forceUpdateDialog;
+            if (bottomSheetDialog != null) {
+                z = true;
+                if (!bottomSheetDialog.isShowing()) {
+                    z = false;
+                }
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            BottomSheetDialog bottomSheetDialog2 = new BottomSheetDialog(requireContext(), R.style.TransparentBottomSheetDialog);
+            View viewInflate = getLayoutInflater().inflate(R.layout.bottom_sheet_force_update, (ViewGroup) null);
+            bottomSheetDialog2.setContentView(viewInflate);
+            bottomSheetDialog2.setCancelable(false);
+            bottomSheetDialog2.setCanceledOnTouchOutside(false);
+            FrameLayout frameLayout = (FrameLayout) bottomSheetDialog2.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (frameLayout != null) {
+                BottomSheetBehavior bottomSheetBehaviorFrom = BottomSheetBehavior.from(frameLayout);
+                Intrinsics.checkNotNullExpressionValue(bottomSheetBehaviorFrom, "from(it)");
+                bottomSheetBehaviorFrom.setDraggable(false);
+                bottomSheetBehaviorFrom.setState(3);
+            }
+            bottomSheetDialog2.setOnKeyListener(new DialogInterface.OnKeyListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda36
+                @Override // android.content.DialogInterface.OnKeyListener
+                public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+                    return DashboardFragment.showUpdateDialog$lambda$32(dialogInterface, i, keyEvent);
+                }
+            });
+            ((Button) viewInflate.findViewById(R.id.btnUpdate)).setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda37
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    DashboardFragment.showUpdateDialog$lambda$33(this.f$0, view);
+                }
+            });
+            bottomSheetDialog2.show();
+            this.forceUpdateDialog = bottomSheetDialog2;
+        } catch (Exception unused) {
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showUpdateDialog$lambda$32(DashboardFragment this$0, View view) {
+    public static final void showUpdateDialog$lambda$33(DashboardFragment this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.gotToPlaystore2();
     }
@@ -3528,7 +4409,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
 
     @Override // in.etuwa.app.ui.dashboard.DashboardAdapter.CallBack
     public void onDashItemClicked(int position) {
-        if (Intrinsics.areEqual(getPreference().getUserType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(getPreference().getUserType(), "2")) {
             MainCallBackListener mainCallBackListener = this.listener;
             if (mainCallBackListener != null) {
                 mainCallBackListener.onDashboardParent(position);
@@ -3544,7 +4425,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
             }
             return;
         }
-        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sahrdaya", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "uat", false, 2, (Object) null)) {
+        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sahrdaya", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcet", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "uat", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "baselius", false, 2, (Object) null)) {
             MainCallBackListener mainCallBackListener3 = this.listener;
             if (mainCallBackListener3 != null) {
                 mainCallBackListener3.onExamDashboardItemClick(position);
@@ -3673,13 +4554,13 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         getDashboardViewModel().getResponse2().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda6
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                DashboardFragment.listenResponse2$lambda$35(this.f$0, (Resource) obj);
+                DashboardFragment.listenResponse2$lambda$36(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenResponse2$lambda$35(DashboardFragment this$0, Resource resource) {
+    public static final void listenResponse2$lambda$36(DashboardFragment this$0, Resource resource) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
         if (i != 1) {
@@ -3760,7 +4641,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
             button.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda10
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    DashboardFragment.showPendingDialog$lambda$36(dialog, message, this, view);
+                    DashboardFragment.showPendingDialog$lambda$37(dialog, message, this, view);
                 }
             });
             dialog.show();
@@ -3770,7 +4651,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showPendingDialog$lambda$36(Dialog dialog, String message, DashboardFragment this$0, View view) {
+    public static final void showPendingDialog$lambda$37(Dialog dialog, String message, DashboardFragment this$0, View view) {
         MainCallBackListener mainCallBackListener;
         Intrinsics.checkNotNullParameter(dialog, "$dialog");
         Intrinsics.checkNotNullParameter(message, "$message");
@@ -4027,16 +4908,16 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         if (tab == null || (fragmentDashboardBinding = get_binding()) == null || (horizontalScrollView = fragmentDashboardBinding.hrView) == null) {
             return;
         }
-        horizontalScrollView.post(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda41
+        horizontalScrollView.post(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda42
             @Override // java.lang.Runnable
             public final void run() {
-                DashboardFragment.centerSelectedTab$lambda$40(this.f$0, tab);
+                DashboardFragment.centerSelectedTab$lambda$41(this.f$0, tab);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void centerSelectedTab$lambda$40(DashboardFragment this$0, View view) {
+    public static final void centerSelectedTab$lambda$41(DashboardFragment this$0, View view) {
         HorizontalScrollView horizontalScrollView;
         View childAt;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -4061,13 +4942,13 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         fragmentDashboardBinding2.rvDashOne.animate().alpha(0.0f).translationX(width / 2).setDuration(250L).withEndAction(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                DashboardFragment.animateRecyclerViewFadeSlide$lambda$41(this.f$0, width, onAnimationEnd);
+                DashboardFragment.animateRecyclerViewFadeSlide$lambda$42(this.f$0, width, onAnimationEnd);
             }
         }).start();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void animateRecyclerViewFadeSlide$lambda$41(DashboardFragment this$0, int i, Function0 onAnimationEnd) {
+    public static final void animateRecyclerViewFadeSlide$lambda$42(DashboardFragment this$0, int i, Function0 onAnimationEnd) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(onAnimationEnd, "$onAnimationEnd");
         FragmentDashboardBinding fragmentDashboardBinding = this$0.get_binding();
@@ -4089,7 +4970,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         if (fragmentDashboardBinding == null || (recyclerView = fragmentDashboardBinding.rvDashOne) == null || (viewPropertyAnimatorAnimate = recyclerView.animate()) == null || (viewPropertyAnimatorAlpha = viewPropertyAnimatorAnimate.alpha(0.0f)) == null || (duration = viewPropertyAnimatorAlpha.setDuration(200L)) == null || (viewPropertyAnimatorWithEndAction = duration.withEndAction(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda9
             @Override // java.lang.Runnable
             public final void run() {
-                DashboardFragment.animateFadeTransition$lambda$42(onAnimationEnd, this);
+                DashboardFragment.animateFadeTransition$lambda$43(onAnimationEnd, this);
             }
         })) == null) {
             return;
@@ -4098,7 +4979,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void animateFadeTransition$lambda$42(Function0 onAnimationEnd, DashboardFragment this$0) {
+    public static final void animateFadeTransition$lambda$43(Function0 onAnimationEnd, DashboardFragment this$0) {
         Intrinsics.checkNotNullParameter(onAnimationEnd, "$onAnimationEnd");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         onAnimationEnd.invoke();
@@ -4142,22 +5023,22 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
             Intrinsics.checkNotNullExpressionValue(visionLyt, "visionLyt");
             showMissionVisionBottomSheet$crossFade(missionLyt, visionLyt);
         }
-        textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda38
+        textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda39
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                DashboardFragment.showMissionVisionBottomSheet$lambda$44(missionLyt, visionLyt, textView2, context, textView, animationLoadAnimation, view);
+                DashboardFragment.showMissionVisionBottomSheet$lambda$45(missionLyt, visionLyt, textView2, context, textView, animationLoadAnimation, view);
             }
         });
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda39
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda40
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                DashboardFragment.showMissionVisionBottomSheet$lambda$45(visionLyt, missionLyt, textView, context, textView2, animationLoadAnimation, view);
+                DashboardFragment.showMissionVisionBottomSheet$lambda$46(visionLyt, missionLyt, textView, context, textView2, animationLoadAnimation, view);
             }
         });
-        textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda40
+        textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda41
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                DashboardFragment.showMissionVisionBottomSheet$lambda$46(bottomSheetDialog, view);
+                DashboardFragment.showMissionVisionBottomSheet$lambda$47(bottomSheetDialog, view);
             }
         });
         bottomSheetDialog.show();
@@ -4195,7 +5076,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         view2.animate().alpha(0.0f).translationY(30.0f).setDuration(600L).withEndAction(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda11
             @Override // java.lang.Runnable
             public final void run() {
-                DashboardFragment.showMissionVisionBottomSheet$crossFade$lambda$43(view2);
+                DashboardFragment.showMissionVisionBottomSheet$crossFade$lambda$44(view2);
             }
         }).start();
         view.setAlpha(0.0f);
@@ -4205,13 +5086,13 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showMissionVisionBottomSheet$crossFade$lambda$43(View hideView) {
+    public static final void showMissionVisionBottomSheet$crossFade$lambda$44(View hideView) {
         Intrinsics.checkNotNullParameter(hideView, "$hideView");
         hideView.setVisibility(8);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showMissionVisionBottomSheet$lambda$44(LinearLayout missionLyt, LinearLayout visionLyt, TextView textView, Context context, TextView textView2, Animation animation, View view) {
+    public static final void showMissionVisionBottomSheet$lambda$45(LinearLayout missionLyt, LinearLayout visionLyt, TextView textView, Context context, TextView textView2, Animation animation, View view) {
         Intrinsics.checkNotNullParameter(context, "$context");
         showMissionVisionBottomSheet$selectMission(textView, context, textView2, missionLyt, visionLyt, animation);
         Intrinsics.checkNotNullExpressionValue(missionLyt, "missionLyt");
@@ -4220,7 +5101,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showMissionVisionBottomSheet$lambda$45(LinearLayout visionLyt, LinearLayout missionLyt, TextView textView, Context context, TextView textView2, Animation animation, View view) {
+    public static final void showMissionVisionBottomSheet$lambda$46(LinearLayout visionLyt, LinearLayout missionLyt, TextView textView, Context context, TextView textView2, Animation animation, View view) {
         Intrinsics.checkNotNullParameter(context, "$context");
         showMissionVisionBottomSheet$selectVision(textView, context, textView2, missionLyt, visionLyt, animation);
         Intrinsics.checkNotNullExpressionValue(visionLyt, "visionLyt");
@@ -4229,7 +5110,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showMissionVisionBottomSheet$lambda$46(BottomSheetDialog dialog, View view) {
+    public static final void showMissionVisionBottomSheet$lambda$47(BottomSheetDialog dialog, View view) {
         Intrinsics.checkNotNullParameter(dialog, "$dialog");
         dialog.dismiss();
     }
@@ -4249,7 +5130,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         container.post(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda8
             @Override // java.lang.Runnable
             public final void run() {
-                DashboardFragment.setupAutoScrollingNotices$lambda$51(container);
+                DashboardFragment.setupAutoScrollingNotices$lambda$52(container);
             }
         });
     }
@@ -4270,7 +5151,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setupAutoScrollingNotices$lambda$51(LinearLayout container) {
+    public static final void setupAutoScrollingNotices$lambda$52(LinearLayout container) {
         Intrinsics.checkNotNullParameter(container, "$container");
         float height = container.getHeight() / 2.0f;
         ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(container, "translationY", 0.0f, -height);
@@ -4308,11 +5189,6 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         editorEdit.apply();
     }
 
-    private final ArrayList<Semester> getSavedSemesterList(Context context) {
-        return (ArrayList) new Gson().fromJson(context.getSharedPreferences("app_prefs", 0).getString("semester_list", null), new TypeToken<ArrayList<Semester>>() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$getSavedSemesterList$type$1
-        }.getType());
-    }
-
     private final boolean isSemesterCacheExpired(Context context) {
         long j = context.getSharedPreferences("app_prefs", 0).getLong("semester_cache_time", 0L);
         return j == 0 || (System.currentTimeMillis() - j) / ((long) 86400000) >= 10;
@@ -4334,7 +5210,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     private final ArrayList<String> getSavedNotices(Context context) {
-        return (ArrayList) new Gson().fromJson(context.getSharedPreferences("app_prefs", 0).getString("notice_list", null), new TypeToken<ArrayList<String>>() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$getSavedNotices$type$1
+        return (ArrayList) new Gson().fromJson(context.getSharedPreferences("app_prefs", 0).getString("notice_list", null), new TypeToken<List<? extends String>>() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$getSavedNotices$type$1
         }.getType());
     }
 
@@ -4440,7 +5316,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         if (fragmentDashboardBinding == null || (frameLayout = fragmentDashboardBinding.timetableLoadingOverlay) == null || (viewPropertyAnimatorAnimate = frameLayout.animate()) == null || (viewPropertyAnimatorAlpha = viewPropertyAnimatorAnimate.alpha(0.0f)) == null || (duration = viewPropertyAnimatorAlpha.setDuration(200L)) == null || (viewPropertyAnimatorWithEndAction = duration.withEndAction(new Runnable() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda12
             @Override // java.lang.Runnable
             public final void run() {
-                DashboardFragment.hideTimetableLoading$lambda$52(this.f$0);
+                DashboardFragment.hideTimetableLoading$lambda$53(this.f$0);
             }
         })) == null) {
             return;
@@ -4449,7 +5325,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void hideTimetableLoading$lambda$52(DashboardFragment this$0) {
+    public static final void hideTimetableLoading$lambda$53(DashboardFragment this$0) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         FragmentDashboardBinding fragmentDashboardBinding = this$0.get_binding();
         FrameLayout frameLayout = fragmentDashboardBinding != null ? fragmentDashboardBinding.timetableLoadingOverlay : null;
@@ -4532,22 +5408,22 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
         });
         recyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 7));
         recyclerView.setAdapter(timetableDatePickerAdapter);
-        textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda42
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                DashboardFragment.showDatePickerSheet$lambda$56(objectRef, textView, timetableDatePickerAdapter, localDate, set, view);
-            }
-        });
-        textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda43
+        textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda43
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 DashboardFragment.showDatePickerSheet$lambda$57(objectRef, textView, timetableDatePickerAdapter, localDate, set, view);
             }
         });
-        textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda44
+        textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda44
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                DashboardFragment.showDatePickerSheet$lambda$58(bottomSheetDialog, this, set, view);
+                DashboardFragment.showDatePickerSheet$lambda$58(objectRef, textView, timetableDatePickerAdapter, localDate, set, view);
+            }
+        });
+        textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.DashboardFragment$$ExternalSyntheticLambda45
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                DashboardFragment.showDatePickerSheet$lambda$59(bottomSheetDialog, this, set, view);
             }
         });
         showDatePickerSheet$refreshCalendar(textView, objectRef, timetableDatePickerAdapter, localDate, set);
@@ -4564,7 +5440,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Type inference failed for: r7v6, types: [T, java.time.LocalDate] */
-    public static final void showDatePickerSheet$lambda$56(Ref.ObjectRef displayMonth, TextView textView, TimetableDatePickerAdapter pickerAdapter, LocalDate localDate, Set currentWeekDates, View view) {
+    public static final void showDatePickerSheet$lambda$57(Ref.ObjectRef displayMonth, TextView textView, TimetableDatePickerAdapter pickerAdapter, LocalDate localDate, Set currentWeekDates, View view) {
         Intrinsics.checkNotNullParameter(displayMonth, "$displayMonth");
         Intrinsics.checkNotNullParameter(pickerAdapter, "$pickerAdapter");
         Intrinsics.checkNotNullParameter(currentWeekDates, "$currentWeekDates");
@@ -4574,7 +5450,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Type inference failed for: r7v6, types: [T, java.time.LocalDate] */
-    public static final void showDatePickerSheet$lambda$57(Ref.ObjectRef displayMonth, TextView textView, TimetableDatePickerAdapter pickerAdapter, LocalDate localDate, Set currentWeekDates, View view) {
+    public static final void showDatePickerSheet$lambda$58(Ref.ObjectRef displayMonth, TextView textView, TimetableDatePickerAdapter pickerAdapter, LocalDate localDate, Set currentWeekDates, View view) {
         Intrinsics.checkNotNullParameter(displayMonth, "$displayMonth");
         Intrinsics.checkNotNullParameter(pickerAdapter, "$pickerAdapter");
         Intrinsics.checkNotNullParameter(currentWeekDates, "$currentWeekDates");
@@ -4583,7 +5459,7 @@ public final class DashboardFragment extends BaseFragment implements DashboardAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void showDatePickerSheet$lambda$58(BottomSheetDialog dialog, DashboardFragment this$0, Set currentWeekDates, View view) {
+    public static final void showDatePickerSheet$lambda$59(BottomSheetDialog dialog, DashboardFragment this$0, Set currentWeekDates, View view) {
         Intrinsics.checkNotNullParameter(dialog, "$dialog");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(currentWeekDates, "$currentWeekDates");

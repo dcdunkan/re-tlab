@@ -3,7 +3,6 @@ package in.etuwa.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 import androidx.databinding.Bindable;
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
@@ -19,15 +18,13 @@ public abstract class PlacementFragmentBinding extends ViewDataBinding {
     protected PlacementViewModel mPlacementViewModel;
     public final RecyclerView rvPlacement;
     public final SwipeRefreshLayout swipeLayout;
-    public final TextView toolbar;
 
     public abstract void setPlacementViewModel(PlacementViewModel placementViewModel);
 
-    protected PlacementFragmentBinding(Object _bindingComponent, View _root, int _localFieldCount, RecyclerView rvPlacement, SwipeRefreshLayout swipeLayout, TextView toolbar) {
+    protected PlacementFragmentBinding(Object _bindingComponent, View _root, int _localFieldCount, RecyclerView rvPlacement, SwipeRefreshLayout swipeLayout) {
         super(_bindingComponent, _root, _localFieldCount);
         this.rvPlacement = rvPlacement;
         this.swipeLayout = swipeLayout;
-        this.toolbar = toolbar;
     }
 
     public PlacementViewModel getPlacementViewModel() {

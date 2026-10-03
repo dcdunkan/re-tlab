@@ -19,10 +19,15 @@ import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialogKt;
-import in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: TeacherSurveyAdapter.kt */
 /* JADX INFO: loaded from: classes5.dex */
@@ -194,131 +199,94 @@ public final class TeacherSurveyAdapter extends RecyclerView.Adapter<BaseViewHol
         teacherSurveyAdapter.applyCombinedFilter(str);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x008f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public final void applyCombinedFilter(java.lang.String r9) {
-        /*
-            r8 = this;
-            java.lang.String r0 = "query"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r9, r0)
-            r8.currentQuery = r9
-            java.util.ArrayList<in.etuwa.app.data.model.survey.TeacherList> r9 = r8.fullList
-            java.lang.Iterable r9 = (java.lang.Iterable) r9
-            java.util.ArrayList r0 = new java.util.ArrayList
-            r0.<init>()
-            java.util.Collection r0 = (java.util.Collection) r0
-            java.util.Iterator r9 = r9.iterator()
-        L16:
-            boolean r1 = r9.hasNext()
-            if (r1 == 0) goto L96
-            java.lang.Object r1 = r9.next()
-            r2 = r1
-            in.etuwa.app.data.model.survey.TeacherList r2 = (in.etuwa.app.data.model.survey.TeacherList) r2
-            java.lang.String r3 = r2.getStatus()
-            java.lang.String r4 = "Not Completed"
-            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r4)
-            r4 = 1
-            r3 = r3 ^ r4
-            java.lang.String r5 = r8.currentFilter
-            java.lang.String r6 = "completed"
-            boolean r6 = kotlin.jvm.internal.Intrinsics.areEqual(r5, r6)
-            r7 = 0
-            if (r6 == 0) goto L3b
-            goto L49
-        L3b:
-            java.lang.String r6 = "pending"
-            boolean r5 = kotlin.jvm.internal.Intrinsics.areEqual(r5, r6)
-            if (r5 == 0) goto L48
-            if (r3 != 0) goto L46
-            goto L48
-        L46:
-            r3 = 0
-            goto L49
-        L48:
-            r3 = 1
-        L49:
-            java.lang.String r5 = r2.getSubject()
-            if (r5 == 0) goto L5d
-            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
-            java.lang.String r6 = r8.currentQuery
-            java.lang.CharSequence r6 = (java.lang.CharSequence) r6
-            boolean r5 = kotlin.text.StringsKt.contains(r5, r6, r4)
-            if (r5 != r4) goto L5d
-            r5 = 1
-            goto L5e
-        L5d:
-            r5 = 0
-        L5e:
-            if (r5 != 0) goto L7a
-            java.lang.String r2 = r2.getTeacher()
-            if (r2 == 0) goto L74
-            java.lang.CharSequence r2 = (java.lang.CharSequence) r2
-            java.lang.String r5 = r8.currentQuery
-            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
-            boolean r2 = kotlin.text.StringsKt.contains(r2, r5, r4)
-            if (r2 != r4) goto L74
-            r2 = 1
-            goto L75
-        L74:
-            r2 = 0
-        L75:
-            if (r2 == 0) goto L78
-            goto L7a
-        L78:
-            r2 = 0
-            goto L7b
-        L7a:
-            r2 = 1
-        L7b:
-            if (r3 == 0) goto L8f
-            java.lang.String r3 = r8.currentQuery
-            java.lang.CharSequence r3 = (java.lang.CharSequence) r3
-            int r3 = r3.length()
-            if (r3 != 0) goto L89
-            r3 = 1
-            goto L8a
-        L89:
-            r3 = 0
-        L8a:
-            if (r3 != 0) goto L90
-            if (r2 == 0) goto L8f
-            goto L90
-        L8f:
-            r4 = 0
-        L90:
-            if (r4 == 0) goto L16
-            r0.add(r1)
-            goto L16
-        L96:
-            java.util.List r0 = (java.util.List) r0
-            boolean r9 = r8.isAscending
-            if (r9 == 0) goto Laa
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter$applyCombinedFilter$$inlined$sortedBy$1 r9 = new in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter$applyCombinedFilter$$inlined$sortedBy$1
-            r9.<init>()
-            java.util.Comparator r9 = (java.util.Comparator) r9
-            java.util.List r9 = kotlin.collections.CollectionsKt.sortedWith(r0, r9)
-            goto Lb7
-        Laa:
-            java.lang.Iterable r0 = (java.lang.Iterable) r0
-            in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter$applyCombinedFilter$$inlined$sortedByDescending$1 r9 = new in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter$applyCombinedFilter$$inlined$sortedByDescending$1
-            r9.<init>()
-            java.util.Comparator r9 = (java.util.Comparator) r9
-            java.util.List r9 = kotlin.collections.CollectionsKt.sortedWith(r0, r9)
-        Lb7:
-            java.util.ArrayList<in.etuwa.app.data.model.survey.TeacherList> r0 = r8.surveyList
-            r0.clear()
-            java.util.ArrayList<in.etuwa.app.data.model.survey.TeacherList> r0 = r8.surveyList
-            java.util.Collection r9 = (java.util.Collection) r9
-            r0.addAll(r9)
-            r8.notifyDataSetChanged()
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter.applyCombinedFilter(java.lang.String):void");
+    /* JADX WARN: Code duplicated, block: B:30:0x007a  */
+    /* JADX WARN: Code duplicated, block: B:39:0x008f  */
+    public final void applyCombinedFilter(String query) {
+        List listSortedWith;
+        boolean z;
+        Intrinsics.checkNotNullParameter(query, "query");
+        this.currentQuery = query;
+        ArrayList<TeacherList> arrayList = this.fullList;
+        ArrayList arrayList2 = new ArrayList();
+        for (Object obj : arrayList) {
+            TeacherList teacherList = (TeacherList) obj;
+            boolean z2 = true;
+            boolean z3 = !Intrinsics.areEqual(teacherList.getStatus(), "Not Completed");
+            String str = this.currentFilter;
+            if (!Intrinsics.areEqual(str, "completed")) {
+                z3 = (Intrinsics.areEqual(str, "pending") && z3) ? false : true;
+            }
+            String subject = teacherList.getSubject();
+            if (subject != null && StringsKt.contains((CharSequence) subject, (CharSequence) this.currentQuery, true)) {
+                z = true;
+            } else {
+                String teacher = teacherList.getTeacher();
+                if (teacher != null && StringsKt.contains((CharSequence) teacher, (CharSequence) this.currentQuery, true)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z3) {
+                z2 = false;
+            } else if (!(this.currentQuery.length() == 0) && !z) {
+                z2 = false;
+            }
+            if (z2) {
+                arrayList2.add(obj);
+            }
+        }
+        ArrayList arrayList3 = arrayList2;
+        if (this.isAscending) {
+            listSortedWith = CollectionsKt.sortedWith(arrayList3, new Comparator() { // from class: in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter$applyCombinedFilter$$inlined$sortedBy$1
+                /* JADX WARN: Multi-variable type inference failed */
+                @Override // java.util.Comparator
+                public final int compare(T t, T t2) {
+                    String lowerCase;
+                    String subject2 = ((TeacherList) t).getSubject();
+                    String lowerCase2 = null;
+                    if (subject2 != null) {
+                        lowerCase = subject2.toLowerCase(Locale.ROOT);
+                        Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+                    } else {
+                        lowerCase = null;
+                    }
+                    String str2 = lowerCase;
+                    String subject3 = ((TeacherList) t2).getSubject();
+                    if (subject3 != null) {
+                        lowerCase2 = subject3.toLowerCase(Locale.ROOT);
+                        Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                    }
+                    return ComparisonsKt.compareValues(str2, lowerCase2);
+                }
+            });
+        } else {
+            listSortedWith = CollectionsKt.sortedWith(arrayList3, new Comparator() { // from class: in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter$applyCombinedFilter$$inlined$sortedByDescending$1
+                /* JADX WARN: Multi-variable type inference failed */
+                @Override // java.util.Comparator
+                public final int compare(T t, T t2) {
+                    String lowerCase;
+                    String subject2 = ((TeacherList) t2).getSubject();
+                    String lowerCase2 = null;
+                    if (subject2 != null) {
+                        lowerCase = subject2.toLowerCase(Locale.ROOT);
+                        Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+                    } else {
+                        lowerCase = null;
+                    }
+                    String str2 = lowerCase;
+                    String subject3 = ((TeacherList) t).getSubject();
+                    if (subject3 != null) {
+                        lowerCase2 = subject3.toLowerCase(Locale.ROOT);
+                        Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                    }
+                    return ComparisonsKt.compareValues(str2, lowerCase2);
+                }
+            });
+        }
+        this.surveyList.clear();
+        this.surveyList.addAll(listSortedWith);
+        notifyDataSetChanged();
     }
 
     public final void toggleSort() {

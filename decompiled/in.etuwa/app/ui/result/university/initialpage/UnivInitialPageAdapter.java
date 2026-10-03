@@ -92,6 +92,8 @@ public final class UnivInitialPageAdapter extends RecyclerView.Adapter<BaseViewH
             this.status = (TextView) viewFindViewById2;
         }
 
+        /* JADX WARN: Code duplicated, block: B:28:0x0079 A[Catch: all -> 0x00e0, TryCatch #0 {all -> 0x00e0, blocks: (B:3:0x0005, B:5:0x003b, B:16:0x0055, B:32:0x0093, B:34:0x00b4, B:19:0x005e, B:28:0x0079, B:22:0x0067, B:25:0x0070, B:29:0x008a, B:33:0x00a4), top: B:39:0x0005 }] */
+        /* JADX WARN: Code duplicated, block: B:32:0x0093 A[Catch: all -> 0x00e0, TryCatch #0 {all -> 0x00e0, blocks: (B:3:0x0005, B:5:0x003b, B:16:0x0055, B:32:0x0093, B:34:0x00b4, B:19:0x005e, B:28:0x0079, B:22:0x0067, B:25:0x0070, B:29:0x008a, B:33:0x00a4), top: B:39:0x0005 }] */
         @Override // in.etuwa.app.ui.base.BaseViewHolder
         public void onBind(int position) {
             Pair pair;
@@ -111,29 +113,30 @@ public final class UnivInitialPageAdapter extends RecyclerView.Adapter<BaseViewH
                     pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
                 } else {
                     int iHashCode = status.hashCode();
-                    if (iHashCode == 45) {
-                        if (!status.equals(HelpFormatter.DEFAULT_OPT_PREFIX)) {
-                            pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
-                        }
-                        pair = TuplesKt.to(Integer.valueOf(R.color.status_na_bg), Integer.valueOf(R.color.status_na_text));
-                    } else if (iHashCode == 70) {
-                        if (!status.equals("F")) {
-                            pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
-                        }
-                        pair = TuplesKt.to(Integer.valueOf(R.color.status_fail_bg), Integer.valueOf(R.color.status_fail_text));
-                    } else if (iHashCode == 73) {
-                        if (!status.equals("I")) {
-                            pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
-                        }
-                        pair = TuplesKt.to(Integer.valueOf(R.color.status_fail_bg), Integer.valueOf(R.color.status_fail_text));
-                    } else {
-                        if (iHashCode != 2239) {
-                            if (iHashCode != 1954926425 || !status.equals("Absent")) {
+                    if (iHashCode != 45) {
+                        if (iHashCode != 70) {
+                            if (iHashCode != 73) {
+                                if (iHashCode != 2239) {
+                                    if (iHashCode == 1954926425 && status.equals("Absent")) {
+                                        pair = TuplesKt.to(Integer.valueOf(R.color.status_na_bg), Integer.valueOf(R.color.status_na_text));
+                                    }
+                                } else if (status.equals("FE")) {
+                                    pair = TuplesKt.to(Integer.valueOf(R.color.status_fail_bg), Integer.valueOf(R.color.status_fail_text));
+                                }
+                                pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
+                            } else if (status.equals("I")) {
+                                pair = TuplesKt.to(Integer.valueOf(R.color.status_fail_bg), Integer.valueOf(R.color.status_fail_text));
+                            } else {
+                                pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
                             }
-                            pair = TuplesKt.to(Integer.valueOf(R.color.status_na_bg), Integer.valueOf(R.color.status_na_text));
-                        } else if (status.equals("FE")) {
+                        } else if (status.equals("F")) {
                             pair = TuplesKt.to(Integer.valueOf(R.color.status_fail_bg), Integer.valueOf(R.color.status_fail_text));
+                        } else {
+                            pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
                         }
+                    } else if (status.equals(HelpFormatter.DEFAULT_OPT_PREFIX)) {
+                        pair = TuplesKt.to(Integer.valueOf(R.color.status_na_bg), Integer.valueOf(R.color.status_na_text));
+                    } else {
                         pair = TuplesKt.to(Integer.valueOf(R.color.status_pass_bg), Integer.valueOf(R.color.status_pass_text));
                     }
                 }
@@ -141,10 +144,10 @@ public final class UnivInitialPageAdapter extends RecyclerView.Adapter<BaseViewH
                 int iIntValue2 = ((Number) pair.component2()).intValue();
                 this.status.setBackgroundColor(ContextCompat.getColor(context, iIntValue));
                 this.status.setTextColor(ContextCompat.getColor(context, iIntValue2));
-                Result.m1430constructorimpl(Unit.INSTANCE);
+                Result.m1488constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.INSTANCE;
-                Result.m1430constructorimpl(ResultKt.createFailure(th));
+                Result.m1488constructorimpl(ResultKt.createFailure(th));
             }
         }
     }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import kotlin.Metadata;
 
 /* JADX INFO: compiled from: ExamListener.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public interface ExamListener {
     boolean checkFileExistence(String fileName);
 

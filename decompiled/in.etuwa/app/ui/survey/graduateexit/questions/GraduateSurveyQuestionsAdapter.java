@@ -19,7 +19,7 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.survey.graduateexit.DoGraduateSurveyQuestions;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -121,7 +121,7 @@ public final class GraduateSurveyQuestionsAdapter extends RecyclerView.Adapter<B
                 } else {
                     this.requiredTv.setVisibility(8);
                 }
-                if (Intrinsics.areEqual(doGraduateSurveyQuestions.getType(), "1") || Intrinsics.areEqual(doGraduateSurveyQuestions.getType(), ExifInterface.GPS_MEASUREMENT_3D)) {
+                if (Intrinsics.areEqual(doGraduateSurveyQuestions.getType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE) || Intrinsics.areEqual(doGraduateSurveyQuestions.getType(), ExifInterface.GPS_MEASUREMENT_3D)) {
                     this.descriptiveView.setVisibility(8);
                     this.mcq.setVisibility(0);
                 } else {
@@ -174,7 +174,7 @@ public final class GraduateSurveyQuestionsAdapter extends RecyclerView.Adapter<B
                         GraduateSurveyQuestionsAdapter.ViewHolder.onBind$lambda$0(doGraduateSurveyQuestions, radioGroup, i);
                     }
                 });
-                if (Intrinsics.areEqual(doGraduateSurveyQuestions.getType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+                if (Intrinsics.areEqual(doGraduateSurveyQuestions.getType(), "2")) {
                     this.descriptiveText.setText(doGraduateSurveyQuestions.getAnswer_id());
                 } else {
                     String option_id = doGraduateSurveyQuestions.getOption_id();
@@ -182,7 +182,7 @@ public final class GraduateSurveyQuestionsAdapter extends RecyclerView.Adapter<B
                     if (iHashCode != 0) {
                         switch (iHashCode) {
                             case 49:
-                                if (option_id.equals("1")) {
+                                if (option_id.equals(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                                     this.option1.setChecked(true);
                                     this.option2.setChecked(false);
                                     this.option3.setChecked(false);
@@ -191,7 +191,7 @@ public final class GraduateSurveyQuestionsAdapter extends RecyclerView.Adapter<B
                                 }
                                 break;
                             case 50:
-                                if (option_id.equals(ExifInterface.GPS_MEASUREMENT_2D)) {
+                                if (option_id.equals("2")) {
                                     this.option1.setChecked(false);
                                     this.option2.setChecked(true);
                                     this.option3.setChecked(false);
@@ -256,12 +256,12 @@ public final class GraduateSurveyQuestionsAdapter extends RecyclerView.Adapter<B
             Intrinsics.checkNotNullParameter(radioGroup, "radioGroup");
             if (radioGroup.getCheckedRadioButtonId() == R.id.option_1) {
                 surveyList.setAnswer_id(surveyList.getOptions().get(0).getOption_id());
-                surveyList.setOption_id("1");
+                surveyList.setOption_id(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                 return;
             }
             if (radioGroup.getCheckedRadioButtonId() == R.id.option_2) {
                 surveyList.setAnswer_id(surveyList.getOptions().get(1).getOption_id());
-                surveyList.setOption_id(ExifInterface.GPS_MEASUREMENT_2D);
+                surveyList.setOption_id("2");
                 return;
             }
             if (radioGroup.getCheckedRadioButtonId() == R.id.option_3) {

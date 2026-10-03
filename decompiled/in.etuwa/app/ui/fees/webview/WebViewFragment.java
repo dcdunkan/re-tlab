@@ -19,7 +19,6 @@ import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentWebviewBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
@@ -35,7 +34,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: WebViewFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class WebViewFragment extends BaseFragment {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -176,12 +175,12 @@ public final class WebViewFragment extends BaseFragment {
             WebViewFragment webViewFragment = new WebViewFragment();
             Bundle bundle = new Bundle();
             bundle.putString("url", name);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, mobileNumber);
+            bundle.putString("amount", mobileNumber);
             bundle.putString("id", number);
             bundle.putString("cat", port);
             bundle.putString("flag", zone);
             bundle.putString("fixed", type);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_TOTAL, ton);
+            bundle.putString("tot", ton);
             bundle.putString("sub", place);
             bundle.putString("type", distance);
             webViewFragment.setArguments(bundle);
@@ -195,12 +194,12 @@ public final class WebViewFragment extends BaseFragment {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.name = arguments.getString("url");
-            this.mobileNumber = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.mobileNumber = arguments.getString("amount");
             this.number = arguments.getString("id");
             this.port = arguments.getString("cat");
             this.zone = arguments.getString("flag");
             this.type = arguments.getString("fixed");
-            this.ton = arguments.getString(ExamSubjectDetailDialogKt.ARG_TOTAL);
+            this.ton = arguments.getString("tot");
             this.place = arguments.getString("sub");
             this.distance = arguments.getString("type");
         }

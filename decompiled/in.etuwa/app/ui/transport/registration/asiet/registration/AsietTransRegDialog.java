@@ -148,7 +148,7 @@ public final class AsietTransRegDialog extends BaseDialog implements AddCompanyD
         });
         this.type = "";
         final AsietTransRegDialog asietTransRegDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.transport.registration.asiet.registration.AsietTransRegDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.transport.registration.asiet.registration.AsietTransRegDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -170,7 +170,7 @@ public final class AsietTransRegDialog extends BaseDialog implements AddCompanyD
             @Override // kotlin.jvm.functions.Function0
             public final AsietBoardingSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = asietTransRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AsietBoardingSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AsietBoardingSpinnerAdapter.class), b2, function1);
             }
         });
         this.downList = new ArrayList<>();

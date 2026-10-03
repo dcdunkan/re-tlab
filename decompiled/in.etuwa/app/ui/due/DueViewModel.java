@@ -66,7 +66,7 @@ public final class DueViewModel extends ViewModel {
                 DueViewModel.getDues$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.due.DueViewModel.getDues.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.due.DueViewModel.getDues.2
             {
                 super(1);
             }
@@ -85,7 +85,7 @@ public final class DueViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.due.DueViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                DueViewModel.getDues$lambda$1(function12, obj);
+                DueViewModel.getDues$lambda$1(function2, obj);
             }
         }));
     }

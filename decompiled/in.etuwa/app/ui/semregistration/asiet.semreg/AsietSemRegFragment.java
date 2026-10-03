@@ -169,7 +169,7 @@ public final class AsietSemRegFragment extends BaseFragment {
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.asiet.semreg.AsietSemRegFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -191,7 +191,7 @@ public final class AsietSemRegFragment extends BaseFragment {
             @Override // kotlin.jvm.functions.Function0
             public final StoreSemesterAdapter invoke() {
                 ComponentCallbacks componentCallbacks = asietSemRegFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StoreSemesterAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(StoreSemesterAdapter.class), b4, function1);
             }
         });
     }

@@ -12,7 +12,6 @@ import in.etuwa.app.data.model.lab.LabList;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.lab.LabFragment;
-import in.etuwa.app.ui.lab.equipment.LabListAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

@@ -35,8 +35,8 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddPositionHeldBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeeConfirmFragmentKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.profile.positionheld.PositionHeldFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -190,7 +190,7 @@ public final class AddPositionHeldDialog extends BaseDialog {
         this.months2 = "";
         this.days2 = "";
         final AddPositionHeldDialog addPositionHeldDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.positionheld.add.AddPositionHeldDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -212,7 +212,7 @@ public final class AddPositionHeldDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addPositionHeldDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -269,7 +269,7 @@ public final class AddPositionHeldDialog extends BaseDialog {
             AddPositionHeldDialog addPositionHeldDialog = new AddPositionHeldDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, name);
+            bundle.putString("amount", name);
             bundle.putString("fixed", fromDate);
             bundle.putString("url", toDate);
             addPositionHeldDialog.setArguments(bundle);
@@ -283,7 +283,7 @@ public final class AddPositionHeldDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.name = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.name = arguments.getString("amount");
             this.fromDate = arguments.getString("fixed");
             this.toDate = arguments.getString("url");
         }
@@ -458,12 +458,12 @@ public final class AddPositionHeldDialog extends BaseDialog {
         TextView textView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i4 = i2 + 1;
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.months = StringsKt.padStart(String.valueOf(i4), 2, '0');
         } else {
             this$0.months = String.valueOf(i4);
         }
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.days = StringsKt.padStart(String.valueOf(i3), 2, '0');
         } else {
             this$0.days = String.valueOf(i3);
@@ -492,12 +492,12 @@ public final class AddPositionHeldDialog extends BaseDialog {
         TextView textView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i4 = i2 + 1;
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i4).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.months2 = StringsKt.padStart(String.valueOf(i4), 2, '0');
         } else {
             this$0.months2 = String.valueOf(i4);
         }
-        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf(String.valueOf(i3).length()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             this$0.days2 = StringsKt.padStart(String.valueOf(i3), 2, '0');
         } else {
             this$0.days2 = String.valueOf(i3);

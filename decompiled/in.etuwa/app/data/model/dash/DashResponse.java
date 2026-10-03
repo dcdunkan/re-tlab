@@ -7,11 +7,14 @@ import com.google.gson.annotations.SerializedName;
 import in.etuwa.etlabstaff.data.model.timetable.TimeTable;
 import java.util.ArrayList;
 import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: DashResponse.kt */
 /* JADX INFO: loaded from: classes3.dex */
 public final /* data */ class DashResponse {
+    private final String _etag;
+    private final boolean academic_partial;
 
     @SerializedName("attendance_forthemonth")
     @Expose
@@ -60,6 +63,7 @@ public final /* data */ class DashResponse {
     @SerializedName("due_new")
     @Expose
     private final String dueNew;
+    private final boolean due_pending;
 
     @SerializedName(Constants.IPC_BUNDLE_KEY_SEND_ERROR)
     @Expose
@@ -80,6 +84,7 @@ public final /* data */ class DashResponse {
     @SerializedName("hostel_status")
     @Expose
     private final String hostelStatus;
+    private final boolean hostel_partial;
 
     @SerializedName("info_msg")
     @Expose
@@ -88,6 +93,10 @@ public final /* data */ class DashResponse {
     @SerializedName("is_engnr")
     @Expose
     private final boolean isEngnr;
+
+    @SerializedName("is_student_leave")
+    @Expose
+    private final Boolean isStudentLeave;
 
     @SerializedName("live_tv_link")
     @Expose
@@ -139,6 +148,7 @@ public final /* data */ class DashResponse {
     @SerializedName("timetable")
     @Expose
     private final ArrayList<ArrayList<TimeTable>> timetable;
+    private final boolean transport_partial;
     private final String url;
 
     @SerializedName("url_sign")
@@ -507,8 +517,8 @@ public final /* data */ class DashResponse {
     }
 
     /* JADX INFO: renamed from: component59, reason: from getter */
-    public final String getBank_ifsc_code() {
-        return this.bank_ifsc_code;
+    public final boolean getDue_pending() {
+        return this.due_pending;
     }
 
     /* JADX INFO: renamed from: component6, reason: from getter */
@@ -517,11 +527,41 @@ public final /* data */ class DashResponse {
     }
 
     /* JADX INFO: renamed from: component60, reason: from getter */
+    public final String getBank_ifsc_code() {
+        return this.bank_ifsc_code;
+    }
+
+    /* JADX INFO: renamed from: component61, reason: from getter */
     public final String getUsertype() {
         return this.usertype;
     }
 
-    public final ArrayList<NoticesDash> component61() {
+    /* JADX INFO: renamed from: component62, reason: from getter */
+    public final String get_etag() {
+        return this._etag;
+    }
+
+    /* JADX INFO: renamed from: component63, reason: from getter */
+    public final boolean getAcademic_partial() {
+        return this.academic_partial;
+    }
+
+    /* JADX INFO: renamed from: component64, reason: from getter */
+    public final boolean getHostel_partial() {
+        return this.hostel_partial;
+    }
+
+    /* JADX INFO: renamed from: component65, reason: from getter */
+    public final boolean getTransport_partial() {
+        return this.transport_partial;
+    }
+
+    /* JADX INFO: renamed from: component66, reason: from getter */
+    public final Boolean getIsStudentLeave() {
+        return this.isStudentLeave;
+    }
+
+    public final ArrayList<NoticesDash> component67() {
         return this.notices;
     }
 
@@ -540,7 +580,7 @@ public final /* data */ class DashResponse {
         return this.versionCodeCev;
     }
 
-    public final DashResponse copy(boolean login, String curnt_sem, int versionCodeEngnr, int versionCodeSctce, int versionCodeAisat, int versionCodeCep, int versionCodeCetkr, int versionCodeCoet, int versionCodeCev, int versionCodeGcek, int versionCodeGcei, int versionCodeGcekkd, int versionCodeGecskp, int versionCodeGectcr, int versionCodeGecwyd, int versionCodeJecc, int versionCodeKmea, int versionCodeKmeacoa, int versionCodeMace, int versionCodeMarian, int versionCodeMdit, int versionCodeNssce, int versionCodeSjcetPalai, int versionCodeTkmce, int versionCode, boolean logout_status, boolean semReg, String semId, String studentId, String rollNo, int hostel, String hostelStatus, boolean surveyStatus, String surveyMessage, String batchId, String course, String url, String urlSign, String attendance_forthemonth, String attendance_forthesem, ArrayList<ArrayList<TimeTable>> timetable, int currentVersion, String infoMsg, boolean isEngnr, boolean feeStatus, String liveTvLink, String liveTvType, boolean passwordChanged, String error, String dueNew, String deptVision, String deptMission, String clgVision, String clgMission, boolean feeEngnrStatus, String bank_name, String bank_branch, String bank_accno, String bank_ifsc_code, String usertype, ArrayList<NoticesDash> notices) {
+    public final DashResponse copy(boolean login, String curnt_sem, int versionCodeEngnr, int versionCodeSctce, int versionCodeAisat, int versionCodeCep, int versionCodeCetkr, int versionCodeCoet, int versionCodeCev, int versionCodeGcek, int versionCodeGcei, int versionCodeGcekkd, int versionCodeGecskp, int versionCodeGectcr, int versionCodeGecwyd, int versionCodeJecc, int versionCodeKmea, int versionCodeKmeacoa, int versionCodeMace, int versionCodeMarian, int versionCodeMdit, int versionCodeNssce, int versionCodeSjcetPalai, int versionCodeTkmce, int versionCode, boolean logout_status, boolean semReg, String semId, String studentId, String rollNo, int hostel, String hostelStatus, boolean surveyStatus, String surveyMessage, String batchId, String course, String url, String urlSign, String attendance_forthemonth, String attendance_forthesem, ArrayList<ArrayList<TimeTable>> timetable, int currentVersion, String infoMsg, boolean isEngnr, boolean feeStatus, String liveTvLink, String liveTvType, boolean passwordChanged, String error, String dueNew, String deptVision, String deptMission, String clgVision, String clgMission, boolean feeEngnrStatus, String bank_name, String bank_branch, String bank_accno, boolean due_pending, String bank_ifsc_code, String usertype, String _etag, boolean academic_partial, boolean hostel_partial, boolean transport_partial, Boolean isStudentLeave, ArrayList<NoticesDash> notices) {
         Intrinsics.checkNotNullParameter(curnt_sem, "curnt_sem");
         Intrinsics.checkNotNullParameter(semId, "semId");
         Intrinsics.checkNotNullParameter(studentId, "studentId");
@@ -568,8 +608,9 @@ public final /* data */ class DashResponse {
         Intrinsics.checkNotNullParameter(bank_accno, "bank_accno");
         Intrinsics.checkNotNullParameter(bank_ifsc_code, "bank_ifsc_code");
         Intrinsics.checkNotNullParameter(usertype, "usertype");
+        Intrinsics.checkNotNullParameter(_etag, "_etag");
         Intrinsics.checkNotNullParameter(notices, "notices");
-        return new DashResponse(login, curnt_sem, versionCodeEngnr, versionCodeSctce, versionCodeAisat, versionCodeCep, versionCodeCetkr, versionCodeCoet, versionCodeCev, versionCodeGcek, versionCodeGcei, versionCodeGcekkd, versionCodeGecskp, versionCodeGectcr, versionCodeGecwyd, versionCodeJecc, versionCodeKmea, versionCodeKmeacoa, versionCodeMace, versionCodeMarian, versionCodeMdit, versionCodeNssce, versionCodeSjcetPalai, versionCodeTkmce, versionCode, logout_status, semReg, semId, studentId, rollNo, hostel, hostelStatus, surveyStatus, surveyMessage, batchId, course, url, urlSign, attendance_forthemonth, attendance_forthesem, timetable, currentVersion, infoMsg, isEngnr, feeStatus, liveTvLink, liveTvType, passwordChanged, error, dueNew, deptVision, deptMission, clgVision, clgMission, feeEngnrStatus, bank_name, bank_branch, bank_accno, bank_ifsc_code, usertype, notices);
+        return new DashResponse(login, curnt_sem, versionCodeEngnr, versionCodeSctce, versionCodeAisat, versionCodeCep, versionCodeCetkr, versionCodeCoet, versionCodeCev, versionCodeGcek, versionCodeGcei, versionCodeGcekkd, versionCodeGecskp, versionCodeGectcr, versionCodeGecwyd, versionCodeJecc, versionCodeKmea, versionCodeKmeacoa, versionCodeMace, versionCodeMarian, versionCodeMdit, versionCodeNssce, versionCodeSjcetPalai, versionCodeTkmce, versionCode, logout_status, semReg, semId, studentId, rollNo, hostel, hostelStatus, surveyStatus, surveyMessage, batchId, course, url, urlSign, attendance_forthemonth, attendance_forthesem, timetable, currentVersion, infoMsg, isEngnr, feeStatus, liveTvLink, liveTvType, passwordChanged, error, dueNew, deptVision, deptMission, clgVision, clgMission, feeEngnrStatus, bank_name, bank_branch, bank_accno, due_pending, bank_ifsc_code, usertype, _etag, academic_partial, hostel_partial, transport_partial, isStudentLeave, notices);
     }
 
     public boolean equals(Object other) {
@@ -580,34 +621,57 @@ public final /* data */ class DashResponse {
             return false;
         }
         DashResponse dashResponse = (DashResponse) other;
-        return this.login == dashResponse.login && Intrinsics.areEqual(this.curnt_sem, dashResponse.curnt_sem) && this.versionCodeEngnr == dashResponse.versionCodeEngnr && this.versionCodeSctce == dashResponse.versionCodeSctce && this.versionCodeAisat == dashResponse.versionCodeAisat && this.versionCodeCep == dashResponse.versionCodeCep && this.versionCodeCetkr == dashResponse.versionCodeCetkr && this.versionCodeCoet == dashResponse.versionCodeCoet && this.versionCodeCev == dashResponse.versionCodeCev && this.versionCodeGcek == dashResponse.versionCodeGcek && this.versionCodeGcei == dashResponse.versionCodeGcei && this.versionCodeGcekkd == dashResponse.versionCodeGcekkd && this.versionCodeGecskp == dashResponse.versionCodeGecskp && this.versionCodeGectcr == dashResponse.versionCodeGectcr && this.versionCodeGecwyd == dashResponse.versionCodeGecwyd && this.versionCodeJecc == dashResponse.versionCodeJecc && this.versionCodeKmea == dashResponse.versionCodeKmea && this.versionCodeKmeacoa == dashResponse.versionCodeKmeacoa && this.versionCodeMace == dashResponse.versionCodeMace && this.versionCodeMarian == dashResponse.versionCodeMarian && this.versionCodeMdit == dashResponse.versionCodeMdit && this.versionCodeNssce == dashResponse.versionCodeNssce && this.versionCodeSjcetPalai == dashResponse.versionCodeSjcetPalai && this.versionCodeTkmce == dashResponse.versionCodeTkmce && this.versionCode == dashResponse.versionCode && this.logout_status == dashResponse.logout_status && this.semReg == dashResponse.semReg && Intrinsics.areEqual(this.semId, dashResponse.semId) && Intrinsics.areEqual(this.studentId, dashResponse.studentId) && Intrinsics.areEqual(this.rollNo, dashResponse.rollNo) && this.hostel == dashResponse.hostel && Intrinsics.areEqual(this.hostelStatus, dashResponse.hostelStatus) && this.surveyStatus == dashResponse.surveyStatus && Intrinsics.areEqual(this.surveyMessage, dashResponse.surveyMessage) && Intrinsics.areEqual(this.batchId, dashResponse.batchId) && Intrinsics.areEqual(this.course, dashResponse.course) && Intrinsics.areEqual(this.url, dashResponse.url) && Intrinsics.areEqual(this.urlSign, dashResponse.urlSign) && Intrinsics.areEqual(this.attendance_forthemonth, dashResponse.attendance_forthemonth) && Intrinsics.areEqual(this.attendance_forthesem, dashResponse.attendance_forthesem) && Intrinsics.areEqual(this.timetable, dashResponse.timetable) && this.currentVersion == dashResponse.currentVersion && Intrinsics.areEqual(this.infoMsg, dashResponse.infoMsg) && this.isEngnr == dashResponse.isEngnr && this.feeStatus == dashResponse.feeStatus && Intrinsics.areEqual(this.liveTvLink, dashResponse.liveTvLink) && Intrinsics.areEqual(this.liveTvType, dashResponse.liveTvType) && this.passwordChanged == dashResponse.passwordChanged && Intrinsics.areEqual(this.error, dashResponse.error) && Intrinsics.areEqual(this.dueNew, dashResponse.dueNew) && Intrinsics.areEqual(this.deptVision, dashResponse.deptVision) && Intrinsics.areEqual(this.deptMission, dashResponse.deptMission) && Intrinsics.areEqual(this.clgVision, dashResponse.clgVision) && Intrinsics.areEqual(this.clgMission, dashResponse.clgMission) && this.feeEngnrStatus == dashResponse.feeEngnrStatus && Intrinsics.areEqual(this.bank_name, dashResponse.bank_name) && Intrinsics.areEqual(this.bank_branch, dashResponse.bank_branch) && Intrinsics.areEqual(this.bank_accno, dashResponse.bank_accno) && Intrinsics.areEqual(this.bank_ifsc_code, dashResponse.bank_ifsc_code) && Intrinsics.areEqual(this.usertype, dashResponse.usertype) && Intrinsics.areEqual(this.notices, dashResponse.notices);
+        return this.login == dashResponse.login && Intrinsics.areEqual(this.curnt_sem, dashResponse.curnt_sem) && this.versionCodeEngnr == dashResponse.versionCodeEngnr && this.versionCodeSctce == dashResponse.versionCodeSctce && this.versionCodeAisat == dashResponse.versionCodeAisat && this.versionCodeCep == dashResponse.versionCodeCep && this.versionCodeCetkr == dashResponse.versionCodeCetkr && this.versionCodeCoet == dashResponse.versionCodeCoet && this.versionCodeCev == dashResponse.versionCodeCev && this.versionCodeGcek == dashResponse.versionCodeGcek && this.versionCodeGcei == dashResponse.versionCodeGcei && this.versionCodeGcekkd == dashResponse.versionCodeGcekkd && this.versionCodeGecskp == dashResponse.versionCodeGecskp && this.versionCodeGectcr == dashResponse.versionCodeGectcr && this.versionCodeGecwyd == dashResponse.versionCodeGecwyd && this.versionCodeJecc == dashResponse.versionCodeJecc && this.versionCodeKmea == dashResponse.versionCodeKmea && this.versionCodeKmeacoa == dashResponse.versionCodeKmeacoa && this.versionCodeMace == dashResponse.versionCodeMace && this.versionCodeMarian == dashResponse.versionCodeMarian && this.versionCodeMdit == dashResponse.versionCodeMdit && this.versionCodeNssce == dashResponse.versionCodeNssce && this.versionCodeSjcetPalai == dashResponse.versionCodeSjcetPalai && this.versionCodeTkmce == dashResponse.versionCodeTkmce && this.versionCode == dashResponse.versionCode && this.logout_status == dashResponse.logout_status && this.semReg == dashResponse.semReg && Intrinsics.areEqual(this.semId, dashResponse.semId) && Intrinsics.areEqual(this.studentId, dashResponse.studentId) && Intrinsics.areEqual(this.rollNo, dashResponse.rollNo) && this.hostel == dashResponse.hostel && Intrinsics.areEqual(this.hostelStatus, dashResponse.hostelStatus) && this.surveyStatus == dashResponse.surveyStatus && Intrinsics.areEqual(this.surveyMessage, dashResponse.surveyMessage) && Intrinsics.areEqual(this.batchId, dashResponse.batchId) && Intrinsics.areEqual(this.course, dashResponse.course) && Intrinsics.areEqual(this.url, dashResponse.url) && Intrinsics.areEqual(this.urlSign, dashResponse.urlSign) && Intrinsics.areEqual(this.attendance_forthemonth, dashResponse.attendance_forthemonth) && Intrinsics.areEqual(this.attendance_forthesem, dashResponse.attendance_forthesem) && Intrinsics.areEqual(this.timetable, dashResponse.timetable) && this.currentVersion == dashResponse.currentVersion && Intrinsics.areEqual(this.infoMsg, dashResponse.infoMsg) && this.isEngnr == dashResponse.isEngnr && this.feeStatus == dashResponse.feeStatus && Intrinsics.areEqual(this.liveTvLink, dashResponse.liveTvLink) && Intrinsics.areEqual(this.liveTvType, dashResponse.liveTvType) && this.passwordChanged == dashResponse.passwordChanged && Intrinsics.areEqual(this.error, dashResponse.error) && Intrinsics.areEqual(this.dueNew, dashResponse.dueNew) && Intrinsics.areEqual(this.deptVision, dashResponse.deptVision) && Intrinsics.areEqual(this.deptMission, dashResponse.deptMission) && Intrinsics.areEqual(this.clgVision, dashResponse.clgVision) && Intrinsics.areEqual(this.clgMission, dashResponse.clgMission) && this.feeEngnrStatus == dashResponse.feeEngnrStatus && Intrinsics.areEqual(this.bank_name, dashResponse.bank_name) && Intrinsics.areEqual(this.bank_branch, dashResponse.bank_branch) && Intrinsics.areEqual(this.bank_accno, dashResponse.bank_accno) && this.due_pending == dashResponse.due_pending && Intrinsics.areEqual(this.bank_ifsc_code, dashResponse.bank_ifsc_code) && Intrinsics.areEqual(this.usertype, dashResponse.usertype) && Intrinsics.areEqual(this._etag, dashResponse._etag) && this.academic_partial == dashResponse.academic_partial && this.hostel_partial == dashResponse.hostel_partial && this.transport_partial == dashResponse.transport_partial && Intrinsics.areEqual(this.isStudentLeave, dashResponse.isStudentLeave) && Intrinsics.areEqual(this.notices, dashResponse.notices);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v122 */
-    /* JADX WARN: Type inference failed for: r0v123 */
+    /* JADX WARN: Type inference failed for: r0v109, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v117, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v125, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v127, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v129, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v134 */
+    /* JADX WARN: Type inference failed for: r0v135 */
+    /* JADX WARN: Type inference failed for: r0v51, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v53, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v65, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v87, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v89, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v95, types: [int] */
     /* JADX WARN: Type inference failed for: r1v0 */
     /* JADX WARN: Type inference failed for: r1v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v14 */
+    /* JADX WARN: Type inference failed for: r1v8 */
+    /* JADX WARN: Type inference failed for: r2v100, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v102 */
+    /* JADX WARN: Type inference failed for: r2v103 */
+    /* JADX WARN: Type inference failed for: r2v104 */
+    /* JADX WARN: Type inference failed for: r2v105 */
+    /* JADX WARN: Type inference failed for: r2v106 */
+    /* JADX WARN: Type inference failed for: r2v107 */
+    /* JADX WARN: Type inference failed for: r2v108 */
+    /* JADX WARN: Type inference failed for: r2v109 */
+    /* JADX WARN: Type inference failed for: r2v110 */
+    /* JADX WARN: Type inference failed for: r2v111 */
+    /* JADX WARN: Type inference failed for: r2v112 */
+    /* JADX WARN: Type inference failed for: r2v113 */
+    /* JADX WARN: Type inference failed for: r2v114 */
+    /* JADX WARN: Type inference failed for: r2v115 */
+    /* JADX WARN: Type inference failed for: r2v116 */
+    /* JADX WARN: Type inference failed for: r2v117 */
+    /* JADX WARN: Type inference failed for: r2v118 */
+    /* JADX WARN: Type inference failed for: r2v119 */
+    /* JADX WARN: Type inference failed for: r2v120 */
+    /* JADX WARN: Type inference failed for: r2v121 */
     /* JADX WARN: Type inference failed for: r2v26, types: [int] */
     /* JADX WARN: Type inference failed for: r2v28, types: [int] */
     /* JADX WARN: Type inference failed for: r2v39, types: [int] */
     /* JADX WARN: Type inference failed for: r2v60, types: [int] */
     /* JADX WARN: Type inference failed for: r2v62, types: [int] */
     /* JADX WARN: Type inference failed for: r2v68, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v82 */
-    /* JADX WARN: Type inference failed for: r2v83 */
-    /* JADX WARN: Type inference failed for: r2v84 */
-    /* JADX WARN: Type inference failed for: r2v85 */
-    /* JADX WARN: Type inference failed for: r2v86 */
-    /* JADX WARN: Type inference failed for: r2v87 */
-    /* JADX WARN: Type inference failed for: r2v88 */
-    /* JADX WARN: Type inference failed for: r2v89 */
-    /* JADX WARN: Type inference failed for: r2v90 */
-    /* JADX WARN: Type inference failed for: r2v91 */
-    /* JADX WARN: Type inference failed for: r2v92 */
-    /* JADX WARN: Type inference failed for: r2v93 */
+    /* JADX WARN: Type inference failed for: r2v82, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v90, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v98, types: [int] */
     public int hashCode() {
         boolean z = this.login;
         ?? r0 = z;
@@ -622,44 +686,70 @@ public final /* data */ class DashResponse {
         }
         int i = (iHashCode + r2) * 31;
         boolean z3 = this.semReg;
-        ?? r22 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r22 = 1;
+            r3 = 1;
         }
-        int iHashCode2 = (((((((((((i + r22) * 31) + this.semId.hashCode()) * 31) + this.studentId.hashCode()) * 31) + this.rollNo.hashCode()) * 31) + this.hostel) * 31) + this.hostelStatus.hashCode()) * 31;
+        int iHashCode2 = (((((((((((i + r3) * 31) + this.semId.hashCode()) * 31) + this.studentId.hashCode()) * 31) + this.rollNo.hashCode()) * 31) + this.hostel) * 31) + this.hostelStatus.hashCode()) * 31;
         boolean z4 = this.surveyStatus;
-        ?? r23 = z4;
+        ?? r4 = z4;
         if (z4) {
-            r23 = 1;
+            r4 = 1;
         }
-        int iHashCode3 = (((((((((((((((((((((iHashCode2 + r23) * 31) + this.surveyMessage.hashCode()) * 31) + this.batchId.hashCode()) * 31) + this.course.hashCode()) * 31) + this.url.hashCode()) * 31) + this.urlSign.hashCode()) * 31) + this.attendance_forthemonth.hashCode()) * 31) + this.attendance_forthesem.hashCode()) * 31) + this.timetable.hashCode()) * 31) + this.currentVersion) * 31) + this.infoMsg.hashCode()) * 31;
+        int iHashCode3 = (((((((((((((((((((((iHashCode2 + r4) * 31) + this.surveyMessage.hashCode()) * 31) + this.batchId.hashCode()) * 31) + this.course.hashCode()) * 31) + this.url.hashCode()) * 31) + this.urlSign.hashCode()) * 31) + this.attendance_forthemonth.hashCode()) * 31) + this.attendance_forthesem.hashCode()) * 31) + this.timetable.hashCode()) * 31) + this.currentVersion) * 31) + this.infoMsg.hashCode()) * 31;
         boolean z5 = this.isEngnr;
-        ?? r24 = z5;
+        ?? r5 = z5;
         if (z5) {
-            r24 = 1;
+            r5 = 1;
         }
-        int i2 = (iHashCode3 + r24) * 31;
+        int i2 = (iHashCode3 + r5) * 31;
         boolean z6 = this.feeStatus;
-        ?? r25 = z6;
+        ?? r6 = z6;
         if (z6) {
-            r25 = 1;
+            r6 = 1;
         }
-        int iHashCode4 = (((((i2 + r25) * 31) + this.liveTvLink.hashCode()) * 31) + this.liveTvType.hashCode()) * 31;
+        int iHashCode4 = (((((i2 + r6) * 31) + this.liveTvLink.hashCode()) * 31) + this.liveTvType.hashCode()) * 31;
         boolean z7 = this.passwordChanged;
-        ?? r26 = z7;
+        ?? r7 = z7;
         if (z7) {
-            r26 = 1;
+            r7 = 1;
         }
-        int iHashCode5 = (((((((((((((iHashCode4 + r26) * 31) + this.error.hashCode()) * 31) + this.dueNew.hashCode()) * 31) + this.deptVision.hashCode()) * 31) + this.deptMission.hashCode()) * 31) + this.clgVision.hashCode()) * 31) + this.clgMission.hashCode()) * 31;
+        int iHashCode5 = (((((((((((((iHashCode4 + r7) * 31) + this.error.hashCode()) * 31) + this.dueNew.hashCode()) * 31) + this.deptVision.hashCode()) * 31) + this.deptMission.hashCode()) * 31) + this.clgVision.hashCode()) * 31) + this.clgMission.hashCode()) * 31;
         boolean z8 = this.feeEngnrStatus;
-        return ((((((((((((iHashCode5 + (z8 ? 1 : z8)) * 31) + this.bank_name.hashCode()) * 31) + this.bank_branch.hashCode()) * 31) + this.bank_accno.hashCode()) * 31) + this.bank_ifsc_code.hashCode()) * 31) + this.usertype.hashCode()) * 31) + this.notices.hashCode();
+        ?? r8 = z8;
+        if (z8) {
+            r8 = 1;
+        }
+        int iHashCode6 = (((((((iHashCode5 + r8) * 31) + this.bank_name.hashCode()) * 31) + this.bank_branch.hashCode()) * 31) + this.bank_accno.hashCode()) * 31;
+        boolean z9 = this.due_pending;
+        ?? r9 = z9;
+        if (z9) {
+            r9 = 1;
+        }
+        int iHashCode7 = (((((((iHashCode6 + r9) * 31) + this.bank_ifsc_code.hashCode()) * 31) + this.usertype.hashCode()) * 31) + this._etag.hashCode()) * 31;
+        boolean z10 = this.academic_partial;
+        ?? r10 = z10;
+        if (z10) {
+            r10 = 1;
+        }
+        int i3 = (iHashCode7 + r10) * 31;
+        boolean z11 = this.hostel_partial;
+        ?? r11 = z11;
+        if (z11) {
+            r11 = 1;
+        }
+        int i4 = (i3 + r11) * 31;
+        boolean z12 = this.transport_partial;
+        int i5 = (i4 + (z12 ? 1 : z12)) * 31;
+        Boolean bool = this.isStudentLeave;
+        return ((i5 + (bool == null ? 0 : bool.hashCode())) * 31) + this.notices.hashCode();
     }
 
     public String toString() {
-        return "DashResponse(login=" + this.login + ", curnt_sem=" + this.curnt_sem + ", versionCodeEngnr=" + this.versionCodeEngnr + ", versionCodeSctce=" + this.versionCodeSctce + ", versionCodeAisat=" + this.versionCodeAisat + ", versionCodeCep=" + this.versionCodeCep + ", versionCodeCetkr=" + this.versionCodeCetkr + ", versionCodeCoet=" + this.versionCodeCoet + ", versionCodeCev=" + this.versionCodeCev + ", versionCodeGcek=" + this.versionCodeGcek + ", versionCodeGcei=" + this.versionCodeGcei + ", versionCodeGcekkd=" + this.versionCodeGcekkd + ", versionCodeGecskp=" + this.versionCodeGecskp + ", versionCodeGectcr=" + this.versionCodeGectcr + ", versionCodeGecwyd=" + this.versionCodeGecwyd + ", versionCodeJecc=" + this.versionCodeJecc + ", versionCodeKmea=" + this.versionCodeKmea + ", versionCodeKmeacoa=" + this.versionCodeKmeacoa + ", versionCodeMace=" + this.versionCodeMace + ", versionCodeMarian=" + this.versionCodeMarian + ", versionCodeMdit=" + this.versionCodeMdit + ", versionCodeNssce=" + this.versionCodeNssce + ", versionCodeSjcetPalai=" + this.versionCodeSjcetPalai + ", versionCodeTkmce=" + this.versionCodeTkmce + ", versionCode=" + this.versionCode + ", logout_status=" + this.logout_status + ", semReg=" + this.semReg + ", semId=" + this.semId + ", studentId=" + this.studentId + ", rollNo=" + this.rollNo + ", hostel=" + this.hostel + ", hostelStatus=" + this.hostelStatus + ", surveyStatus=" + this.surveyStatus + ", surveyMessage=" + this.surveyMessage + ", batchId=" + this.batchId + ", course=" + this.course + ", url=" + this.url + ", urlSign=" + this.urlSign + ", attendance_forthemonth=" + this.attendance_forthemonth + ", attendance_forthesem=" + this.attendance_forthesem + ", timetable=" + this.timetable + ", currentVersion=" + this.currentVersion + ", infoMsg=" + this.infoMsg + ", isEngnr=" + this.isEngnr + ", feeStatus=" + this.feeStatus + ", liveTvLink=" + this.liveTvLink + ", liveTvType=" + this.liveTvType + ", passwordChanged=" + this.passwordChanged + ", error=" + this.error + ", dueNew=" + this.dueNew + ", deptVision=" + this.deptVision + ", deptMission=" + this.deptMission + ", clgVision=" + this.clgVision + ", clgMission=" + this.clgMission + ", feeEngnrStatus=" + this.feeEngnrStatus + ", bank_name=" + this.bank_name + ", bank_branch=" + this.bank_branch + ", bank_accno=" + this.bank_accno + ", bank_ifsc_code=" + this.bank_ifsc_code + ", usertype=" + this.usertype + ", notices=" + this.notices + ")";
+        return "DashResponse(login=" + this.login + ", curnt_sem=" + this.curnt_sem + ", versionCodeEngnr=" + this.versionCodeEngnr + ", versionCodeSctce=" + this.versionCodeSctce + ", versionCodeAisat=" + this.versionCodeAisat + ", versionCodeCep=" + this.versionCodeCep + ", versionCodeCetkr=" + this.versionCodeCetkr + ", versionCodeCoet=" + this.versionCodeCoet + ", versionCodeCev=" + this.versionCodeCev + ", versionCodeGcek=" + this.versionCodeGcek + ", versionCodeGcei=" + this.versionCodeGcei + ", versionCodeGcekkd=" + this.versionCodeGcekkd + ", versionCodeGecskp=" + this.versionCodeGecskp + ", versionCodeGectcr=" + this.versionCodeGectcr + ", versionCodeGecwyd=" + this.versionCodeGecwyd + ", versionCodeJecc=" + this.versionCodeJecc + ", versionCodeKmea=" + this.versionCodeKmea + ", versionCodeKmeacoa=" + this.versionCodeKmeacoa + ", versionCodeMace=" + this.versionCodeMace + ", versionCodeMarian=" + this.versionCodeMarian + ", versionCodeMdit=" + this.versionCodeMdit + ", versionCodeNssce=" + this.versionCodeNssce + ", versionCodeSjcetPalai=" + this.versionCodeSjcetPalai + ", versionCodeTkmce=" + this.versionCodeTkmce + ", versionCode=" + this.versionCode + ", logout_status=" + this.logout_status + ", semReg=" + this.semReg + ", semId=" + this.semId + ", studentId=" + this.studentId + ", rollNo=" + this.rollNo + ", hostel=" + this.hostel + ", hostelStatus=" + this.hostelStatus + ", surveyStatus=" + this.surveyStatus + ", surveyMessage=" + this.surveyMessage + ", batchId=" + this.batchId + ", course=" + this.course + ", url=" + this.url + ", urlSign=" + this.urlSign + ", attendance_forthemonth=" + this.attendance_forthemonth + ", attendance_forthesem=" + this.attendance_forthesem + ", timetable=" + this.timetable + ", currentVersion=" + this.currentVersion + ", infoMsg=" + this.infoMsg + ", isEngnr=" + this.isEngnr + ", feeStatus=" + this.feeStatus + ", liveTvLink=" + this.liveTvLink + ", liveTvType=" + this.liveTvType + ", passwordChanged=" + this.passwordChanged + ", error=" + this.error + ", dueNew=" + this.dueNew + ", deptVision=" + this.deptVision + ", deptMission=" + this.deptMission + ", clgVision=" + this.clgVision + ", clgMission=" + this.clgMission + ", feeEngnrStatus=" + this.feeEngnrStatus + ", bank_name=" + this.bank_name + ", bank_branch=" + this.bank_branch + ", bank_accno=" + this.bank_accno + ", due_pending=" + this.due_pending + ", bank_ifsc_code=" + this.bank_ifsc_code + ", usertype=" + this.usertype + ", _etag=" + this._etag + ", academic_partial=" + this.academic_partial + ", hostel_partial=" + this.hostel_partial + ", transport_partial=" + this.transport_partial + ", isStudentLeave=" + this.isStudentLeave + ", notices=" + this.notices + ")";
     }
 
-    public DashResponse(boolean z, String curnt_sem, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, boolean z2, boolean z3, String semId, String studentId, String rollNo, int i24, String hostelStatus, boolean z4, String surveyMessage, String batchId, String course, String url, String urlSign, String attendance_forthemonth, String attendance_forthesem, ArrayList<ArrayList<TimeTable>> timetable, int i25, String infoMsg, boolean z5, boolean z6, String liveTvLink, String liveTvType, boolean z7, String error, String dueNew, String deptVision, String deptMission, String clgVision, String clgMission, boolean z8, String bank_name, String bank_branch, String bank_accno, String bank_ifsc_code, String usertype, ArrayList<NoticesDash> notices) {
+    public DashResponse(boolean z, String curnt_sem, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, boolean z2, boolean z3, String semId, String studentId, String rollNo, int i24, String hostelStatus, boolean z4, String surveyMessage, String batchId, String course, String url, String urlSign, String attendance_forthemonth, String attendance_forthesem, ArrayList<ArrayList<TimeTable>> timetable, int i25, String infoMsg, boolean z5, boolean z6, String liveTvLink, String liveTvType, boolean z7, String error, String dueNew, String deptVision, String deptMission, String clgVision, String clgMission, boolean z8, String bank_name, String bank_branch, String bank_accno, boolean z9, String bank_ifsc_code, String usertype, String _etag, boolean z10, boolean z11, boolean z12, Boolean bool, ArrayList<NoticesDash> notices) {
         Intrinsics.checkNotNullParameter(curnt_sem, "curnt_sem");
         Intrinsics.checkNotNullParameter(semId, "semId");
         Intrinsics.checkNotNullParameter(studentId, "studentId");
@@ -687,6 +777,7 @@ public final /* data */ class DashResponse {
         Intrinsics.checkNotNullParameter(bank_accno, "bank_accno");
         Intrinsics.checkNotNullParameter(bank_ifsc_code, "bank_ifsc_code");
         Intrinsics.checkNotNullParameter(usertype, "usertype");
+        Intrinsics.checkNotNullParameter(_etag, "_etag");
         Intrinsics.checkNotNullParameter(notices, "notices");
         this.login = z;
         this.curnt_sem = curnt_sem;
@@ -746,8 +837,14 @@ public final /* data */ class DashResponse {
         this.bank_name = bank_name;
         this.bank_branch = bank_branch;
         this.bank_accno = bank_accno;
+        this.due_pending = z9;
         this.bank_ifsc_code = bank_ifsc_code;
         this.usertype = usertype;
+        this._etag = _etag;
+        this.academic_partial = z10;
+        this.hostel_partial = z11;
+        this.transport_partial = z12;
+        this.isStudentLeave = bool;
         this.notices = notices;
     }
 
@@ -983,12 +1080,40 @@ public final /* data */ class DashResponse {
         return this.bank_accno;
     }
 
+    public final boolean getDue_pending() {
+        return this.due_pending;
+    }
+
     public final String getBank_ifsc_code() {
         return this.bank_ifsc_code;
     }
 
     public final String getUsertype() {
         return this.usertype;
+    }
+
+    public final String get_etag() {
+        return this._etag;
+    }
+
+    public final boolean getAcademic_partial() {
+        return this.academic_partial;
+    }
+
+    public final boolean getHostel_partial() {
+        return this.hostel_partial;
+    }
+
+    public final boolean getTransport_partial() {
+        return this.transport_partial;
+    }
+
+    public /* synthetic */ DashResponse(boolean z, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, boolean z2, boolean z3, String str2, String str3, String str4, int i24, String str5, boolean z4, String str6, String str7, String str8, String str9, String str10, String str11, String str12, ArrayList arrayList, int i25, String str13, boolean z5, boolean z6, String str14, String str15, boolean z7, String str16, String str17, String str18, String str19, String str20, String str21, boolean z8, String str22, String str23, String str24, boolean z9, String str25, String str26, String str27, boolean z10, boolean z11, boolean z12, Boolean bool, ArrayList arrayList2, int i26, int i27, int i28, DefaultConstructorMarker defaultConstructorMarker) {
+        this(z, str, i, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, z2, z3, str2, str3, str4, i24, str5, z4, str6, str7, str8, str9, str10, str11, str12, arrayList, i25, str13, z5, z6, str14, str15, z7, str16, str17, str18, str19, str20, str21, z8, str22, str23, str24, z9, str25, str26, str27, z10, z11, z12, (i28 & 2) != 0 ? false : bool, arrayList2);
+    }
+
+    public final Boolean isStudentLeave() {
+        return this.isStudentLeave;
     }
 
     public final ArrayList<NoticesDash> getNotices() {

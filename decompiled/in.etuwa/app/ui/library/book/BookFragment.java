@@ -20,7 +20,6 @@ import in.etuwa.app.data.model.library.BooksResponse;
 import in.etuwa.app.databinding.FragmentBooksBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.library.book.BookAdapter;
 import in.etuwa.app.ui.library.book.details.BookDetailsDialog;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

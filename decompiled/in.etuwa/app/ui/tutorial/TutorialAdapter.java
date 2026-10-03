@@ -5,7 +5,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.core.app.NotificationCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.cli.HelpFormatter;
@@ -16,7 +15,6 @@ import in.etuwa.app.data.model.tutorial.Tutorial;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.tutorial.TutorialAdapter;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import kotlin.Metadata;
@@ -124,7 +122,7 @@ public final class TutorialAdapter extends RecyclerView.Adapter<BaseViewHolder> 
                 this.lastDate.setText(tutorial.getFinishTime());
                 this.status.setText(tutorial.getStatus());
                 this.details.setText("Details : " + tutorial.getDetails());
-                if (Intrinsics.areEqual(tutorial.getStatus(), "SUBMITTED") && Intrinsics.areEqual(tutorial.getType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+                if (Intrinsics.areEqual(tutorial.getStatus(), "SUBMITTED") && Intrinsics.areEqual(tutorial.getType(), "2")) {
                     this.deleteBtn.setVisibility(0);
                 } else {
                     this.deleteBtn.setVisibility(8);

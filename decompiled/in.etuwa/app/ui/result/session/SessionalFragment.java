@@ -1,7 +1,6 @@
 package in.etuwa.app.ui.result.session;
 
 import android.content.ComponentCallbacks;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,6 +29,7 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.SessionalFragmentBinding;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.result.session.semlistdialogsession.SemListDialogTwo;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
@@ -176,7 +176,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SessionalAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.session.SessionalFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.session.SessionalFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -198,10 +198,10 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = sessionalFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.session.SessionalFragment$spinnerAdapter2$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.session.SessionalFragment$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -223,7 +223,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = sessionalFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b5, function2);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -243,7 +243,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
             }
         });
         this.semId = getPreference().getUserSemId();
-        this.sessionList = CollectionsKt.arrayListOf(new Semester("1", "Series Exam 1"), new Semester(ExifInterface.GPS_MEASUREMENT_2D, "Series Exam 2"), new Semester(ExifInterface.GPS_MEASUREMENT_3D, "Series Exam 3"), new Semester("4", "Series Exam 4"), new Semester("5", "Series Exam 5"), new Semester("6", "Series Exam 6"), new Semester("7", "Series Exam 7"));
+        this.sessionList = CollectionsKt.arrayListOf(new Semester(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "Series Exam 1"), new Semester("2", "Series Exam 2"), new Semester(ExifInterface.GPS_MEASUREMENT_3D, "Series Exam 3"), new Semester("4", "Series Exam 4"), new Semester("5", "Series Exam 5"), new Semester("6", "Series Exam 6"), new Semester("7", "Series Exam 7"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -397,7 +397,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
                     Spinner spinner6;
                     Semester semester = SessionalFragment.this.getSpinnerAdapter2().getSemester(position);
                     if (SessionalFragment.this.flag) {
-                        SessionalFragment.this.getSessionalViewModel().getResult(semester.getId(), "1");
+                        SessionalFragment.this.getSessionalViewModel().getResult(semester.getId(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                         SessionalFragmentBinding sessionalFragmentBinding8 = SessionalFragment.this.get_binding();
                         if (sessionalFragmentBinding8 != null && (spinner6 = sessionalFragmentBinding8.spinnerSession) != null) {
                             spinner6.setSelection(0);
@@ -424,7 +424,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
                                 textView2.setText(SessionalFragment.this.getSpinnerAdapter2().getSemester(i).getName());
                             }
                             if (position == 0) {
-                                SessionalFragment.this.getSessionalViewModel().getResult(SessionalFragment.this.getPreference().getUserSemId(), "1");
+                                SessionalFragment.this.getSessionalViewModel().getResult(SessionalFragment.this.getPreference().getUserSemId(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                                 return;
                             }
                             return;
@@ -433,10 +433,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
                 }
             });
         }
-        SessionalViewModel sessionalViewModel = getSessionalViewModel();
-        Context contextRequireContext = requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        sessionalViewModel.getSemester(contextRequireContext);
+        getSessionalViewModel().getSemester();
         SessionalFragmentBinding sessionalFragmentBinding8 = get_binding();
         if (sessionalFragmentBinding8 == null || (swipeRefreshLayout = sessionalFragmentBinding8.swipeLayout) == null) {
             return;
@@ -467,10 +464,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
         if (sessionalFragmentBinding != null && (spinner = sessionalFragmentBinding.spinnerSession) != null) {
             spinner.setSelection(0);
         }
-        SessionalViewModel sessionalViewModel = this$0.getSessionalViewModel();
-        Context contextRequireContext = this$0.requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        sessionalViewModel.getSemester(contextRequireContext);
+        this$0.getSessionalViewModel().getSemester();
         SessionalFragmentBinding sessionalFragmentBinding2 = this$0.get_binding();
         SwipeRefreshLayout swipeRefreshLayout = sessionalFragmentBinding2 != null ? sessionalFragmentBinding2.swipeLayout : null;
         if (swipeRefreshLayout == null) {
@@ -642,7 +636,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
     public void loadSelectedSem(String id, String sem) {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(sem, "sem");
-        getSessionalViewModel().getResult(id, "1");
+        getSessionalViewModel().getResult(id, StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         this.semId = id;
         SessionalFragmentBinding sessionalFragmentBinding = get_binding();
         TextView textView = sessionalFragmentBinding != null ? sessionalFragmentBinding.semesterText : null;
@@ -655,7 +649,7 @@ public final class SessionalFragment extends BaseFragment implements SemListDial
     public final void onSemesterSelected(String id, String semName) {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(semName, "semName");
-        getSessionalViewModel().getResult(id, "1");
+        getSessionalViewModel().getResult(id, StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         this.semId = id;
         SessionalFragmentBinding sessionalFragmentBinding = get_binding();
         TextView textView = sessionalFragmentBinding != null ? sessionalFragmentBinding.semesterText : null;

@@ -30,7 +30,6 @@ import in.etuwa.app.databinding.CircularFragmentBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.circular.CircularAdapter;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

@@ -1,5 +1,6 @@
 package in.etuwa.app.ui.dashboard.maintenance;
 
+import android.app.Dialog;
 import android.content.ComponentCallbacks;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -7,6 +8,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentViewModelLazyKt;
@@ -14,21 +16,24 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStore;
 import androidx.lifecycle.ViewModelStoreOwner;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.google.android.material.R;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DialogMmaintenanceBinding;
 import in.etuwa.app.helper.MainCallBackListener;
-import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.dashboard.DashboardFragment;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
-import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
+import kotlin.text.StringsKt;
 import org.koin.android.ext.android.AndroidKoinScopeExtKt;
 import org.koin.androidx.viewmodel.ext.android.GetViewModelFactoryKt;
 import org.koin.core.qualifier.Qualifier;
@@ -36,13 +41,13 @@ import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: MaintenanceDialog.kt */
 /* JADX INFO: loaded from: classes4.dex */
-public final class MaintenanceDialog extends BaseDialog {
+public final class MaintenanceDialog extends BottomSheetDialogFragment {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     private DialogMmaintenanceBinding _binding;
     private StoreListener listener;
-    private MainCallBackListener listner2;
+    private MainCallBackListener listener2;
 
     /* JADX INFO: renamed from: maintenanceViewModel$delegate, reason: from kotlin metadata */
     private final Lazy maintenanceViewModel;
@@ -54,19 +59,6 @@ public final class MaintenanceDialog extends BaseDialog {
     @Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&¨\u0006\u0004"}, d2 = {"Lin/etuwa/app/ui/dashboard/maintenance/MaintenanceDialog$StoreListener;", "", "dismissView", "", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public interface StoreListener {
         void dismissView();
-    }
-
-    @JvmStatic
-    public static final MaintenanceDialog newInstance() {
-        return INSTANCE.newInstance();
-    }
-
-    @Override // in.etuwa.app.ui.base.BaseDialog
-    protected void hideProgress() {
-    }
-
-    @Override // in.etuwa.app.ui.base.BaseDialog
-    protected void showProgress() {
     }
 
     public MaintenanceDialog() {
@@ -142,7 +134,7 @@ public final class MaintenanceDialog extends BaseDialog {
     }
 
     /* JADX INFO: compiled from: MaintenanceDialog.kt */
-    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0007¨\u0006\u0005"}, d2 = {"Lin/etuwa/app/ui/dashboard/maintenance/MaintenanceDialog$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/dashboard/maintenance/MaintenanceDialog;", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004¨\u0006\u0005"}, d2 = {"Lin/etuwa/app/ui/dashboard/maintenance/MaintenanceDialog$Companion;", "", "()V", "newInstance", "Lin/etuwa/app/ui/dashboard/maintenance/MaintenanceDialog;", "app_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -151,18 +143,35 @@ public final class MaintenanceDialog extends BaseDialog {
         private Companion() {
         }
 
-        @JvmStatic
         public final MaintenanceDialog newInstance() {
-            MaintenanceDialog maintenanceDialog = new MaintenanceDialog();
-            maintenanceDialog.setArguments(new Bundle());
-            return maintenanceDialog;
+            return new MaintenanceDialog();
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        getArguments();
+    @Override // com.google.android.material.bottomsheet.BottomSheetDialogFragment, androidx.appcompat.app.AppCompatDialogFragment, androidx.fragment.app.DialogFragment
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        Dialog dialogOnCreateDialog = super.onCreateDialog(savedInstanceState);
+        Intrinsics.checkNotNull(dialogOnCreateDialog, "null cannot be cast to non-null type com.google.android.material.bottomsheet.BottomSheetDialog");
+        BottomSheetDialog bottomSheetDialog = (BottomSheetDialog) dialogOnCreateDialog;
+        bottomSheetDialog.setOnShowListener(new DialogInterface.OnShowListener() { // from class: in.etuwa.app.ui.dashboard.maintenance.MaintenanceDialog$$ExternalSyntheticLambda2
+            @Override // android.content.DialogInterface.OnShowListener
+            public final void onShow(DialogInterface dialogInterface) {
+                MaintenanceDialog.onCreateDialog$lambda$1(dialogInterface);
+            }
+        });
+        return bottomSheetDialog;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void onCreateDialog$lambda$1(DialogInterface dialogInterface) {
+        Intrinsics.checkNotNull(dialogInterface, "null cannot be cast to non-null type com.google.android.material.bottomsheet.BottomSheetDialog");
+        FrameLayout frameLayout = (FrameLayout) ((BottomSheetDialog) dialogInterface).findViewById(R.id.design_bottom_sheet);
+        if (frameLayout != null) {
+            BottomSheetBehavior bottomSheetBehaviorFrom = BottomSheetBehavior.from(frameLayout);
+            Intrinsics.checkNotNullExpressionValue(bottomSheetBehaviorFrom, "from(it)");
+            bottomSheetBehaviorFrom.setState(3);
+            bottomSheetBehaviorFrom.setSkipCollapsed(true);
+        }
     }
 
     @Override // androidx.fragment.app.Fragment
@@ -184,6 +193,11 @@ public final class MaintenanceDialog extends BaseDialog {
         return null;
     }
 
+    @Override // androidx.fragment.app.DialogFragment
+    public int getTheme() {
+        return in.etuwa.app.R.style.BottomSheetDialogTheme;
+    }
+
     @Override // androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle savedInstanceState) {
         Intrinsics.checkNotNullParameter(view, "view");
@@ -191,24 +205,40 @@ public final class MaintenanceDialog extends BaseDialog {
         setUp();
     }
 
-    @Override // in.etuwa.app.ui.base.BaseDialog
-    protected void setUp() {
+    private final void setUp() {
         TextView textView;
+        TextView textView2;
         DialogMmaintenanceBinding dialogMmaintenanceBinding = get_binding();
-        if (dialogMmaintenanceBinding == null || (textView = dialogMmaintenanceBinding.closeBtn) == null) {
+        if (dialogMmaintenanceBinding != null && (textView2 = dialogMmaintenanceBinding.closeBtn) != null) {
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.maintenance.MaintenanceDialog$$ExternalSyntheticLambda0
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MaintenanceDialog.setUp$lambda$2(this.f$0, view);
+                }
+            });
+        }
+        DialogMmaintenanceBinding dialogMmaintenanceBinding2 = get_binding();
+        if (dialogMmaintenanceBinding2 == null || (textView = dialogMmaintenanceBinding2.btnOpenWeb) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.maintenance.MaintenanceDialog$$ExternalSyntheticLambda0
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.maintenance.MaintenanceDialog$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MaintenanceDialog.setUp$lambda$1(this.f$0, view);
+                MaintenanceDialog.setUp$lambda$3(this.f$0, view);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$1(MaintenanceDialog this$0, View view) {
+    public static final void setUp$lambda$2(MaintenanceDialog this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
+        this$0.dismiss();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setUp$lambda$3(MaintenanceDialog this$0, View view) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        StringsKt.contains$default((CharSequence) this$0.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null);
         this$0.dismiss();
     }
 
@@ -218,15 +248,8 @@ public final class MaintenanceDialog extends BaseDialog {
         Intrinsics.checkNotNullParameter(context, "context");
         super.onAttach(context);
         if (context instanceof MainCallBackListener) {
-            this.listner2 = (MainCallBackListener) context;
-        } else {
-            super.onAttach(context);
+            this.listener2 = (MainCallBackListener) context;
         }
-    }
-
-    public final void setCallBack(DashboardFragment context) {
-        Intrinsics.checkNotNullParameter(context, "context");
-        this.listener = context;
     }
 
     @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
@@ -249,5 +272,10 @@ public final class MaintenanceDialog extends BaseDialog {
     public void onDestroy() {
         super.onDestroy();
         this._binding = null;
+    }
+
+    public final void setCallBack(DashboardFragment context) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        this.listener = context;
     }
 }

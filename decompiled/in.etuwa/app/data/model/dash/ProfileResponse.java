@@ -237,6 +237,9 @@ public final /* data */ class ProfileResponse {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v55, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v59, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v61, types: [int] */
     /* JADX WARN: Type inference failed for: r1v53, types: [int] */
     /* JADX WARN: Type inference failed for: r1v57, types: [int] */
     /* JADX WARN: Type inference failed for: r1v59 */
@@ -255,11 +258,11 @@ public final /* data */ class ProfileResponse {
         }
         int iHashCode2 = (((iHashCode + r1) * 31) + this.bankdetail_status.hashCode()) * 31;
         boolean z2 = this.edit_profile;
-        ?? r12 = z2;
+        ?? r2 = z2;
         if (z2) {
-            r12 = 1;
+            r2 = 1;
         }
-        int i = (iHashCode2 + r12) * 31;
+        int i = (iHashCode2 + r2) * 31;
         boolean z3 = this.profile_edit_live;
         return i + (z3 ? 1 : z3);
     }

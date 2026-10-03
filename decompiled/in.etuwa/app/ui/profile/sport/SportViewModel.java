@@ -70,7 +70,7 @@ public final class SportViewModel extends ViewModel implements KoinComponent {
                 SportViewModel.getSportData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.SportViewModel.getSportData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.SportViewModel.getSportData.2
             {
                 super(1);
             }
@@ -89,7 +89,7 @@ public final class SportViewModel extends ViewModel implements KoinComponent {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.SportViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SportViewModel.getSportData$lambda$1(function12, obj);
+                SportViewModel.getSportData$lambda$1(function2, obj);
             }
         }));
     }
@@ -137,7 +137,7 @@ public final class SportViewModel extends ViewModel implements KoinComponent {
                 SportViewModel.deleteSportData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.SportViewModel.deleteSportData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.sport.SportViewModel.deleteSportData.2
             {
                 super(1);
             }
@@ -156,7 +156,7 @@ public final class SportViewModel extends ViewModel implements KoinComponent {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.sport.SportViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SportViewModel.deleteSportData$lambda$3(function12, obj);
+                SportViewModel.deleteSportData$lambda$3(function2, obj);
             }
         }));
     }

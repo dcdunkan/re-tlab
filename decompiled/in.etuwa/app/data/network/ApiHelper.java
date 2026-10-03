@@ -40,6 +40,7 @@ import in.etuwa.app.data.model.dash.MaintenanceResponse;
 import in.etuwa.app.data.model.dash.PendingSurvey;
 import in.etuwa.app.data.model.dash.ProfileResponse;
 import in.etuwa.app.data.model.dash.daywisetimetaable.DayWiseResponse;
+import in.etuwa.app.data.model.downloads.DownloadsResponse;
 import in.etuwa.app.data.model.due.DueResponse;
 import in.etuwa.app.data.model.due.duepay.DuePayUrl;
 import in.etuwa.app.data.model.due.duepay.NoDueCertificateResponse;
@@ -51,6 +52,7 @@ import in.etuwa.app.data.model.examregister.ExamMessageResponse;
 import in.etuwa.app.data.model.examregister.ExamPayResponse;
 import in.etuwa.app.data.model.examregister.ExamReceiptResponse;
 import in.etuwa.app.data.model.examregister.ExamRegisterResponse;
+import in.etuwa.app.data.model.examregister.ExamSettingsFlagsResponse;
 import in.etuwa.app.data.model.examregister.ExamUpdateResponse;
 import in.etuwa.app.data.model.examregister.ExamViewResponse;
 import in.etuwa.app.data.model.examregister.RegistrationSlipResponse;
@@ -120,6 +122,8 @@ import in.etuwa.app.data.model.leave.duty.DutyLeaveDirectApplyResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveHeadResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveViewRequest;
 import in.etuwa.app.data.model.leave.medical.MedicalLeave;
+import in.etuwa.app.data.model.leave.student.ApplyStudentLeaveResponse;
+import in.etuwa.app.data.model.leave.student.StudentLeaveResponse;
 import in.etuwa.app.data.model.leavemanagement.LeaveManagementResponse;
 import in.etuwa.app.data.model.library.BookRecordResponse;
 import in.etuwa.app.data.model.library.BooksResponse;
@@ -152,6 +156,10 @@ import in.etuwa.app.data.model.noticeboard.NoticeResponse;
 import in.etuwa.app.data.model.onlineclass.OnlineClassResponse;
 import in.etuwa.app.data.model.placement.Placement;
 import in.etuwa.app.data.model.placement.PlacementRequest;
+import in.etuwa.app.data.model.placementsurvey.PlacementSurveyListResponse;
+import in.etuwa.app.data.model.placementsurvey.PlacementSurveyQuestionsResponse;
+import in.etuwa.app.data.model.placementsurvey.SubmitPlacementFeedbackRequest;
+import in.etuwa.app.data.model.placementsurvey.SubmitPlacementFeedbackResponse;
 import in.etuwa.app.data.model.profileasiet.achievements.AchievementsResponse;
 import in.etuwa.app.data.model.profileasiet.coursesattended.CoursesAttendedResponse;
 import in.etuwa.app.data.model.profileasiet.fundedresearch.FundedResearchResponse;
@@ -178,11 +186,13 @@ import in.etuwa.app.data.model.resetpassword.ResetPassword;
 import in.etuwa.app.data.model.result.ResultAssignment;
 import in.etuwa.app.data.model.result.ResultInternal;
 import in.etuwa.app.data.model.result.ResultSeasonal;
+import in.etuwa.app.data.model.result.ResultSelfStudy;
 import in.etuwa.app.data.model.result.SeasonRequest;
 import in.etuwa.app.data.model.result.moduletest.ResultModuleTestResponse;
 import in.etuwa.app.data.model.result.tutorial.TutorialResultResponse;
 import in.etuwa.app.data.model.result.univ.UnivResponse;
 import in.etuwa.app.data.model.result.univ.UnivTotalResponse;
+import in.etuwa.app.data.model.selfstudy.SelfStudyResponse;
 import in.etuwa.app.data.model.semregistration.AcademicYearResponse;
 import in.etuwa.app.data.model.semregistration.SemRegViewResponse;
 import in.etuwa.app.data.model.semregistration.list.SemRegisterListResponse;
@@ -228,7 +238,6 @@ import in.etuwa.app.data.model.university.UniversityResultResponse;
 import in.etuwa.app.data.model.updateprofile.UpdateProfile;
 import in.etuwa.app.data.model.video.VideoResponse;
 import in.etuwa.app.ui.dashboard.dashtable.TimeTableMonthlyNewResponse;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -240,6 +249,7 @@ import kotlin.jvm.internal.Intrinsics;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import org.bouncycastle.i18n.ErrorBundle;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: ApiHelper.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -274,25 +284,25 @@ public final class ApiHelper {
         return this.apiService.sendPushTokenApiCall(request);
     }
 
-    public final Single<CalendarResponse> getCalendarEventApiCall() {
-        return this.apiService.getCalendarEventApiCall();
+    public final Single<Response<CalendarResponse>> getCalendarEventApiCall(String etag) {
+        return this.apiService.getCalendarEventApiCall(etag);
     }
 
     public final Single<ArrayList<Semester>> getSemestersApiCall() {
         return this.apiService.getSemestersApiCall();
     }
 
-    public final Single<CalendarResponse> getCalendarEvents() {
-        return this.apiService.getCalendarEventApiCall();
+    public final Single<Response<CalendarResponse>> getCalendarEvents(String etag) {
+        return this.apiService.getCalendarEventApiCall(etag);
     }
 
-    public final Single<TimeTableMonthlyNewResponse> getTimeTableMonthlyApiCall(String date) {
+    public final Single<Response<TimeTableMonthlyNewResponse>> getTimeTableMonthlyApiCall(String etag, String date) {
         Intrinsics.checkNotNullParameter(date, "date");
-        return this.apiService.getTimeTableMonthlyApiCall(date);
+        return this.apiService.getTimeTableMonthlyApiCall(etag, date);
     }
 
-    public final Single<AttendanceDetails> getAttendanceDetails() {
-        return this.apiService.getAttendanceDetails();
+    public final Single<Response<AttendanceDetails>> getAttendanceDetails(String etag) {
+        return this.apiService.getAttendanceDetails(etag);
     }
 
     public final Single<ArrayList<Inbox>> getInboxApiCall() {
@@ -322,8 +332,8 @@ public final class ApiHelper {
         return this.apiService.getDeleteMsgApiCall(request);
     }
 
-    public final Single<DashResponse> getDashApiCall() {
-        return this.apiService.getDashApiCall();
+    public final Single<Response<DashResponse>> getDashApiCall(String etag) {
+        return this.apiService.getDashApiCall(etag);
     }
 
     public final Single<ArrayList<ChangeTimeTableResponse>> getChangeInTimetableApiCall() {
@@ -334,8 +344,8 @@ public final class ApiHelper {
         return this.apiService.getSpecialClassApiCall();
     }
 
-    public final Single<NoticeResponse> getNoticeClassApiCall() {
-        return this.apiService.getNoticeClassApiCall();
+    public final Single<Response<NoticeResponse>> getNoticeClassApiCall(String etag) {
+        return this.apiService.getNoticeClassApiCall(etag);
     }
 
     public final Single<NoticeJeccResponse> getNoticeClassJeccApiCall() {
@@ -352,6 +362,10 @@ public final class ApiHelper {
 
     public final Single<ArrayList<Circular>> getCircularsApiCall() {
         return this.apiService.getCircularsApiCall();
+    }
+
+    public final Single<DownloadsResponse> getDownloadsApiCall() {
+        return this.apiService.getDownloadsApiCall();
     }
 
     public final Single<ArrayList<Placement>> getPlacementsApiCall() {
@@ -397,19 +411,19 @@ public final class ApiHelper {
         return this.apiService.getWatchVideoApiCall(videoId, youtubeId);
     }
 
-    public final Single<AttendanceResponse> getAttendanceBySubjectApiCall(AttendanceRequest request) {
+    public final Single<Response<AttendanceResponse>> getAttendanceBySubjectApiCall(String etag, AttendanceRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return this.apiService.getAttendanceBySubjectApiCall(request);
+        return this.apiService.getAttendanceBySubjectApiCall(etag, request);
     }
 
-    public final Single<AttendanceNewResponse> getAttendanceByDayNewApiCall(AttendanceRequestNew request) {
+    public final Single<Response<AttendanceNewResponse>> getAttendanceByDayNewApiCall(String etag, AttendanceRequestNew request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return this.apiService.getAttendanceByDayNewApiCall(request);
+        return this.apiService.getAttendanceByDayNewApiCall(etag, request);
     }
 
-    public final Single<AttendanceDayResponse> getAttendanceByDayApiCall(AttendanceDayRequest request) {
+    public final Single<Response<AttendanceDayResponse>> getAttendanceByDayApiCall(String etag, AttendanceDayRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
-        return this.apiService.getAttendanceByDayApiCall(request);
+        return this.apiService.getAttendanceByDayApiCall(etag, request);
     }
 
     public final Single<ArrayList<LabDue>> getLabDueApiCall() {
@@ -513,6 +527,37 @@ public final class ApiHelper {
         return this.apiService.submitTeacherSurveyApiCall(questionId, optionId, teacherId, subjectId, sessionId);
     }
 
+    public final Single<SubmitTeacherResponse> submitTeacherSurveyApiCall2(String questionId, String optionId, String teacherId, String subjectId, String sessionId) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        return this.apiService.submitTeacherSurveyApiCall2(questionId, optionId, teacherId, subjectId, sessionId);
+    }
+
+    public final Single<SubmitTeacherResponse> submitTeacherSurveyApiCall3(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        return this.apiService.submitTeacherSurveyApiCall3(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark);
+    }
+
+    public final Single<SubmitTeacherResponse> submitTeacherSurveyApiCall4(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        return this.apiService.submitTeacherSurveyApiCall4(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark);
+    }
+
     public final Single<ArrayList<TeacherList>> getSurveyTeachersApiCall(GenSurveyQuestionRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
         return this.apiService.getSurveyTeachersApiCall(request);
@@ -543,6 +588,11 @@ public final class ApiHelper {
         return this.apiService.getResultAssignmentApiCall(request);
     }
 
+    public final Single<ArrayList<ResultSelfStudy>> getResultSelfStudyApiCall(AttendanceRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return this.apiService.getResultSelfStudyApiCall(request);
+    }
+
     public final Single<ArrayList<ResultSeasonal>> getResultSeasonalApiCall(SeasonRequest request) {
         Intrinsics.checkNotNullParameter(request, "request");
         return this.apiService.getResultSeasonalApiCall(request);
@@ -568,12 +618,24 @@ public final class ApiHelper {
         return this.apiService.getResultUnivApiCall(request);
     }
 
-    public final Single<UnivTotalResponse> getResultUnivApiCall() {
-        return this.apiService.getResultUnivApiCall();
+    public final Single<Response<UnivTotalResponse>> getResultUnivApiCall(String etag) {
+        return this.apiService.getResultUnivApiCall(etag);
     }
 
     public final Single<ArrayList<MedicalLeave>> getMedicalLeaveApiCall() {
         return this.apiService.getMedicalLeaveApiCall();
+    }
+
+    public final Single<StudentLeaveResponse> getStudentLeaveApiCall() {
+        return this.apiService.getStudentLeaveApiCall();
+    }
+
+    public final Single<ApplyStudentLeaveResponse> applyStudentLeaveApiCall(String startDate, String endDate, String reason, String type) {
+        Intrinsics.checkNotNullParameter(startDate, "startDate");
+        Intrinsics.checkNotNullParameter(endDate, "endDate");
+        Intrinsics.checkNotNullParameter(reason, "reason");
+        Intrinsics.checkNotNullParameter(type, "type");
+        return this.apiService.applyStudentLeaveApiCall(startDate, endDate, reason, type);
     }
 
     public final Single<ArrayList<DutyLeave>> getDutyLeaveApiCall(DutyLeaveViewRequest request) {
@@ -611,6 +673,16 @@ public final class ApiHelper {
         return this.apiService.deleteAssignmentApiCall(id);
     }
 
+    public final Single<SelfStudyResponse> getSelfStudyApiCall(AssignmentRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return this.apiService.getSelfStudyApiCall(request);
+    }
+
+    public final Single<SuccessResponse> deleteSelfStudyApiCall(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        return this.apiService.deleteSelfStudyApiCall(id);
+    }
+
     public final Single<SuccessResponse> deleteSeriesExamApiCall(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         return this.apiService.deleteSeriesExamApiCall(id);
@@ -627,6 +699,14 @@ public final class ApiHelper {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(link, "link");
         return this.apiService.uploadAssignmentApiCall(username, password, id, link, file);
+    }
+
+    public final Observable<SuccessResponse> uploadSelfStudyApiCall(RequestBody username, RequestBody password, RequestBody id, RequestBody link, MultipartBody.Part file) {
+        Intrinsics.checkNotNullParameter(username, "username");
+        Intrinsics.checkNotNullParameter(password, "password");
+        Intrinsics.checkNotNullParameter(id, "id");
+        Intrinsics.checkNotNullParameter(link, "link");
+        return this.apiService.uploadSelfStudyApiCall(username, password, id, link, file);
     }
 
     public final Observable<SuccessResponse> uploadSeriesExamApiCall(RequestBody username, RequestBody password, RequestBody id, MultipartBody.Part file) {
@@ -949,8 +1029,9 @@ public final class ApiHelper {
         return this.apiService.getInternshipRequestApiCall();
     }
 
-    public final Single<SuccessResponse> applyInternshipApiCall(String name, String fromDate, String toDate) {
-        return this.apiService.applyInternshipApiCall(name, fromDate, toDate);
+    public final Single<SuccessResponse> applyInternshipApiCall(String name, String fromDate, String toDate, String assignedTo) {
+        Intrinsics.checkNotNullParameter(assignedTo, "assignedTo");
+        return this.apiService.applyInternshipApiCall(name, fromDate, toDate, assignedTo);
     }
 
     public final Observable<SuccessResponse> uploadInternshipApiCall(RequestBody id, MultipartBody.Part file) {
@@ -1019,6 +1100,11 @@ public final class ApiHelper {
 
     public final Single<FeeEngineerResponse> getFeeEngineerApiCall() {
         return this.apiService.getFeeEngineerApiCall();
+    }
+
+    public final Single<FeeEngineerResponse> getFeeEngineerNewApiCall(String batchId) {
+        Intrinsics.checkNotNullParameter(batchId, "batchId");
+        return this.apiService.getFeeEngineerNewApiCall(batchId);
     }
 
     public final Single<DepartmentListResponse> getDepartmentApiCall() {
@@ -1191,6 +1277,11 @@ public final class ApiHelper {
     public final Single<ExamMessageResponse> getScStPayUrlApiCall(Map<String, String> FeeCollection) {
         Intrinsics.checkNotNullParameter(FeeCollection, "FeeCollection");
         return this.apiService.getScStPayUrlApiCall(FeeCollection);
+    }
+
+    public final Single<ExamSettingsFlagsResponse> getExamSettingsFlagsApiCall(String examId) {
+        Intrinsics.checkNotNullParameter(examId, "examId");
+        return this.apiService.getExamSettingsFlagsApiCall(examId);
     }
 
     public final Single<AcademicYearResponse> getSemRegDropListApiCall() {
@@ -1560,8 +1651,8 @@ public final class ApiHelper {
         return this.apiService.getDayWiseTimeTable(date);
     }
 
-    public final Single<MaintenanceResponse> getMaintenanceUrl() {
-        return this.apiService.getMaintenanceUrl();
+    public final Single<Response<MaintenanceResponse>> getMaintenanceUrl(String etag) {
+        return this.apiService.getMaintenanceUrl(etag);
     }
 
     public final Single<POSurveyResponse> getPoSurveyUrl() {
@@ -2214,20 +2305,20 @@ public final class ApiHelper {
         return this.apiService.updaateAsietSemRegApiCall(semesterRegistration);
     }
 
-    public final Single<SurveyPending> getSurveyPendingStatusUrlApiCall() {
-        return this.apiService.getSurveyPendingStatusUrlApiCall();
+    public final Single<Response<SurveyPending>> getSurveyPendingStatusUrlApiCall(String etag) {
+        return this.apiService.getSurveyPendingStatusUrlApiCall(etag);
     }
 
-    public final Single<POSurveyPending> getPoSurveyPendingStatusUrlApiCall() {
-        return this.apiService.getPoSurveyPendingStatusUrlApiCall();
+    public final Single<Response<POSurveyPending>> getPoSurveyPendingStatusUrlApiCall(String etag) {
+        return this.apiService.getPoSurveyPendingStatusUrlApiCall(etag);
     }
 
-    public final Single<CourseSurveyPending> getCourseSurveyPendingStatusUrlApiCall() {
-        return this.apiService.getCourseSurveyPendingStatusUrlApiCall();
+    public final Single<Response<CourseSurveyPending>> getCourseSurveyPendingStatusUrlApiCall(String etag) {
+        return this.apiService.getCourseSurveyPendingStatusUrlApiCall(etag);
     }
 
-    public final Single<SurveyMandatory> getSurveyMandatoryStatusUrlApiCall() {
-        return this.apiService.getSurveyMandatoryStatusUrlApiCall();
+    public final Single<Response<SurveyMandatory>> getSurveyMandatoryStatusUrlApiCall(String etag) {
+        return this.apiService.getSurveyMandatoryStatusUrlApiCall(etag);
     }
 
     public final Single<TransportHistoryResponse> getTransportHistoryUrlApiCall() {
@@ -2237,5 +2328,19 @@ public final class ApiHelper {
     public final Single<SubjectsListResponse> getSubjectsRegListApiCall(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         return this.apiService.getSubjectsRegListApiCall(id);
+    }
+
+    public final Single<PlacementSurveyListResponse> getPlacementTrainingFeedbackListApiCall() {
+        return this.apiService.getPlacementTrainingFeedbackListApiCall();
+    }
+
+    public final Single<PlacementSurveyQuestionsResponse> getPlacementTrainingFeedbackQuestionsApiCall(String trainingId) {
+        Intrinsics.checkNotNullParameter(trainingId, "trainingId");
+        return this.apiService.getPlacementTrainingFeedbackQuestionsApiCall(trainingId);
+    }
+
+    public final Single<SubmitPlacementFeedbackResponse> submitPlacementTrainingFeedbackApiCall(SubmitPlacementFeedbackRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return this.apiService.submitPlacementTrainingFeedbackApiCall(request);
     }
 }

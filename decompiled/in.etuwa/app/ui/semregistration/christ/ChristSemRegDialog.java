@@ -227,7 +227,7 @@ public final class ChristSemRegDialog extends BaseDialog {
         this.regDetails = "";
         this.backDetails = "";
         this.honor = "";
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegDialog$spinnerSem$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.christ.ChristSemRegDialog$spinnerSem$2
             {
                 super(0);
             }
@@ -249,7 +249,7 @@ public final class ChristSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = christSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
     }

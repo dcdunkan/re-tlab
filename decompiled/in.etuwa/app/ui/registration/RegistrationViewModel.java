@@ -108,7 +108,7 @@ public final class RegistrationViewModel extends ViewModel implements KoinCompon
                 RegistrationViewModel.getRegistrationUrl$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.registration.RegistrationViewModel.getRegistrationUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.registration.RegistrationViewModel.getRegistrationUrl.2
             {
                 super(1);
             }
@@ -127,7 +127,7 @@ public final class RegistrationViewModel extends ViewModel implements KoinCompon
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.registration.RegistrationViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                RegistrationViewModel.getRegistrationUrl$lambda$1(function12, obj);
+                RegistrationViewModel.getRegistrationUrl$lambda$1(function2, obj);
             }
         }));
     }

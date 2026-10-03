@@ -19,7 +19,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: RevaluationFeeViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class RevaluationFeeViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private final ExamRegistrationRepository examRegistrationRepository;
@@ -61,7 +61,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
                 RevaluationFeeViewModel.getExamRevaluationConfirm$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationConfirm.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationConfirm.2
             {
                 super(1);
             }
@@ -80,7 +80,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                RevaluationFeeViewModel.getExamRevaluationConfirm$lambda$1(function12, obj);
+                RevaluationFeeViewModel.getExamRevaluationConfirm$lambda$1(function2, obj);
             }
         }));
     }
@@ -124,7 +124,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
                 RevaluationFeeViewModel.getExamRevaluationConfirmUpdate$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationConfirmUpdate.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationConfirmUpdate.2
             {
                 super(1);
             }
@@ -143,7 +143,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                RevaluationFeeViewModel.getExamRevaluationConfirmUpdate$lambda$3(function12, obj);
+                RevaluationFeeViewModel.getExamRevaluationConfirmUpdate$lambda$3(function2, obj);
             }
         }));
     }
@@ -191,7 +191,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
                 RevaluationFeeViewModel.getExamRevaluationPay$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationPay.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationPay.2
             {
                 super(1);
             }
@@ -210,7 +210,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                RevaluationFeeViewModel.getExamRevaluationPay$lambda$5(function12, obj);
+                RevaluationFeeViewModel.getExamRevaluationPay$lambda$5(function2, obj);
             }
         }));
     }
@@ -254,7 +254,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
                 RevaluationFeeViewModel.getExamRevaluationUpdatePay$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationUpdatePay.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel.getExamRevaluationUpdatePay.2
             {
                 super(1);
             }
@@ -273,7 +273,7 @@ public final class RevaluationFeeViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.examregistration.revaluation.fee.RevaluationFeeViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                RevaluationFeeViewModel.getExamRevaluationUpdatePay$lambda$7(function12, obj);
+                RevaluationFeeViewModel.getExamRevaluationUpdatePay$lambda$7(function2, obj);
             }
         }));
     }

@@ -69,7 +69,7 @@ public class SeriesExamFragmentBindingImpl extends SeriesExamFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (205 != variableId) {
+        if (210 != variableId) {
             return false;
         }
         setSeriesExamViewModel((SeriesExamViewModel) variable);

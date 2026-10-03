@@ -13,7 +13,6 @@ import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 import androidx.core.app.NotificationCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentViewModelLazyKt;
@@ -31,11 +30,11 @@ import in.etuwa.app.databinding.DutyLeaveFragmentBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.leave.duty.DutyLeaveAdapter;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialog;
 import in.etuwa.app.ui.leave.duty.hour.HourDialog;
 import in.etuwa.app.ui.leave.duty.proof.ProofDutyLeave;
 import in.etuwa.app.ui.leave.duty.proof.ViewProofDutyLeave;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -196,7 +195,7 @@ public final class DutyLeaveFragment extends BaseFragment implements DutyLeaveAd
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b4, b5);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.leave.duty.DutyLeaveFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.leave.duty.DutyLeaveFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -218,10 +217,10 @@ public final class DutyLeaveFragment extends BaseFragment implements DutyLeaveAd
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = dutyLeaveFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b6, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b6, function1);
             }
         });
-        this.leaveList = CollectionsKt.arrayListOf(new Semester("0", "All"), new Semester("1", "Full Day"), new Semester(ExifInterface.GPS_MEASUREMENT_2D, "Hour"));
+        this.leaveList = CollectionsKt.arrayListOf(new Semester("0", "All"), new Semester(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "Full Day"), new Semester("2", "Hour"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -410,7 +409,7 @@ public final class DutyLeaveFragment extends BaseFragment implements DutyLeaveAd
         Intrinsics.checkNotNullParameter(leave, "leave");
         FragmentManager childFragmentManager = getChildFragmentManager();
         Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
-        if (Intrinsics.areEqual(leave.getType(), "1")) {
+        if (Intrinsics.areEqual(leave.getType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             hourDialogNewInstance = FullDayDialog.INSTANCE.newInstance(leave.getId(), leave.getBtnStatus());
         } else {
             hourDialogNewInstance = HourDialog.INSTANCE.newInstance(leave.getId(), leave.getBtnStatus());

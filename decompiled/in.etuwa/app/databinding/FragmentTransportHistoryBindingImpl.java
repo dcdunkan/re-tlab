@@ -61,7 +61,7 @@ public class FragmentTransportHistoryBindingImpl extends FragmentTransportHistor
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (227 != variableId) {
+        if (233 != variableId) {
             return false;
         }
         setTransportHistoryViewModel((TransportHistoryViewModel) variable);

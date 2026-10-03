@@ -32,7 +32,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddProjectWorkBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.profile.projectwork.ProjectWorkFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -172,7 +171,7 @@ public final class AddProjectWorkDialog extends BaseDialog {
             }
         });
         final AddProjectWorkDialog addProjectWorkDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -194,10 +193,10 @@ public final class AddProjectWorkDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addProjectWorkDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkDialog$spinnerAdapter2$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkDialog$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -219,7 +218,7 @@ public final class AddProjectWorkDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addProjectWorkDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b3, function2);
             }
         });
     }
@@ -261,7 +260,7 @@ public final class AddProjectWorkDialog extends BaseDialog {
             AddProjectWorkDialog addProjectWorkDialog = new AddProjectWorkDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, details);
+            bundle.putString("amount", details);
             addProjectWorkDialog.setArguments(bundle);
             return addProjectWorkDialog;
         }
@@ -273,7 +272,7 @@ public final class AddProjectWorkDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.details = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.details = arguments.getString("amount");
         }
     }
 

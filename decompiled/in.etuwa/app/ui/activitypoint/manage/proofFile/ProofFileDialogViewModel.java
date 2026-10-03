@@ -93,7 +93,7 @@ public final class ProofFileDialogViewModel extends ViewModel implements KoinCom
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.activityPointRepository.requestActivityApiCall(requestBodyCreate, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialogViewModel.uploadProofFile.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialogViewModel.uploadProofFile.2
             {
                 super(1);
             }
@@ -112,10 +112,10 @@ public final class ProofFileDialogViewModel extends ViewModel implements KoinCom
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ProofFileDialogViewModel.uploadProofFile$lambda$1(function12, obj);
+                ProofFileDialogViewModel.uploadProofFile$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialogViewModel.uploadProofFile.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialogViewModel.uploadProofFile.3
             {
                 super(1);
             }
@@ -138,7 +138,7 @@ public final class ProofFileDialogViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialogViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ProofFileDialogViewModel.uploadProofFile$lambda$2(function13, obj);
+                ProofFileDialogViewModel.uploadProofFile$lambda$2(function3, obj);
             }
         }));
     }

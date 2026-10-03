@@ -126,7 +126,7 @@ public final class TransportRegistrationDialog extends BaseDialog implements Add
         });
         this.type = "";
         final TransportRegistrationDialog transportRegistrationDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.transport.registration.register.TransportRegistrationDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -148,7 +148,7 @@ public final class TransportRegistrationDialog extends BaseDialog implements Add
             @Override // kotlin.jvm.functions.Function0
             public final BoardingSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = transportRegistrationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(BoardingSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(BoardingSpinnerAdapter.class), b2, function1);
             }
         });
     }

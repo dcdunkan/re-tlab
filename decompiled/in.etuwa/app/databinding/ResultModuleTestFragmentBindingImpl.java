@@ -71,7 +71,7 @@ public class ResultModuleTestFragmentBindingImpl extends ResultModuleTestFragmen
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (188 != variableId) {
+        if (192 != variableId) {
             return false;
         }
         setResultModuleTestViewModel((ResultModuleTestViewModel) variable);

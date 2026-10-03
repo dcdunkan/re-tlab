@@ -26,7 +26,10 @@ import in.etuwa.app.ui.attendance.calendarview.AttendanceCalendarViewFragment;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
+import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.Locale;
 import kotlin.Lazy;
 import kotlin.Metadata;
@@ -256,18 +259,105 @@ public final class AttendanceDayDialog extends BaseDialog {
                 return Unit.INSTANCE;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:29:0x009e  */
+            /* JADX WARN: Code duplicated, block: B:29:0x009e  */
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-                To view partially-correct code enable 'Show inconsistent code' option in preferences
-            */
-            public final void invoke2(in.etuwa.app.utils.Resource<in.etuwa.app.data.model.attendance.AttendanceDayResponse> r10) {
-                /*
-                    Method dump skipped, instruction units count: 412
-                    To view this dump change 'Code comments level' option to 'DEBUG'
-                */
-                throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialog.AnonymousClass1.invoke2(in.etuwa.app.utils.Resource):void");
+            public final void invoke2(Resource<AttendanceDayResponse> resource) {
+                String lowerCase;
+                boolean z;
+                LinearLayout linearLayout;
+                int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+                if (i != 1) {
+                    if (i == 2) {
+                        AttendanceDayDialog.this.showProgress();
+                        return;
+                    }
+                    if (i == 3) {
+                        AttendanceDayDialog.this.hideProgress();
+                        return;
+                    }
+                    if (i != 4) {
+                        return;
+                    }
+                    AttendanceDayDialog.this.hideProgress();
+                    AttendanceByDayDialogBinding attendanceByDayDialogBinding = AttendanceDayDialog.this.get_binding();
+                    if (attendanceByDayDialogBinding == null || (linearLayout = attendanceByDayDialogBinding.attandamceBydayLayout1) == null) {
+                        return;
+                    }
+                    String message = resource.getMessage();
+                    Intrinsics.checkNotNull(message);
+                    ToastExtKt.showErrorToast(linearLayout, message);
+                    return;
+                }
+                AttendanceDayDialog.this.hideProgress();
+                AttendanceDayResponse data = resource.getData();
+                if (data != null) {
+                    AttendanceDayDialog attendanceDayDialog = AttendanceDayDialog.this;
+                    attendanceDayDialog.attendances = data.getAttends();
+                    int size = attendanceDayDialog.attendances.size();
+                    ArrayList arrayList = attendanceDayDialog.attendances;
+                    if (!(arrayList instanceof Collection) || !arrayList.isEmpty()) {
+                        Iterator it = arrayList.iterator();
+                        while (true) {
+                            if (!it.hasNext()) {
+                                z = true;
+                                break;
+                            }
+                            String attendance = ((AttendanceDay) it.next()).getAttendance();
+                            if (attendance != null) {
+                                lowerCase = attendance.toLowerCase(Locale.ROOT);
+                                Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+                                if (lowerCase == null) {
+                                    lowerCase = "";
+                                }
+                            } else {
+                                lowerCase = "";
+                            }
+                            if (Intrinsics.areEqual(lowerCase, "present") || Intrinsics.areEqual(lowerCase, "absent") || Intrinsics.areEqual(lowerCase, "leave") || Intrinsics.areEqual(lowerCase, "duty leave")) {
+                                z = false;
+                                break;
+                            }
+                        }
+                    } else {
+                        z = true;
+                        break;
+                    }
+                    attendanceDayDialog.setC(z);
+                    if (attendanceDayDialog.getC()) {
+                        AttendanceByDayDialogBinding attendanceByDayDialogBinding2 = attendanceDayDialog.get_binding();
+                        LinearLayout linearLayout2 = attendanceByDayDialogBinding2 != null ? attendanceByDayDialogBinding2.linearlt : null;
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        AttendanceByDayDialogBinding attendanceByDayDialogBinding3 = attendanceDayDialog.get_binding();
+                        TextView textView = attendanceByDayDialogBinding3 != null ? attendanceByDayDialogBinding3.notMarkedText : null;
+                        if (textView != null) {
+                            textView.setVisibility(0);
+                        }
+                    }
+                    attendanceDayDialog.bindPeriod(0, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 0));
+                    attendanceDayDialog.bindPeriod(1, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 1));
+                    attendanceDayDialog.bindPeriod(2, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 2));
+                    attendanceDayDialog.bindPeriod(3, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 3));
+                    attendanceDayDialog.bindPeriod(4, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 4));
+                    attendanceDayDialog.bindPeriod(5, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 5));
+                    if (size >= 7) {
+                        attendanceDayDialog.bindPeriod(6, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 6));
+                    }
+                    if (size >= 8) {
+                        attendanceDayDialog.bindPeriod(7, (AttendanceDay) CollectionsKt.getOrNull(attendanceDayDialog.attendances, 7));
+                    }
+                    AttendanceByDayDialogBinding attendanceByDayDialogBinding4 = attendanceDayDialog.get_binding();
+                    View view = attendanceByDayDialogBinding4 != null ? attendanceByDayDialogBinding4.view1 : null;
+                    if (view != null) {
+                        view.setVisibility(size >= 6 ? 0 : 8);
+                    }
+                    AttendanceByDayDialogBinding attendanceByDayDialogBinding5 = attendanceDayDialog.get_binding();
+                    View view2 = attendanceByDayDialogBinding5 != null ? attendanceByDayDialogBinding5.view2 : null;
+                    if (view2 == null) {
+                        return;
+                    }
+                    view2.setVisibility(size < 8 ? 8 : 0);
+                }
             }
         }));
     }

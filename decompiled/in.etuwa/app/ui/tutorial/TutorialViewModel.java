@@ -87,7 +87,7 @@ public final class TutorialViewModel extends ViewModel {
                 TutorialViewModel.getTutorials$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.tutorial.TutorialViewModel.getTutorials.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.tutorial.TutorialViewModel.getTutorials.2
             {
                 super(1);
             }
@@ -106,7 +106,7 @@ public final class TutorialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.tutorial.TutorialViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TutorialViewModel.getTutorials$lambda$1(function12, obj);
+                TutorialViewModel.getTutorials$lambda$1(function2, obj);
             }
         }));
     }
@@ -154,7 +154,7 @@ public final class TutorialViewModel extends ViewModel {
                 TutorialViewModel.deleteTutorial$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.tutorial.TutorialViewModel.deleteTutorial.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.tutorial.TutorialViewModel.deleteTutorial.2
             {
                 super(1);
             }
@@ -173,7 +173,7 @@ public final class TutorialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.tutorial.TutorialViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TutorialViewModel.deleteTutorial$lambda$3(function12, obj);
+                TutorialViewModel.deleteTutorial$lambda$3(function2, obj);
             }
         }));
     }

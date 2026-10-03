@@ -13,7 +13,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.survey.posurvey.PoQuestions;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.survey.posurvey.questions.POSurveyQuestionsAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

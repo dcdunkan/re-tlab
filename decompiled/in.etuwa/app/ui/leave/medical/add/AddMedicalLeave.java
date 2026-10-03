@@ -323,78 +323,72 @@ public final class AddMedicalLeave extends BaseDialog {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         try {
             File file = this$0.pickFile;
-            if (file == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("pickFile");
-                file = null;
-            }
-            if (file.exists()) {
-                File file2 = this$0.pickFile;
-                if (file2 == null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("pickFile");
-                    file2 = null;
-                }
-                if (file2.length() / ((long) 1024) <= 200) {
-                    this$0.setCancelable(false);
-                    AddMedicalLeaveBinding addMedicalLeaveBinding = this$0.get_binding();
-                    if (Intrinsics.areEqual(String.valueOf((addMedicalLeaveBinding == null || (textInputEditText2 = addMedicalLeaveBinding.etReason) == null) ? null : textInputEditText2.getText()), "")) {
-                        AddMedicalLeaveBinding addMedicalLeaveBinding2 = this$0.get_binding();
-                        if (addMedicalLeaveBinding2 == null || (textView9 = addMedicalLeaveBinding2.completionSelect) == null) {
-                            return;
-                        }
-                        ToastExtKt.showInfoToast(textView9, "Reason Cannot be empty");
-                        return;
-                    }
-                    AddMedicalLeaveBinding addMedicalLeaveBinding3 = this$0.get_binding();
-                    if (!Intrinsics.areEqual(String.valueOf((addMedicalLeaveBinding3 == null || (textView8 = addMedicalLeaveBinding3.fromDate) == null) ? null : textView8.getText()), "")) {
-                        AddMedicalLeaveBinding addMedicalLeaveBinding4 = this$0.get_binding();
-                        if (!Intrinsics.areEqual(String.valueOf((addMedicalLeaveBinding4 == null || (textView7 = addMedicalLeaveBinding4.toDate) == null) ? null : textView7.getText()), "")) {
-                            AddMedicalLeaveViewModel addMedicalLeaveViewModel = this$0.getAddMedicalLeaveViewModel();
-                            AddMedicalLeaveBinding addMedicalLeaveBinding5 = this$0.get_binding();
-                            String strValueOf = String.valueOf((addMedicalLeaveBinding5 == null || (textInputEditText = addMedicalLeaveBinding5.etReason) == null) ? null : textInputEditText.getText());
-                            AddMedicalLeaveBinding addMedicalLeaveBinding6 = this$0.get_binding();
-                            String strValueOf2 = String.valueOf((addMedicalLeaveBinding6 == null || (textView6 = addMedicalLeaveBinding6.fromDate) == null) ? null : textView6.getText());
-                            AddMedicalLeaveBinding addMedicalLeaveBinding7 = this$0.get_binding();
-                            String strValueOf3 = String.valueOf((addMedicalLeaveBinding7 == null || (textView5 = addMedicalLeaveBinding7.toDate) == null) ? null : textView5.getText());
-                            File file3 = this$0.pickFile;
-                            if (file3 == null) {
-                                Intrinsics.throwUninitializedPropertyAccessException("pickFile");
-                                file3 = null;
-                            }
-                            addMedicalLeaveViewModel.applyMedicalLeave(strValueOf, strValueOf2, strValueOf3, file3);
-                            AddMedicalLeaveBinding addMedicalLeaveBinding8 = this$0.get_binding();
-                            LinearLayout linearLayout = addMedicalLeaveBinding8 != null ? addMedicalLeaveBinding8.completionCard : null;
-                            if (linearLayout != null) {
-                                linearLayout.setVisibility(8);
-                            }
-                            AddMedicalLeaveBinding addMedicalLeaveBinding9 = this$0.get_binding();
-                            LinearLayout linearLayout2 = addMedicalLeaveBinding9 != null ? addMedicalLeaveBinding9.progressView : null;
-                            if (linearLayout2 == null) {
+            if (file != null) {
+                Intrinsics.checkNotNull(file);
+                if (file.exists()) {
+                    File file2 = this$0.pickFile;
+                    Intrinsics.checkNotNull(file2);
+                    if (file2.length() / ((long) 1024) <= 200) {
+                        this$0.setCancelable(false);
+                        AddMedicalLeaveBinding addMedicalLeaveBinding = this$0.get_binding();
+                        if (Intrinsics.areEqual(String.valueOf((addMedicalLeaveBinding == null || (textInputEditText2 = addMedicalLeaveBinding.etReason) == null) ? null : textInputEditText2.getText()), "")) {
+                            AddMedicalLeaveBinding addMedicalLeaveBinding2 = this$0.get_binding();
+                            if (addMedicalLeaveBinding2 == null || (textView9 = addMedicalLeaveBinding2.completionSelect) == null) {
                                 return;
                             }
-                            linearLayout2.setVisibility(0);
+                            ToastExtKt.showInfoToast(textView9, "Reason Cannot be empty");
                             return;
                         }
-                    }
-                    AddMedicalLeaveBinding addMedicalLeaveBinding10 = this$0.get_binding();
-                    if (addMedicalLeaveBinding10 == null || (textView4 = addMedicalLeaveBinding10.completionSelect) == null) {
+                        AddMedicalLeaveBinding addMedicalLeaveBinding3 = this$0.get_binding();
+                        if (!Intrinsics.areEqual(String.valueOf((addMedicalLeaveBinding3 == null || (textView8 = addMedicalLeaveBinding3.fromDate) == null) ? null : textView8.getText()), "")) {
+                            AddMedicalLeaveBinding addMedicalLeaveBinding4 = this$0.get_binding();
+                            if (!Intrinsics.areEqual(String.valueOf((addMedicalLeaveBinding4 == null || (textView7 = addMedicalLeaveBinding4.toDate) == null) ? null : textView7.getText()), "")) {
+                                AddMedicalLeaveViewModel addMedicalLeaveViewModel = this$0.getAddMedicalLeaveViewModel();
+                                AddMedicalLeaveBinding addMedicalLeaveBinding5 = this$0.get_binding();
+                                String strValueOf = String.valueOf((addMedicalLeaveBinding5 == null || (textInputEditText = addMedicalLeaveBinding5.etReason) == null) ? null : textInputEditText.getText());
+                                AddMedicalLeaveBinding addMedicalLeaveBinding6 = this$0.get_binding();
+                                String strValueOf2 = String.valueOf((addMedicalLeaveBinding6 == null || (textView6 = addMedicalLeaveBinding6.fromDate) == null) ? null : textView6.getText());
+                                AddMedicalLeaveBinding addMedicalLeaveBinding7 = this$0.get_binding();
+                                String strValueOf3 = String.valueOf((addMedicalLeaveBinding7 == null || (textView5 = addMedicalLeaveBinding7.toDate) == null) ? null : textView5.getText());
+                                File file3 = this$0.pickFile;
+                                Intrinsics.checkNotNull(file3);
+                                addMedicalLeaveViewModel.applyMedicalLeave(strValueOf, strValueOf2, strValueOf3, file3);
+                                AddMedicalLeaveBinding addMedicalLeaveBinding8 = this$0.get_binding();
+                                LinearLayout linearLayout = addMedicalLeaveBinding8 != null ? addMedicalLeaveBinding8.completionCard : null;
+                                if (linearLayout != null) {
+                                    linearLayout.setVisibility(8);
+                                }
+                                AddMedicalLeaveBinding addMedicalLeaveBinding9 = this$0.get_binding();
+                                LinearLayout linearLayout2 = addMedicalLeaveBinding9 != null ? addMedicalLeaveBinding9.progressView : null;
+                                if (linearLayout2 == null) {
+                                    return;
+                                }
+                                linearLayout2.setVisibility(0);
+                                return;
+                            }
+                        }
+                        AddMedicalLeaveBinding addMedicalLeaveBinding10 = this$0.get_binding();
+                        if (addMedicalLeaveBinding10 == null || (textView4 = addMedicalLeaveBinding10.completionSelect) == null) {
+                            return;
+                        }
+                        ToastExtKt.showInfoToast(textView4, "please choose dates");
                         return;
                     }
-                    ToastExtKt.showInfoToast(textView4, "please choose dates");
+                    AddMedicalLeaveBinding addMedicalLeaveBinding11 = this$0.get_binding();
+                    if (addMedicalLeaveBinding11 == null || (textView3 = addMedicalLeaveBinding11.completionSelect) == null) {
+                        return;
+                    }
+                    ToastExtKt.showInfoToast(textView3, "File Size Limit Is 200KB");
                     return;
                 }
-                AddMedicalLeaveBinding addMedicalLeaveBinding11 = this$0.get_binding();
-                if (addMedicalLeaveBinding11 == null || (textView3 = addMedicalLeaveBinding11.completionSelect) == null) {
-                    return;
-                }
-                ToastExtKt.showInfoToast(textView3, "File Size Limit Is 200KB");
-                return;
             }
             AddMedicalLeaveBinding addMedicalLeaveBinding12 = this$0.get_binding();
             if (addMedicalLeaveBinding12 == null || (textView2 = addMedicalLeaveBinding12.completionSelect) == null) {
                 return;
             }
             ToastExtKt.showInfoToast(textView2, "Please Select A File");
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            e.printStackTrace();
             AddMedicalLeaveBinding addMedicalLeaveBinding13 = this$0.get_binding();
             if (addMedicalLeaveBinding13 == null || (textView = addMedicalLeaveBinding13.completionSelect) == null) {
                 return;

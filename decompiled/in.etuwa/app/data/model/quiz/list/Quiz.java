@@ -122,6 +122,10 @@ public final /* data */ class Quiz {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v19, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v21, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v23, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v25, types: [int] */
     /* JADX WARN: Type inference failed for: r1v17, types: [int] */
     /* JADX WARN: Type inference failed for: r1v19, types: [int] */
     /* JADX WARN: Type inference failed for: r1v21, types: [int] */
@@ -143,17 +147,17 @@ public final /* data */ class Quiz {
         }
         int i = (iHashCode + r1) * 31;
         boolean z2 = this.isOnGoing;
-        ?? r12 = z2;
+        ?? r2 = z2;
         if (z2) {
-            r12 = 1;
+            r2 = 1;
         }
-        int i2 = (i + r12) * 31;
+        int i2 = (i + r2) * 31;
         boolean z3 = this.isCompleted;
-        ?? r13 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r13 = 1;
+            r3 = 1;
         }
-        int i3 = (i2 + r13) * 31;
+        int i3 = (i2 + r3) * 31;
         boolean z4 = this.isResultPublished;
         return i3 + (z4 ? 1 : z4);
     }

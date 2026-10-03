@@ -14,7 +14,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.hostel.attendance.HostelAttParentView;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.hostel.attendance.parent.HostelAttendanceParentAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

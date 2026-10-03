@@ -37,18 +37,17 @@ import in.etuwa.app.data.model.hostelnew.HostelStatusNew;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentHostelNewBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.hostelnew.HostelNewAdmissionAdapter;
-import in.etuwa.app.ui.hostelnew.HostelNewHistory2Adapter;
-import in.etuwa.app.ui.hostelnew.HostelNewHistoryAdapter;
-import in.etuwa.app.ui.hostelnew.HostelNewMonthlyAdapter;
-import in.etuwa.app.ui.hostelnew.HostelNewReceiptAdapter;
 import in.etuwa.app.ui.hostelnew.confirm.HostelNewConfirmDialog;
 import in.etuwa.app.ui.hostelnew.details.HostelNewDetailsDialog;
+import in.etuwa.app.ui.hostelnew.partialpayment.HostelNewPartialAdmissionAdapter;
+import in.etuwa.app.ui.hostelnew.partialpayment.HostelNewPartialMonthlyAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
@@ -66,7 +65,7 @@ import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: HostelNewFragment.kt */
 /* JADX INFO: loaded from: classes5.dex */
-public final class HostelNewFragment extends BaseFragment implements HostelNewAdmissionAdapter.CallBack, HostelNewMonthlyAdapter.CallBack, HostelNewReceiptAdapter.CallBack, HostelNewDetailsDialog.FeeDetailListner, HostelNewConfirmDialog.FeeDetailListner, HostelNewHistoryAdapter.CallBack, HostelNewHistory2Adapter.CallBack {
+public final class HostelNewFragment extends BaseFragment implements HostelNewAdmissionAdapter.CallBack, HostelNewMonthlyAdapter.CallBack, HostelNewReceiptAdapter.CallBack, HostelNewDetailsDialog.FeeDetailListner, HostelNewConfirmDialog.FeeDetailListner, HostelNewHistoryAdapter.CallBack, HostelNewHistory2Adapter.CallBack, HostelNewPartialMonthlyAdapter.CallBack, HostelNewPartialAdmissionAdapter.CallBack, HostelNewAdmissionCombinedAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
@@ -77,6 +76,9 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
 
     /* JADX INFO: renamed from: adapterAdmissionHistory$delegate, reason: from kotlin metadata */
     private final Lazy adapterAdmissionHistory;
+
+    /* JADX INFO: renamed from: adapterAdmissionPartial$delegate, reason: from kotlin metadata */
+    private final Lazy adapterAdmissionPartial;
 
     /* JADX INFO: renamed from: adapterMonthly$delegate, reason: from kotlin metadata */
     private final Lazy adapterMonthly;
@@ -161,6 +163,10 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
     protected void showProgress() {
     }
 
+    @Override // in.etuwa.app.ui.hostelnew.HostelNewAdmissionCombinedAdapter.CallBack
+    public void viewAdmissionBtnClickedPartial(int position) {
+    }
+
     public HostelNewFragment() {
         final HostelNewFragment hostelNewFragment = this;
         final Function0<Fragment> function0 = new Function0<Fragment>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$viewModel$default$1
@@ -237,7 +243,23 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
         final byte b6 = 0 == true ? 1 : 0;
         final byte b7 = 0 == true ? 1 : 0;
-        this.adapterReceipt = LazyKt.lazy(lazyThreadSafetyMode3, (Function0) new Function0<HostelNewReceiptAdapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$3
+        this.adapterAdmissionPartial = LazyKt.lazy(lazyThreadSafetyMode3, (Function0) new Function0<HostelNewAdmissionCombinedAdapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$3
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v2, types: [in.etuwa.app.ui.hostelnew.HostelNewAdmissionCombinedAdapter, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final HostelNewAdmissionCombinedAdapter invoke() {
+                ComponentCallbacks componentCallbacks = hostelNewFragment2;
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewAdmissionCombinedAdapter.class), b6, b7);
+            }
+        });
+        LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b8 = 0 == true ? 1 : 0;
+        final byte b9 = 0 == true ? 1 : 0;
+        this.adapterReceipt = LazyKt.lazy(lazyThreadSafetyMode4, (Function0) new Function0<HostelNewReceiptAdapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$4
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -247,13 +269,13 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
             @Override // kotlin.jvm.functions.Function0
             public final HostelNewReceiptAdapter invoke() {
                 ComponentCallbacks componentCallbacks = hostelNewFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewReceiptAdapter.class), b6, b7);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewReceiptAdapter.class), b8, b9);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b8 = 0 == true ? 1 : 0;
-        final byte b9 = 0 == true ? 1 : 0;
-        this.adapterAdmissionHistory = LazyKt.lazy(lazyThreadSafetyMode4, (Function0) new Function0<HostelNewHistoryAdapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$4
+        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b10 = 0 == true ? 1 : 0;
+        final byte b11 = 0 == true ? 1 : 0;
+        this.adapterAdmissionHistory = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<HostelNewHistoryAdapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$5
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -263,13 +285,13 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
             @Override // kotlin.jvm.functions.Function0
             public final HostelNewHistoryAdapter invoke() {
                 ComponentCallbacks componentCallbacks = hostelNewFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewHistoryAdapter.class), b8, b9);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewHistoryAdapter.class), b10, b11);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b10 = 0 == true ? 1 : 0;
-        final byte b11 = 0 == true ? 1 : 0;
-        this.adapterMonthlyHistory = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<HostelNewHistory2Adapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$5
+        LazyThreadSafetyMode lazyThreadSafetyMode6 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b12 = 0 == true ? 1 : 0;
+        final byte b13 = 0 == true ? 1 : 0;
+        this.adapterMonthlyHistory = LazyKt.lazy(lazyThreadSafetyMode6, (Function0) new Function0<HostelNewHistory2Adapter>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$6
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -279,13 +301,13 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
             @Override // kotlin.jvm.functions.Function0
             public final HostelNewHistory2Adapter invoke() {
                 ComponentCallbacks componentCallbacks = hostelNewFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewHistory2Adapter.class), b10, b11);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelNewHistory2Adapter.class), b12, b13);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode6 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b12 = 0 == true ? 1 : 0;
-        final byte b13 = 0 == true ? 1 : 0;
-        this.preference = LazyKt.lazy(lazyThreadSafetyMode6, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$6
+        LazyThreadSafetyMode lazyThreadSafetyMode7 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b14 = 0 == true ? 1 : 0;
+        final byte b15 = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyMode7, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$special$$inlined$inject$default$7
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -295,7 +317,7 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
             @Override // kotlin.jvm.functions.Function0
             public final SharedPrefManager invoke() {
                 ComponentCallbacks componentCallbacks = hostelNewFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b12, b13);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b14, b15);
             }
         });
         this.hostelAdmission = new ArrayList<>();
@@ -313,6 +335,10 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
 
     private final HostelNewAdmissionAdapter getAdapterAdmission() {
         return (HostelNewAdmissionAdapter) this.adapterAdmission.getValue();
+    }
+
+    private final HostelNewAdmissionCombinedAdapter getAdapterAdmissionPartial() {
+        return (HostelNewAdmissionCombinedAdapter) this.adapterAdmissionPartial.getValue();
     }
 
     private final HostelNewReceiptAdapter getAdapterReceipt() {
@@ -412,6 +438,7 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
 
     @Override // in.etuwa.app.ui.base.BaseFragment
     protected void setUp() {
+        RecyclerView recyclerView;
         MaterialButton materialButton;
         MaterialButton materialButton2;
         MaterialButton materialButton3;
@@ -421,33 +448,62 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
         }
         hideBaseView();
         FragmentHostelNewBinding fragmentHostelNewBinding = get_binding();
-        RecyclerView recyclerView = fragmentHostelNewBinding != null ? fragmentHostelNewBinding.rvMonthly : null;
-        if (recyclerView != null) {
-            recyclerView.setAdapter(getAdapterMonthly());
+        RecyclerView recyclerView2 = fragmentHostelNewBinding != null ? fragmentHostelNewBinding.rvMonthly : null;
+        if (recyclerView2 != null) {
+            recyclerView2.setAdapter(getAdapterMonthly());
         }
         FragmentHostelNewBinding fragmentHostelNewBinding2 = get_binding();
-        RecyclerView recyclerView2 = fragmentHostelNewBinding2 != null ? fragmentHostelNewBinding2.rvAdmission : null;
-        if (recyclerView2 != null) {
-            recyclerView2.setAdapter(getAdapterAdmission());
+        RecyclerView recyclerView3 = fragmentHostelNewBinding2 != null ? fragmentHostelNewBinding2.rvAdmission : null;
+        if (recyclerView3 != null) {
+            recyclerView3.setAdapter(getAdapterAdmissionPartial());
         }
         FragmentHostelNewBinding fragmentHostelNewBinding3 = get_binding();
-        RecyclerView recyclerView3 = fragmentHostelNewBinding3 != null ? fragmentHostelNewBinding3.rvReceipts : null;
-        if (recyclerView3 != null) {
-            recyclerView3.setAdapter(getAdapterReceipt());
+        RecyclerView recyclerView4 = fragmentHostelNewBinding3 != null ? fragmentHostelNewBinding3.rvAdmissionPartial : null;
+        if (recyclerView4 != null) {
+            recyclerView4.setAdapter(getAdapterAdmission());
         }
         FragmentHostelNewBinding fragmentHostelNewBinding4 = get_binding();
-        RecyclerView recyclerView4 = fragmentHostelNewBinding4 != null ? fragmentHostelNewBinding4.rvAdmissionHistory : null;
-        if (recyclerView4 != null) {
-            recyclerView4.setAdapter(getAdapterAdmissionHistory());
+        RecyclerView recyclerView5 = fragmentHostelNewBinding4 != null ? fragmentHostelNewBinding4.rvReceipts : null;
+        if (recyclerView5 != null) {
+            recyclerView5.setAdapter(getAdapterReceipt());
         }
         FragmentHostelNewBinding fragmentHostelNewBinding5 = get_binding();
-        RecyclerView recyclerView5 = fragmentHostelNewBinding5 != null ? fragmentHostelNewBinding5.rvMonthlyHistory : null;
-        if (recyclerView5 != null) {
-            recyclerView5.setAdapter(getAdapterMonthlyHistory());
+        RecyclerView recyclerView6 = fragmentHostelNewBinding5 != null ? fragmentHostelNewBinding5.rvAdmissionHistory : null;
+        if (recyclerView6 != null) {
+            recyclerView6.setAdapter(getAdapterAdmissionHistory());
+        }
+        FragmentHostelNewBinding fragmentHostelNewBinding6 = get_binding();
+        RecyclerView recyclerView7 = fragmentHostelNewBinding6 != null ? fragmentHostelNewBinding6.rvMonthlyHistory : null;
+        if (recyclerView7 != null) {
+            recyclerView7.setAdapter(getAdapterMonthlyHistory());
         }
         getAdapterMonthly().setCallBack(this);
         getAdapterAdmission().setCallBack(this);
+        getAdapterAdmissionPartial().setCallBack(this);
         getPreference().setNewLogin(false);
+        if (getPreference().getHasHostelPartial()) {
+            FragmentHostelNewBinding fragmentHostelNewBinding7 = get_binding();
+            RecyclerView recyclerView8 = fragmentHostelNewBinding7 != null ? fragmentHostelNewBinding7.rvAdmission : null;
+            if (recyclerView8 != null) {
+                recyclerView8.setVisibility(8);
+            }
+            FragmentHostelNewBinding fragmentHostelNewBinding8 = get_binding();
+            recyclerView = fragmentHostelNewBinding8 != null ? fragmentHostelNewBinding8.rvAdmissionPartial : null;
+            if (recyclerView != null) {
+                recyclerView.setVisibility(0);
+            }
+        } else {
+            FragmentHostelNewBinding fragmentHostelNewBinding9 = get_binding();
+            RecyclerView recyclerView9 = fragmentHostelNewBinding9 != null ? fragmentHostelNewBinding9.rvAdmission : null;
+            if (recyclerView9 != null) {
+                recyclerView9.setVisibility(0);
+            }
+            FragmentHostelNewBinding fragmentHostelNewBinding10 = get_binding();
+            recyclerView = fragmentHostelNewBinding10 != null ? fragmentHostelNewBinding10.rvAdmissionPartial : null;
+            if (recyclerView != null) {
+                recyclerView.setVisibility(8);
+            }
+        }
         getHostelNewViewModel().getHostelStatus();
         listenAdmissionResponse();
         listenMonthlyResponse();
@@ -459,8 +515,8 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
         getHostelNewViewModel().getHostelAdmissionFee();
         getHostelNewViewModel().getHostelMonthlyFee();
         getHostelNewViewModel().getHostelHistory();
-        FragmentHostelNewBinding fragmentHostelNewBinding6 = get_binding();
-        if (fragmentHostelNewBinding6 != null && (materialButton3 = fragmentHostelNewBinding6.payOnlineBtn) != null) {
+        FragmentHostelNewBinding fragmentHostelNewBinding11 = get_binding();
+        if (fragmentHostelNewBinding11 != null && (materialButton3 = fragmentHostelNewBinding11.payOnlineBtn) != null) {
             materialButton3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$$ExternalSyntheticLambda4
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
@@ -468,8 +524,8 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
                 }
             });
         }
-        FragmentHostelNewBinding fragmentHostelNewBinding7 = get_binding();
-        if (fragmentHostelNewBinding7 != null && (materialButton2 = fragmentHostelNewBinding7.receiptBtn) != null) {
+        FragmentHostelNewBinding fragmentHostelNewBinding12 = get_binding();
+        if (fragmentHostelNewBinding12 != null && (materialButton2 = fragmentHostelNewBinding12.receiptBtn) != null) {
             materialButton2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$$ExternalSyntheticLambda5
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
@@ -477,8 +533,8 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
                 }
             });
         }
-        FragmentHostelNewBinding fragmentHostelNewBinding8 = get_binding();
-        if (fragmentHostelNewBinding8 == null || (materialButton = fragmentHostelNewBinding8.payFeeEngnrBtn) == null) {
+        FragmentHostelNewBinding fragmentHostelNewBinding13 = get_binding();
+        if (fragmentHostelNewBinding13 == null || (materialButton = fragmentHostelNewBinding13.payFeeEngnrBtn) == null) {
             return;
         }
         materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.hostelnew.HostelNewFragment$$ExternalSyntheticLambda6
@@ -552,8 +608,7 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$2(HashMap map, HashMap feeCollection, HostelNewFragment hostelNewFragment, View view) {
-        int i;
+    public static final void setUp$lambda$2(HashMap feeReceipt, HashMap feeCollection, HostelNewFragment this$0, View view) {
         String str;
         String str2;
         String str3;
@@ -562,313 +617,359 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
         String str6;
         String str7;
         String str8;
-        Object obj;
         String str9;
         String str10;
-        double d;
         String str11;
-        Object obj2;
         String str12;
+        int i;
         String str13;
         String str14;
-        int i2;
         String str15;
         String str16;
+        int i2;
+        int i3;
         String str17;
         String str18;
         String str19;
         String str20;
         String str21;
         String str22;
-        Object obj3;
-        String str23;
-        int i3;
-        String str24;
-        String str25;
-        HostelNewFragment hostelNewFragment2;
-        Object obj4;
-        int i4;
-        String str26;
-        String str27;
-        HashMap feeReceipt = map;
-        HostelNewFragment this$0 = hostelNewFragment;
+        feeCollection = feeCollection;
         Intrinsics.checkNotNullParameter(feeReceipt, "$feeReceipt");
         Intrinsics.checkNotNullParameter(feeCollection, "$feeCollection");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        map.clear();
+        feeReceipt.clear();
         feeCollection.clear();
-        this$0.hostelAdmission = hostelNewFragment.getAdapterAdmission().getItems();
-        this$0.hostelMonthly = hostelNewFragment.getAdapterMonthly().getItems();
-        int size = this$0.hostelAdmission.size();
+        boolean hasHostelPartial = this$0.getPreference().getHasHostelPartial();
+        String str23 = "Total";
+        String str24 = "Sub Total";
+        String str25 = "Fine";
+        String str26 = "HostelFeeReceipt[amount]";
+        String str27 = "HostelFeeReceipt[total_amount]";
+        String str28 = "HostelFeeReceipt[fine_amount]";
+        String str29 = "4";
+        String str30 = "Transaction[method]";
+        String str31 = "payment";
+        String str32 = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
+        String str33 = "HostelFeeCollection[";
         double balance = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-        for (int i5 = 0; i5 < size; i5++) {
-            if (this$0.hostelAdmission.get(i5).is_selected()) {
-                balance += this$0.hostelAdmission.get(i5).getBalance();
-            }
-        }
-        int size2 = this$0.hostelMonthly.size();
-        int fine = 0;
-        for (int i6 = 0; i6 < size2; i6++) {
-            if (this$0.hostelMonthly.get(i6).is_selected()) {
-                balance += (double) this$0.hostelMonthly.get(i6).getBalance();
-                fine += this$0.hostelMonthly.get(i6).getFine();
-            }
-        }
-        int size3 = this$0.hostelAdmission.size();
-        int i7 = 0;
-        while (true) {
-            i = fine;
-            str = "Sub Total";
-            str2 = "Fine";
-            str3 = "HostelFeeReceipt[amount]";
-            str4 = "HostelFeeReceipt[fine_amount]";
-            str5 = "4";
-            str6 = "][amount]";
-            str7 = "payment";
-            str8 = "1";
-            obj = "Total";
-            str9 = "HostelFeeCollection[";
-            if (i7 >= size3) {
-                break;
-            }
-            int i8 = size3;
-            if (this$0.hostelAdmission.get(i7).is_selected()) {
-                ArrayList<HostelFee> payment = this$0.hostelAdmission.get(i7).getPayment();
-                int size4 = payment.size();
-                String str28 = "][";
-                HashMap map2 = feeReceipt;
-                map2.put("payment", "1");
-                map2.put("fee_group_type", "1");
-                map2.put("Transaction[method]", "4");
-                double amount = ((double) ((int) payment.get(i7).getAmount())) - (payment.get(i7).getPayable() + ((double) payment.get(i7).getPaid()));
-                map2.put("HostelFeeReceipt[fine_amount]", String.valueOf(amount));
-                map2.put("HostelFeeReceipt[total_amount]", String.valueOf(amount + balance));
-                map2.put("HostelFeeReceipt[amount]", String.valueOf(balance));
-                map2.put("fine_8", "0");
-                int i9 = 0;
-                while (i9 < size4) {
-                    if (Intrinsics.areEqual(payment.get(i9).getName(), "Fine") || Intrinsics.areEqual(payment.get(i9).getName(), "Sub Total")) {
-                        obj4 = obj;
-                    } else {
-                        obj4 = obj;
-                        if (!Intrinsics.areEqual(payment.get(i9).getName(), obj4)) {
-                            HashMap map3 = feeCollection;
-                            int installment = payment.get(i9).getInstallment();
-                            String feegroup_id = payment.get(i9).getFeegroup_id();
-                            String feehead_id = payment.get(i9).getFeehead_id();
-                            str26 = str9;
-                            StringBuilder sb = new StringBuilder(str26);
-                            sb.append(installment);
-                            str27 = str28;
-                            sb.append(str27);
-                            sb.append(feegroup_id);
-                            sb.append(str27);
-                            sb.append(feehead_id);
-                            String str29 = str6;
-                            sb.append(str29);
-                            map3.put(sb.toString(), String.valueOf(payment.get(i9).getBalance()));
-                            int i10 = size4;
-                            str6 = str29;
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][feegroup_id]", payment.get(i9).getFeegroup_id());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][feehead_id]", payment.get(i9).getFeehead_id());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][tenant_id]", payment.get(i9).getTenant_id());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][installment]", String.valueOf(payment.get(i9).getInstallment()));
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][user_id]", payment.get(i9).getUser_id());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][status]", String.valueOf(payment.get(i9).getStatus()));
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][hostel_id]", payment.get(i9).getHostel_id());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][month]", hostelNewFragment.hostelAdmission.get(i7).getM());
-                            i4 = i10;
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][year]", hostelNewFragment.hostelAdmission.get(i7).getY());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][feeheadgroup_id]", payment.get(i9).getFeeheadgroup_id());
-                            map3.put(str26 + payment.get(i9).getInstallment() + str27 + payment.get(i9).getFeegroup_id() + str27 + payment.get(i9).getFeehead_id() + "][scholarship_amount]", String.valueOf(payment.get(i9).getAdjustment()));
-                            i9++;
-                            obj = obj4;
-                            str28 = str27;
-                            size4 = i4;
-                            str9 = str26;
-                        }
+        if (hasHostelPartial) {
+            ArrayList<HostelNewAdmission> items = this$0.getAdapterAdmissionPartial().getItems();
+            String str34 = "][";
+            this$0.hostelMonthly = this$0.getAdapterMonthly().getItems();
+            Iterator<HostelNewAdmission> it = items.iterator();
+            while (it.hasNext()) {
+                for (HostelFee hostelFee : it.next().getPayment()) {
+                    Iterator<HostelNewAdmission> it2 = it;
+                    String str35 = str33;
+                    if (Intrinsics.areEqual((Object) hostelFee.is_selected(), (Object) true)) {
+                        balance += hostelFee.getBalance();
                     }
-                    str26 = str9;
-                    str27 = str28;
-                    i4 = size4;
-                    i9++;
-                    obj = obj4;
-                    str28 = str27;
-                    size4 = i4;
-                    str9 = str26;
+                    it = it2;
+                    str33 = str35;
                 }
-                hostelNewFragment2 = hostelNewFragment;
-            } else {
-                hostelNewFragment2 = this$0;
             }
-            i7++;
-            feeReceipt = map;
-            this$0 = hostelNewFragment2;
-            fine = i;
-            size3 = i8;
-        }
-        HostelNewFragment hostelNewFragment3 = this$0;
-        Object obj5 = obj;
-        String str30 = str9;
-        int size5 = hostelNewFragment3.hostelMonthly.size();
-        String str31 = "][";
-        int i11 = 0;
-        while (i11 < size5) {
-            int i12 = size5;
-            if (hostelNewFragment3.hostelMonthly.get(i11).is_selected()) {
-                ArrayList<HostelFee> payment2 = hostelNewFragment3.hostelMonthly.get(i11).getPayment();
-                String str32 = str30;
-                int size6 = payment2.size();
-                Object obj6 = obj5;
-                str12 = str;
-                HashMap map4 = map;
-                map4.put(str7, str8);
-                map4.put("Transaction[method]", str5);
-                str10 = str8;
-                map4.put(str4, String.valueOf(i));
-                str14 = str4;
-                int i13 = i;
-                str18 = str5;
-                map4.put("HostelFeeReceipt[total_amount]", String.valueOf(((double) i13) + balance));
-                map4.put(str3, String.valueOf(balance));
-                i2 = i13;
-                d = balance;
-                map4.put("fine_" + hostelNewFragment3.hostelMonthly.get(i11).getYear() + HelpFormatter.DEFAULT_OPT_PREFIX + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + "-01", String.valueOf(hostelNewFragment3.hostelMonthly.get(i11).getFine()));
-                int i14 = 0;
-                while (i14 < size6) {
-                    if (!Intrinsics.areEqual(payment2.get(i14).getName(), str2)) {
-                        String str33 = str12;
-                        if (Intrinsics.areEqual(payment2.get(i14).getName(), str33)) {
-                            str12 = str33;
+            String str36 = str33;
+            int size = this$0.hostelMonthly.size();
+            int i4 = 0;
+            int fine = 0;
+            while (i4 < size) {
+                int i5 = size;
+                if (this$0.hostelMonthly.get(i4).is_selected()) {
+                    balance += (double) this$0.hostelMonthly.get(i4).getBalance();
+                    fine += this$0.hostelMonthly.get(i4).getFine();
+                }
+                i4++;
+                size = i5;
+                str27 = str27;
+                str28 = str28;
+            }
+            String str37 = str27;
+            String str38 = str28;
+            Iterator<HostelNewAdmission> it3 = items.iterator();
+            while (it3.hasNext()) {
+                HostelNewAdmission next = it3.next();
+                Iterator<HostelFee> it4 = next.getPayment().iterator();
+                while (it4.hasNext()) {
+                    HostelFee next2 = it4.next();
+                    it3 = it3;
+                    if (!Intrinsics.areEqual((Object) next2.is_selected(), (Object) true) || Intrinsics.areEqual(next2.getName(), str25) || Intrinsics.areEqual(next2.getName(), str24)) {
+                        it4 = it4;
+                    } else if (Intrinsics.areEqual(next2.getName(), str23)) {
+                        it3 = it3;
+                    } else {
+                        HashMap map = feeReceipt;
+                        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+                        map.put("fee_group_type", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+                        map.put("Transaction[method]", "4");
+                        String str39 = str23;
+                        String str40 = str24;
+                        String str41 = str25;
+                        double amount = ((double) ((int) next2.getAmount())) - (next2.getPayable() + ((double) next2.getPaid()));
+                        String str42 = str38;
+                        map.put(str42, String.valueOf(amount));
+                        String strValueOf = String.valueOf(balance + amount);
+                        String str43 = str37;
+                        map.put(str43, strValueOf);
+                        map.put(str26, String.valueOf(balance));
+                        map.put("fine_8", "0");
+                        HashMap map2 = feeCollection;
+                        int installment = next2.getInstallment();
+                        String feegroup_id = next2.getFeegroup_id();
+                        String feehead_id = next2.getFeehead_id();
+                        String str44 = str26;
+                        String str45 = str36;
+                        StringBuilder sb = new StringBuilder(str45);
+                        sb.append(installment);
+                        String str46 = str34;
+                        sb.append(str46);
+                        sb.append(feegroup_id);
+                        sb.append(str46);
+                        sb.append(feehead_id);
+                        sb.append("][amount]");
+                        map2.put(sb.toString(), String.valueOf(next2.getBalance()));
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][feegroup_id]", next2.getFeegroup_id());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][feehead_id]", next2.getFeehead_id());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][tenant_id]", next2.getTenant_id());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][installment]", String.valueOf(next2.getInstallment()));
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][user_id]", next2.getUser_id());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][status]", String.valueOf(next2.getStatus()));
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][hostel_id]", next2.getHostel_id());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][month]", next.getM());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][year]", next.getY());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][feeheadgroup_id]", next2.getFeeheadgroup_id());
+                        map2.put(str45 + next2.getInstallment() + str46 + next2.getFeegroup_id() + str46 + next2.getFeehead_id() + "][scholarship_amount]", String.valueOf(next2.getAdjustment()));
+                        str38 = str42;
+                        str36 = str45;
+                        str26 = str44;
+                        str23 = str39;
+                        str24 = str40;
+                        str25 = str41;
+                        str37 = str43;
+                        str34 = str46;
+                        it4 = it4;
+                    }
+                }
+                feeCollection = feeCollection;
+            }
+            str2 = str24;
+            str5 = str34;
+            String str47 = str37;
+            str3 = str38;
+            String str48 = str26;
+            str4 = str36;
+            str6 = "4";
+            str7 = "Transaction[method]";
+            str8 = "payment";
+            str9 = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
+            str = str23;
+            str12 = str25;
+            i = fine;
+            str10 = str47;
+            str11 = str48;
+        } else {
+            String str49 = "HostelFeeReceipt[total_amount]";
+            str = "Total";
+            str2 = "Sub Total";
+            String str50 = "Fine";
+            String str51 = "HostelFeeReceipt[amount]";
+            str3 = "HostelFeeReceipt[fine_amount]";
+            str4 = "HostelFeeCollection[";
+            str5 = "][";
+            this$0.hostelAdmission = this$0.getAdapterAdmission().getItems();
+            this$0.hostelMonthly = this$0.getAdapterMonthly().getItems();
+            int size2 = this$0.hostelAdmission.size();
+            for (int i6 = 0; i6 < size2; i6++) {
+                if (this$0.hostelAdmission.get(i6).is_selected()) {
+                    balance += this$0.hostelAdmission.get(i6).getBalance();
+                }
+            }
+            int size3 = this$0.hostelMonthly.size();
+            int fine2 = 0;
+            for (int i7 = 0; i7 < size3; i7++) {
+                if (this$0.hostelMonthly.get(i7).is_selected()) {
+                    balance += (double) this$0.hostelMonthly.get(i7).getBalance();
+                    fine2 += this$0.hostelMonthly.get(i7).getFine();
+                }
+            }
+            int size4 = this$0.hostelAdmission.size();
+            int i8 = 0;
+            while (i8 < size4) {
+                if (this$0.hostelAdmission.get(i8).is_selected()) {
+                    ArrayList<HostelFee> payment = this$0.hostelAdmission.get(i8).getPayment();
+                    int size5 = payment.size();
+                    HashMap map3 = feeReceipt;
+                    map3.put(str31, str32);
+                    map3.put("fee_group_type", str32);
+                    map3.put(str30, str29);
+                    String str52 = str29;
+                    double amount2 = ((double) ((int) payment.get(i8).getAmount())) - (payment.get(i8).getPayable() + ((double) payment.get(i8).getPaid()));
+                    map3.put(str3, String.valueOf(amount2));
+                    str14 = str49;
+                    map3.put(str14, String.valueOf(balance + amount2));
+                    str15 = str51;
+                    map3.put(str15, String.valueOf(balance));
+                    map3.put("fine_8", "0");
+                    int i9 = 0;
+                    while (i9 < size5) {
+                        String str53 = str50;
+                        if (Intrinsics.areEqual(payment.get(i9).getName(), str53)) {
+                            i3 = size4;
                         } else {
-                            Object obj7 = obj6;
-                            if (Intrinsics.areEqual(payment2.get(i14).getName(), obj7)) {
-                                i3 = size6;
-                                str12 = str33;
-                                str20 = str7;
-                                obj3 = obj7;
-                                str21 = str2;
-                                str22 = str32;
-                                str23 = str31;
-                                str24 = str6;
-                                str25 = str3;
-                                i14++;
-                                str31 = str23;
-                                str3 = str25;
-                                str6 = str24;
-                                size6 = i3;
-                                obj6 = obj3;
-                                str7 = str20;
-                                str32 = str22;
-                                str2 = str21;
+                            String str54 = str2;
+                            if (Intrinsics.areEqual(payment.get(i9).getName(), str54)) {
+                                i3 = size4;
                             } else {
-                                HashMap map5 = feeCollection;
-                                int installment2 = payment2.get(i14).getInstallment();
-                                i3 = size6;
-                                String year = hostelNewFragment3.hostelMonthly.get(i11).getYear();
-                                str12 = str33;
-                                String month = hostelNewFragment3.hostelMonthly.get(i11).getMonth();
-                                str20 = str7;
-                                String feehead_id2 = payment2.get(i14).getFeehead_id();
-                                obj3 = obj7;
-                                str21 = str2;
-                                str22 = str32;
-                                StringBuilder sb2 = new StringBuilder(str22);
-                                sb2.append(installment2);
-                                str23 = str31;
-                                sb2.append(str23);
-                                sb2.append(year);
-                                sb2.append(str23);
-                                sb2.append(month);
-                                sb2.append(str23);
-                                sb2.append(feehead_id2);
-                                String str34 = str6;
-                                sb2.append(str34);
-                                map5.put(sb2.toString(), String.valueOf(payment2.get(i14).getBalance()));
-                                str24 = str34;
-                                str25 = str3;
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][feegroup_id]", payment2.get(i14).getFeegroup_id());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][feehead_id]", payment2.get(i14).getFeehead_id());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][feeheadgroup_id]", payment2.get(i14).getFeeheadgroup_id());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][tenant_id]", payment2.get(i14).getTenant_id());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][installment]", String.valueOf(payment2.get(i14).getInstallment()));
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][user_id]", payment2.get(i14).getUser_id());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][status]", String.valueOf(payment2.get(i14).getStatus()));
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][hostel_id]", payment2.get(i14).getHostel_id());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][month]", hostelNewFragment3.hostelMonthly.get(i11).getMonth());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][year]", hostelNewFragment3.hostelMonthly.get(i11).getYear());
-                                map5.put(str22 + payment2.get(i14).getInstallment() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getYear() + str23 + hostelNewFragment3.hostelMonthly.get(i11).getMonth() + str23 + payment2.get(i14).getFeehead_id() + "][scholarship_amount]", String.valueOf(payment2.get(i14).getAdjustment()));
-                                i14++;
-                                str31 = str23;
-                                str3 = str25;
-                                str6 = str24;
-                                size6 = i3;
-                                obj6 = obj3;
-                                str7 = str20;
-                                str32 = str22;
-                                str2 = str21;
+                                i3 = size4;
+                                String str55 = str;
+                                if (Intrinsics.areEqual(payment.get(i9).getName(), str55)) {
+                                    str = str55;
+                                } else {
+                                    size5 = size5;
+                                    HashMap map4 = feeCollection;
+                                    str = str55;
+                                    str2 = str54;
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][amount]", String.valueOf(payment.get(i9).getBalance()));
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][feegroup_id]", payment.get(i9).getFeegroup_id());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][feehead_id]", payment.get(i9).getFeehead_id());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][tenant_id]", payment.get(i9).getTenant_id());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][installment]", String.valueOf(payment.get(i9).getInstallment()));
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][user_id]", payment.get(i9).getUser_id());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][status]", String.valueOf(payment.get(i9).getStatus()));
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][hostel_id]", payment.get(i9).getHostel_id());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][month]", this$0.hostelAdmission.get(i8).getM());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][year]", this$0.hostelAdmission.get(i8).getY());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][feeheadgroup_id]", payment.get(i9).getFeeheadgroup_id());
+                                    map4.put(str4 + payment.get(i9).getInstallment() + str5 + payment.get(i9).getFeegroup_id() + str5 + payment.get(i9).getFeehead_id() + "][scholarship_amount]", String.valueOf(payment.get(i9).getAdjustment()));
+                                }
+                                i9++;
+                                str50 = str53;
+                                size4 = i3;
+                                size5 = size5;
+                                str52 = str52;
+                            }
+                            str2 = str54;
+                        }
+                        i9++;
+                        str50 = str53;
+                        size4 = i3;
+                        size5 = size5;
+                        str52 = str52;
+                    }
+                    i2 = size4;
+                    str13 = str52;
+                    str16 = str50;
+                } else {
+                    str13 = str29;
+                    str14 = str49;
+                    str15 = str51;
+                    str16 = str50;
+                    i2 = size4;
+                }
+                i8++;
+                str51 = str15;
+                str50 = str16;
+                size4 = i2;
+                str31 = str31;
+                str29 = str13;
+                str32 = str32;
+                str49 = str14;
+                str30 = str30;
+            }
+            str6 = str29;
+            str7 = str30;
+            str8 = str31;
+            str9 = str32;
+            str10 = str49;
+            str11 = str51;
+            str12 = str50;
+            i = fine2;
+        }
+        int size6 = this$0.hostelMonthly.size();
+        int i10 = 0;
+        while (i10 < size6) {
+            if (this$0.hostelMonthly.get(i10).is_selected()) {
+                ArrayList<HostelFee> payment2 = this$0.hostelMonthly.get(i10).getPayment();
+                int size7 = payment2.size();
+                HashMap map5 = feeReceipt;
+                str21 = str9;
+                map5.put(str8, str21);
+                map5.put(str7, str6);
+                map5.put(str3, String.valueOf(i));
+                String str56 = str3;
+                map5.put(str10, String.valueOf(balance + ((double) i)));
+                map5.put(str11, String.valueOf(balance));
+                str19 = str56;
+                map5.put("fine_" + this$0.hostelMonthly.get(i10).getYear() + HelpFormatter.DEFAULT_OPT_PREFIX + this$0.hostelMonthly.get(i10).getMonth() + "-01", String.valueOf(this$0.hostelMonthly.get(i10).getFine()));
+                int i11 = 0;
+                while (i11 < size7) {
+                    if (!Intrinsics.areEqual(payment2.get(i11).getName(), str12)) {
+                        String str57 = str2;
+                        if (Intrinsics.areEqual(payment2.get(i11).getName(), str57)) {
+                            str2 = str57;
+                        } else {
+                            str22 = str;
+                            if (Intrinsics.areEqual(payment2.get(i11).getName(), str22)) {
+                                str11 = str11;
+                                size7 = size7;
+                                str2 = str57;
+                            } else {
+                                HashMap map6 = feeCollection;
+                                str11 = str11;
+                                size7 = size7;
+                                str2 = str57;
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][amount]", String.valueOf(payment2.get(i11).getBalance()));
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][feegroup_id]", payment2.get(i11).getFeegroup_id());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][feehead_id]", payment2.get(i11).getFeehead_id());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][feeheadgroup_id]", payment2.get(i11).getFeeheadgroup_id());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][tenant_id]", payment2.get(i11).getTenant_id());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][installment]", String.valueOf(payment2.get(i11).getInstallment()));
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][user_id]", payment2.get(i11).getUser_id());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][status]", String.valueOf(payment2.get(i11).getStatus()));
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][hostel_id]", payment2.get(i11).getHostel_id());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][month]", this$0.hostelMonthly.get(i10).getMonth());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][year]", this$0.hostelMonthly.get(i10).getYear());
+                                map6.put(str4 + payment2.get(i11).getInstallment() + str5 + this$0.hostelMonthly.get(i10).getYear() + str5 + this$0.hostelMonthly.get(i10).getMonth() + str5 + payment2.get(i11).getFeehead_id() + "][scholarship_amount]", String.valueOf(payment2.get(i11).getAdjustment()));
                             }
                         }
+                        i11++;
+                        str11 = str11;
+                        str10 = str10;
+                        size7 = size7;
+                        str12 = str12;
+                        str = str22;
                     }
-                    str20 = str7;
-                    str21 = str2;
-                    str22 = str32;
-                    obj3 = obj6;
-                    str23 = str31;
-                    i3 = size6;
-                    str24 = str6;
-                    str25 = str3;
-                    i14++;
-                    str31 = str23;
-                    str3 = str25;
-                    str6 = str24;
-                    size6 = i3;
-                    obj6 = obj3;
-                    str7 = str20;
-                    str32 = str22;
-                    str2 = str21;
+                    str22 = str;
+                    i11++;
+                    str11 = str11;
+                    str10 = str10;
+                    size7 = size7;
+                    str12 = str12;
+                    str = str22;
                 }
-                str11 = str7;
-                str13 = str2;
-                str16 = str32;
-                obj2 = obj6;
-                str19 = str31;
-                str15 = str6;
-                str17 = str3;
+                str17 = str11;
+                str18 = str12;
+                str20 = str;
             } else {
-                str10 = str8;
-                d = balance;
-                str11 = str7;
-                obj2 = obj5;
-                str12 = str;
-                str13 = str2;
-                str14 = str4;
-                i2 = i;
-                str15 = str6;
-                str16 = str30;
-                str17 = str3;
-                str18 = str5;
-                str19 = str31;
+                str17 = str11;
+                str18 = str12;
+                str19 = str3;
+                str20 = str;
+                str21 = str9;
             }
-            i11++;
-            str30 = str16;
-            str31 = str19;
-            str5 = str18;
-            str3 = str17;
-            size5 = i12;
-            str6 = str15;
-            str = str12;
-            str8 = str10;
-            str4 = str14;
-            i = i2;
-            balance = d;
-            obj5 = obj2;
-            str7 = str11;
-            str2 = str13;
+            i10++;
+            str9 = str21;
+            size6 = size6;
+            i = i;
+            str3 = str19;
+            str11 = str17;
+            str10 = str10;
+            str12 = str18;
+            str = str20;
         }
-        System.out.println(map);
+        System.out.println(feeReceipt);
         System.out.println(feeCollection);
-        hostelNewFragment.getHostelNewViewModel().getHostelPay(feeCollection, map);
+        this$0.getHostelNewViewModel().getHostelPay(feeCollection, feeReceipt);
     }
 
     private final void listenAdmissionResponse() {
@@ -895,6 +996,7 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
                     ArrayList<HostelNewAdmission> hostel = hostelNewAdmissionResponse.getHostel();
                     Boolean bool = this$0.status;
                     adapterAdmission.addAdmsnItems(hostel, bool != null ? bool.booleanValue() : false);
+                    this$0.getAdapterAdmissionPartial().submitAdmissions(hostelNewAdmissionResponse.getHostel());
                     return;
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -1164,7 +1266,7 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
         hostelNewDetailsDialogNewInstance.show(childFragmentManager, (String) null);
     }
 
-    @Override // in.etuwa.app.ui.hostelnew.HostelNewAdmissionAdapter.CallBack
+    @Override // in.etuwa.app.ui.hostelnew.HostelNewAdmissionAdapter.CallBack, in.etuwa.app.ui.hostelnew.partialpayment.HostelNewPartialAdmissionAdapter.CallBack
     public void feeClickedAdmission() {
         Boolean bool = this.status;
         Intrinsics.checkNotNull(bool);
@@ -1220,38 +1322,118 @@ public final class HostelNewFragment extends BaseFragment implements HostelNewAd
         textView.setText(String.valueOf(balance));
     }
 
-    @Override // in.etuwa.app.ui.hostelnew.HostelNewMonthlyAdapter.CallBack
+    @Override // in.etuwa.app.ui.hostelnew.HostelNewMonthlyAdapter.CallBack, in.etuwa.app.ui.hostelnew.partialpayment.HostelNewPartialMonthlyAdapter.CallBack
     public void feeClickedMonthly() {
+        double balance;
+        double balance2;
+        boolean hasHostelPartial = getPreference().getHasHostelPartial();
         Boolean bool = this.status;
         Intrinsics.checkNotNull(bool);
         if (!bool.booleanValue()) {
-            getAdapterAdmission().unCheckFees();
-        }
-        this.fine = 0;
-        ArrayList<HostelNewAdmission> items = getAdapterAdmission().getItems();
-        ArrayList<HostelNewMonthly> items2 = getAdapterMonthly().getItems();
-        System.out.println(items);
-        System.out.println(items2);
-        int size = items.size();
-        double balance = 0.0d;
-        double balance2 = 0.0d;
-        for (int i = 0; i < size; i++) {
-            if (items.get(i).is_selected()) {
-                balance += items.get(i).getBalance() + ((double) items.get(i).getPayment().get(0).getFine());
-                balance2 += items.get(i).getBalance();
-                Integer num = this.fine;
-                Intrinsics.checkNotNull(num);
-                this.fine = Integer.valueOf(num.intValue() + items.get(i).getPayment().get(0).getFine());
+            if (hasHostelPartial) {
+                getAdapterAdmissionPartial().unCheckFees();
+            } else {
+                getAdapterAdmission().unCheckFees();
             }
         }
-        int size2 = items2.size();
+        this.fine = 0;
+        ArrayList<HostelNewMonthly> items = getAdapterMonthly().getItems();
+        if (hasHostelPartial) {
+            Iterator<HostelNewAdmission> it = getAdapterAdmissionPartial().getItems().iterator();
+            balance = 0.0d;
+            balance2 = 0.0d;
+            while (it.hasNext()) {
+                for (HostelFee hostelFee : it.next().getPayment()) {
+                    if (Intrinsics.areEqual((Object) hostelFee.is_selected(), (Object) true)) {
+                        balance += hostelFee.getBalance() + ((double) hostelFee.getFine());
+                        balance2 += hostelFee.getBalance();
+                        Integer num = this.fine;
+                        Intrinsics.checkNotNull(num);
+                        this.fine = Integer.valueOf(num.intValue() + hostelFee.getFine());
+                    }
+                }
+            }
+        } else {
+            ArrayList<HostelNewAdmission> items2 = getAdapterAdmission().getItems();
+            int size = items2.size();
+            double balance3 = 0.0d;
+            double balance4 = 0.0d;
+            for (int i = 0; i < size; i++) {
+                if (items2.get(i).is_selected()) {
+                    balance3 += items2.get(i).getBalance() + ((double) items2.get(i).getPayment().get(0).getFine());
+                    balance4 += items2.get(i).getBalance();
+                    Integer num2 = this.fine;
+                    Intrinsics.checkNotNull(num2);
+                    this.fine = Integer.valueOf(num2.intValue() + items2.get(i).getPayment().get(0).getFine());
+                }
+            }
+            balance = balance3;
+            balance2 = balance4;
+        }
+        int size2 = items.size();
         for (int i2 = 0; i2 < size2; i2++) {
-            if (items2.get(i2).is_selected()) {
-                balance += (double) (items2.get(i2).getBalance() + items2.get(i2).getFine());
+            if (items.get(i2).is_selected()) {
+                balance += (double) (items.get(i2).getBalance() + items.get(i2).getFine());
+                Integer num3 = this.fine;
+                Intrinsics.checkNotNull(num3);
+                this.fine = Integer.valueOf(num3.intValue() + items.get(i2).getFine());
+                balance2 += (double) items.get(i2).getBalance();
+            }
+        }
+        this.subtotal = Integer.valueOf((int) balance2);
+        if (balance > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+            FragmentHostelNewBinding fragmentHostelNewBinding = get_binding();
+            MaterialButton materialButton = fragmentHostelNewBinding != null ? fragmentHostelNewBinding.payFeeEngnrBtn : null;
+            if (materialButton != null) {
+                materialButton.setVisibility(0);
+            }
+        } else {
+            FragmentHostelNewBinding fragmentHostelNewBinding2 = get_binding();
+            MaterialButton materialButton2 = fragmentHostelNewBinding2 != null ? fragmentHostelNewBinding2.payFeeEngnrBtn : null;
+            if (materialButton2 != null) {
+                materialButton2.setVisibility(8);
+            }
+        }
+        FragmentHostelNewBinding fragmentHostelNewBinding3 = get_binding();
+        TextView textView = fragmentHostelNewBinding3 != null ? fragmentHostelNewBinding3.tvFeeEngnrTotal : null;
+        if (textView == null) {
+            return;
+        }
+        textView.setText(String.valueOf(balance));
+    }
+
+    @Override // in.etuwa.app.ui.hostelnew.HostelNewAdmissionCombinedAdapter.CallBack
+    public void feeClickedAdmissionPartial() {
+        Boolean bool = this.status;
+        Intrinsics.checkNotNull(bool);
+        if (!bool.booleanValue()) {
+            getAdapterMonthly().unCheckFees();
+        }
+        this.fine = 0;
+        ArrayList<HostelNewAdmission> items = getAdapterAdmissionPartial().getItems();
+        ArrayList<HostelNewMonthly> items2 = getAdapterMonthly().getItems();
+        Iterator<HostelNewAdmission> it = items.iterator();
+        double balance = 0.0d;
+        double balance2 = 0.0d;
+        while (it.hasNext()) {
+            for (HostelFee hostelFee : it.next().getPayment()) {
+                if (Intrinsics.areEqual((Object) hostelFee.is_selected(), (Object) true)) {
+                    balance += hostelFee.getBalance() + ((double) hostelFee.getFine());
+                    balance2 += hostelFee.getBalance();
+                    Integer num = this.fine;
+                    Intrinsics.checkNotNull(num);
+                    this.fine = Integer.valueOf(num.intValue() + hostelFee.getFine());
+                }
+            }
+        }
+        int size = items2.size();
+        for (int i = 0; i < size; i++) {
+            if (items2.get(i).is_selected()) {
+                balance += (double) (items2.get(i).getBalance() + items2.get(i).getFine());
                 Integer num2 = this.fine;
                 Intrinsics.checkNotNull(num2);
-                this.fine = Integer.valueOf(num2.intValue() + items2.get(i2).getFine());
-                balance2 += (double) items2.get(i2).getBalance();
+                this.fine = Integer.valueOf(num2.intValue() + items2.get(i).getFine());
+                balance2 += (double) items2.get(i).getBalance();
             }
         }
         this.subtotal = Integer.valueOf((int) balance2);

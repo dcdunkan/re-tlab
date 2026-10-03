@@ -77,7 +77,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: SeriesExamFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class SeriesExamFragment extends BaseFragment implements ExamListener, SemListDialogTwo.SemDialogCallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -200,7 +200,7 @@ public final class SeriesExamFragment extends BaseFragment implements ExamListen
             }
         });
         this.REQUEST_CODE = 1;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -222,7 +222,7 @@ public final class SeriesExamFragment extends BaseFragment implements ExamListen
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = seriesExamFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;

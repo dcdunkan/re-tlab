@@ -28,8 +28,6 @@ import in.etuwa.app.data.model.profileasiet.fundedresearch.FundedResearchRespons
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentFundedResearchBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
-import in.etuwa.app.ui.profile.fundedresearch.FundedResearchAdapter;
 import in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

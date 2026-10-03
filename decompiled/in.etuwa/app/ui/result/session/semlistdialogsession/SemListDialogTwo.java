@@ -1,7 +1,6 @@
 package in.etuwa.app.ui.result.session.semlistdialogsession;
 
 import android.content.ComponentCallbacks;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,7 +17,6 @@ import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.Semester;
 import in.etuwa.app.databinding.SemListDialogSessionBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.result.session.semlistdialogsession.SemListAdapterTwo;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
@@ -219,10 +217,7 @@ public final class SemListDialogTwo extends BaseDialog implements SemListAdapter
         if (recyclerView != null) {
             recyclerView.setAdapter(getAdapter());
         }
-        SemListDialogViewModelTwo semListDialogViewModelTwo = getSemListDialogViewModelTwo();
-        Context contextRequireContext = requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        semListDialogViewModelTwo.getSemester(contextRequireContext);
+        getSemListDialogViewModelTwo().getSemester();
         getAdapter().setCallBack(this);
         listenSemResponse();
     }

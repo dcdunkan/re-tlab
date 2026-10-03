@@ -125,7 +125,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addMembershipUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate4, requestBodyCreate3, requestBodyCreate5, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.addMembershipData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.addMembershipData.2
             {
                 super(1);
             }
@@ -144,10 +144,10 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.addMembershipData$lambda$1(function12, obj);
+                AddMembershipViewModel.addMembershipData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.addMembershipData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.addMembershipData.3
             {
                 super(1);
             }
@@ -170,7 +170,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.addMembershipData$lambda$2(function13, obj);
+                AddMembershipViewModel.addMembershipData$lambda$2(function3, obj);
             }
         }));
     }
@@ -234,7 +234,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updateMembershipUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate5, requestBodyCreate4, requestBodyCreate6, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.updateMembershipData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.updateMembershipData.2
             {
                 super(1);
             }
@@ -253,10 +253,10 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.updateMembershipData$lambda$4(function12, obj);
+                AddMembershipViewModel.updateMembershipData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.updateMembershipData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.updateMembershipData.3
             {
                 super(1);
             }
@@ -279,7 +279,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.updateMembershipData$lambda$5(function13, obj);
+                AddMembershipViewModel.updateMembershipData$lambda$5(function3, obj);
             }
         }));
     }
@@ -328,7 +328,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
                 AddMembershipViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -347,7 +347,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.getDropDownData$lambda$7(function12, obj);
+                AddMembershipViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -399,7 +399,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
                 AddMembershipViewModel.addMembershipData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.addMembershipData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.addMembershipData.5
             {
                 super(1);
             }
@@ -418,7 +418,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.addMembershipData$lambda$9(function12, obj);
+                AddMembershipViewModel.addMembershipData$lambda$9(function2, obj);
             }
         }));
     }
@@ -467,7 +467,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
                 AddMembershipViewModel.updateMembershipData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.updateMembershipData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.updateMembershipData.5
             {
                 super(1);
             }
@@ -486,7 +486,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.updateMembershipData$lambda$11(function12, obj);
+                AddMembershipViewModel.updateMembershipData$lambda$11(function2, obj);
             }
         }));
     }
@@ -530,7 +530,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
                 AddMembershipViewModel.deleteMembershipData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.deleteMembershipData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel.deleteMembershipData.2
             {
                 super(1);
             }
@@ -549,7 +549,7 @@ public final class AddMembershipViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.membership.add.AddMembershipViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMembershipViewModel.deleteMembershipData$lambda$13(function12, obj);
+                AddMembershipViewModel.deleteMembershipData$lambda$13(function2, obj);
             }
         }));
     }

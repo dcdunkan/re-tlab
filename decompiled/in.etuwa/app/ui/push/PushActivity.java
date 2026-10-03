@@ -25,7 +25,6 @@ import in.etuwa.app.ui.homework.HomeWorkFragment;
 import in.etuwa.app.ui.internship.InternshipFragment;
 import in.etuwa.app.ui.main.MainActivity;
 import in.etuwa.app.ui.notice.NoticeFragment;
-import in.etuwa.app.ui.push.PushAdapter;
 import in.etuwa.app.ui.result.assignment.AssignmentResultFragment;
 import in.etuwa.app.ui.result.internal.InternalResultFragment;
 import in.etuwa.app.ui.result.moduletest.ResultModuleTestFragment;

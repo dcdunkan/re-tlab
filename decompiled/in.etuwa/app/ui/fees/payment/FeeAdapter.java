@@ -15,7 +15,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: FeeAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private final ArrayList<FeeGroups> list = new ArrayList<>();
 

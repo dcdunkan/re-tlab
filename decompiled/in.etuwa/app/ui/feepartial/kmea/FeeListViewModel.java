@@ -20,7 +20,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: FeeListViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeListViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private final FeeEngineerRepository feeEngineerRepository;
@@ -64,7 +64,7 @@ public final class FeeListViewModel extends ViewModel {
                 FeeListViewModel.getFees$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel.getFees.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel.getFees.2
             {
                 super(1);
             }
@@ -83,7 +83,7 @@ public final class FeeListViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeListViewModel.getFees$lambda$1(function12, obj);
+                FeeListViewModel.getFees$lambda$1(function2, obj);
             }
         }));
     }
@@ -130,7 +130,7 @@ public final class FeeListViewModel extends ViewModel {
                 FeeListViewModel.getInstallmentList$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel.getInstallmentList.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel.getInstallmentList.2
             {
                 super(1);
             }
@@ -149,7 +149,7 @@ public final class FeeListViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeListViewModel.getInstallmentList$lambda$3(function12, obj);
+                FeeListViewModel.getInstallmentList$lambda$3(function2, obj);
             }
         }));
     }
@@ -203,7 +203,7 @@ public final class FeeListViewModel extends ViewModel {
                 FeeListViewModel.getFeeUrl$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel.getFeeUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel.getFeeUrl.2
             {
                 super(1);
             }
@@ -222,7 +222,7 @@ public final class FeeListViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeListViewModel.getFeeUrl$lambda$5(function12, obj);
+                FeeListViewModel.getFeeUrl$lambda$5(function2, obj);
             }
         }));
     }

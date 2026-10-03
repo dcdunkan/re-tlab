@@ -1,6 +1,5 @@
 package in.etuwa.app.data.model.hostel.receipt;
 
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 

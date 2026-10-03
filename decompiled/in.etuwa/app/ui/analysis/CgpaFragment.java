@@ -30,6 +30,7 @@ import in.etuwa.app.data.network.CallBackResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.ui.analysis.cgpasubjects.AnalysisSubjActivity;
 import in.etuwa.app.ui.analysis.semestersgpa.SgpaActivity;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import kotlin.Lazy;
@@ -199,7 +200,7 @@ public final class CgpaFragment extends Fragment {
                     axisRight.setDrawZeroLine(false);
                     axisRight.setDrawTopYLabelEntry(true);
                     axisRight.setDrawAxisLine(false);
-                    String[] strArr = {"1", ExifInterface.GPS_MEASUREMENT_2D, ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6", "7", "8"};
+                    String[] strArr = {StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "2", ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6", "7", "8"};
                     XAxis xAxis = barChart.getXAxis();
                     CgpaFragment cgpaFragment2 = CgpaFragment.this;
                     xAxis.setValueFormatter(new IndexAxisValueFormatter(strArr));

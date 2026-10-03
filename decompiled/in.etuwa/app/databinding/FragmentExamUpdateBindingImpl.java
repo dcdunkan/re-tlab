@@ -69,7 +69,7 @@ public class FragmentExamUpdateBindingImpl extends FragmentExamUpdateBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (240 != variableId) {
+        if (246 != variableId) {
             return false;
         }
         setUpdateRegisterViewModel((UpdateRegisterViewModel) variable);

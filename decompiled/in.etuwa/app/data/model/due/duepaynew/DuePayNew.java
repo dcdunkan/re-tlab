@@ -2,7 +2,6 @@ package in.etuwa.app.data.model.due.duepaynew;
 
 import androidx.core.app.NotificationCompat;
 import com.google.firebase.messaging.Constants;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -123,6 +122,7 @@ public final /* data */ class DuePayNew {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v23, types: [int] */
     /* JADX WARN: Type inference failed for: r1v21, types: [int] */
     /* JADX WARN: Type inference failed for: r1v26 */
     /* JADX WARN: Type inference failed for: r1v27 */

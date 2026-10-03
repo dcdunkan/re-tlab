@@ -79,7 +79,7 @@ public class DialogViewSubjectRegistrationBindingImpl extends DialogViewSubjectR
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (250 != variableId) {
+        if (256 != variableId) {
             return false;
         }
         setViewSubjectRegistrationViewModel((ViewSubjectRegistrationViewModel) variable);

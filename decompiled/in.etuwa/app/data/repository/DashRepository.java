@@ -42,6 +42,7 @@ import org.koin.core.parameter.ParametersHolder;
 import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 import org.koin.mp.KoinPlatformTools;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: DashRepository.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -94,12 +95,12 @@ public final class DashRepository implements KoinComponent {
         return this.apiHelper.getSemestersApiCall();
     }
 
-    public final Single<DashResponse> getDashApiCall() {
-        return this.apiHelper.getDashApiCall();
+    public final Single<Response<DashResponse>> getDashApiCall(String etag) {
+        return this.apiHelper.getDashApiCall(etag);
     }
 
-    public final Single<AttendanceDetails> getAttendanceDetails() {
-        return this.apiHelper.getAttendanceDetails();
+    public final Single<Response<AttendanceDetails>> getAttendanceDetails(String etag) {
+        return this.apiHelper.getAttendanceDetails(etag);
     }
 
     public final void setUpdatedValues(String batchId, String semId, String semName, String hostelStatus, int hostel, String course, String img, boolean logout_status) {
@@ -116,13 +117,13 @@ public final class DashRepository implements KoinComponent {
         return this.apiHelper.updateProPicApiCall(file, sign);
     }
 
-    public final Single<NoticeResponse> getNoticeClassApiCall() {
-        return this.apiHelper.getNoticeClassApiCall();
+    public final Single<Response<NoticeResponse>> getNoticeWithETag(String etag) {
+        return this.apiHelper.getNoticeClassApiCall(etag);
     }
 
-    public final Single<TimeTableMonthlyNewResponse> getTimeTableMonthlyApiCall(String date) {
+    public final Single<Response<TimeTableMonthlyNewResponse>> getTimeTableMonthlyApiCall(String etag, String date) {
         Intrinsics.checkNotNullParameter(date, "date");
-        return this.apiHelper.getTimeTableMonthlyApiCall(date);
+        return this.apiHelper.getTimeTableMonthlyApiCall(etag, date);
     }
 
     public final Single<LibraryResponse> getDigitalLibraryApiCall() {
@@ -161,28 +162,28 @@ public final class DashRepository implements KoinComponent {
         return this.apiHelper.getDayWiseTimeTable(date);
     }
 
-    public final Single<MaintenanceResponse> getMaintenanceUrl() {
-        return this.apiHelper.getMaintenanceUrl();
+    public final Single<Response<MaintenanceResponse>> getMaintenanceUrl(String etag) {
+        return this.apiHelper.getMaintenanceUrl(etag);
     }
 
     public final Single<PendingSurvey> getPendingSurveyUrl() {
         return this.apiHelper.getPendingSurveyUrl();
     }
 
-    public final Single<SurveyPending> getSurveyPendingStatusUrlApiCall() {
-        return this.apiHelper.getSurveyPendingStatusUrlApiCall();
+    public final Single<Response<SurveyPending>> getSurveyPendingStatusUrlApiCall(String etag) {
+        return this.apiHelper.getSurveyPendingStatusUrlApiCall(etag);
     }
 
-    public final Single<POSurveyPending> getPoSurveyPendingStatusUrlApiCall() {
-        return this.apiHelper.getPoSurveyPendingStatusUrlApiCall();
+    public final Single<Response<POSurveyPending>> getPoSurveyPendingStatusUrlApiCall(String etag) {
+        return this.apiHelper.getPoSurveyPendingStatusUrlApiCall(etag);
     }
 
-    public final Single<CourseSurveyPending> getCourseSurveyPendingStatusUrlApiCall() {
-        return this.apiHelper.getCourseSurveyPendingStatusUrlApiCall();
+    public final Single<Response<CourseSurveyPending>> getCourseSurveyPendingStatusUrlApiCall(String etag) {
+        return this.apiHelper.getCourseSurveyPendingStatusUrlApiCall(etag);
     }
 
-    public final Single<SurveyMandatory> getSurveyMandatoryStatusUrlApiCall() {
-        return this.apiHelper.getSurveyMandatoryStatusUrlApiCall();
+    public final Single<Response<SurveyMandatory>> getSurveyMandatoryStatusUrlApiCall(String etag) {
+        return this.apiHelper.getSurveyMandatoryStatusUrlApiCall(etag);
     }
 
     public final Single<UnivResponse> getResultUnivApiCall(AttendanceRequest request) {
@@ -190,11 +191,11 @@ public final class DashRepository implements KoinComponent {
         return this.apiHelper.getResultUnivApiCall(request);
     }
 
-    public final Single<UnivTotalResponse> getResultUnivApiCall() {
-        return this.apiHelper.getResultUnivApiCall();
+    public final Single<Response<UnivTotalResponse>> getResultUnivApiCall(String etag) {
+        return this.apiHelper.getResultUnivApiCall(etag);
     }
 
-    public final Single<CalendarResponse> getCalendarEventApiCall() {
-        return this.apiHelper.getCalendarEventApiCall();
+    public final Single<Response<CalendarResponse>> getCalendarEventApiCall(String etag) {
+        return this.apiHelper.getCalendarEventApiCall(etag);
     }
 }

@@ -137,7 +137,7 @@ public final class MessBookingDialog extends BaseDialog {
         this.type = "";
         this.menu = "";
         final MessBookingDialog messBookingDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -159,10 +159,10 @@ public final class MessBookingDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final MessMenuSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = messBookingDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MessMenuSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MessMenuSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingDialog$spinnerAdapter2$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.mess.booknow.MessBookingDialog$spinnerAdapter2$2
             {
                 super(0);
             }
@@ -184,7 +184,7 @@ public final class MessBookingDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final MessTypeSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = messBookingDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MessTypeSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(MessTypeSpinnerAdapter.class), b3, function2);
             }
         });
     }

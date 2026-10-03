@@ -14,6 +14,7 @@ import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDet
 /* JADX INFO: loaded from: classes3.dex */
 public abstract class DialogExamSubjectDetailsBinding extends ViewDataBinding {
     public final LinearLayout dueLayout;
+    public final LinearLayout llFixedHeads;
 
     @Bindable
     protected ExamSubjectDetailViewModel mExamSubjectDetailViewModel;
@@ -25,9 +26,10 @@ public abstract class DialogExamSubjectDetailsBinding extends ViewDataBinding {
 
     public abstract void setExamSubjectDetailViewModel(ExamSubjectDetailViewModel examSubjectDetailViewModel);
 
-    protected DialogExamSubjectDetailsBinding(Object _bindingComponent, View _root, int _localFieldCount, LinearLayout dueLayout, TextView payNowBtn, TextView tvAmount, TextView tvFine, TextView tvFixed, TextView tvTotal) {
+    protected DialogExamSubjectDetailsBinding(Object _bindingComponent, View _root, int _localFieldCount, LinearLayout dueLayout, LinearLayout llFixedHeads, TextView payNowBtn, TextView tvAmount, TextView tvFine, TextView tvFixed, TextView tvTotal) {
         super(_bindingComponent, _root, _localFieldCount);
         this.dueLayout = dueLayout;
+        this.llFixedHeads = llFixedHeads;
         this.payNowBtn = payNowBtn;
         this.tvAmount = tvAmount;
         this.tvFine = tvFine;

@@ -4,6 +4,7 @@ import android.content.ComponentCallbacks;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +27,6 @@ import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.ValidChecker$$ExternalSyntheticApiModelOutline0;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.dashboard.DashboardFragment;
-import in.etuwa.app.ui.dashboard.dashtable.DashTableViewAdapter;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import in.etuwa.etlabstaff.data.model.timetable.TimeTablePeriod;
 import java.text.SimpleDateFormat;
@@ -82,6 +82,7 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
     private Integer id;
     private boolean isFirstFragment;
     private boolean isLastFragment;
+    private boolean isSetUpDone;
     private MainCallBackListener listener;
     private Integer position;
 
@@ -90,9 +91,10 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
     private String subId;
     private ArrayList<PeriodsNew> tables;
     private String title;
+    private boolean userHasScrolled;
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void alertView$lambda$6(DialogInterface dialogInterface, int i) {
+    public static final void alertView$lambda$5(DialogInterface dialogInterface, int i) {
     }
 
     @JvmStatic
@@ -226,7 +228,6 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
     @Override // androidx.fragment.app.Fragment
     public void onResume() {
         super.onResume();
-        scrollToRelevantPeriod();
     }
 
     /* JADX INFO: compiled from: DashTableViewFragment.kt */
@@ -296,13 +297,17 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
     public void onViewCreated(View view, Bundle savedInstanceState) {
         Intrinsics.checkNotNullParameter(view, "view");
         super.onViewCreated(view, savedInstanceState);
+        Log.d("FRAG_DEBUG", "onViewCreated: day=" + this.day);
+        if (this.isSetUpDone) {
+            return;
+        }
+        this.isSetUpDone = true;
         setUp();
     }
 
     @Override // in.etuwa.app.ui.base.BaseFragment
     protected void setUp() {
         RecyclerView recyclerView;
-        System.out.println((Object) ("initial loading " + this.day));
         FragmentDashTableViewBinding fragmentDashTableViewBinding = get_binding();
         RecyclerView recyclerView2 = fragmentDashTableViewBinding != null ? fragmentDashTableViewBinding.rvDashTableView : null;
         if (recyclerView2 != null) {
@@ -317,35 +322,47 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
         Intrinsics.checkNotNull(str);
         adapter.addItems(arrayList, str, true, getPreference().getUserProName());
         getAdapter().setCallBack(this);
+        scrollToRelevantPeriod();
         FragmentDashTableViewBinding fragmentDashTableViewBinding2 = get_binding();
         if (fragmentDashTableViewBinding2 == null || (recyclerView = fragmentDashTableViewBinding2.rvDashTableView) == null) {
             return;
         }
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: in.etuwa.app.ui.dashboard.dashtable.DashTableViewFragment.setUp.1
             @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+            public void onScrollStateChanged(RecyclerView recyclerView3, int newState) {
+                Intrinsics.checkNotNullParameter(recyclerView3, "recyclerView");
+                super.onScrollStateChanged(recyclerView3, newState);
+                if (newState == 1) {
+                    DashTableViewFragment.this.userHasScrolled = true;
+                }
+            }
+
+            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrolled(RecyclerView recyclerView3, int dx, int dy) {
                 Intrinsics.checkNotNullParameter(recyclerView3, "recyclerView");
                 super.onScrolled(recyclerView3, dx, dy);
-                RecyclerView.LayoutManager layoutManager = recyclerView3.getLayoutManager();
-                LinearLayoutManager linearLayoutManager = layoutManager instanceof LinearLayoutManager ? (LinearLayoutManager) layoutManager : null;
-                if (linearLayoutManager == null) {
-                    return;
-                }
-                int iFindFirstCompletelyVisibleItemPosition = linearLayoutManager.findFirstCompletelyVisibleItemPosition();
-                int iFindLastCompletelyVisibleItemPosition = linearLayoutManager.findLastCompletelyVisibleItemPosition();
-                int itemCount = DashTableViewFragment.this.getAdapter().getItemCount();
-                if (DashTableViewFragment.this.isFirstFragment && iFindFirstCompletelyVisibleItemPosition == 0 && dy < 0) {
-                    Fragment parentFragment = DashTableViewFragment.this.getParentFragment();
-                    DashboardFragment dashboardFragment = parentFragment instanceof DashboardFragment ? (DashboardFragment) parentFragment : null;
-                    if (dashboardFragment != null) {
-                        dashboardFragment.onPreviousWeekRequested();
+                if (DashTableViewFragment.this.userHasScrolled) {
+                    RecyclerView.LayoutManager layoutManager = recyclerView3.getLayoutManager();
+                    LinearLayoutManager linearLayoutManager = layoutManager instanceof LinearLayoutManager ? (LinearLayoutManager) layoutManager : null;
+                    if (linearLayoutManager == null) {
+                        return;
                     }
-                }
-                if (DashTableViewFragment.this.isLastFragment && iFindLastCompletelyVisibleItemPosition == itemCount - 1 && dy > 0) {
-                    Fragment parentFragment2 = DashTableViewFragment.this.getParentFragment();
-                    DashboardFragment dashboardFragment2 = parentFragment2 instanceof DashboardFragment ? (DashboardFragment) parentFragment2 : null;
-                    if (dashboardFragment2 != null) {
-                        dashboardFragment2.onNextWeekRequested();
+                    int iFindFirstCompletelyVisibleItemPosition = linearLayoutManager.findFirstCompletelyVisibleItemPosition();
+                    int iFindLastCompletelyVisibleItemPosition = linearLayoutManager.findLastCompletelyVisibleItemPosition();
+                    int itemCount = DashTableViewFragment.this.getAdapter().getItemCount();
+                    if (DashTableViewFragment.this.isFirstFragment && iFindFirstCompletelyVisibleItemPosition == 0 && dy < 0) {
+                        Fragment parentFragment = DashTableViewFragment.this.getParentFragment();
+                        DashboardFragment dashboardFragment = parentFragment instanceof DashboardFragment ? (DashboardFragment) parentFragment : null;
+                        if (dashboardFragment != null) {
+                            dashboardFragment.onPreviousWeekRequested();
+                        }
+                    }
+                    if (DashTableViewFragment.this.isLastFragment && iFindLastCompletelyVisibleItemPosition == itemCount - 1 && dy > 0) {
+                        Fragment parentFragment2 = DashTableViewFragment.this.getParentFragment();
+                        DashboardFragment dashboardFragment2 = parentFragment2 instanceof DashboardFragment ? (DashboardFragment) parentFragment2 : null;
+                        if (dashboardFragment2 != null) {
+                            dashboardFragment2.onNextWeekRequested();
+                        }
                     }
                 }
             }
@@ -431,8 +448,6 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
     }
 
     public final int findCurrentOrNextPeriodIndex(List<TimeTablePeriod> periods) {
-        LocalTime localTime;
-        LocalTime localTime2;
         Intrinsics.checkNotNullParameter(periods, "periods");
         DateTimeFormatter dateTimeFormatterOfPattern = DateTimeFormatter.ofPattern("hh:mm a", Locale.US);
         LocalTime localTimeNow = LocalTime.now();
@@ -441,45 +456,42 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
         int i = 0;
         int i2 = -1;
         while (it.hasNext()) {
-            int i3 = i + 1;
+            i++;
             String timeperiod = it.next().getTimeperiod();
             List listSplit$default = timeperiod != null ? StringsKt.split$default((CharSequence) timeperiod, new String[]{HelpFormatter.DEFAULT_OPT_PREFIX}, false, 0, 6, (Object) null) : null;
             if (listSplit$default != null && listSplit$default.size() == 2) {
                 try {
-                    localTime = LocalTime.parse(StringsKt.trim((CharSequence) listSplit$default.get(0)).toString(), dateTimeFormatterOfPattern);
-                    localTime2 = LocalTime.parse(StringsKt.trim((CharSequence) listSplit$default.get(1)).toString(), dateTimeFormatterOfPattern);
+                    LocalTime localTime = LocalTime.parse(StringsKt.trim((CharSequence) listSplit$default.get(0)).toString(), dateTimeFormatterOfPattern);
+                    LocalTime localTime2 = LocalTime.parse(StringsKt.trim((CharSequence) listSplit$default.get(1)).toString(), dateTimeFormatterOfPattern);
+                    if (localTimeNow.isAfter(localTime) && localTimeNow.isBefore(localTime2)) {
+                        return i;
+                    }
+                    if (localTime.isAfter(localTimeNow)) {
+                        long minutes = Duration.between(ValidChecker$$ExternalSyntheticApiModelOutline0.m604m((Object) localTimeNow), ValidChecker$$ExternalSyntheticApiModelOutline0.m604m((Object) localTime)).toMinutes();
+                        if (minutes < j) {
+                            i2 = i;
+                            j = minutes;
+                        }
+                    }
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-                if (localTimeNow.isAfter(localTime) && localTimeNow.isBefore(localTime2)) {
-                    return i;
-                }
-                if (localTime.isAfter(localTimeNow)) {
-                    long minutes = Duration.between(ValidChecker$$ExternalSyntheticApiModelOutline0.m603m((Object) localTimeNow), ValidChecker$$ExternalSyntheticApiModelOutline0.m603m((Object) localTime)).toMinutes();
-                    if (minutes < j) {
-                        i2 = i;
-                        i = i3;
-                        j = minutes;
-                    }
-                }
             }
-            i = i3;
         }
         return i2;
     }
 
     private final void scrollToRelevantPeriod() {
-        RecyclerView recyclerView;
         Integer numValueOf;
+        RecyclerView recyclerView;
         Calendar calendar = Calendar.getInstance();
         String str = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(calendar.getTime());
         int i = (calendar.get(11) * 60) + calendar.get(12);
-        boolean zAreEqual = Intrinsics.areEqual(str, this.day);
-        final int iIntValue = 0;
-        if (zAreEqual) {
+        if (Intrinsics.areEqual(str, this.day)) {
             ArrayList<PeriodsNew> arrayList = this.tables;
             int i2 = -1;
             Integer numValueOf2 = null;
+            int iIntValue = 0;
             if (arrayList != null) {
                 Iterator<PeriodsNew> it = arrayList.iterator();
                 int i3 = 0;
@@ -500,17 +512,12 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
             } else {
                 numValueOf = null;
             }
-            if (numValueOf != null && numValueOf.intValue() >= 0) {
-                iIntValue = numValueOf.intValue();
-            } else {
+            if (numValueOf == null || numValueOf.intValue() < 0) {
                 ArrayList<PeriodsNew> arrayList2 = this.tables;
                 if (arrayList2 != null) {
                     Iterator<PeriodsNew> it2 = arrayList2.iterator();
                     int i4 = 0;
-                    while (true) {
-                        if (!it2.hasNext()) {
-                            break;
-                        }
+                    while (it2.hasNext()) {
                         String timeperiod2 = it2.next().getTimeperiod();
                         Intrinsics.checkNotNull(timeperiod2);
                         if (parseStartMinutes(timeperiod2) > i) {
@@ -524,29 +531,15 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
                 if (numValueOf2 != null && numValueOf2.intValue() >= 0) {
                     iIntValue = numValueOf2.intValue();
                 }
+            } else {
+                iIntValue = numValueOf.intValue();
             }
-        }
-        FragmentDashTableViewBinding fragmentDashTableViewBinding = get_binding();
-        if (fragmentDashTableViewBinding == null || (recyclerView = fragmentDashTableViewBinding.rvDashTableView) == null) {
-            return;
-        }
-        recyclerView.post(new Runnable() { // from class: in.etuwa.app.ui.dashboard.dashtable.DashTableViewFragment$$ExternalSyntheticLambda10
-            @Override // java.lang.Runnable
-            public final void run() {
-                DashTableViewFragment.scrollToRelevantPeriod$lambda$3(this.f$0, iIntValue);
+            FragmentDashTableViewBinding fragmentDashTableViewBinding = get_binding();
+            if (fragmentDashTableViewBinding == null || (recyclerView = fragmentDashTableViewBinding.rvDashTableView) == null) {
+                return;
             }
-        });
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void scrollToRelevantPeriod$lambda$3(DashTableViewFragment this$0, int i) {
-        RecyclerView recyclerView;
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        FragmentDashTableViewBinding fragmentDashTableViewBinding = this$0.get_binding();
-        if (fragmentDashTableViewBinding == null || (recyclerView = fragmentDashTableViewBinding.rvDashTableView) == null) {
-            return;
+            recyclerView.scrollToPosition(iIntValue);
         }
-        recyclerView.scrollToPosition(i);
     }
 
     private final int parseStartMinutes(String timeRange) {
@@ -613,7 +606,7 @@ public final class DashTableViewFragment extends BaseFragment implements DashTab
         builder.setPositiveButton("Ok", new DialogInterface.OnClickListener() { // from class: in.etuwa.app.ui.dashboard.dashtable.DashTableViewFragment$$ExternalSyntheticLambda9
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                DashTableViewFragment.alertView$lambda$6(dialogInterface, i);
+                DashTableViewFragment.alertView$lambda$5(dialogInterface, i);
             }
         });
         builder.setCancelable(false);

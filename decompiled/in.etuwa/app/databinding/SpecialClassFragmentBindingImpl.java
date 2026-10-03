@@ -61,7 +61,7 @@ public class SpecialClassFragmentBindingImpl extends SpecialClassFragmentBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (207 != variableId) {
+        if (212 != variableId) {
             return false;
         }
         setSpecialClassViewModel((SpecialClassViewModel) variable);

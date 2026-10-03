@@ -7,7 +7,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.data.repository.ProfileRepository;
 import in.etuwa.app.helper.ProgressRequestBody;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import io.reactivex.Observable;
@@ -126,7 +125,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addRResearchUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.addFundedResearchData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.addFundedResearchData.2
             {
                 super(1);
             }
@@ -145,10 +144,10 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.addFundedResearchData$lambda$1(function12, obj);
+                AddFundedResearchViewModel.addFundedResearchData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.addFundedResearchData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.addFundedResearchData.3
             {
                 super(1);
             }
@@ -171,7 +170,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.addFundedResearchData$lambda$2(function13, obj);
+                AddFundedResearchViewModel.addFundedResearchData$lambda$2(function3, obj);
             }
         }));
     }
@@ -235,7 +234,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updateResearchUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, requestBodyCreate6, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.updateFundedResearchData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.updateFundedResearchData.2
             {
                 super(1);
             }
@@ -254,10 +253,10 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.updateFundedResearchData$lambda$4(function12, obj);
+                AddFundedResearchViewModel.updateFundedResearchData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.updateFundedResearchData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.updateFundedResearchData.3
             {
                 super(1);
             }
@@ -280,7 +279,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.updateFundedResearchData$lambda$5(function13, obj);
+                AddFundedResearchViewModel.updateFundedResearchData$lambda$5(function3, obj);
             }
         }));
     }
@@ -329,7 +328,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
                 AddFundedResearchViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -348,7 +347,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.getDropDownData$lambda$7(function12, obj);
+                AddFundedResearchViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -400,7 +399,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
                 AddFundedResearchViewModel.addFundedResearchData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.addFundedResearchData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.addFundedResearchData.5
             {
                 super(1);
             }
@@ -419,7 +418,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.addFundedResearchData$lambda$9(function12, obj);
+                AddFundedResearchViewModel.addFundedResearchData$lambda$9(function2, obj);
             }
         }));
     }
@@ -468,7 +467,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
                 AddFundedResearchViewModel.updateFundedResearchData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.updateFundedResearchData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.updateFundedResearchData.5
             {
                 super(1);
             }
@@ -487,7 +486,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.updateFundedResearchData$lambda$11(function12, obj);
+                AddFundedResearchViewModel.updateFundedResearchData$lambda$11(function2, obj);
             }
         }));
     }
@@ -531,7 +530,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
                 AddFundedResearchViewModel.deleteFundedResearchData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.deleteFundedResearchData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel.deleteFundedResearchData.2
             {
                 super(1);
             }
@@ -550,7 +549,7 @@ public final class AddFundedResearchViewModel extends ViewModel implements KoinC
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.fundedresearch.add.AddFundedResearchViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddFundedResearchViewModel.deleteFundedResearchData$lambda$13(function12, obj);
+                AddFundedResearchViewModel.deleteFundedResearchData$lambda$13(function2, obj);
             }
         }));
     }

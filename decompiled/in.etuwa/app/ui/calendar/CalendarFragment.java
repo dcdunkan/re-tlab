@@ -27,6 +27,7 @@ import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -399,9 +400,14 @@ public final class CalendarFragment extends BaseFragment {
         CalendarResponse calendarResponse2 = (CalendarResponse) resource.getData();
         if (calendarResponse2 != null) {
             if (calendarResponse2.getLogin()) {
+                Iterator<T> it = calendarResponse2.getData().iterator();
                 loop0: while (true) {
                     int i2 = 0;
-                    for (in.etuwa.app.data.model.calendar.Calendar calendar : calendarResponse2.getData()) {
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break loop0;
+                        }
+                        in.etuwa.app.data.model.calendar.Calendar calendar = (in.etuwa.app.data.model.calendar.Calendar) it.next();
                         List listSplit$default = StringsKt.split$default((CharSequence) calendar.getDate(), new String[]{HelpFormatter.DEFAULT_OPT_PREFIX}, false, 0, 6, (Object) null);
                         Calendar calendar2 = this$0.calendar;
                         if (calendar2 == null) {

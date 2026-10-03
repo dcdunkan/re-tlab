@@ -36,11 +36,13 @@ import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.data.model.Semester;
 import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.certificaterequest.CertificateTypeResponse;
+import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.AddRequestDialogBinding;
 import in.etuwa.app.helper.SemesterSpinnerAdapter;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.certificate_request.CertificateRequestFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -86,6 +88,7 @@ public final class AddRequestDialog extends BaseDialog {
     private final Lazy addRequestDialogViewModel;
     private String certificate;
     private String certificateName;
+    private boolean duePending;
     private String isHostler;
     private AddRequestListener listener;
     private File pickFile;
@@ -217,8 +220,8 @@ public final class AddRequestDialog extends BaseDialog {
             }
         });
         this.sem = "";
-        this.isHostler = "1";
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapter$2
+        this.isHostler = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -240,10 +243,10 @@ public final class AddRequestDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CertificateTypeSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addRequestDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertificateTypeSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertificateTypeSpinnerAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerSemAdapter$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerSemAdapter$2
             {
                 super(0);
             }
@@ -265,10 +268,10 @@ public final class AddRequestDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addRequestDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b5, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapterClass$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapterClass$2
             {
                 super(0);
             }
@@ -290,10 +293,10 @@ public final class AddRequestDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CertioficateType2SpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addRequestDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertioficateType2SpinnerAdapter.class), b6, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertioficateType2SpinnerAdapter.class), b6, function3);
             }
         });
-        final Function0<ParametersHolder> function05 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapterItr$2
+        final Function0<ParametersHolder> function4 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapterItr$2
             {
                 super(0);
             }
@@ -315,10 +318,10 @@ public final class AddRequestDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CertioficateType2SpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addRequestDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertioficateType2SpinnerAdapter.class), b7, function05);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertioficateType2SpinnerAdapter.class), b7, function4);
             }
         });
-        final Function0<ParametersHolder> function06 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapterFee$2
+        final Function0<ParametersHolder> function5 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerAdapterFee$2
             {
                 super(0);
             }
@@ -340,10 +343,10 @@ public final class AddRequestDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CertioficateType2SpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addRequestDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertioficateType2SpinnerAdapter.class), b8, function06);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertioficateType2SpinnerAdapter.class), b8, function5);
             }
         });
-        final Function0<ParametersHolder> function07 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerIsHostler$2
+        final Function0<ParametersHolder> function6 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$spinnerIsHostler$2
             {
                 super(0);
             }
@@ -365,7 +368,7 @@ public final class AddRequestDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CertificateIsHostlerSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addRequestDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertificateIsHostlerSpinnerAdapter.class), b9, function07);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CertificateIsHostlerSpinnerAdapter.class), b9, function6);
             }
         });
     }
@@ -490,6 +493,8 @@ public final class AddRequestDialog extends BaseDialog {
         listenApplyResponse();
         listenProgressResponse();
         semSpinnerResponse();
+        listenResponse();
+        getAddRequestDialogViewModel().getDashData("", true);
         getAddRequestDialogViewModel().getSemester();
         getSpinnerIsHostler().addItems(CollectionsKt.arrayListOf("Yes", "No"));
         if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "//mea", false, 2, (Object) null)) {
@@ -522,96 +527,97 @@ public final class AddRequestDialog extends BaseDialog {
                         if ((!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Bank", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null)) && (!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Bank", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null))) {
                             if ((!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Original", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null)) && (!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Original", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null))) {
                                 if ((!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Fee Change", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null)) && (!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Fee Change", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null))) {
-                                    if ((!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Bonafide", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null)) && (!StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Bonafide", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null))) {
-                                        AddRequestDialog.this.certificateName = "";
+                                    if ((StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Bonafide", false, 2, (Object) null) && StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "mits", false, 2, (Object) null)) || (StringsKt.contains$default((CharSequence) AddRequestDialog.this.getSpinnerAdapter().getType(position).getType(), (CharSequence) "Bonafide", false, 2, (Object) null) && StringsKt.contains$default((CharSequence) AddRequestDialog.this.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null))) {
+                                        AddRequestDialog.this.certificateName = "Bonafide";
                                         AddRequestDialogBinding addRequestDialogBinding9 = AddRequestDialog.this.get_binding();
-                                        TextInputEditText textInputEditText2 = addRequestDialogBinding9 != null ? addRequestDialogBinding9.reasonText : null;
+                                        TextInputEditText textInputEditText2 = addRequestDialogBinding9 != null ? addRequestDialogBinding9.bankNameText : null;
                                         if (textInputEditText2 != null) {
-                                            textInputEditText2.setVisibility(0);
+                                            textInputEditText2.setVisibility(8);
                                         }
                                         AddRequestDialogBinding addRequestDialogBinding10 = AddRequestDialog.this.get_binding();
-                                        TextInputEditText textInputEditText3 = addRequestDialogBinding10 != null ? addRequestDialogBinding10.bankNameText : null;
+                                        TextInputEditText textInputEditText3 = addRequestDialogBinding10 != null ? addRequestDialogBinding10.bankAdressText : null;
                                         if (textInputEditText3 != null) {
                                             textInputEditText3.setVisibility(8);
                                         }
                                         AddRequestDialogBinding addRequestDialogBinding11 = AddRequestDialog.this.get_binding();
-                                        TextInputEditText textInputEditText4 = addRequestDialogBinding11 != null ? addRequestDialogBinding11.bankAdressText : null;
-                                        if (textInputEditText4 != null) {
-                                            textInputEditText4.setVisibility(8);
-                                        }
-                                        AddRequestDialogBinding addRequestDialogBinding12 = AddRequestDialog.this.get_binding();
-                                        LinearLayout linearLayout3 = addRequestDialogBinding12 != null ? addRequestDialogBinding12.originalCertLyt : null;
+                                        LinearLayout linearLayout3 = addRequestDialogBinding11 != null ? addRequestDialogBinding11.originalCertLyt : null;
                                         if (linearLayout3 != null) {
                                             linearLayout3.setVisibility(8);
                                         }
-                                        AddRequestDialogBinding addRequestDialogBinding13 = AddRequestDialog.this.get_binding();
-                                        LinearLayout linearLayout4 = addRequestDialogBinding13 != null ? addRequestDialogBinding13.itrLyt : null;
+                                        AddRequestDialogBinding addRequestDialogBinding12 = AddRequestDialog.this.get_binding();
+                                        LinearLayout linearLayout4 = addRequestDialogBinding12 != null ? addRequestDialogBinding12.itrLyt : null;
                                         if (linearLayout4 != null) {
                                             linearLayout4.setVisibility(8);
                                         }
-                                        AddRequestDialogBinding addRequestDialogBinding14 = AddRequestDialog.this.get_binding();
-                                        LinearLayout linearLayout5 = addRequestDialogBinding14 != null ? addRequestDialogBinding14.feeLyt : null;
+                                        AddRequestDialogBinding addRequestDialogBinding13 = AddRequestDialog.this.get_binding();
+                                        LinearLayout linearLayout5 = addRequestDialogBinding13 != null ? addRequestDialogBinding13.feeLyt : null;
                                         if (linearLayout5 != null) {
                                             linearLayout5.setVisibility(8);
                                         }
-                                        AddRequestDialogBinding addRequestDialogBinding15 = AddRequestDialog.this.get_binding();
-                                        LinearLayout linearLayout6 = addRequestDialogBinding15 != null ? addRequestDialogBinding15.cgpaLyt : null;
+                                        AddRequestDialogBinding addRequestDialogBinding14 = AddRequestDialog.this.get_binding();
+                                        LinearLayout linearLayout6 = addRequestDialogBinding14 != null ? addRequestDialogBinding14.commonLayout : null;
                                         if (linearLayout6 != null) {
-                                            linearLayout6.setVisibility(8);
+                                            linearLayout6.setVisibility(0);
+                                        }
+                                        AddRequestDialogBinding addRequestDialogBinding15 = AddRequestDialog.this.get_binding();
+                                        LinearLayout linearLayout7 = addRequestDialogBinding15 != null ? addRequestDialogBinding15.cgpaLyt : null;
+                                        if (linearLayout7 != null) {
+                                            linearLayout7.setVisibility(8);
                                         }
                                         AddRequestDialogBinding addRequestDialogBinding16 = AddRequestDialog.this.get_binding();
-                                        TextView textView3 = addRequestDialogBinding16 != null ? addRequestDialogBinding16.isHostlerTv : null;
+                                        TextInputEditText textInputEditText4 = addRequestDialogBinding16 != null ? addRequestDialogBinding16.reasonText : null;
+                                        if (textInputEditText4 != null) {
+                                            textInputEditText4.setVisibility(0);
+                                        }
+                                        AddRequestDialogBinding addRequestDialogBinding17 = AddRequestDialog.this.get_binding();
+                                        TextView textView3 = addRequestDialogBinding17 != null ? addRequestDialogBinding17.isHostlerTv : null;
                                         if (textView3 != null) {
                                             textView3.setVisibility(8);
                                         }
-                                        AddRequestDialogBinding addRequestDialogBinding17 = AddRequestDialog.this.get_binding();
-                                        spinner7 = addRequestDialogBinding17 != null ? addRequestDialogBinding17.spinnerHostler : null;
+                                        AddRequestDialogBinding addRequestDialogBinding18 = AddRequestDialog.this.get_binding();
+                                        spinner7 = addRequestDialogBinding18 != null ? addRequestDialogBinding18.spinnerHostler : null;
                                         if (spinner7 == null) {
                                             return;
                                         }
                                         spinner7.setVisibility(8);
                                         return;
                                     }
-                                    AddRequestDialog.this.certificateName = "Bonafide";
-                                    AddRequestDialogBinding addRequestDialogBinding18 = AddRequestDialog.this.get_binding();
-                                    TextInputEditText textInputEditText5 = addRequestDialogBinding18 != null ? addRequestDialogBinding18.bankNameText : null;
-                                    if (textInputEditText5 != null) {
-                                        textInputEditText5.setVisibility(8);
-                                    }
+                                    AddRequestDialog addRequestDialog2 = AddRequestDialog.this;
+                                    addRequestDialog2.certificateName = addRequestDialog2.getSpinnerAdapter().getType(position).getType();
                                     AddRequestDialogBinding addRequestDialogBinding19 = AddRequestDialog.this.get_binding();
-                                    TextInputEditText textInputEditText6 = addRequestDialogBinding19 != null ? addRequestDialogBinding19.bankAdressText : null;
+                                    TextInputEditText textInputEditText5 = addRequestDialogBinding19 != null ? addRequestDialogBinding19.reasonText : null;
+                                    if (textInputEditText5 != null) {
+                                        textInputEditText5.setVisibility(0);
+                                    }
+                                    AddRequestDialogBinding addRequestDialogBinding20 = AddRequestDialog.this.get_binding();
+                                    TextInputEditText textInputEditText6 = addRequestDialogBinding20 != null ? addRequestDialogBinding20.bankNameText : null;
                                     if (textInputEditText6 != null) {
                                         textInputEditText6.setVisibility(8);
                                     }
-                                    AddRequestDialogBinding addRequestDialogBinding20 = AddRequestDialog.this.get_binding();
-                                    LinearLayout linearLayout7 = addRequestDialogBinding20 != null ? addRequestDialogBinding20.originalCertLyt : null;
-                                    if (linearLayout7 != null) {
-                                        linearLayout7.setVisibility(8);
-                                    }
                                     AddRequestDialogBinding addRequestDialogBinding21 = AddRequestDialog.this.get_binding();
-                                    LinearLayout linearLayout8 = addRequestDialogBinding21 != null ? addRequestDialogBinding21.itrLyt : null;
+                                    TextInputEditText textInputEditText7 = addRequestDialogBinding21 != null ? addRequestDialogBinding21.bankAdressText : null;
+                                    if (textInputEditText7 != null) {
+                                        textInputEditText7.setVisibility(8);
+                                    }
+                                    AddRequestDialogBinding addRequestDialogBinding22 = AddRequestDialog.this.get_binding();
+                                    LinearLayout linearLayout8 = addRequestDialogBinding22 != null ? addRequestDialogBinding22.originalCertLyt : null;
                                     if (linearLayout8 != null) {
                                         linearLayout8.setVisibility(8);
                                     }
-                                    AddRequestDialogBinding addRequestDialogBinding22 = AddRequestDialog.this.get_binding();
-                                    LinearLayout linearLayout9 = addRequestDialogBinding22 != null ? addRequestDialogBinding22.feeLyt : null;
+                                    AddRequestDialogBinding addRequestDialogBinding23 = AddRequestDialog.this.get_binding();
+                                    LinearLayout linearLayout9 = addRequestDialogBinding23 != null ? addRequestDialogBinding23.itrLyt : null;
                                     if (linearLayout9 != null) {
                                         linearLayout9.setVisibility(8);
                                     }
-                                    AddRequestDialogBinding addRequestDialogBinding23 = AddRequestDialog.this.get_binding();
-                                    LinearLayout linearLayout10 = addRequestDialogBinding23 != null ? addRequestDialogBinding23.commonLayout : null;
-                                    if (linearLayout10 != null) {
-                                        linearLayout10.setVisibility(0);
-                                    }
                                     AddRequestDialogBinding addRequestDialogBinding24 = AddRequestDialog.this.get_binding();
-                                    LinearLayout linearLayout11 = addRequestDialogBinding24 != null ? addRequestDialogBinding24.cgpaLyt : null;
-                                    if (linearLayout11 != null) {
-                                        linearLayout11.setVisibility(8);
+                                    LinearLayout linearLayout10 = addRequestDialogBinding24 != null ? addRequestDialogBinding24.feeLyt : null;
+                                    if (linearLayout10 != null) {
+                                        linearLayout10.setVisibility(8);
                                     }
                                     AddRequestDialogBinding addRequestDialogBinding25 = AddRequestDialog.this.get_binding();
-                                    TextInputEditText textInputEditText7 = addRequestDialogBinding25 != null ? addRequestDialogBinding25.reasonText : null;
-                                    if (textInputEditText7 != null) {
-                                        textInputEditText7.setVisibility(0);
+                                    LinearLayout linearLayout11 = addRequestDialogBinding25 != null ? addRequestDialogBinding25.cgpaLyt : null;
+                                    if (linearLayout11 != null) {
+                                        linearLayout11.setVisibility(8);
                                     }
                                     AddRequestDialogBinding addRequestDialogBinding26 = AddRequestDialog.this.get_binding();
                                     TextView textView4 = addRequestDialogBinding26 != null ? addRequestDialogBinding26.isHostlerTv : null;
@@ -845,7 +851,7 @@ public final class AddRequestDialog extends BaseDialog {
         }
         AddRequestDialogBinding addRequestDialogBinding9 = get_binding();
         if (addRequestDialogBinding9 != null && (textInputEditText = addRequestDialogBinding9.monthYearCgpaEt) != null) {
-            textInputEditText.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda0
+            textInputEditText.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     AddRequestDialog.setUp$lambda$1(this.f$0, view);
@@ -929,7 +935,7 @@ public final class AddRequestDialog extends BaseDialog {
         }
         AddRequestDialogBinding addRequestDialogBinding15 = get_binding();
         if (addRequestDialogBinding15 != null && (textView2 = addRequestDialogBinding15.completionSelect) != null) {
-            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda1
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     AddRequestDialog.setUp$lambda$3(this.f$0, view);
@@ -940,7 +946,7 @@ public final class AddRequestDialog extends BaseDialog {
         if (addRequestDialogBinding16 == null || (textView = addRequestDialogBinding16.submitBtn) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda2
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 AddRequestDialog.setUp$lambda$4(this.f$0, view);
@@ -952,7 +958,7 @@ public final class AddRequestDialog extends BaseDialog {
     public static final void setUp$lambda$1(final AddRequestDialog this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Calendar calendar = Calendar.getInstance();
-        DatePickerDialog datePickerDialog = new DatePickerDialog(this$0.requireContext(), new DatePickerDialog.OnDateSetListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda4
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this$0.requireContext(), new DatePickerDialog.OnDateSetListener() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda5
             @Override // android.app.DatePickerDialog.OnDateSetListener
             public final void onDateSet(DatePicker datePicker, int i, int i2, int i3) {
                 AddRequestDialog.setUp$lambda$1$lambda$0(this.f$0, datePicker, i, i2, i3);
@@ -995,10 +1001,11 @@ public final class AddRequestDialog extends BaseDialog {
     public static final void setUp$lambda$4(AddRequestDialog addRequestDialog, View view) {
         TextView textView;
         TextView textView2;
-        TextInputEditText textInputEditText;
         TextView textView3;
-        TextInputEditText textInputEditText2;
+        TextInputEditText textInputEditText;
         TextView textView4;
+        TextInputEditText textInputEditText2;
+        TextView textView5;
         Object obj;
         Object obj2;
         Object obj3;
@@ -1070,10 +1077,27 @@ public final class AddRequestDialog extends BaseDialog {
         text = null;
         Editable text = null;
         this$0.reason = String.valueOf((addRequestDialogBinding == null || (textInputEditText62 = addRequestDialogBinding.reasonText) == null) ? null : textInputEditText62.getText());
+        System.out.println(this$0.duePending);
+        String lowerCase = this$0.certificateName.toLowerCase();
+        Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+        System.out.println((Object) lowerCase);
+        if (StringsKt.contains$default((CharSequence) addRequestDialog.getPreference().getBaseUrl(), (CharSequence) "cek", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) addRequestDialog.getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null)) {
+            String lowerCase2 = this$0.certificateName.toLowerCase();
+            Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+            if (Intrinsics.areEqual(lowerCase2, "tc") && this$0.duePending) {
+                AddRequestDialogBinding addRequestDialogBinding2 = addRequestDialog.get_binding();
+                if (addRequestDialogBinding2 == null || (textView = addRequestDialogBinding2.completionSelect) == null) {
+                    return;
+                }
+                ToastExtKt.showInfoToast(textView, "Please clear all pending dues before applying for a Transfer Certificate.");
+                Unit unit = Unit.INSTANCE;
+                return;
+            }
+        }
         if (StringsKt.contains$default((CharSequence) addRequestDialog.getPreference().getBaseUrl(), (CharSequence) "//mea", false, 2, (Object) null)) {
             try {
-                AddRequestDialogBinding addRequestDialogBinding2 = addRequestDialog.get_binding();
-                if (String.valueOf((addRequestDialogBinding2 == null || (textView4 = addRequestDialogBinding2.completionFileName) == null) ? null : textView4.getText()).length() > 0) {
+                AddRequestDialogBinding addRequestDialogBinding3 = addRequestDialog.get_binding();
+                if (String.valueOf((addRequestDialogBinding3 == null || (textView5 = addRequestDialogBinding3.completionFileName) == null) ? null : textView5.getText()).length() > 0) {
                     File file = this$0.pickFile;
                     if (file == null) {
                         Intrinsics.throwUninitializedPropertyAccessException("pickFile");
@@ -1081,53 +1105,53 @@ public final class AddRequestDialog extends BaseDialog {
                     }
                     if (file.length() / ((long) 1024) <= 200) {
                         this$0.setCancelable(false);
-                        AddRequestDialogBinding addRequestDialogBinding3 = addRequestDialog.get_binding();
-                        if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding3 == null || (textInputEditText2 = addRequestDialogBinding3.reasonText) == null) ? null : textInputEditText2.getText()), "")) {
-                            AddRequestDialogBinding addRequestDialogBinding4 = addRequestDialog.get_binding();
-                            if (addRequestDialogBinding4 == null || (textView3 = addRequestDialogBinding4.completionSelect) == null) {
+                        AddRequestDialogBinding addRequestDialogBinding4 = addRequestDialog.get_binding();
+                        if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding4 == null || (textInputEditText2 = addRequestDialogBinding4.reasonText) == null) ? null : textInputEditText2.getText()), "")) {
+                            AddRequestDialogBinding addRequestDialogBinding5 = addRequestDialog.get_binding();
+                            if (addRequestDialogBinding5 == null || (textView4 = addRequestDialogBinding5.completionSelect) == null) {
                                 return;
                             }
-                            ToastExtKt.showInfoToast(textView3, "Please enter a valid reason");
-                            Unit unit = Unit.INSTANCE;
+                            ToastExtKt.showInfoToast(textView4, "Please enter a valid reason");
+                            Unit unit2 = Unit.INSTANCE;
                             return;
                         }
                         AddRequestDialogViewModel addRequestDialogViewModel = addRequestDialog.getAddRequestDialogViewModel();
                         String str = this$0.certificate;
-                        AddRequestDialogBinding addRequestDialogBinding5 = addRequestDialog.get_binding();
-                        String strValueOf = String.valueOf((addRequestDialogBinding5 == null || (textInputEditText = addRequestDialogBinding5.reasonText) == null) ? null : textInputEditText.getText());
+                        AddRequestDialogBinding addRequestDialogBinding6 = addRequestDialog.get_binding();
+                        String strValueOf = String.valueOf((addRequestDialogBinding6 == null || (textInputEditText = addRequestDialogBinding6.reasonText) == null) ? null : textInputEditText.getText());
                         File file2 = this$0.pickFile;
                         if (file2 == null) {
                             Intrinsics.throwUninitializedPropertyAccessException("pickFile");
                             file2 = null;
                         }
                         addRequestDialogViewModel.applyDutyLeaveApiCall(str, strValueOf, file2);
-                        AddRequestDialogBinding addRequestDialogBinding6 = addRequestDialog.get_binding();
-                        LinearLayout linearLayout = addRequestDialogBinding6 != null ? addRequestDialogBinding6.completionCard : null;
+                        AddRequestDialogBinding addRequestDialogBinding7 = addRequestDialog.get_binding();
+                        LinearLayout linearLayout = addRequestDialogBinding7 != null ? addRequestDialogBinding7.completionCard : null;
                         if (linearLayout != null) {
                             linearLayout.setVisibility(8);
                         }
-                        AddRequestDialogBinding addRequestDialogBinding7 = addRequestDialog.get_binding();
-                        LinearLayout linearLayout2 = addRequestDialogBinding7 != null ? addRequestDialogBinding7.progressView : null;
+                        AddRequestDialogBinding addRequestDialogBinding8 = addRequestDialog.get_binding();
+                        LinearLayout linearLayout2 = addRequestDialogBinding8 != null ? addRequestDialogBinding8.progressView : null;
                         if (linearLayout2 == null) {
                             return;
                         }
                         linearLayout2.setVisibility(0);
                         return;
                     }
-                    AddRequestDialogBinding addRequestDialogBinding8 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding8 == null || (textView2 = addRequestDialogBinding8.completionSelect) == null) {
+                    AddRequestDialogBinding addRequestDialogBinding9 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding9 == null || (textView3 = addRequestDialogBinding9.completionSelect) == null) {
                         return;
                     }
-                    ToastExtKt.showInfoToast(textView2, "File Size Limit Is 200KB");
-                    Unit unit2 = Unit.INSTANCE;
+                    ToastExtKt.showInfoToast(textView3, "File Size Limit Is 200KB");
+                    Unit unit3 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding9 = addRequestDialog.get_binding();
-                if (addRequestDialogBinding9 == null || (textView = addRequestDialogBinding9.completionSelect) == null) {
+                AddRequestDialogBinding addRequestDialogBinding10 = addRequestDialog.get_binding();
+                if (addRequestDialogBinding10 == null || (textView2 = addRequestDialogBinding10.completionSelect) == null) {
                     return;
                 }
-                ToastExtKt.showInfoToast(textView, "Please Select A File");
-                Unit unit3 = Unit.INSTANCE;
+                ToastExtKt.showInfoToast(textView2, "Please Select A File");
+                Unit unit4 = Unit.INSTANCE;
                 return;
             } catch (Exception unused) {
                 return;
@@ -1141,14 +1165,14 @@ public final class AddRequestDialog extends BaseDialog {
             Intrinsics.checkNotNull(str2);
             map2.put("CertificateApplication[reason]", str2);
             map2.put("certificate", this$0.certificate);
-            AddRequestDialogBinding addRequestDialogBinding10 = addRequestDialog.get_binding();
-            if (TextUtils.isEmpty(String.valueOf((addRequestDialogBinding10 == null || (textInputEditText59 = addRequestDialogBinding10.reasonText) == null) ? null : textInputEditText59.getText())) && !Intrinsics.areEqual(this$0.certificateName, "Fee Change")) {
-                AddRequestDialogBinding addRequestDialogBinding11 = addRequestDialog.get_binding();
-                if (addRequestDialogBinding11 == null || (textInputEditText58 = addRequestDialogBinding11.reasonText) == null) {
+            AddRequestDialogBinding addRequestDialogBinding11 = addRequestDialog.get_binding();
+            if (TextUtils.isEmpty(String.valueOf((addRequestDialogBinding11 == null || (textInputEditText59 = addRequestDialogBinding11.reasonText) == null) ? null : textInputEditText59.getText())) && !Intrinsics.areEqual(this$0.certificateName, "Fee Change")) {
+                AddRequestDialogBinding addRequestDialogBinding12 = addRequestDialog.get_binding();
+                if (addRequestDialogBinding12 == null || (textInputEditText58 = addRequestDialogBinding12.reasonText) == null) {
                     return;
                 }
                 ToastExtKt.showInfoToast(textInputEditText58, "Please enter a valid reason");
-                Unit unit4 = Unit.INSTANCE;
+                Unit unit5 = Unit.INSTANCE;
                 return;
             }
             if (Intrinsics.areEqual(this$0.certificateName, "Tuition")) {
@@ -1165,20 +1189,20 @@ public final class AddRequestDialog extends BaseDialog {
                 map2.put("bank_address", "");
                 map2.put("course_from", "");
                 map2.put("course_to", "");
-                AddRequestDialogBinding addRequestDialogBinding12 = addRequestDialog.get_binding();
-                map2.put("parent_name", String.valueOf((addRequestDialogBinding12 == null || (textInputEditText57 = addRequestDialogBinding12.nameOfParentItr) == null) ? null : textInputEditText57.getText()));
                 AddRequestDialogBinding addRequestDialogBinding13 = addRequestDialog.get_binding();
-                map2.put("house_name", String.valueOf((addRequestDialogBinding13 == null || (textInputEditText56 = addRequestDialogBinding13.houseNameItr) == null) ? null : textInputEditText56.getText()));
+                map2.put("parent_name", String.valueOf((addRequestDialogBinding13 == null || (textInputEditText57 = addRequestDialogBinding13.nameOfParentItr) == null) ? null : textInputEditText57.getText()));
                 AddRequestDialogBinding addRequestDialogBinding14 = addRequestDialog.get_binding();
-                map2.put("street", String.valueOf((addRequestDialogBinding14 == null || (textInputEditText55 = addRequestDialogBinding14.streetItr) == null) ? null : textInputEditText55.getText()));
+                map2.put("house_name", String.valueOf((addRequestDialogBinding14 == null || (textInputEditText56 = addRequestDialogBinding14.houseNameItr) == null) ? null : textInputEditText56.getText()));
                 AddRequestDialogBinding addRequestDialogBinding15 = addRequestDialog.get_binding();
-                map2.put("post_office", String.valueOf((addRequestDialogBinding15 == null || (textInputEditText54 = addRequestDialogBinding15.postOfficeItr) == null) ? null : textInputEditText54.getText()));
+                map2.put("street", String.valueOf((addRequestDialogBinding15 == null || (textInputEditText55 = addRequestDialogBinding15.streetItr) == null) ? null : textInputEditText55.getText()));
                 AddRequestDialogBinding addRequestDialogBinding16 = addRequestDialog.get_binding();
-                map2.put("district", String.valueOf((addRequestDialogBinding16 == null || (textInputEditText53 = addRequestDialogBinding16.districtItr) == null) ? null : textInputEditText53.getText()));
+                map2.put("post_office", String.valueOf((addRequestDialogBinding16 == null || (textInputEditText54 = addRequestDialogBinding16.postOfficeItr) == null) ? null : textInputEditText54.getText()));
                 AddRequestDialogBinding addRequestDialogBinding17 = addRequestDialog.get_binding();
-                map2.put("state", String.valueOf((addRequestDialogBinding17 == null || (textInputEditText52 = addRequestDialogBinding17.stateItr) == null) ? null : textInputEditText52.getText()));
+                map2.put("district", String.valueOf((addRequestDialogBinding17 == null || (textInputEditText53 = addRequestDialogBinding17.districtItr) == null) ? null : textInputEditText53.getText()));
                 AddRequestDialogBinding addRequestDialogBinding18 = addRequestDialog.get_binding();
-                map2.put("pin_code", String.valueOf((addRequestDialogBinding18 == null || (textInputEditText51 = addRequestDialogBinding18.pinCodeItr) == null) ? null : textInputEditText51.getText()));
+                map2.put("state", String.valueOf((addRequestDialogBinding18 == null || (textInputEditText52 = addRequestDialogBinding18.stateItr) == null) ? null : textInputEditText52.getText()));
+                AddRequestDialogBinding addRequestDialogBinding19 = addRequestDialog.get_binding();
+                map2.put("pin_code", String.valueOf((addRequestDialogBinding19 == null || (textInputEditText51 = addRequestDialogBinding19.pinCodeItr) == null) ? null : textInputEditText51.getText()));
                 obj3 = "Fee Change";
                 obj2 = "Bank";
                 obj = "Bonafide";
@@ -1197,20 +1221,20 @@ public final class AddRequestDialog extends BaseDialog {
                     map2.put("bank_address", "");
                     map2.put("course_from", "");
                     map2.put("course_to", "");
-                    AddRequestDialogBinding addRequestDialogBinding19 = addRequestDialog.get_binding();
-                    map2.put("parent_name", String.valueOf((addRequestDialogBinding19 == null || (textInputEditText18 = addRequestDialogBinding19.nameOfParentItr) == null) ? null : textInputEditText18.getText()));
                     AddRequestDialogBinding addRequestDialogBinding20 = addRequestDialog.get_binding();
-                    map2.put("house_name", String.valueOf((addRequestDialogBinding20 == null || (textInputEditText17 = addRequestDialogBinding20.houseNameItr) == null) ? null : textInputEditText17.getText()));
+                    map2.put("parent_name", String.valueOf((addRequestDialogBinding20 == null || (textInputEditText18 = addRequestDialogBinding20.nameOfParentItr) == null) ? null : textInputEditText18.getText()));
                     AddRequestDialogBinding addRequestDialogBinding21 = addRequestDialog.get_binding();
-                    map2.put("street", String.valueOf((addRequestDialogBinding21 == null || (textInputEditText16 = addRequestDialogBinding21.streetItr) == null) ? null : textInputEditText16.getText()));
+                    map2.put("house_name", String.valueOf((addRequestDialogBinding21 == null || (textInputEditText17 = addRequestDialogBinding21.houseNameItr) == null) ? null : textInputEditText17.getText()));
                     AddRequestDialogBinding addRequestDialogBinding22 = addRequestDialog.get_binding();
-                    map2.put("post_office", String.valueOf((addRequestDialogBinding22 == null || (textInputEditText15 = addRequestDialogBinding22.postOfficeItr) == null) ? null : textInputEditText15.getText()));
+                    map2.put("street", String.valueOf((addRequestDialogBinding22 == null || (textInputEditText16 = addRequestDialogBinding22.streetItr) == null) ? null : textInputEditText16.getText()));
                     AddRequestDialogBinding addRequestDialogBinding23 = addRequestDialog.get_binding();
-                    map2.put("district", String.valueOf((addRequestDialogBinding23 == null || (textInputEditText14 = addRequestDialogBinding23.districtItr) == null) ? null : textInputEditText14.getText()));
+                    map2.put("post_office", String.valueOf((addRequestDialogBinding23 == null || (textInputEditText15 = addRequestDialogBinding23.postOfficeItr) == null) ? null : textInputEditText15.getText()));
                     AddRequestDialogBinding addRequestDialogBinding24 = addRequestDialog.get_binding();
-                    map2.put("state", String.valueOf((addRequestDialogBinding24 == null || (textInputEditText13 = addRequestDialogBinding24.stateItr) == null) ? null : textInputEditText13.getText()));
+                    map2.put("district", String.valueOf((addRequestDialogBinding24 == null || (textInputEditText14 = addRequestDialogBinding24.districtItr) == null) ? null : textInputEditText14.getText()));
                     AddRequestDialogBinding addRequestDialogBinding25 = addRequestDialog.get_binding();
-                    map2.put("pin_code", String.valueOf((addRequestDialogBinding25 == null || (textInputEditText12 = addRequestDialogBinding25.pinCodeItr) == null) ? null : textInputEditText12.getText()));
+                    map2.put("state", String.valueOf((addRequestDialogBinding25 == null || (textInputEditText13 = addRequestDialogBinding25.stateItr) == null) ? null : textInputEditText13.getText()));
+                    AddRequestDialogBinding addRequestDialogBinding26 = addRequestDialog.get_binding();
+                    map2.put("pin_code", String.valueOf((addRequestDialogBinding26 == null || (textInputEditText12 = addRequestDialogBinding26.pinCodeItr) == null) ? null : textInputEditText12.getText()));
                     addRequestDialog.getAddRequestDialogViewModel().applyRequest(map2);
                     obj = "Bonafide";
                     obj3 = "Fee Change";
@@ -1229,24 +1253,24 @@ public final class AddRequestDialog extends BaseDialog {
                         map2.put("cgpa2_afterrevaluation", "");
                         map2.put("course_from", "");
                         map2.put("course_to", "");
-                        AddRequestDialogBinding addRequestDialogBinding26 = addRequestDialog.get_binding();
-                        map2.put("parent_name", String.valueOf((addRequestDialogBinding26 == null || (textInputEditText11 = addRequestDialogBinding26.nameOfParentItr) == null) ? null : textInputEditText11.getText()));
                         AddRequestDialogBinding addRequestDialogBinding27 = addRequestDialog.get_binding();
-                        map2.put("house_name", String.valueOf((addRequestDialogBinding27 == null || (textInputEditText10 = addRequestDialogBinding27.houseNameItr) == null) ? null : textInputEditText10.getText()));
+                        map2.put("parent_name", String.valueOf((addRequestDialogBinding27 == null || (textInputEditText11 = addRequestDialogBinding27.nameOfParentItr) == null) ? null : textInputEditText11.getText()));
                         AddRequestDialogBinding addRequestDialogBinding28 = addRequestDialog.get_binding();
-                        map2.put("street", String.valueOf((addRequestDialogBinding28 == null || (textInputEditText9 = addRequestDialogBinding28.streetItr) == null) ? null : textInputEditText9.getText()));
+                        map2.put("house_name", String.valueOf((addRequestDialogBinding28 == null || (textInputEditText10 = addRequestDialogBinding28.houseNameItr) == null) ? null : textInputEditText10.getText()));
                         AddRequestDialogBinding addRequestDialogBinding29 = addRequestDialog.get_binding();
-                        map2.put("post_office", String.valueOf((addRequestDialogBinding29 == null || (textInputEditText8 = addRequestDialogBinding29.postOfficeItr) == null) ? null : textInputEditText8.getText()));
+                        map2.put("street", String.valueOf((addRequestDialogBinding29 == null || (textInputEditText9 = addRequestDialogBinding29.streetItr) == null) ? null : textInputEditText9.getText()));
                         AddRequestDialogBinding addRequestDialogBinding30 = addRequestDialog.get_binding();
-                        map2.put("district", String.valueOf((addRequestDialogBinding30 == null || (textInputEditText7 = addRequestDialogBinding30.districtItr) == null) ? null : textInputEditText7.getText()));
+                        map2.put("post_office", String.valueOf((addRequestDialogBinding30 == null || (textInputEditText8 = addRequestDialogBinding30.postOfficeItr) == null) ? null : textInputEditText8.getText()));
                         AddRequestDialogBinding addRequestDialogBinding31 = addRequestDialog.get_binding();
-                        map2.put("state", String.valueOf((addRequestDialogBinding31 == null || (textInputEditText6 = addRequestDialogBinding31.stateItr) == null) ? null : textInputEditText6.getText()));
+                        map2.put("district", String.valueOf((addRequestDialogBinding31 == null || (textInputEditText7 = addRequestDialogBinding31.districtItr) == null) ? null : textInputEditText7.getText()));
                         AddRequestDialogBinding addRequestDialogBinding32 = addRequestDialog.get_binding();
-                        map2.put("pin_code", String.valueOf((addRequestDialogBinding32 == null || (textInputEditText5 = addRequestDialogBinding32.pinCodeItr) == null) ? null : textInputEditText5.getText()));
+                        map2.put("state", String.valueOf((addRequestDialogBinding32 == null || (textInputEditText6 = addRequestDialogBinding32.stateItr) == null) ? null : textInputEditText6.getText()));
                         AddRequestDialogBinding addRequestDialogBinding33 = addRequestDialog.get_binding();
-                        map2.put("bank_name", String.valueOf((addRequestDialogBinding33 == null || (textInputEditText4 = addRequestDialogBinding33.bankNameText) == null) ? null : textInputEditText4.getText()));
+                        map2.put("pin_code", String.valueOf((addRequestDialogBinding33 == null || (textInputEditText5 = addRequestDialogBinding33.pinCodeItr) == null) ? null : textInputEditText5.getText()));
                         AddRequestDialogBinding addRequestDialogBinding34 = addRequestDialog.get_binding();
-                        map2.put("bank_address", String.valueOf((addRequestDialogBinding34 == null || (textInputEditText3 = addRequestDialogBinding34.bankAdressText) == null) ? null : textInputEditText3.getText()));
+                        map2.put("bank_name", String.valueOf((addRequestDialogBinding34 == null || (textInputEditText4 = addRequestDialogBinding34.bankNameText) == null) ? null : textInputEditText4.getText()));
+                        AddRequestDialogBinding addRequestDialogBinding35 = addRequestDialog.get_binding();
+                        map2.put("bank_address", String.valueOf((addRequestDialogBinding35 == null || (textInputEditText3 = addRequestDialogBinding35.bankAdressText) == null) ? null : textInputEditText3.getText()));
                         this$0 = addRequestDialog;
                         map2.put("CertificateApplication[is_hostler]", this$0.isHostler);
                         obj2 = "Bank";
@@ -1322,84 +1346,84 @@ public final class AddRequestDialog extends BaseDialog {
                 }
             }
             if (Intrinsics.areEqual(this$0.certificateName, "Tuition") || Intrinsics.areEqual(this$0.certificateName, obj4) || Intrinsics.areEqual(this$0.certificateName, obj5)) {
-                AddRequestDialogBinding addRequestDialogBinding35 = addRequestDialog.get_binding();
-                if (String.valueOf((addRequestDialogBinding35 == null || (textInputEditText34 = addRequestDialogBinding35.pinCodeItr) == null) ? null : textInputEditText34.getText()).length() != 6) {
-                    AddRequestDialogBinding addRequestDialogBinding36 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding36 == null || (textInputEditText33 = addRequestDialogBinding36.reasonText) == null) {
+                AddRequestDialogBinding addRequestDialogBinding36 = addRequestDialog.get_binding();
+                if (String.valueOf((addRequestDialogBinding36 == null || (textInputEditText34 = addRequestDialogBinding36.pinCodeItr) == null) ? null : textInputEditText34.getText()).length() != 6) {
+                    AddRequestDialogBinding addRequestDialogBinding37 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding37 == null || (textInputEditText33 = addRequestDialogBinding37.reasonText) == null) {
                         return;
                     }
                     ToastExtKt.showInfoToast(textInputEditText33, "Please enter a valid PIN");
-                    Unit unit5 = Unit.INSTANCE;
-                    return;
-                }
-                AddRequestDialogBinding addRequestDialogBinding37 = addRequestDialog.get_binding();
-                if (!this$0.isNumeric(String.valueOf((addRequestDialogBinding37 == null || (textInputEditText32 = addRequestDialogBinding37.pinCodeItr) == null) ? null : textInputEditText32.getText()))) {
-                    AddRequestDialogBinding addRequestDialogBinding38 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding38 == null || (textInputEditText31 = addRequestDialogBinding38.reasonText) == null) {
-                        return;
-                    }
-                    ToastExtKt.showInfoToast(textInputEditText31, "Please enter a valid PIN");
                     Unit unit6 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding39 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding39 == null || (textInputEditText30 = addRequestDialogBinding39.nameOfParentItr) == null) ? null : textInputEditText30.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding40 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding40 == null || (textInputEditText29 = addRequestDialogBinding40.nameOfParentItr) == null) {
+                AddRequestDialogBinding addRequestDialogBinding38 = addRequestDialog.get_binding();
+                if (!this$0.isNumeric(String.valueOf((addRequestDialogBinding38 == null || (textInputEditText32 = addRequestDialogBinding38.pinCodeItr) == null) ? null : textInputEditText32.getText()))) {
+                    AddRequestDialogBinding addRequestDialogBinding39 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding39 == null || (textInputEditText31 = addRequestDialogBinding39.reasonText) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText29, "Name of Parent cannot be blank.");
+                    ToastExtKt.showInfoToast(textInputEditText31, "Please enter a valid PIN");
                     Unit unit7 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding41 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding41 == null || (textInputEditText28 = addRequestDialogBinding41.houseNameItr) == null) ? null : textInputEditText28.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding42 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding42 == null || (textInputEditText27 = addRequestDialogBinding42.houseNameItr) == null) {
+                AddRequestDialogBinding addRequestDialogBinding40 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding40 == null || (textInputEditText30 = addRequestDialogBinding40.nameOfParentItr) == null) ? null : textInputEditText30.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding41 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding41 == null || (textInputEditText29 = addRequestDialogBinding41.nameOfParentItr) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText27, "House Name cannot be blank.");
+                    ToastExtKt.showErrorToast(textInputEditText29, "Name of Parent cannot be blank.");
                     Unit unit8 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding43 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding43 == null || (textInputEditText26 = addRequestDialogBinding43.streetItr) == null) ? null : textInputEditText26.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding44 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding44 == null || (textInputEditText25 = addRequestDialogBinding44.streetItr) == null) {
+                AddRequestDialogBinding addRequestDialogBinding42 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding42 == null || (textInputEditText28 = addRequestDialogBinding42.houseNameItr) == null) ? null : textInputEditText28.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding43 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding43 == null || (textInputEditText27 = addRequestDialogBinding43.houseNameItr) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText25, "Street cannot be blank.");
+                    ToastExtKt.showErrorToast(textInputEditText27, "House Name cannot be blank.");
                     Unit unit9 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding45 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding45 == null || (textInputEditText24 = addRequestDialogBinding45.postOfficeItr) == null) ? null : textInputEditText24.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding46 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding46 == null || (textInputEditText23 = addRequestDialogBinding46.postOfficeItr) == null) {
+                AddRequestDialogBinding addRequestDialogBinding44 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding44 == null || (textInputEditText26 = addRequestDialogBinding44.streetItr) == null) ? null : textInputEditText26.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding45 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding45 == null || (textInputEditText25 = addRequestDialogBinding45.streetItr) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText23, "Post Office cannot be blank.");
+                    ToastExtKt.showErrorToast(textInputEditText25, "Street cannot be blank.");
                     Unit unit10 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding47 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding47 == null || (textInputEditText22 = addRequestDialogBinding47.districtItr) == null) ? null : textInputEditText22.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding48 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding48 == null || (textInputEditText21 = addRequestDialogBinding48.districtItr) == null) {
+                AddRequestDialogBinding addRequestDialogBinding46 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding46 == null || (textInputEditText24 = addRequestDialogBinding46.postOfficeItr) == null) ? null : textInputEditText24.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding47 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding47 == null || (textInputEditText23 = addRequestDialogBinding47.postOfficeItr) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText21, "District cannot be blank.");
+                    ToastExtKt.showErrorToast(textInputEditText23, "Post Office cannot be blank.");
                     Unit unit11 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding49 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding49 == null || (textInputEditText20 = addRequestDialogBinding49.stateItr) == null) ? null : textInputEditText20.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding50 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding50 == null || (textInputEditText19 = addRequestDialogBinding50.stateItr) == null) {
+                AddRequestDialogBinding addRequestDialogBinding48 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding48 == null || (textInputEditText22 = addRequestDialogBinding48.districtItr) == null) ? null : textInputEditText22.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding49 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding49 == null || (textInputEditText21 = addRequestDialogBinding49.districtItr) == null) {
+                        return;
+                    }
+                    ToastExtKt.showErrorToast(textInputEditText21, "District cannot be blank.");
+                    Unit unit12 = Unit.INSTANCE;
+                    return;
+                }
+                AddRequestDialogBinding addRequestDialogBinding50 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding50 == null || (textInputEditText20 = addRequestDialogBinding50.stateItr) == null) ? null : textInputEditText20.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding51 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding51 == null || (textInputEditText19 = addRequestDialogBinding51.stateItr) == null) {
                         return;
                     }
                     ToastExtKt.showErrorToast(textInputEditText19, "State cannot be blank.");
-                    Unit unit12 = Unit.INSTANCE;
+                    Unit unit13 = Unit.INSTANCE;
                     return;
                 }
                 addRequestDialog.getAddRequestDialogViewModel().applyRequest(map2);
@@ -1411,72 +1435,72 @@ public final class AddRequestDialog extends BaseDialog {
             }
             if (Intrinsics.areEqual(this$0.certificateName, obj3)) {
                 map2.put("semester_for", this$0.sem);
-                AddRequestDialogBinding addRequestDialogBinding51 = addRequestDialog.get_binding();
-                map2.put("cgpa1_afterexam", String.valueOf((addRequestDialogBinding51 == null || (textInputEditText50 = addRequestDialogBinding51.cgpaExamEt) == null) ? null : textInputEditText50.getText()));
                 AddRequestDialogBinding addRequestDialogBinding52 = addRequestDialog.get_binding();
-                map2.put("month_ofexam", String.valueOf((addRequestDialogBinding52 == null || (textInputEditText49 = addRequestDialogBinding52.monthYearCgpaEt) == null) ? null : textInputEditText49.getText()));
+                map2.put("cgpa1_afterexam", String.valueOf((addRequestDialogBinding52 == null || (textInputEditText50 = addRequestDialogBinding52.cgpaExamEt) == null) ? null : textInputEditText50.getText()));
                 AddRequestDialogBinding addRequestDialogBinding53 = addRequestDialog.get_binding();
-                map2.put("cgpa2_afterrevaluation", String.valueOf((addRequestDialogBinding53 == null || (textInputEditText48 = addRequestDialogBinding53.sgpaEt) == null) ? null : textInputEditText48.getText()));
+                map2.put("month_ofexam", String.valueOf((addRequestDialogBinding53 == null || (textInputEditText49 = addRequestDialogBinding53.monthYearCgpaEt) == null) ? null : textInputEditText49.getText()));
                 AddRequestDialogBinding addRequestDialogBinding54 = addRequestDialog.get_binding();
-                map2.put("certificateApplication[reason]", String.valueOf((addRequestDialogBinding54 == null || (textInputEditText47 = addRequestDialogBinding54.reasonCgpaEt) == null) ? null : textInputEditText47.getText()));
+                map2.put("cgpa2_afterrevaluation", String.valueOf((addRequestDialogBinding54 == null || (textInputEditText48 = addRequestDialogBinding54.sgpaEt) == null) ? null : textInputEditText48.getText()));
                 AddRequestDialogBinding addRequestDialogBinding55 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding55 == null || (textInputEditText46 = addRequestDialogBinding55.cgpaExamEt) == null) ? null : textInputEditText46.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding56 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding56 == null || (textInputEditText45 = addRequestDialogBinding56.cgpaExamEt) == null) {
+                map2.put("certificateApplication[reason]", String.valueOf((addRequestDialogBinding55 == null || (textInputEditText47 = addRequestDialogBinding55.reasonCgpaEt) == null) ? null : textInputEditText47.getText()));
+                AddRequestDialogBinding addRequestDialogBinding56 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding56 == null || (textInputEditText46 = addRequestDialogBinding56.cgpaExamEt) == null) ? null : textInputEditText46.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding57 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding57 == null || (textInputEditText45 = addRequestDialogBinding57.cgpaExamEt) == null) {
                         return;
                     }
                     ToastExtKt.showErrorToast(textInputEditText45, "CGPA field cannot be blank.");
-                    Unit unit13 = Unit.INSTANCE;
-                    return;
-                }
-                AddRequestDialogBinding addRequestDialogBinding57 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding57 == null || (textInputEditText44 = addRequestDialogBinding57.monthYearCgpaEt) == null) ? null : textInputEditText44.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding58 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding58 == null || (textInputEditText43 = addRequestDialogBinding58.monthYearCgpaEt) == null) {
-                        return;
-                    }
-                    ToastExtKt.showErrorToast(textInputEditText43, "Month and Year cannot be blank.");
                     Unit unit14 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding59 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding59 == null || (textInputEditText42 = addRequestDialogBinding59.sgpaEt) == null) ? null : textInputEditText42.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding60 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding60 == null || (textInputEditText41 = addRequestDialogBinding60.sgpaEt) == null) {
+                AddRequestDialogBinding addRequestDialogBinding58 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding58 == null || (textInputEditText44 = addRequestDialogBinding58.monthYearCgpaEt) == null) ? null : textInputEditText44.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding59 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding59 == null || (textInputEditText43 = addRequestDialogBinding59.monthYearCgpaEt) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText41, "SGPA field cannot be blank.");
+                    ToastExtKt.showErrorToast(textInputEditText43, "Month and Year cannot be blank.");
                     Unit unit15 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding61 = addRequestDialog.get_binding();
-                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding61 == null || (textInputEditText40 = addRequestDialogBinding61.reasonCgpaEt) == null) ? null : textInputEditText40.getText()), "")) {
-                    AddRequestDialogBinding addRequestDialogBinding62 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding62 == null || (textInputEditText39 = addRequestDialogBinding62.reasonCgpaEt) == null) {
+                AddRequestDialogBinding addRequestDialogBinding60 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding60 == null || (textInputEditText42 = addRequestDialogBinding60.sgpaEt) == null) ? null : textInputEditText42.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding61 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding61 == null || (textInputEditText41 = addRequestDialogBinding61.sgpaEt) == null) {
                         return;
                     }
-                    ToastExtKt.showInfoToast(textInputEditText39, "Please enter a valid PIN");
+                    ToastExtKt.showErrorToast(textInputEditText41, "SGPA field cannot be blank.");
                     Unit unit16 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding63 = addRequestDialog.get_binding();
-                if (!this$0.isNumeric(String.valueOf((addRequestDialogBinding63 == null || (textInputEditText38 = addRequestDialogBinding63.cgpaExamEt) == null) ? null : textInputEditText38.getText()))) {
-                    AddRequestDialogBinding addRequestDialogBinding64 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding64 == null || (textInputEditText37 = addRequestDialogBinding64.cgpaExamEt) == null) {
+                AddRequestDialogBinding addRequestDialogBinding62 = addRequestDialog.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((addRequestDialogBinding62 == null || (textInputEditText40 = addRequestDialogBinding62.reasonCgpaEt) == null) ? null : textInputEditText40.getText()), "")) {
+                    AddRequestDialogBinding addRequestDialogBinding63 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding63 == null || (textInputEditText39 = addRequestDialogBinding63.reasonCgpaEt) == null) {
                         return;
                     }
-                    ToastExtKt.showErrorToast(textInputEditText37, "Please enter only valid CGPA.");
+                    ToastExtKt.showInfoToast(textInputEditText39, "Please enter a valid PIN");
                     Unit unit17 = Unit.INSTANCE;
                     return;
                 }
-                AddRequestDialogBinding addRequestDialogBinding65 = addRequestDialog.get_binding();
-                if (!this$0.isNumeric(String.valueOf((addRequestDialogBinding65 == null || (textInputEditText36 = addRequestDialogBinding65.sgpaEt) == null) ? null : textInputEditText36.getText()))) {
-                    AddRequestDialogBinding addRequestDialogBinding66 = addRequestDialog.get_binding();
-                    if (addRequestDialogBinding66 == null || (textInputEditText35 = addRequestDialogBinding66.sgpaEt) == null) {
+                AddRequestDialogBinding addRequestDialogBinding64 = addRequestDialog.get_binding();
+                if (!this$0.isNumeric(String.valueOf((addRequestDialogBinding64 == null || (textInputEditText38 = addRequestDialogBinding64.cgpaExamEt) == null) ? null : textInputEditText38.getText()))) {
+                    AddRequestDialogBinding addRequestDialogBinding65 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding65 == null || (textInputEditText37 = addRequestDialogBinding65.cgpaExamEt) == null) {
+                        return;
+                    }
+                    ToastExtKt.showErrorToast(textInputEditText37, "Please enter only valid CGPA.");
+                    Unit unit18 = Unit.INSTANCE;
+                    return;
+                }
+                AddRequestDialogBinding addRequestDialogBinding66 = addRequestDialog.get_binding();
+                if (!this$0.isNumeric(String.valueOf((addRequestDialogBinding66 == null || (textInputEditText36 = addRequestDialogBinding66.sgpaEt) == null) ? null : textInputEditText36.getText()))) {
+                    AddRequestDialogBinding addRequestDialogBinding67 = addRequestDialog.get_binding();
+                    if (addRequestDialogBinding67 == null || (textInputEditText35 = addRequestDialogBinding67.sgpaEt) == null) {
                         return;
                     }
                     ToastExtKt.showInfoToast(textInputEditText35, "Please enter only valid SGPA.");
-                    Unit unit18 = Unit.INSTANCE;
+                    Unit unit19 = Unit.INSTANCE;
                     return;
                 }
                 addRequestDialog.getAddRequestDialogViewModel().applyRequest(map2);
@@ -1484,20 +1508,54 @@ public final class AddRequestDialog extends BaseDialog {
             }
             return;
         }
-        AddRequestDialogBinding addRequestDialogBinding67 = addRequestDialog.get_binding();
-        if (addRequestDialogBinding67 != null && (textInputEditText61 = addRequestDialogBinding67.reasonText) != null) {
+        AddRequestDialogBinding addRequestDialogBinding68 = addRequestDialog.get_binding();
+        if (addRequestDialogBinding68 != null && (textInputEditText61 = addRequestDialogBinding68.reasonText) != null) {
             text = textInputEditText61.getText();
         }
         if (TextUtils.isEmpty(String.valueOf(text))) {
-            AddRequestDialogBinding addRequestDialogBinding68 = addRequestDialog.get_binding();
-            if (addRequestDialogBinding68 == null || (textInputEditText60 = addRequestDialogBinding68.reasonText) == null) {
+            AddRequestDialogBinding addRequestDialogBinding69 = addRequestDialog.get_binding();
+            if (addRequestDialogBinding69 == null || (textInputEditText60 = addRequestDialogBinding69.reasonText) == null) {
                 return;
             }
             ToastExtKt.showInfoToast(textInputEditText60, "Please enter a valid reason");
-            Unit unit19 = Unit.INSTANCE;
+            Unit unit20 = Unit.INSTANCE;
             return;
         }
         addRequestDialog.getAddRequestDialogViewModel().applyRequest(this$0.certificate, this$0.reason);
+    }
+
+    private final void listenResponse() {
+        getAddRequestDialogViewModel().getDashResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda0
+            @Override // androidx.lifecycle.Observer
+            public final void onChanged(Object obj) {
+                AddRequestDialog.listenResponse$lambda$6(this.f$0, (Resource) obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void listenResponse$lambda$6(AddRequestDialog this$0, Resource resource) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i == 1) {
+            this$0.hideProgress();
+            DashResponse dashResponse = (DashResponse) resource.getData();
+            if (dashResponse != null) {
+                this$0.duePending = dashResponse.getDue_pending();
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            this$0.showProgress();
+        } else if (i == 3) {
+            this$0.hideProgress();
+        } else {
+            if (i != 4) {
+                return;
+            }
+            this$0.hideProgress();
+        }
     }
 
     private final void certificateTypeSpinnerResponse() {
@@ -1799,16 +1857,16 @@ public final class AddRequestDialog extends BaseDialog {
     }
 
     private final void listenProgressResponse() {
-        getAddRequestDialogViewModel().getProgressResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda3
+        getAddRequestDialogViewModel().getProgressResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.certificate_request.add_request_dialog.AddRequestDialog$$ExternalSyntheticLambda4
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                AddRequestDialog.listenProgressResponse$lambda$6(this.f$0, (Resource) obj);
+                AddRequestDialog.listenProgressResponse$lambda$8(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenProgressResponse$lambda$6(AddRequestDialog this$0, Resource resource) {
+    public static final void listenProgressResponse$lambda$8(AddRequestDialog this$0, Resource resource) {
         TextView textView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];

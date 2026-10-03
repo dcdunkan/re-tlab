@@ -68,7 +68,7 @@ public class OnlineClassFragmentBindingImpl extends OnlineClassFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (151 != variableId) {
+        if (152 != variableId) {
             return false;
         }
         setOnlineClassViewModel((OnlineClassViewModel) variable);

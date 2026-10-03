@@ -1,15 +1,17 @@
 package in.etuwa.app.data.model.main;
 
 import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: SurveyPending.kt */
 /* JADX INFO: loaded from: classes3.dex */
 public final /* data */ class SurveyPending {
+    private final String _etag;
     private final boolean profile_status;
     private final boolean semreg_default;
     private final boolean survey_status;
 
-    public static /* synthetic */ SurveyPending copy$default(SurveyPending surveyPending, boolean z, boolean z2, boolean z3, int i, Object obj) {
+    public static /* synthetic */ SurveyPending copy$default(SurveyPending surveyPending, boolean z, boolean z2, boolean z3, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             z = surveyPending.profile_status;
         }
@@ -19,7 +21,10 @@ public final /* data */ class SurveyPending {
         if ((i & 4) != 0) {
             z3 = surveyPending.survey_status;
         }
-        return surveyPending.copy(z, z2, z3);
+        if ((i & 8) != 0) {
+            str = surveyPending._etag;
+        }
+        return surveyPending.copy(z, z2, z3, str);
     }
 
     /* JADX INFO: renamed from: component1, reason: from getter */
@@ -37,8 +42,14 @@ public final /* data */ class SurveyPending {
         return this.survey_status;
     }
 
-    public final SurveyPending copy(boolean profile_status, boolean semreg_default, boolean survey_status) {
-        return new SurveyPending(profile_status, semreg_default, survey_status);
+    /* JADX INFO: renamed from: component4, reason: from getter */
+    public final String get_etag() {
+        return this._etag;
+    }
+
+    public final SurveyPending copy(boolean profile_status, boolean semreg_default, boolean survey_status, String _etag) {
+        Intrinsics.checkNotNullParameter(_etag, "_etag");
+        return new SurveyPending(profile_status, semreg_default, survey_status, _etag);
     }
 
     public boolean equals(Object other) {
@@ -49,16 +60,18 @@ public final /* data */ class SurveyPending {
             return false;
         }
         SurveyPending surveyPending = (SurveyPending) other;
-        return this.profile_status == surveyPending.profile_status && this.semreg_default == surveyPending.semreg_default && this.survey_status == surveyPending.survey_status;
+        return this.profile_status == surveyPending.profile_status && this.semreg_default == surveyPending.semreg_default && this.survey_status == surveyPending.survey_status && Intrinsics.areEqual(this._etag, surveyPending._etag);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v7 */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v5, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v8 */
+    /* JADX WARN: Type inference failed for: r0v9 */
     /* JADX WARN: Type inference failed for: r1v0 */
     /* JADX WARN: Type inference failed for: r1v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v2 */
+    /* JADX WARN: Type inference failed for: r1v4 */
     /* JADX WARN: Type inference failed for: r2v1, types: [int] */
     /* JADX WARN: Type inference failed for: r2v3 */
     /* JADX WARN: Type inference failed for: r2v4 */
@@ -76,17 +89,19 @@ public final /* data */ class SurveyPending {
         }
         int i2 = (i + r2) * 31;
         boolean z3 = this.survey_status;
-        return i2 + (z3 ? 1 : z3);
+        return ((i2 + (z3 ? 1 : z3)) * 31) + this._etag.hashCode();
     }
 
     public String toString() {
-        return "SurveyPending(profile_status=" + this.profile_status + ", semreg_default=" + this.semreg_default + ", survey_status=" + this.survey_status + ")";
+        return "SurveyPending(profile_status=" + this.profile_status + ", semreg_default=" + this.semreg_default + ", survey_status=" + this.survey_status + ", _etag=" + this._etag + ")";
     }
 
-    public SurveyPending(boolean z, boolean z2, boolean z3) {
+    public SurveyPending(boolean z, boolean z2, boolean z3, String _etag) {
+        Intrinsics.checkNotNullParameter(_etag, "_etag");
         this.profile_status = z;
         this.semreg_default = z2;
         this.survey_status = z3;
+        this._etag = _etag;
     }
 
     public final boolean getProfile_status() {
@@ -99,5 +114,9 @@ public final /* data */ class SurveyPending {
 
     public final boolean getSurvey_status() {
         return this.survey_status;
+    }
+
+    public final String get_etag() {
+        return this._etag;
     }
 }

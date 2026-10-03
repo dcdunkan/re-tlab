@@ -16,7 +16,6 @@ import android.widget.Button;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
@@ -39,7 +38,6 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.internship.InternshipAdapter;
 import in.etuwa.app.ui.internship.apply.ApplyInternship;
 import in.etuwa.app.ui.internship.completioncertificate.CompletionCertificateDialog;
 import in.etuwa.app.utils.AppConstant;
@@ -295,7 +293,7 @@ public final class InternshipFragment extends BaseFragment implements ApplyInter
                 }
             });
         }
-        if (Intrinsics.areEqual(getPreference().getUserType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(getPreference().getUserType(), "2")) {
             FragmentInternshipBinding fragmentInternshipBinding3 = get_binding();
             button = fragmentInternshipBinding3 != null ? fragmentInternshipBinding3.applyBtn : null;
             if (button != null) {

@@ -63,7 +63,7 @@ public class FragmentPoSurveyBindingImpl extends FragmentPoSurveyBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (154 != variableId) {
+        if (155 != variableId) {
             return false;
         }
         setPOSurveyViewModel((POSurveyViewModel) variable);

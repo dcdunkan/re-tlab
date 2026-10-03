@@ -63,7 +63,7 @@ public class TutorialFragmentBindingImpl extends TutorialFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (233 != variableId) {
+        if (239 != variableId) {
             return false;
         }
         setTutorialViewModel((TutorialViewModel) variable);

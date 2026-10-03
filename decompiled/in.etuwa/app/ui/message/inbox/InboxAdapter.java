@@ -15,7 +15,7 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.message.Inbox;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.message.inbox.InboxAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -131,7 +131,7 @@ public final class InboxAdapter extends RecyclerView.Adapter<BaseViewHolder> {
                     date = inbox.getDate();
                 }
                 textView3.setText(date);
-                applyReadState(Intrinsics.areEqual(inbox.isRead(), "1"));
+                applyReadState(Intrinsics.areEqual(inbox.isRead(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE));
                 MaterialCardView materialCardView = this.card;
                 final InboxAdapter inboxAdapter = this.this$0;
                 materialCardView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.message.inbox.InboxAdapter$ViewHolder$$ExternalSyntheticLambda0

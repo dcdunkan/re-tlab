@@ -125,7 +125,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addPublicationUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.2
             {
                 super(1);
             }
@@ -144,10 +144,10 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.addPublicationData$lambda$1(function12, obj);
+                AddPublicationViewModel.addPublicationData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.3
             {
                 super(1);
             }
@@ -170,7 +170,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.addPublicationData$lambda$2(function13, obj);
+                AddPublicationViewModel.addPublicationData$lambda$2(function3, obj);
             }
         }));
     }
@@ -234,7 +234,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updatePublicationUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, requestBodyCreate6, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.5
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.5
             {
                 super(1);
             }
@@ -253,10 +253,10 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.addPublicationData$lambda$4(function12, obj);
+                AddPublicationViewModel.addPublicationData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.6
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.6
             {
                 super(1);
             }
@@ -279,7 +279,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.addPublicationData$lambda$5(function13, obj);
+                AddPublicationViewModel.addPublicationData$lambda$5(function3, obj);
             }
         }));
     }
@@ -328,7 +328,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
                 AddPublicationViewModel.getPublicationData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.getPublicationData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.getPublicationData.2
             {
                 super(1);
             }
@@ -347,7 +347,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.getPublicationData$lambda$7(function12, obj);
+                AddPublicationViewModel.getPublicationData$lambda$7(function2, obj);
             }
         }));
     }
@@ -399,7 +399,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
                 AddPublicationViewModel.addPublicationData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.8
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.addPublicationData.8
             {
                 super(1);
             }
@@ -418,7 +418,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.addPublicationData$lambda$9(function12, obj);
+                AddPublicationViewModel.addPublicationData$lambda$9(function2, obj);
             }
         }));
     }
@@ -467,7 +467,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
                 AddPublicationViewModel.updatePublicationData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.updatePublicationData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.updatePublicationData.2
             {
                 super(1);
             }
@@ -486,7 +486,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.updatePublicationData$lambda$11(function12, obj);
+                AddPublicationViewModel.updatePublicationData$lambda$11(function2, obj);
             }
         }));
     }
@@ -530,7 +530,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
                 AddPublicationViewModel.deletePublicationData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.deletePublicationData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel.deletePublicationData.2
             {
                 super(1);
             }
@@ -549,7 +549,7 @@ public final class AddPublicationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.quality_publication.add.AddPublicationViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddPublicationViewModel.deletePublicationData$lambda$13(function12, obj);
+                AddPublicationViewModel.deletePublicationData$lambda$13(function2, obj);
             }
         }));
     }

@@ -7,6 +7,7 @@ import in.etuwa.app.data.model.attendance.AttendanceRequest;
 import in.etuwa.app.data.model.exam.ModuleTestResponse;
 import in.etuwa.app.data.model.exam.SeriesExamResponse;
 import in.etuwa.app.data.model.homework.HomeWorkResponse;
+import in.etuwa.app.data.model.selfstudy.SelfStudyResponse;
 import in.etuwa.app.data.model.tutorial.TutorialResponse;
 import in.etuwa.app.data.network.ApiHelper;
 import io.reactivex.Single;
@@ -31,6 +32,16 @@ public final class EvaluationRepository {
     public final Single<SuccessResponse> deleteAssignmentApiCall(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         return this.apiHelper.deleteAssignmentApiCall(id);
+    }
+
+    public final Single<SelfStudyResponse> getSelfStudyApiCall(AssignmentRequest request) {
+        Intrinsics.checkNotNullParameter(request, "request");
+        return this.apiHelper.getSelfStudyApiCall(request);
+    }
+
+    public final Single<SuccessResponse> deleteSelfStudyApiCall(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        return this.apiHelper.deleteSelfStudyApiCall(id);
     }
 
     public final Single<SeriesExamResponse> getSeriesExamApiCall(AttendanceRequest request) {

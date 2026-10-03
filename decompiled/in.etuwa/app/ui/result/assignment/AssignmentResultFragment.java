@@ -1,7 +1,6 @@
 package in.etuwa.app.ui.result.assignment;
 
 import android.content.ComponentCallbacks;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -173,7 +172,7 @@ public final class AssignmentResultFragment extends BaseFragment implements SemL
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AssignmentResultAdapter.class), b2, b3);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.assignment.AssignmentResultFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.result.assignment.AssignmentResultFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -195,7 +194,7 @@ public final class AssignmentResultFragment extends BaseFragment implements SemL
             @Override // kotlin.jvm.functions.Function0
             public final SemesterSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = assignmentResultFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SemesterSpinnerAdapter.class), b4, function1);
             }
         });
         LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
@@ -370,10 +369,7 @@ public final class AssignmentResultFragment extends BaseFragment implements SemL
                 }
             });
         }
-        AssignmentResultViewModel assignmentResultViewModel = getAssignmentResultViewModel();
-        Context contextRequireContext = requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        assignmentResultViewModel.getSemester(contextRequireContext);
+        getAssignmentResultViewModel().getSemester();
         AssignmentResultFragmentBinding assignmentResultFragmentBinding7 = get_binding();
         if (assignmentResultFragmentBinding7 == null || (swipeRefreshLayout = assignmentResultFragmentBinding7.swipeLayout) == null) {
             return;
@@ -399,10 +395,7 @@ public final class AssignmentResultFragment extends BaseFragment implements SemL
     /* JADX INFO: Access modifiers changed from: private */
     public static final void setUp$lambda$1(AssignmentResultFragment this$0) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        AssignmentResultViewModel assignmentResultViewModel = this$0.getAssignmentResultViewModel();
-        Context contextRequireContext = this$0.requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        assignmentResultViewModel.getSemester(contextRequireContext);
+        this$0.getAssignmentResultViewModel().getSemester();
     }
 
     @Override // androidx.fragment.app.Fragment

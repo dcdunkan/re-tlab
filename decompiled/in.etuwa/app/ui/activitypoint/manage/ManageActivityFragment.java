@@ -29,7 +29,6 @@ import in.etuwa.app.data.model.activitypoint.manage.ActivityBatch;
 import in.etuwa.app.data.model.activitypoint.manage.ActivityBatchResponse;
 import in.etuwa.app.databinding.ManageActivityFragmentBinding;
 import in.etuwa.app.helper.ValidChecker;
-import in.etuwa.app.ui.activitypoint.manage.ManageActivityAdapter;
 import in.etuwa.app.ui.activitypoint.manage.proofFile.ProofFileDialog;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.utils.RecycleExtKt;

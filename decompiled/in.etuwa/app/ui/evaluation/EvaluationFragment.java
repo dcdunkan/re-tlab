@@ -46,6 +46,7 @@ import in.etuwa.app.data.model.exam.ExamFiles;
 import in.etuwa.app.data.model.exam.ModuleTestResponse;
 import in.etuwa.app.data.model.exam.SeriesExamResponse;
 import in.etuwa.app.data.model.homework.HomeWorkResponse;
+import in.etuwa.app.data.model.selfstudy.SelfStudyResponse;
 import in.etuwa.app.data.model.tutorial.TutorialResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentEvaluationBinding;
@@ -53,15 +54,13 @@ import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.assignment.upload.UploadAssignmentDialog;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter;
-import in.etuwa.app.ui.evaluation.EvaluationHomeworkAdapter;
-import in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter;
 import in.etuwa.app.ui.exam.ExamListener;
 import in.etuwa.app.ui.exam.questions.QuestionDialog;
 import in.etuwa.app.ui.exam.series.EvaluationSeriesAdapter;
 import in.etuwa.app.ui.exam.submit.SubmitExamDialog;
 import in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialog;
 import in.etuwa.app.ui.result.university.semlistdialog.SemListDialog;
+import in.etuwa.app.ui.selfstudy.upload.UploadSelfStudyDialog;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -93,7 +92,7 @@ import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: EvaluationFragment.kt */
 /* JADX INFO: loaded from: classes4.dex */
-public final class EvaluationFragment extends BaseFragment implements EvaluationAssignmentAdapter.AssignmentListener, ExamListener, EvaluationTutorialAdapter.TutorialListener, EvaluationHomeworkAdapter.HomeWorkListener, UploadAssignmentDialog.UploadAssignmentCallBack, SubmitHomeWorkDialog.SubmitHomeWorkCallBack, SemListDialog.SemDialogCallBack {
+public final class EvaluationFragment extends BaseFragment implements EvaluationAssignmentAdapter.AssignmentListener, EvaluationSelfStudyAdapter.SelfStudyListener, ExamListener, EvaluationTutorialAdapter.TutorialListener, EvaluationHomeworkAdapter.HomeWorkListener, UploadAssignmentDialog.UploadAssignmentCallBack, UploadSelfStudyDialog.UploadSelfStudyCallBack, SubmitHomeWorkDialog.SubmitHomeWorkCallBack, SemListDialog.SemDialogCallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
@@ -107,6 +106,9 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
 
     /* JADX INFO: renamed from: adapterModule$delegate, reason: from kotlin metadata */
     private final Lazy adapterModule;
+
+    /* JADX INFO: renamed from: adapterSelfStudy$delegate, reason: from kotlin metadata */
+    private final Lazy adapterSelfStudy;
 
     /* JADX INFO: renamed from: adapterSeries$delegate, reason: from kotlin metadata */
     private final Lazy adapterSeries;
@@ -231,7 +233,23 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         LazyThreadSafetyMode lazyThreadSafetyMode2 = LazyThreadSafetyMode.SYNCHRONIZED;
         final byte b4 = 0 == true ? 1 : 0;
         final byte b5 = 0 == true ? 1 : 0;
-        this.adapterSeries = LazyKt.lazy(lazyThreadSafetyMode2, (Function0) new Function0<EvaluationSeriesAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$2
+        this.adapterSelfStudy = LazyKt.lazy(lazyThreadSafetyMode2, (Function0) new Function0<EvaluationSelfStudyAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$2
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(0);
+            }
+
+            /* JADX WARN: Type inference failed for: r0v2, types: [in.etuwa.app.ui.evaluation.EvaluationSelfStudyAdapter, java.lang.Object] */
+            @Override // kotlin.jvm.functions.Function0
+            public final EvaluationSelfStudyAdapter invoke() {
+                ComponentCallbacks componentCallbacks = evaluationFragment2;
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationSelfStudyAdapter.class), b4, b5);
+            }
+        });
+        LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b6 = 0 == true ? 1 : 0;
+        final byte b7 = 0 == true ? 1 : 0;
+        this.adapterSeries = LazyKt.lazy(lazyThreadSafetyMode3, (Function0) new Function0<EvaluationSeriesAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$3
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -241,13 +259,13 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             @Override // kotlin.jvm.functions.Function0
             public final EvaluationSeriesAdapter invoke() {
                 ComponentCallbacks componentCallbacks = evaluationFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationSeriesAdapter.class), b4, b5);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationSeriesAdapter.class), b6, b7);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode3 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b6 = 0 == true ? 1 : 0;
-        final byte b7 = 0 == true ? 1 : 0;
-        this.adapterModule = LazyKt.lazy(lazyThreadSafetyMode3, (Function0) new Function0<EvaluationModuleAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$3
+        LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b8 = 0 == true ? 1 : 0;
+        final byte b9 = 0 == true ? 1 : 0;
+        this.adapterModule = LazyKt.lazy(lazyThreadSafetyMode4, (Function0) new Function0<EvaluationModuleAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$4
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -257,13 +275,13 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             @Override // kotlin.jvm.functions.Function0
             public final EvaluationModuleAdapter invoke() {
                 ComponentCallbacks componentCallbacks = evaluationFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationModuleAdapter.class), b6, b7);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationModuleAdapter.class), b8, b9);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode4 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b8 = 0 == true ? 1 : 0;
-        final byte b9 = 0 == true ? 1 : 0;
-        this.adapterTutorial = LazyKt.lazy(lazyThreadSafetyMode4, (Function0) new Function0<EvaluationTutorialAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$4
+        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b10 = 0 == true ? 1 : 0;
+        final byte b11 = 0 == true ? 1 : 0;
+        this.adapterTutorial = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<EvaluationTutorialAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$5
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -273,13 +291,13 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             @Override // kotlin.jvm.functions.Function0
             public final EvaluationTutorialAdapter invoke() {
                 ComponentCallbacks componentCallbacks = evaluationFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationTutorialAdapter.class), b8, b9);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationTutorialAdapter.class), b10, b11);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode5 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b10 = 0 == true ? 1 : 0;
-        final byte b11 = 0 == true ? 1 : 0;
-        this.adapterHomeWork = LazyKt.lazy(lazyThreadSafetyMode5, (Function0) new Function0<EvaluationHomeworkAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$5
+        LazyThreadSafetyMode lazyThreadSafetyMode6 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b12 = 0 == true ? 1 : 0;
+        final byte b13 = 0 == true ? 1 : 0;
+        this.adapterHomeWork = LazyKt.lazy(lazyThreadSafetyMode6, (Function0) new Function0<EvaluationHomeworkAdapter>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$6
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -289,13 +307,13 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             @Override // kotlin.jvm.functions.Function0
             public final EvaluationHomeworkAdapter invoke() {
                 ComponentCallbacks componentCallbacks = evaluationFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationHomeworkAdapter.class), b10, b11);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(EvaluationHomeworkAdapter.class), b12, b13);
             }
         });
-        LazyThreadSafetyMode lazyThreadSafetyMode6 = LazyThreadSafetyMode.SYNCHRONIZED;
-        final byte b12 = 0 == true ? 1 : 0;
-        final byte b13 = 0 == true ? 1 : 0;
-        this.preference = LazyKt.lazy(lazyThreadSafetyMode6, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$6
+        LazyThreadSafetyMode lazyThreadSafetyMode7 = LazyThreadSafetyMode.SYNCHRONIZED;
+        final byte b14 = 0 == true ? 1 : 0;
+        final byte b15 = 0 == true ? 1 : 0;
+        this.preference = LazyKt.lazy(lazyThreadSafetyMode7, (Function0) new Function0<SharedPrefManager>() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$special$$inlined$inject$default$7
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -305,10 +323,10 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             @Override // kotlin.jvm.functions.Function0
             public final SharedPrefManager invoke() {
                 ComponentCallbacks componentCallbacks = evaluationFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b12, b13);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b14, b15);
             }
         });
-        this.current = "";
+        this.current = getPreference().getUserSemId();
         this.semId = getPreference().getUserSemId();
         this.downList = new ArrayList<>();
         this.flag = "assignment";
@@ -325,16 +343,21 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
                     String str = this.this$0.flag;
                     switch (str.hashCode()) {
                         case -1912085273:
-                            kAnnotatedElement = str.equals("series_exam") ? (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$2(this.this$0.getAdapterSeries()) : (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$5(this.this$0.getAdapterModule());
+                            kAnnotatedElement = str.equals("series_exam") ? (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$3(this.this$0.getAdapterSeries()) : (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$6(this.this$0.getAdapterModule());
+                            break;
+                        case -882927850:
+                            if (str.equals("self_study")) {
+                                kAnnotatedElement = (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$2(this.this$0.getAdapterSelfStudy());
+                            }
                             break;
                         case -485149584:
                             if (str.equals("homework")) {
-                                kAnnotatedElement = (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$4(this.this$0.getAdapterHomeWork());
+                                kAnnotatedElement = (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$5(this.this$0.getAdapterHomeWork());
                             }
                             break;
                         case 193276766:
                             if (str.equals("tutorial")) {
-                                kAnnotatedElement = (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$3(this.this$0.getAdapterTutorial());
+                                kAnnotatedElement = (KFunction) new EvaluationFragment$onDownloadComplete$1$onReceive$adapterToNotify$4(this.this$0.getAdapterTutorial());
                             }
                             break;
                         case 1026262733:
@@ -379,6 +402,11 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     /* JADX INFO: Access modifiers changed from: private */
     public final EvaluationAssignmentAdapter getAdapterAssignment() {
         return (EvaluationAssignmentAdapter) this.adapterAssignment.getValue();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final EvaluationSelfStudyAdapter getAdapterSelfStudy() {
+        return (EvaluationSelfStudyAdapter) this.adapterSelfStudy.getValue();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -465,48 +493,56 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         }
         getAdapterAssignment().setAssignmentListener(this);
         FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
-        RecyclerView recyclerView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.rvSeriesExam : null;
+        RecyclerView recyclerView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.rvSelfStudy : null;
         if (recyclerView2 != null) {
-            recyclerView2.setAdapter(getAdapterSeries());
+            recyclerView2.setAdapter(getAdapterSelfStudy());
+        }
+        getAdapterSelfStudy().setSelfStudyListener(this);
+        FragmentEvaluationBinding fragmentEvaluationBinding3 = get_binding();
+        RecyclerView recyclerView3 = fragmentEvaluationBinding3 != null ? fragmentEvaluationBinding3.rvSeriesExam : null;
+        if (recyclerView3 != null) {
+            recyclerView3.setAdapter(getAdapterSeries());
         }
         getAdapterSeries().setExamListener(this);
-        FragmentEvaluationBinding fragmentEvaluationBinding3 = get_binding();
-        RecyclerView recyclerView3 = fragmentEvaluationBinding3 != null ? fragmentEvaluationBinding3.rvTutorial : null;
-        if (recyclerView3 != null) {
-            recyclerView3.setAdapter(getAdapterTutorial());
+        FragmentEvaluationBinding fragmentEvaluationBinding4 = get_binding();
+        RecyclerView recyclerView4 = fragmentEvaluationBinding4 != null ? fragmentEvaluationBinding4.rvTutorial : null;
+        if (recyclerView4 != null) {
+            recyclerView4.setAdapter(getAdapterTutorial());
         }
         getAdapterTutorial().setCallBack(this);
-        FragmentEvaluationBinding fragmentEvaluationBinding4 = get_binding();
-        RecyclerView recyclerView4 = fragmentEvaluationBinding4 != null ? fragmentEvaluationBinding4.rvModuletest : null;
-        if (recyclerView4 != null) {
-            recyclerView4.setAdapter(getAdapterModule());
+        FragmentEvaluationBinding fragmentEvaluationBinding5 = get_binding();
+        RecyclerView recyclerView5 = fragmentEvaluationBinding5 != null ? fragmentEvaluationBinding5.rvModuletest : null;
+        if (recyclerView5 != null) {
+            recyclerView5.setAdapter(getAdapterModule());
         }
         getAdapterModule().setExamListener(this);
-        FragmentEvaluationBinding fragmentEvaluationBinding5 = get_binding();
-        RecyclerView recyclerView5 = fragmentEvaluationBinding5 != null ? fragmentEvaluationBinding5.rvHomeworks : null;
-        if (recyclerView5 != null) {
-            recyclerView5.setAdapter(getAdapterHomeWork());
+        FragmentEvaluationBinding fragmentEvaluationBinding6 = get_binding();
+        RecyclerView recyclerView6 = fragmentEvaluationBinding6 != null ? fragmentEvaluationBinding6.rvHomeworks : null;
+        if (recyclerView6 != null) {
+            recyclerView6.setAdapter(getAdapterHomeWork());
         }
         getAdapterHomeWork().setCallBack(this);
         getEvaluationViewModel().getAssignment(this.selectedFilter, "", this.current);
         listenAssignmentResponse();
+        listenSelfStudyResponse();
         listenSeriesExamResponse();
         listenTutorialExamResponse();
         listenHomeWorkExamResponse();
         listenModuleTestExamResponse();
         listenDeleteResponse();
+        listenDeleteSelfStudyResponse();
         listenDeleteModuleResponse();
         setupSearch();
         setupTabButtons();
         setupFilterButtons();
-        FragmentEvaluationBinding fragmentEvaluationBinding6 = get_binding();
-        updateFilterUI(fragmentEvaluationBinding6 != null ? fragmentEvaluationBinding6.notSubmitBtn : null);
-        applyFilter("NOT SUBMITTED");
         FragmentEvaluationBinding fragmentEvaluationBinding7 = get_binding();
-        if (fragmentEvaluationBinding7 == null || (imageView = fragmentEvaluationBinding7.ivFilter) == null) {
+        updateFilterUI(fragmentEvaluationBinding7 != null ? fragmentEvaluationBinding7.notSubmitBtn : null);
+        applyFilter("NOT SUBMITTED");
+        FragmentEvaluationBinding fragmentEvaluationBinding8 = get_binding();
+        if (fragmentEvaluationBinding8 == null || (imageView = fragmentEvaluationBinding8.ivFilter) == null) {
             return;
         }
-        imageView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda11
+        imageView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda14
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 EvaluationFragment.setUp$lambda$0(this.f$0, view);
@@ -530,7 +566,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         ImageView imageView2;
         FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
         if (fragmentEvaluationBinding != null && (imageView2 = fragmentEvaluationBinding.ivSearch) != null) {
-            imageView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda8
+            imageView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda12
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     EvaluationFragment.setupSearch$lambda$1(this.f$0, view);
@@ -539,7 +575,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         }
         FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
         if (fragmentEvaluationBinding2 != null && (imageView = fragmentEvaluationBinding2.ivClearSearch) != null) {
-            imageView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda9
+            imageView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda13
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     EvaluationFragment.setupSearch$lambda$2(this.f$0, view);
@@ -664,86 +700,38 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0046  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
+    /* JADX WARN: Code duplicated, block: B:29:0x0052  */
     private final void updateSearchHint() {
-        /*
-            r2 = this;
-            java.lang.String r0 = r2.flag
-            int r1 = r0.hashCode()
-            switch(r1) {
-                case -1912085273: goto L3a;
-                case -1194820987: goto L2e;
-                case -485149584: goto L22;
-                case 193276766: goto L16;
-                case 1026262733: goto La;
-                default: goto L9;
-            }
-        L9:
-            goto L46
-        La:
-            java.lang.String r1 = "assignment"
-            boolean r0 = r0.equals(r1)
-            if (r0 != 0) goto L13
-            goto L46
-        L13:
-            java.lang.String r0 = "Search assignments..."
-            goto L48
-        L16:
-            java.lang.String r1 = "tutorial"
-            boolean r0 = r0.equals(r1)
-            if (r0 != 0) goto L1f
-            goto L46
-        L1f:
-            java.lang.String r0 = "Search tutorials..."
-            goto L48
-        L22:
-            java.lang.String r1 = "homework"
-            boolean r0 = r0.equals(r1)
-            if (r0 != 0) goto L2b
-            goto L46
-        L2b:
-            java.lang.String r0 = "Search homeworks..."
-            goto L48
-        L2e:
-            java.lang.String r1 = "module_test"
-            boolean r0 = r0.equals(r1)
-            if (r0 != 0) goto L37
-            goto L46
-        L37:
-            java.lang.String r0 = "Search module tests..."
-            goto L48
-        L3a:
-            java.lang.String r1 = "series_exam"
-            boolean r0 = r0.equals(r1)
-            if (r0 != 0) goto L43
-            goto L46
-        L43:
-            java.lang.String r0 = "Search series exams..."
-            goto L48
-        L46:
-            java.lang.String r0 = "Search..."
-        L48:
-            in.etuwa.app.databinding.FragmentEvaluationBinding r1 = r2.get_binding()
-            if (r1 == 0) goto L51
-            android.widget.EditText r1 = r1.searchInput
-            goto L52
-        L51:
-            r1 = 0
-        L52:
-            if (r1 != 0) goto L55
-            goto L5a
-        L55:
-            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
-            r1.setHint(r0)
-        L5a:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationFragment.updateSearchHint():void");
+        String str;
+        switch (this.flag) {
+            case "series_exam":
+                str = "Search series exams...";
+                break;
+            case "module_test":
+                str = "Search module tests...";
+                break;
+            case "self_study":
+                str = "Search self studies...";
+                break;
+            case "homework":
+                str = "Search homeworks...";
+                break;
+            case "tutorial":
+                str = "Search tutorials...";
+                break;
+            case "assignment":
+                str = "Search assignments...";
+                break;
+            default:
+                str = "Search...";
+                break;
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
+        EditText editText = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.searchInput : null;
+        if (editText == null) {
+            return;
+        }
+        editText.setHint(str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -760,6 +748,12 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             case -1194820987:
                 if (str.equals("module_test")) {
                     getAdapterModule().applyCombinedFilter(this.selectedFilter, query);
+                    break;
+                }
+                break;
+            case -882927850:
+                if (str.equals("self_study")) {
+                    getAdapterSelfStudy().filter(query);
                     break;
                 }
                 break;
@@ -785,30 +779,34 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     private final void setTabSelected(String selected) {
-        List<String> listListOf = CollectionsKt.listOf((Object[]) new String[]{"assignment", "series_exam", "module_test", "tutorial", "homework"});
-        Pair[] pairArr = new Pair[5];
+        List<String> listListOf = CollectionsKt.listOf((Object[]) new String[]{"assignment", "self_study", "series_exam", "module_test", "tutorial", "homework"});
+        Pair[] pairArr = new Pair[6];
         FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
         pairArr[0] = TuplesKt.to("assignment", fragmentEvaluationBinding != null ? fragmentEvaluationBinding.assignmentsBtn : null);
         FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
-        pairArr[1] = TuplesKt.to("series_exam", fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.seriesBtn : null);
+        pairArr[1] = TuplesKt.to("self_study", fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.selfstudyBtn : null);
         FragmentEvaluationBinding fragmentEvaluationBinding3 = get_binding();
-        pairArr[2] = TuplesKt.to("module_test", fragmentEvaluationBinding3 != null ? fragmentEvaluationBinding3.moduleBtn : null);
+        pairArr[2] = TuplesKt.to("series_exam", fragmentEvaluationBinding3 != null ? fragmentEvaluationBinding3.seriesBtn : null);
         FragmentEvaluationBinding fragmentEvaluationBinding4 = get_binding();
-        pairArr[3] = TuplesKt.to("tutorial", fragmentEvaluationBinding4 != null ? fragmentEvaluationBinding4.tutorialsBtn : null);
+        pairArr[3] = TuplesKt.to("module_test", fragmentEvaluationBinding4 != null ? fragmentEvaluationBinding4.moduleBtn : null);
         FragmentEvaluationBinding fragmentEvaluationBinding5 = get_binding();
-        pairArr[4] = TuplesKt.to("homework", fragmentEvaluationBinding5 != null ? fragmentEvaluationBinding5.homeworksBtn : null);
-        Map mapMapOf = MapsKt.mapOf(pairArr);
-        Pair[] pairArr2 = new Pair[5];
+        pairArr[4] = TuplesKt.to("tutorial", fragmentEvaluationBinding5 != null ? fragmentEvaluationBinding5.tutorialsBtn : null);
         FragmentEvaluationBinding fragmentEvaluationBinding6 = get_binding();
-        pairArr2[0] = TuplesKt.to("assignment", fragmentEvaluationBinding6 != null ? fragmentEvaluationBinding6.rvAssignments : null);
+        pairArr[5] = TuplesKt.to("homework", fragmentEvaluationBinding6 != null ? fragmentEvaluationBinding6.homeworksBtn : null);
+        Map mapMapOf = MapsKt.mapOf(pairArr);
+        Pair[] pairArr2 = new Pair[6];
         FragmentEvaluationBinding fragmentEvaluationBinding7 = get_binding();
-        pairArr2[1] = TuplesKt.to("series_exam", fragmentEvaluationBinding7 != null ? fragmentEvaluationBinding7.rvSeriesExam : null);
+        pairArr2[0] = TuplesKt.to("assignment", fragmentEvaluationBinding7 != null ? fragmentEvaluationBinding7.rvAssignments : null);
         FragmentEvaluationBinding fragmentEvaluationBinding8 = get_binding();
-        pairArr2[2] = TuplesKt.to("module_test", fragmentEvaluationBinding8 != null ? fragmentEvaluationBinding8.rvModuletest : null);
+        pairArr2[1] = TuplesKt.to("self_study", fragmentEvaluationBinding8 != null ? fragmentEvaluationBinding8.rvSelfStudy : null);
         FragmentEvaluationBinding fragmentEvaluationBinding9 = get_binding();
-        pairArr2[3] = TuplesKt.to("tutorial", fragmentEvaluationBinding9 != null ? fragmentEvaluationBinding9.rvTutorial : null);
+        pairArr2[2] = TuplesKt.to("series_exam", fragmentEvaluationBinding9 != null ? fragmentEvaluationBinding9.rvSeriesExam : null);
         FragmentEvaluationBinding fragmentEvaluationBinding10 = get_binding();
-        pairArr2[4] = TuplesKt.to("homework", fragmentEvaluationBinding10 != null ? fragmentEvaluationBinding10.rvHomeworks : null);
+        pairArr2[3] = TuplesKt.to("module_test", fragmentEvaluationBinding10 != null ? fragmentEvaluationBinding10.rvModuletest : null);
+        FragmentEvaluationBinding fragmentEvaluationBinding11 = get_binding();
+        pairArr2[4] = TuplesKt.to("tutorial", fragmentEvaluationBinding11 != null ? fragmentEvaluationBinding11.rvTutorial : null);
+        FragmentEvaluationBinding fragmentEvaluationBinding12 = get_binding();
+        pairArr2[5] = TuplesKt.to("homework", fragmentEvaluationBinding12 != null ? fragmentEvaluationBinding12.rvHomeworks : null);
         Map mapMapOf2 = MapsKt.mapOf(pairArr2);
         for (String str : listListOf) {
             if (Intrinsics.areEqual(str, selected)) {
@@ -847,9 +845,10 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         TextView textView3;
         TextView textView4;
         TextView textView5;
+        TextView textView6;
         FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
-        if (fragmentEvaluationBinding != null && (textView5 = fragmentEvaluationBinding.assignmentsBtn) != null) {
-            textView5.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda1
+        if (fragmentEvaluationBinding != null && (textView6 = fragmentEvaluationBinding.assignmentsBtn) != null) {
+            textView6.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     EvaluationFragment.setupTabButtons$lambda$4(this.f$0, view);
@@ -857,8 +856,8 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             });
         }
         FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
-        if (fragmentEvaluationBinding2 != null && (textView4 = fragmentEvaluationBinding2.seriesBtn) != null) {
-            textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda2
+        if (fragmentEvaluationBinding2 != null && (textView5 = fragmentEvaluationBinding2.selfstudyBtn) != null) {
+            textView5.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda3
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     EvaluationFragment.setupTabButtons$lambda$5(this.f$0, view);
@@ -866,8 +865,8 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             });
         }
         FragmentEvaluationBinding fragmentEvaluationBinding3 = get_binding();
-        if (fragmentEvaluationBinding3 != null && (textView3 = fragmentEvaluationBinding3.moduleBtn) != null) {
-            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda3
+        if (fragmentEvaluationBinding3 != null && (textView4 = fragmentEvaluationBinding3.seriesBtn) != null) {
+            textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda4
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     EvaluationFragment.setupTabButtons$lambda$6(this.f$0, view);
@@ -875,8 +874,8 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             });
         }
         FragmentEvaluationBinding fragmentEvaluationBinding4 = get_binding();
-        if (fragmentEvaluationBinding4 != null && (textView2 = fragmentEvaluationBinding4.tutorialsBtn) != null) {
-            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda4
+        if (fragmentEvaluationBinding4 != null && (textView3 = fragmentEvaluationBinding4.moduleBtn) != null) {
+            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda5
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     EvaluationFragment.setupTabButtons$lambda$7(this.f$0, view);
@@ -884,13 +883,22 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             });
         }
         FragmentEvaluationBinding fragmentEvaluationBinding5 = get_binding();
-        if (fragmentEvaluationBinding5 == null || (textView = fragmentEvaluationBinding5.homeworksBtn) == null) {
+        if (fragmentEvaluationBinding5 != null && (textView2 = fragmentEvaluationBinding5.tutorialsBtn) != null) {
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda6
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    EvaluationFragment.setupTabButtons$lambda$8(this.f$0, view);
+                }
+            });
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding6 = get_binding();
+        if (fragmentEvaluationBinding6 == null || (textView = fragmentEvaluationBinding6.homeworksBtn) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda5
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda7
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                EvaluationFragment.setupTabButtons$lambda$8(this.f$0, view);
+                EvaluationFragment.setupTabButtons$lambda$9(this.f$0, view);
             }
         });
     }
@@ -901,11 +909,21 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         Editable text;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.flag = "assignment";
+        FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+        TextView textView = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.notSubmitBtn : null;
+        if (textView != null) {
+            textView.setText("Not Submitted");
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        TextView textView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.submitBtn : null;
+        if (textView2 != null) {
+            textView2.setText("Submitted");
+        }
         this$0.getEvaluationViewModel().getAssignment(this$0.selectedFilter, "", this$0.current);
         this$0.setTabSelected("assignment");
         if (this$0.isSearchOpen) {
-            FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
-            if (fragmentEvaluationBinding != null && (editText = fragmentEvaluationBinding.searchInput) != null && (text = editText.getText()) != null) {
+            FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+            if (fragmentEvaluationBinding3 != null && (editText = fragmentEvaluationBinding3.searchInput) != null && (text = editText.getText()) != null) {
                 text.clear();
             }
             this$0.updateSearchHint();
@@ -917,13 +935,22 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         EditText editText;
         Editable text;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.flag = "series_exam";
-        this$0.getEvaluationViewModel().getExams(this$0.current);
-        this$0.setTabSelected("series_exam");
-        this$0.applyFilter(this$0.selectedFilter);
+        this$0.flag = "self_study";
+        FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+        TextView textView = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.notSubmitBtn : null;
+        if (textView != null) {
+            textView.setText("Not Submitted");
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        TextView textView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.submitBtn : null;
+        if (textView2 != null) {
+            textView2.setText("Submitted");
+        }
+        this$0.getEvaluationViewModel().getSelfStudy(this$0.selectedFilter, "", this$0.current);
+        this$0.setTabSelected("self_study");
         if (this$0.isSearchOpen) {
-            FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
-            if (fragmentEvaluationBinding != null && (editText = fragmentEvaluationBinding.searchInput) != null && (text = editText.getText()) != null) {
+            FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+            if (fragmentEvaluationBinding3 != null && (editText = fragmentEvaluationBinding3.searchInput) != null && (text = editText.getText()) != null) {
                 text.clear();
             }
             this$0.updateSearchHint();
@@ -935,13 +962,23 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         EditText editText;
         Editable text;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.flag = "module_test";
-        this$0.getEvaluationViewModel().getExams();
-        this$0.setTabSelected("module_test");
+        FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+        TextView textView = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.notSubmitBtn : null;
+        if (textView != null) {
+            textView.setText("Not Completed");
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        TextView textView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.submitBtn : null;
+        if (textView2 != null) {
+            textView2.setText("Completed");
+        }
+        this$0.flag = "series_exam";
+        this$0.getEvaluationViewModel().getExams(this$0.current);
+        this$0.setTabSelected("series_exam");
         this$0.applyFilter(this$0.selectedFilter);
         if (this$0.isSearchOpen) {
-            FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
-            if (fragmentEvaluationBinding != null && (editText = fragmentEvaluationBinding.searchInput) != null && (text = editText.getText()) != null) {
+            FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+            if (fragmentEvaluationBinding3 != null && (editText = fragmentEvaluationBinding3.searchInput) != null && (text = editText.getText()) != null) {
                 text.clear();
             }
             this$0.updateSearchHint();
@@ -953,13 +990,23 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         EditText editText;
         Editable text;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.flag = "tutorial";
-        this$0.getEvaluationViewModel().getTutorials();
-        this$0.setTabSelected("tutorial");
+        FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+        TextView textView = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.notSubmitBtn : null;
+        if (textView != null) {
+            textView.setText("Not Completed");
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        TextView textView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.submitBtn : null;
+        if (textView2 != null) {
+            textView2.setText("Completed");
+        }
+        this$0.flag = "module_test";
+        this$0.getEvaluationViewModel().getExams();
+        this$0.setTabSelected("module_test");
         this$0.applyFilter(this$0.selectedFilter);
         if (this$0.isSearchOpen) {
-            FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
-            if (fragmentEvaluationBinding != null && (editText = fragmentEvaluationBinding.searchInput) != null && (text = editText.getText()) != null) {
+            FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+            if (fragmentEvaluationBinding3 != null && (editText = fragmentEvaluationBinding3.searchInput) != null && (text = editText.getText()) != null) {
                 text.clear();
             }
             this$0.updateSearchHint();
@@ -971,13 +1018,51 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         EditText editText;
         Editable text;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
+        FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+        TextView textView = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.notSubmitBtn : null;
+        if (textView != null) {
+            textView.setText("Not Submitted");
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        TextView textView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.submitBtn : null;
+        if (textView2 != null) {
+            textView2.setText("Submitted");
+        }
+        this$0.flag = "tutorial";
+        this$0.getEvaluationViewModel().getTutorials();
+        this$0.setTabSelected("tutorial");
+        this$0.applyFilter(this$0.selectedFilter);
+        if (this$0.isSearchOpen) {
+            FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+            if (fragmentEvaluationBinding3 != null && (editText = fragmentEvaluationBinding3.searchInput) != null && (text = editText.getText()) != null) {
+                text.clear();
+            }
+            this$0.updateSearchHint();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setupTabButtons$lambda$9(EvaluationFragment this$0, View view) {
+        EditText editText;
+        Editable text;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+        TextView textView = fragmentEvaluationBinding != null ? fragmentEvaluationBinding.notSubmitBtn : null;
+        if (textView != null) {
+            textView.setText("Not Submitted");
+        }
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        TextView textView2 = fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.submitBtn : null;
+        if (textView2 != null) {
+            textView2.setText("Submitted");
+        }
         this$0.flag = "homework";
         this$0.getEvaluationViewModel().getHomeWork();
         this$0.setTabSelected("homework");
         this$0.applyFilter(this$0.selectedFilter);
         if (this$0.isSearchOpen) {
-            FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
-            if (fragmentEvaluationBinding != null && (editText = fragmentEvaluationBinding.searchInput) != null && (text = editText.getText()) != null) {
+            FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+            if (fragmentEvaluationBinding3 != null && (editText = fragmentEvaluationBinding3.searchInput) != null && (text = editText.getText()) != null) {
                 text.clear();
             }
             this$0.updateSearchHint();
@@ -990,19 +1075,19 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         TextView textView3;
         FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
         if (fragmentEvaluationBinding != null && (textView3 = fragmentEvaluationBinding.submitBtn) != null) {
-            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda17
+            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda21
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    EvaluationFragment.setupFilterButtons$lambda$9(this.f$0, view);
+                    EvaluationFragment.setupFilterButtons$lambda$10(this.f$0, view);
                 }
             });
         }
         FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
         if (fragmentEvaluationBinding2 != null && (textView2 = fragmentEvaluationBinding2.notSubmitBtn) != null) {
-            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda18
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    EvaluationFragment.setupFilterButtons$lambda$10(this.f$0, view);
+                    EvaluationFragment.setupFilterButtons$lambda$11(this.f$0, view);
                 }
             });
         }
@@ -1010,16 +1095,16 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         if (fragmentEvaluationBinding3 == null || (textView = fragmentEvaluationBinding3.allBtn) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda0
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                EvaluationFragment.setupFilterButtons$lambda$11(this.f$0, view);
+                EvaluationFragment.setupFilterButtons$lambda$12(this.f$0, view);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setupFilterButtons$lambda$9(EvaluationFragment this$0, View view) {
+    public static final void setupFilterButtons$lambda$10(EvaluationFragment this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.applyFilter("SUBMITTED");
         FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
@@ -1027,7 +1112,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setupFilterButtons$lambda$10(EvaluationFragment this$0, View view) {
+    public static final void setupFilterButtons$lambda$11(EvaluationFragment this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.applyFilter("NOT SUBMITTED");
         FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
@@ -1035,7 +1120,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void setupFilterButtons$lambda$11(EvaluationFragment this$0, View view) {
+    public static final void setupFilterButtons$lambda$12(EvaluationFragment this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.applyFilter("");
         FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
@@ -1077,6 +1162,10 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         if (Intrinsics.areEqual(this.flag, "assignment")) {
             getEvaluationViewModel().getAssignment(this.selectedFilter, "", this.current);
         }
+        if (Intrinsics.areEqual(this.flag, "self_study")) {
+            getEvaluationViewModel().getSelfStudy(this.selectedFilter, "", this.current);
+            return;
+        }
         FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
         if (fragmentEvaluationBinding != null && (editText = fragmentEvaluationBinding.searchInput) != null && (text = editText.getText()) != null && (string = text.toString()) != null) {
             str = string;
@@ -1110,17 +1199,81 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         }
     }
 
-    private final void listenAssignmentResponse() {
-        getEvaluationViewModel().getResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda15
+    private final void listenSelfStudyResponse() {
+        getEvaluationViewModel().getSelfStudyResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda9
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenAssignmentResponse$lambda$15(this.f$0, (Resource) obj);
+                EvaluationFragment.listenSelfStudyResponse$lambda$16(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenAssignmentResponse$lambda$15(EvaluationFragment this$0, Resource resource) {
+    public static final void listenSelfStudyResponse$lambda$16(EvaluationFragment this$0, Resource resource) {
+        EditText editText;
+        Editable text;
+        String string;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i == 1) {
+            this$0.hideProgress();
+            SelfStudyResponse selfStudyResponse = (SelfStudyResponse) resource.getData();
+            if (selfStudyResponse != null) {
+                this$0.showBaseView();
+                if (selfStudyResponse.getLogin()) {
+                    Boolean submit_by_link = selfStudyResponse.getSubmit_by_link();
+                    this$0.flaglink = submit_by_link != null ? submit_by_link.booleanValue() : false;
+                    this$0.getAdapterSelfStudy().addItems(selfStudyResponse.getSelfStudies());
+                    FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+                    if (fragmentEvaluationBinding == null || (editText = fragmentEvaluationBinding.searchInput) == null || (text = editText.getText()) == null || (string = text.toString()) == null) {
+                        return;
+                    }
+                    this$0.getAdapterSelfStudy().filter(string);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            this$0.hideBaseView();
+            this$0.showProgress();
+            return;
+        }
+        if (i == 3) {
+            this$0.hideProgress();
+            this$0.showBaseView();
+            return;
+        }
+        if (i != 4) {
+            return;
+        }
+        this$0.hideProgress();
+        this$0.showBaseView();
+        FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+        if (fragmentEvaluationBinding2 == null || (recyclerView = fragmentEvaluationBinding2.rvSelfStudy) == null) {
+            return;
+        }
+        RecyclerView recyclerView2 = recyclerView;
+        String message = resource.getMessage();
+        if (message == null) {
+            message = "Unknown error";
+        }
+        ToastExtKt.showErrorToast(recyclerView2, message);
+    }
+
+    private final void listenAssignmentResponse() {
+        getEvaluationViewModel().getResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda19
+            @Override // androidx.lifecycle.Observer
+            public final void onChanged(Object obj) {
+                EvaluationFragment.listenAssignmentResponse$lambda$19(this.f$0, (Resource) obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void listenAssignmentResponse$lambda$19(EvaluationFragment this$0, Resource resource) {
         EditText editText;
         Editable text;
         String string;
@@ -1133,7 +1286,8 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             if (assignmentResponse != null) {
                 this$0.showBaseView();
                 if (assignmentResponse.getLogin()) {
-                    this$0.flaglink = assignmentResponse.getSubmit_by_link();
+                    Boolean submit_by_link = assignmentResponse.getSubmit_by_link();
+                    this$0.flaglink = submit_by_link != null ? submit_by_link.booleanValue() : false;
                     this$0.getAdapterAssignment().addItems(assignmentResponse.getAssignments());
                     FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
                     if (fragmentEvaluationBinding == null || (editText = fragmentEvaluationBinding.searchInput) == null || (text = editText.getText()) == null || (string = text.toString()) == null) {
@@ -1174,16 +1328,16 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     private final void listenSeriesExamResponse() {
-        getEvaluationViewModel().getExamResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda6
+        getEvaluationViewModel().getExamResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda8
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenSeriesExamResponse$lambda$17(this.f$0, (Resource) obj);
+                EvaluationFragment.listenSeriesExamResponse$lambda$21(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenSeriesExamResponse$lambda$17(EvaluationFragment this$0, Resource resource) {
+    public static final void listenSeriesExamResponse$lambda$21(EvaluationFragment this$0, Resource resource) {
         String string;
         EditText editText;
         Editable text;
@@ -1236,16 +1390,16 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     private final void listenTutorialExamResponse() {
-        getEvaluationViewModel().getTutorialResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda14
+        getEvaluationViewModel().getTutorialResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda17
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenTutorialExamResponse$lambda$19(this.f$0, (Resource) obj);
+                EvaluationFragment.listenTutorialExamResponse$lambda$23(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenTutorialExamResponse$lambda$19(EvaluationFragment this$0, Resource resource) {
+    public static final void listenTutorialExamResponse$lambda$23(EvaluationFragment this$0, Resource resource) {
         String string;
         EditText editText;
         Editable text;
@@ -1298,16 +1452,16 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     private final void listenHomeWorkExamResponse() {
-        getEvaluationViewModel().getHWResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda16
+        getEvaluationViewModel().getHWResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda20
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenHomeWorkExamResponse$lambda$21(this.f$0, (Resource) obj);
+                EvaluationFragment.listenHomeWorkExamResponse$lambda$25(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenHomeWorkExamResponse$lambda$21(EvaluationFragment this$0, Resource resource) {
+    public static final void listenHomeWorkExamResponse$lambda$25(EvaluationFragment this$0, Resource resource) {
         String string;
         EditText editText;
         Editable text;
@@ -1360,16 +1514,16 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     private final void listenModuleTestExamResponse() {
-        getEvaluationViewModel().getModuleResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda12
+        getEvaluationViewModel().getModuleResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda15
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenModuleTestExamResponse$lambda$23(this.f$0, (Resource) obj);
+                EvaluationFragment.listenModuleTestExamResponse$lambda$27(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenModuleTestExamResponse$lambda$23(EvaluationFragment this$0, Resource resource) {
+    public static final void listenModuleTestExamResponse$lambda$27(EvaluationFragment this$0, Resource resource) {
         String string;
         EditText editText;
         Editable text;
@@ -1421,7 +1575,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         ToastExtKt.showErrorToast(recyclerView2, message);
     }
 
-    @Override // in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.AssignmentListener, in.etuwa.app.ui.exam.ExamListener, in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.TutorialListener, in.etuwa.app.ui.evaluation.EvaluationHomeworkAdapter.HomeWorkListener
+    @Override // in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.AssignmentListener, in.etuwa.app.ui.evaluation.EvaluationSelfStudyAdapter.SelfStudyListener, in.etuwa.app.ui.exam.ExamListener, in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.TutorialListener, in.etuwa.app.ui.evaluation.EvaluationHomeworkAdapter.HomeWorkListener
     public void onPickDoc(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         Context contextRequireContext = requireContext();
@@ -1450,6 +1604,14 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
                     SubmitExamDialog submitExamDialogNewInstance2 = SubmitExamDialog.INSTANCE.newInstance(id, 1);
                     submitExamDialogNewInstance2.setUploadCallBack(this);
                     submitExamDialogNewInstance2.show(getChildFragmentManager(), (String) null);
+                    break;
+                }
+                break;
+            case -882927850:
+                if (str.equals("self_study")) {
+                    UploadSelfStudyDialog uploadSelfStudyDialogNewInstance = UploadSelfStudyDialog.INSTANCE.newInstance(id, this.flaglink);
+                    uploadSelfStudyDialogNewInstance.setUploadCallBack(this);
+                    uploadSelfStudyDialogNewInstance.show(getChildFragmentManager(), (String) null);
                     break;
                 }
                 break;
@@ -1501,32 +1663,83 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00a5  */
+    /* JADX WARN: Code duplicated, block: B:45:0x00be  */
+    /* JADX WARN: Code duplicated, block: B:47:0x00c4  */
     @Override // in.etuwa.app.ui.exam.ExamListener, in.etuwa.app.ui.evaluation.EvaluationHomeworkAdapter.HomeWorkListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public void downloadFile(java.lang.String r6, int r7) {
-        /*
-            Method dump skipped, instruction units count: 294
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.evaluation.EvaluationFragment.downloadFile(java.lang.String, int):void");
+    public void downloadFile(String url, int position) {
+        Pair pair;
+        Intrinsics.checkNotNullParameter(url, "url");
+        String strReplace = new Regex("[^A-Za-z0-9.]").replace(StringsKt.substringAfterLast$default(url, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null), "");
+        Context contextRequireContext = requireContext();
+        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
+        if (!new ValidChecker(contextRequireContext).checkPermission() && Build.VERSION.SDK_INT < 33) {
+            requestPermission();
+            return;
+        }
+        switch (this.flag) {
+            case "module_test":
+                FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
+                pair = TuplesKt.to(AppConstant.UPLOAD_MODULE_TEST_PATH, fragmentEvaluationBinding != null ? fragmentEvaluationBinding.rvModuletest : null);
+                break;
+            case "self_study":
+                FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
+                pair = TuplesKt.to(AppConstant.UPLOAD_ASSIGNMENT_PATH, fragmentEvaluationBinding2 != null ? fragmentEvaluationBinding2.rvSelfStudy : null);
+                break;
+            case "homework":
+                FragmentEvaluationBinding fragmentEvaluationBinding3 = get_binding();
+                pair = TuplesKt.to(AppConstant.UPLOAD_HOME_WORK_PATH, fragmentEvaluationBinding3 != null ? fragmentEvaluationBinding3.rvHomeworks : null);
+                break;
+            case "tutorial":
+                FragmentEvaluationBinding fragmentEvaluationBinding4 = get_binding();
+                pair = TuplesKt.to(AppConstant.UPLOAD_TUTORIAL_PATH, fragmentEvaluationBinding4 != null ? fragmentEvaluationBinding4.rvTutorial : null);
+                break;
+            case "assignment":
+                FragmentEvaluationBinding fragmentEvaluationBinding5 = get_binding();
+                pair = TuplesKt.to(AppConstant.UPLOAD_ASSIGNMENT_PATH, fragmentEvaluationBinding5 != null ? fragmentEvaluationBinding5.rvAssignments : null);
+                break;
+            default:
+                FragmentEvaluationBinding fragmentEvaluationBinding6 = get_binding();
+                pair = TuplesKt.to(AppConstant.UPLOAD_SERIES_EXAM_PATH, fragmentEvaluationBinding6 != null ? fragmentEvaluationBinding6.rvSeriesExam : null);
+                break;
+        }
+        String str = (String) pair.component1();
+        RecyclerView recyclerView = (RecyclerView) pair.component2();
+        if (checkFileExistence(strReplace)) {
+            Context contextRequireContext2 = requireContext();
+            Intrinsics.checkNotNullExpressionValue(contextRequireContext2, "requireContext()");
+            new DownloadManagerHelper(contextRequireContext2).openFile(strReplace, str);
+            return;
+        }
+        if (recyclerView != null) {
+            try {
+                String string = getString(in.etuwa.app.R.string.download_started);
+                Intrinsics.checkNotNullExpressionValue(string, "getString(R.string.download_started)");
+                ToastExtKt.showInfoToast(recyclerView, string);
+            } catch (Exception unused) {
+                return;
+            }
+        }
+        Context contextRequireContext3 = requireContext();
+        Intrinsics.checkNotNullExpressionValue(contextRequireContext3, "requireContext()");
+        long jStartDownloading = new DownloadManagerHelper(contextRequireContext3).startDownloading(str, url);
+        Context context = getContext();
+        if (context != null) {
+            context.registerReceiver(this.onDownloadComplete, new IntentFilter("android.intent.action.DOWNLOAD_COMPLETE"));
+        }
+        this.downList.add(new DownloadModel(jStartDownloading, position));
     }
 
     private final void listenDeleteResponse() {
-        getEvaluationViewModel().getDeleteResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda7
+        getEvaluationViewModel().getDeleteResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda11
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenDeleteResponse$lambda$25(this.f$0, (Resource) obj);
+                EvaluationFragment.listenDeleteResponse$lambda$29(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenDeleteResponse$lambda$25(EvaluationFragment this$0, Resource resource) {
+    public static final void listenDeleteResponse$lambda$29(EvaluationFragment this$0, Resource resource) {
         RecyclerView rvAssignments;
         RecyclerView rvAssignments2;
         RecyclerView recyclerView;
@@ -1582,17 +1795,83 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         ToastExtKt.showErrorToast(recyclerView2, message);
     }
 
-    private final void listenDeleteModuleResponse() {
-        getEvaluationViewModel().getDeleteModuleResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda13
+    private final void listenDeleteSelfStudyResponse() {
+        getEvaluationViewModel().getDeleteSelfStudyResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda18
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                EvaluationFragment.listenDeleteModuleResponse$lambda$27(this.f$0, (Resource) obj);
+                EvaluationFragment.listenDeleteSelfStudyResponse$lambda$31(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenDeleteModuleResponse$lambda$27(EvaluationFragment this$0, Resource resource) {
+    public static final void listenDeleteSelfStudyResponse$lambda$31(EvaluationFragment this$0, Resource resource) {
+        RecyclerView rvSelfStudy;
+        RecyclerView rvSelfStudy2;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i == 1) {
+            this$0.hideProgress();
+            SuccessResponse successResponse = (SuccessResponse) resource.getData();
+            if (successResponse != null) {
+                this$0.showBaseView();
+                if (successResponse.getSuccess()) {
+                    FragmentEvaluationBinding fragmentEvaluationBinding = this$0.get_binding();
+                    if (fragmentEvaluationBinding != null && (rvSelfStudy2 = fragmentEvaluationBinding.rvSelfStudy) != null) {
+                        Intrinsics.checkNotNullExpressionValue(rvSelfStudy2, "rvSelfStudy");
+                        ToastExtKt.showSuccessToast(rvSelfStudy2, successResponse.getMessage());
+                    }
+                    this$0.getEvaluationViewModel().getSelfStudy("", "", this$0.current);
+                    return;
+                }
+                FragmentEvaluationBinding fragmentEvaluationBinding2 = this$0.get_binding();
+                if (fragmentEvaluationBinding2 == null || (rvSelfStudy = fragmentEvaluationBinding2.rvSelfStudy) == null) {
+                    return;
+                }
+                Intrinsics.checkNotNullExpressionValue(rvSelfStudy, "rvSelfStudy");
+                ToastExtKt.showErrorToast(rvSelfStudy, successResponse.getError());
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            this$0.showProgress();
+            return;
+        }
+        if (i == 3) {
+            this$0.hideProgress();
+            this$0.showBaseView();
+            return;
+        }
+        if (i != 4) {
+            return;
+        }
+        this$0.hideProgress();
+        this$0.showBaseView();
+        FragmentEvaluationBinding fragmentEvaluationBinding3 = this$0.get_binding();
+        if (fragmentEvaluationBinding3 == null || (recyclerView = fragmentEvaluationBinding3.rvSelfStudy) == null) {
+            return;
+        }
+        RecyclerView recyclerView2 = recyclerView;
+        String message = resource.getMessage();
+        if (message == null) {
+            message = "Unknown error";
+        }
+        ToastExtKt.showErrorToast(recyclerView2, message);
+    }
+
+    private final void listenDeleteModuleResponse() {
+        getEvaluationViewModel().getDeleteModuleResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda16
+            @Override // androidx.lifecycle.Observer
+            public final void onChanged(Object obj) {
+                EvaluationFragment.listenDeleteModuleResponse$lambda$33(this.f$0, (Resource) obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void listenDeleteModuleResponse$lambda$33(EvaluationFragment this$0, Resource resource) {
         RecyclerView rvAssignments;
         RecyclerView rvAssignments2;
         RecyclerView recyclerView;
@@ -1654,7 +1933,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
                 new AlertDialog.Builder(requireContext()).setTitle(getString(in.etuwa.app.R.string.storage_permission_title)).setMessage(getString(in.etuwa.app.R.string.storage_permission)).setPositiveButton("OK", new DialogInterface.OnClickListener() { // from class: in.etuwa.app.ui.evaluation.EvaluationFragment$$ExternalSyntheticLambda10
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i) {
-                        EvaluationFragment.requestPermission$lambda$28(this.f$0, dialogInterface, i);
+                        EvaluationFragment.requestPermission$lambda$34(this.f$0, dialogInterface, i);
                     }
                 }).create().show();
             } else {
@@ -1665,7 +1944,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void requestPermission$lambda$28(EvaluationFragment this$0, DialogInterface dialogInterface, int i) {
+    public static final void requestPermission$lambda$34(EvaluationFragment this$0, DialogInterface dialogInterface, int i) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         ActivityCompat.requestPermissions(this$0.requireActivity(), new String[]{"android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE"}, 1);
     }
@@ -1703,31 +1982,38 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
                     return new ValidChecker(contextRequireContext).checkFileExistence(fileName, AppConstant.UPLOAD_MODULE_TEST_PATH);
                 }
                 break;
-            case -485149584:
-                if (str.equals("homework")) {
+            case -882927850:
+                if (str.equals("self_study")) {
                     Context contextRequireContext2 = requireContext();
                     Intrinsics.checkNotNullExpressionValue(contextRequireContext2, "requireContext()");
-                    return new ValidChecker(contextRequireContext2).checkFileExistence(fileName, AppConstant.UPLOAD_HOME_WORK_PATH);
+                    return new ValidChecker(contextRequireContext2).checkFileExistence(fileName, AppConstant.UPLOAD_ASSIGNMENT_PATH);
+                }
+                break;
+            case -485149584:
+                if (str.equals("homework")) {
+                    Context contextRequireContext3 = requireContext();
+                    Intrinsics.checkNotNullExpressionValue(contextRequireContext3, "requireContext()");
+                    return new ValidChecker(contextRequireContext3).checkFileExistence(fileName, AppConstant.UPLOAD_HOME_WORK_PATH);
                 }
                 break;
             case 193276766:
                 if (str.equals("tutorial")) {
-                    Context contextRequireContext3 = requireContext();
-                    Intrinsics.checkNotNullExpressionValue(contextRequireContext3, "requireContext()");
-                    return new ValidChecker(contextRequireContext3).checkFileExistence(fileName, AppConstant.UPLOAD_TUTORIAL_PATH);
+                    Context contextRequireContext4 = requireContext();
+                    Intrinsics.checkNotNullExpressionValue(contextRequireContext4, "requireContext()");
+                    return new ValidChecker(contextRequireContext4).checkFileExistence(fileName, AppConstant.UPLOAD_TUTORIAL_PATH);
                 }
                 break;
             case 1026262733:
                 if (str.equals("assignment")) {
-                    Context contextRequireContext4 = requireContext();
-                    Intrinsics.checkNotNullExpressionValue(contextRequireContext4, "requireContext()");
-                    return new ValidChecker(contextRequireContext4).checkFileExistence(fileName, AppConstant.UPLOAD_ASSIGNMENT_PATH);
+                    Context contextRequireContext5 = requireContext();
+                    Intrinsics.checkNotNullExpressionValue(contextRequireContext5, "requireContext()");
+                    return new ValidChecker(contextRequireContext5).checkFileExistence(fileName, AppConstant.UPLOAD_ASSIGNMENT_PATH);
                 }
                 break;
         }
-        Context contextRequireContext5 = requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext5, "requireContext()");
-        return new ValidChecker(contextRequireContext5).checkFileExistence(fileName, AppConstant.UPLOAD_SERIES_EXAM_PATH);
+        Context contextRequireContext6 = requireContext();
+        Intrinsics.checkNotNullExpressionValue(contextRequireContext6, "requireContext()");
+        return new ValidChecker(contextRequireContext6).checkFileExistence(fileName, AppConstant.UPLOAD_SERIES_EXAM_PATH);
     }
 
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
@@ -1738,6 +2024,12 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
             case -1194820987:
                 if (str.equals("module_test")) {
                     getEvaluationViewModel().getExams();
+                    return;
+                }
+                break;
+            case -882927850:
+                if (str.equals("self_study")) {
+                    getEvaluationViewModel().getSelfStudy("", "", this.current);
                     return;
                 }
                 break;
@@ -1769,10 +2061,16 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         getEvaluationViewModel().deleteAssignment(id);
     }
 
-    @Override // in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.AssignmentListener, in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.TutorialListener
+    @Override // in.etuwa.app.ui.evaluation.EvaluationSelfStudyAdapter.SelfStudyListener
+    public void deleteSelfStudy(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        getEvaluationViewModel().deleteSelfStudy(id);
+    }
+
+    @Override // in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.AssignmentListener, in.etuwa.app.ui.evaluation.EvaluationSelfStudyAdapter.SelfStudyListener, in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.TutorialListener
     public void downloadFile(String url, int position, boolean flag) {
-        RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(url, "url");
+        RecyclerView recyclerView = null;
         String strReplace = new Regex("[^A-Za-z0-9.]").replace(StringsKt.substringAfterLast$default(url, RemoteSettings.FORWARD_SLASH_STRING, (String) null, 2, (Object) null), "");
         String str = flag ? "/etlab/assignments/" : AppConstant.UPLOAD_ASSIGNMENT_PATH;
         Context contextRequireContext = requireContext();
@@ -1785,8 +2083,18 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
                 return;
             }
             try {
-                FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
-                if (fragmentEvaluationBinding != null && (recyclerView = fragmentEvaluationBinding.rvAssignments) != null) {
+                if (Intrinsics.areEqual(this.flag, "self_study")) {
+                    FragmentEvaluationBinding fragmentEvaluationBinding = get_binding();
+                    if (fragmentEvaluationBinding != null) {
+                        recyclerView = fragmentEvaluationBinding.rvSelfStudy;
+                    }
+                } else {
+                    FragmentEvaluationBinding fragmentEvaluationBinding2 = get_binding();
+                    if (fragmentEvaluationBinding2 != null) {
+                        recyclerView = fragmentEvaluationBinding2.rvAssignments;
+                    }
+                }
+                if (recyclerView != null) {
                     String string = getString(in.etuwa.app.R.string.download_started);
                     Intrinsics.checkNotNullExpressionValue(string, "getString(R.string.download_started)");
                     ToastExtKt.showInfoToast(recyclerView, string);
@@ -1807,7 +2115,7 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
         requestPermission();
     }
 
-    @Override // in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.AssignmentListener, in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.TutorialListener
+    @Override // in.etuwa.app.ui.evaluation.EvaluationAssignmentAdapter.AssignmentListener, in.etuwa.app.ui.evaluation.EvaluationSelfStudyAdapter.SelfStudyListener, in.etuwa.app.ui.evaluation.EvaluationTutorialAdapter.TutorialListener
     public boolean checkFileExistence(String fileName, boolean flag) {
         Intrinsics.checkNotNullParameter(fileName, "fileName");
         if (flag) {
@@ -1824,8 +2132,12 @@ public final class EvaluationFragment extends BaseFragment implements Evaluation
     public void loadSelectedSem(String id, String semName) {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(semName, "semName");
+        this.current = id;
+        this.semId = id;
         if (Intrinsics.areEqual(this.flag, "assignment")) {
             getEvaluationViewModel().getAssignment(this.selectedFilter, "", id);
+        } else if (Intrinsics.areEqual(this.flag, "self_study")) {
+            getEvaluationViewModel().getSelfStudy(this.selectedFilter, "", id);
         } else if (Intrinsics.areEqual(this.flag, "series_exam")) {
             getEvaluationViewModel().getExams(id);
         }

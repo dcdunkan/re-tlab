@@ -26,6 +26,7 @@ import org.koin.core.parameter.ParametersHolder;
 import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 import org.koin.mp.KoinPlatformTools;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: MainRepository.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -88,8 +89,8 @@ public final class MainRepository implements KoinComponent {
         getPreference().setPushTokenServerStatus(status);
     }
 
-    public final Single<CalendarResponse> getCalendarEvents() {
-        return this.apiHelper.getCalendarEvents();
+    public final Single<Response<CalendarResponse>> getCalendarEvents(String etag) {
+        return this.apiHelper.getCalendarEventApiCall(etag);
     }
 
     public final Single<ApplyHostelResponse> applyHostelApiCall() {

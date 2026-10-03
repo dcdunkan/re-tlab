@@ -24,7 +24,6 @@ import in.etuwa.app.data.model.message.Outbox;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentSentItemsBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.message.sentItems.SentItemAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

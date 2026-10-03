@@ -22,7 +22,6 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -70,6 +69,7 @@ import in.etuwa.app.ui.dashboard.DashboardFragment;
 import in.etuwa.app.ui.dashboard.daywisetimetable.DayWiseTimeTableFragment;
 import in.etuwa.app.ui.dashboard.missiondialog.MissionDialog;
 import in.etuwa.app.ui.dashboard.visiondialog.VisionDialog;
+import in.etuwa.app.ui.downloads.DownloadsFragment;
 import in.etuwa.app.ui.due.DueFragment;
 import in.etuwa.app.ui.due.DueMainFragment;
 import in.etuwa.app.ui.due.duepay.DuePayFragment;
@@ -88,6 +88,7 @@ import in.etuwa.app.ui.examregistration.revaluation.view.RevaluationViewFragment
 import in.etuwa.app.ui.examregistration.revaluation.view.receipt.RevaluationReceiptFragment;
 import in.etuwa.app.ui.examregistration.revaluation.view.update.RevaluationUpdateFragment;
 import in.etuwa.app.ui.examschedules.ExamFragment;
+import in.etuwa.app.ui.feemedical.FeeMedicalFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
 import in.etuwa.app.ui.fees.FeeMainFragment;
 import in.etuwa.app.ui.fees.FeeMainNewFragment;
@@ -114,6 +115,7 @@ import in.etuwa.app.ui.hostel.tkmhostel.fee.payweb.PayWebFragment;
 import in.etuwa.app.ui.hostel.tkmhostel.kmeahostel.KmeaHostelFragment;
 import in.etuwa.app.ui.hostel.tkmhostel.receipt.TkmReceiptFragment;
 import in.etuwa.app.ui.hostelnew.HostelNewFragment;
+import in.etuwa.app.ui.hostelnew.partialpayment.HostelNewPartialFragment;
 import in.etuwa.app.ui.internship.InternshipFragment;
 import in.etuwa.app.ui.lab.LabFragment;
 import in.etuwa.app.ui.lab.equipment.LabListFragment;
@@ -125,6 +127,7 @@ import in.etuwa.app.ui.lab.practical.evaluation.EvaluationFragment;
 import in.etuwa.app.ui.lab.practical.experiment.ExperimentFragment;
 import in.etuwa.app.ui.leave.LeaveFragment;
 import in.etuwa.app.ui.leave.duty.directapply.DirectApplyFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.library.LibraryFragmeent;
 import in.etuwa.app.ui.library.book.BookFragment;
 import in.etuwa.app.ui.live.LiveTvFragment;
@@ -135,7 +138,8 @@ import in.etuwa.app.ui.newquiz.questions.QuizQuestionsFragment;
 import in.etuwa.app.ui.newquiz.viewresult.QuizResultFragment;
 import in.etuwa.app.ui.notice.NoticeFragment;
 import in.etuwa.app.ui.onlineclass.OnlineClassFragment;
-import in.etuwa.app.ui.placement.PlacementFragment;
+import in.etuwa.app.ui.placement.main.PlacementMainFragment;
+import in.etuwa.app.ui.placement.survey.questions.PlacementSurveyQuestionsFragment;
 import in.etuwa.app.ui.profile.ProfileFragment;
 import in.etuwa.app.ui.profile.updateprofile.UpdateProfileWebView;
 import in.etuwa.app.ui.programoutcome.ProgramOutcomeFragment;
@@ -167,6 +171,7 @@ import in.etuwa.app.ui.survey.graduateexit.questions.GraduateSurveyQuestionsFrag
 import in.etuwa.app.ui.survey.posurvey.POSurveyFragment;
 import in.etuwa.app.ui.survey.posurvey.questionsnew.PoSurveyQuestionsNewFragment;
 import in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyFragment;
+import in.etuwa.app.ui.survey.teachersurvey.coursesurveyquestions.CourseSurveyQuestionFragment;
 import in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionFragment;
 import in.etuwa.app.ui.teacher.TeacherFragment;
 import in.etuwa.app.ui.timetable.change.ChangeInTimetableFragment;
@@ -660,7 +665,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 }
                 break;
             case 14:
-                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) "1", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null)) {
+                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null)) {
                     System.out.println((Object) getPreference().getDueNew());
                     loadView(DueMainFragment.INSTANCE.newInstance());
                 } else {
@@ -724,7 +729,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 loadView(OnlineClassFragment.INSTANCE.newInstance());
                 break;
             case 23:
-                loadView(PlacementFragment.INSTANCE.newInstance());
+                loadView(PlacementMainFragment.INSTANCE.newInstance());
                 break;
             case 24:
                 loadView(ProgramOutcomeMainFragment.INSTANCE.newInstance());
@@ -944,7 +949,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 }
                 break;
             case 15:
-                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) "1", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null)) {
+                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "asiet", false, 2, (Object) null)) {
                     System.out.println((Object) getPreference().getDueNew());
                     loadView(DueMainFragment.INSTANCE.newInstance());
                 } else {
@@ -1008,7 +1013,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 loadView(OnlineClassFragment.INSTANCE.newInstance());
                 break;
             case 24:
-                loadView(PlacementFragment.INSTANCE.newInstance());
+                loadView(PlacementMainFragment.INSTANCE.newInstance());
                 break;
             case 25:
                 loadView(ProgramOutcomeMainFragment.INSTANCE.newInstance());
@@ -1199,7 +1204,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 }
                 break;
             case 15:
-                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) "1", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null)) {
+                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null)) {
                     System.out.println((Object) getPreference().getDueNew());
                     loadView(DueMainFragment.INSTANCE.newInstance());
                 } else {
@@ -1264,7 +1269,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 loadView(OnlineClassFragment.INSTANCE.newInstance());
                 break;
             case 24:
-                loadView(PlacementFragment.INSTANCE.newInstance());
+                loadView(PlacementMainFragment.INSTANCE.newInstance());
                 break;
             case 25:
                 loadView(ProgramOutcomeMainFragment.INSTANCE.newInstance());
@@ -1434,7 +1439,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 loadView(CircularFragment.INSTANCE.newInstance());
                 break;
             case 13:
-                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) "1", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null)) {
+                if (StringsKt.contains$default((CharSequence) getPreference().getDueNew(), (CharSequence) StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sjcetpalai", false, 2, (Object) null)) {
                     System.out.println((Object) getPreference().getDueNew());
                     loadView(DueMainFragment.INSTANCE.newInstance());
                 } else {
@@ -1496,7 +1501,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                 loadView(OnlineClassFragment.INSTANCE.newInstance());
                 break;
             case 21:
-                loadView(PlacementFragment.INSTANCE.newInstance());
+                loadView(PlacementMainFragment.INSTANCE.newInstance());
                 break;
             case 22:
                 loadView(ProgramOutcomeMainFragment.INSTANCE.newInstance());
@@ -1629,6 +1634,9 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
                     Intrinsics.checkNotNullExpressionValue(frameLayout8, "binding.mainContainer");
                     ToastExtKt.showInfoToast(frameLayout8, "You Don't Have This Feature");
                 }
+                break;
+            case 35:
+                loadView(DownloadsFragment.INSTANCE.newInstance());
                 break;
         }
     }
@@ -2103,6 +2111,13 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
     }
 
     @Override // in.etuwa.app.helper.MainCallBackListener
+    public void doCourseSurvey(String id, String surveyName) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        Intrinsics.checkNotNullParameter(surveyName, "surveyName");
+        loadView(CourseSurveyQuestionFragment.INSTANCE.newInstance(id, "", "", "", "", "", false, surveyName));
+    }
+
+    @Override // in.etuwa.app.helper.MainCallBackListener
     public void showTeacherSurveyList(String id) {
         Intrinsics.checkNotNullParameter(id, "id");
         loadView(TeacherSurveyFragment.INSTANCE.newInstance(id));
@@ -2118,6 +2133,14 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
         Intrinsics.checkNotNullParameter(subject, "subject");
         Intrinsics.checkNotNullParameter(teacherName, "teacherName");
         loadView(TeacherSurveyQuestionFragment.INSTANCE.newInstance(id, teacherId, subjectId, image, semester, subject, true, teacherName));
+    }
+
+    @Override // in.etuwa.app.helper.MainCallBackListener
+    public void doPlacementSurvey(String trainingId, String surveyId, String trainingName) {
+        Intrinsics.checkNotNullParameter(trainingId, "trainingId");
+        Intrinsics.checkNotNullParameter(surveyId, "surveyId");
+        Intrinsics.checkNotNullParameter(trainingName, "trainingName");
+        loadView(PlacementSurveyQuestionsFragment.INSTANCE.newInstance(trainingId, surveyId, trainingName));
     }
 
     @Override // in.etuwa.app.helper.MainCallBackListener
@@ -2329,7 +2352,7 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
 
     @Override // in.etuwa.app.helper.MainCallBackListener
     public void onHostelMainAttViewClicked() {
-        if (StringsKt.contains$default((CharSequence) getPreference().getUserType(), (CharSequence) ExifInterface.GPS_MEASUREMENT_2D, false, 2, (Object) null)) {
+        if (StringsKt.contains$default((CharSequence) getPreference().getUserType(), (CharSequence) "2", false, 2, (Object) null)) {
             loadView(HostelAttendanceParentFragment.INSTANCE.newInstance());
         } else {
             loadView(HostelAttendanceFragment.INSTANCE.newInstance());
@@ -2652,7 +2675,11 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
         String lowerCase4 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase4, "toLowerCase(...)");
         if (StringsKt.contains$default((CharSequence) lowerCase4, (CharSequence) "academic", false, 2, (Object) null)) {
-            loadView(FeeMainNewFragment.INSTANCE.newInstance());
+            if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "kdcck", false, 2, (Object) null)) {
+                loadView(FeeMedicalFragment.INSTANCE.newInstance());
+            } else {
+                loadView(FeeMainNewFragment.INSTANCE.newInstance());
+            }
         }
         String lowerCase5 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase5, "toLowerCase(...)");
@@ -2677,7 +2704,11 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
         String lowerCase9 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase9, "toLowerCase(...)");
         if (StringsKt.contains$default((CharSequence) lowerCase9, (CharSequence) "hostel", false, 2, (Object) null)) {
-            loadView(HostelMainFragment.INSTANCE.newInstance());
+            if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sngce.", false, 2, (Object) null)) {
+                loadView(HostelNewPartialFragment.INSTANCE.newInstance());
+            } else {
+                loadView(HostelMainFragment.INSTANCE.newInstance());
+            }
         }
         String lowerCase10 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase10, "toLowerCase(...)");
@@ -2751,57 +2782,62 @@ public final class MainActivity extends BaseActivity implements MainCallBackList
         }
         String lowerCase24 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase24, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase24, (CharSequence) "semester registration", false, 2, (Object) null)) {
-            loadView(SemRegisterListFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase24, (CharSequence) "downloads", false, 2, (Object) null)) {
+            loadView(DownloadsFragment.INSTANCE.newInstance());
         }
         String lowerCase25 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase25, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase25, (CharSequence) "counselling", false, 2, (Object) null)) {
-            loadView(CounsellingFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase25, (CharSequence) "semester registration", false, 2, (Object) null)) {
+            loadView(SemRegisterListFragment.INSTANCE.newInstance());
         }
         String lowerCase26 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase26, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase26, (CharSequence) "certificate request", false, 2, (Object) null)) {
-            loadView(CertificateRequestFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase26, (CharSequence) "counselling", false, 2, (Object) null)) {
+            loadView(CounsellingFragment.INSTANCE.newInstance());
         }
         String lowerCase27 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase27, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase27, (CharSequence) "leave", false, 2, (Object) null)) {
-            loadView(LeaveFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase27, (CharSequence) "certificate request", false, 2, (Object) null)) {
+            loadView(CertificateRequestFragment.INSTANCE.newInstance());
         }
         String lowerCase28 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase28, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase28, (CharSequence) "grievance", false, 2, (Object) null)) {
-            loadView(GrievanceFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase28, (CharSequence) "leave", false, 2, (Object) null)) {
+            loadView(LeaveFragment.INSTANCE.newInstance());
         }
         String lowerCase29 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase29, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase29, (CharSequence) "activity point", false, 2, (Object) null)) {
-            loadView(ActivityPointFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase29, (CharSequence) "grievance", false, 2, (Object) null)) {
+            loadView(GrievanceFragment.INSTANCE.newInstance());
         }
         String lowerCase30 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase30, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase30, (CharSequence) "subject registration", false, 2, (Object) null)) {
-            loadView(SubjectRegistrationFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase30, (CharSequence) "activity point", false, 2, (Object) null)) {
+            loadView(ActivityPointFragment.INSTANCE.newInstance());
         }
         String lowerCase31 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase31, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase31, (CharSequence) "stationary", false, 2, (Object) null)) {
-            loadView(StationaryMainFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase31, (CharSequence) "subject registration", false, 2, (Object) null)) {
+            loadView(SubjectRegistrationFragment.INSTANCE.newInstance());
         }
         String lowerCase32 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase32, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase32, (CharSequence) "digital library", false, 2, (Object) null)) {
-            loadView(LibraryFragmeent.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase32, (CharSequence) "stationary", false, 2, (Object) null)) {
+            loadView(StationaryMainFragment.INSTANCE.newInstance());
         }
         String lowerCase33 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase33, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase33, (CharSequence) "placement", false, 2, (Object) null)) {
-            loadView(PlacementFragment.INSTANCE.newInstance());
+        if (StringsKt.contains$default((CharSequence) lowerCase33, (CharSequence) "digital library", false, 2, (Object) null)) {
+            loadView(LibraryFragmeent.INSTANCE.newInstance());
         }
         String lowerCase34 = title.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase34, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase34, (CharSequence) "internship", false, 2, (Object) null)) {
+        if (StringsKt.contains$default((CharSequence) lowerCase34, (CharSequence) "placement", false, 2, (Object) null)) {
+            loadView(PlacementMainFragment.INSTANCE.newInstance());
+        }
+        String lowerCase35 = title.toLowerCase(Locale.ROOT);
+        Intrinsics.checkNotNullExpressionValue(lowerCase35, "toLowerCase(...)");
+        if (StringsKt.contains$default((CharSequence) lowerCase35, (CharSequence) "internship", false, 2, (Object) null)) {
             loadView(InternshipFragment.INSTANCE.newInstance());
         }
     }

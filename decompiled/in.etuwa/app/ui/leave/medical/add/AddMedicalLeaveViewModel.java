@@ -99,7 +99,7 @@ public final class AddMedicalLeaveViewModel extends ViewModel implements KoinCom
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.leaveRepository.applyMedicalLeaveApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.leave.medical.add.AddMedicalLeaveViewModel.applyMedicalLeave.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.leave.medical.add.AddMedicalLeaveViewModel.applyMedicalLeave.2
             {
                 super(1);
             }
@@ -118,10 +118,10 @@ public final class AddMedicalLeaveViewModel extends ViewModel implements KoinCom
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.leave.medical.add.AddMedicalLeaveViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMedicalLeaveViewModel.applyMedicalLeave$lambda$1(function12, obj);
+                AddMedicalLeaveViewModel.applyMedicalLeave$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.medical.add.AddMedicalLeaveViewModel.applyMedicalLeave.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.leave.medical.add.AddMedicalLeaveViewModel.applyMedicalLeave.3
             {
                 super(1);
             }
@@ -144,7 +144,7 @@ public final class AddMedicalLeaveViewModel extends ViewModel implements KoinCom
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.leave.medical.add.AddMedicalLeaveViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddMedicalLeaveViewModel.applyMedicalLeave$lambda$2(function13, obj);
+                AddMedicalLeaveViewModel.applyMedicalLeave$lambda$2(function3, obj);
             }
         }));
     }

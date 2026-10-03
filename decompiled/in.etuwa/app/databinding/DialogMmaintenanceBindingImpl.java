@@ -2,7 +2,7 @@ package in.etuwa.app.databinding;
 
 import android.util.SparseIntArray;
 import android.view.View;
-import android.widget.ScrollView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.databinding.DataBindingComponent;
 import androidx.databinding.ViewDataBinding;
@@ -14,7 +14,7 @@ public class DialogMmaintenanceBindingImpl extends DialogMmaintenanceBinding {
     private static final ViewDataBinding.IncludedLayouts sIncludes = null;
     private static final SparseIntArray sViewsWithIds;
     private long mDirtyFlags;
-    private final ScrollView mboundView0;
+    private final LinearLayout mboundView0;
 
     @Override // androidx.databinding.ViewDataBinding
     protected boolean onFieldChange(int localFieldId, Object object, int fieldId) {
@@ -24,19 +24,20 @@ public class DialogMmaintenanceBindingImpl extends DialogMmaintenanceBinding {
     static {
         SparseIntArray sparseIntArray = new SparseIntArray();
         sViewsWithIds = sparseIntArray;
-        sparseIntArray.put(R.id.close_btn, 1);
+        sparseIntArray.put(R.id.btn_open_web, 1);
+        sparseIntArray.put(R.id.close_btn, 2);
     }
 
     public DialogMmaintenanceBindingImpl(DataBindingComponent bindingComponent, View root) {
-        this(bindingComponent, root, mapBindings(bindingComponent, root, 2, sIncludes, sViewsWithIds));
+        this(bindingComponent, root, mapBindings(bindingComponent, root, 3, sIncludes, sViewsWithIds));
     }
 
     private DialogMmaintenanceBindingImpl(DataBindingComponent bindingComponent, View root, Object[] bindings) {
-        super(bindingComponent, root, 0, (TextView) bindings[1]);
+        super(bindingComponent, root, 0, (TextView) bindings[1], (TextView) bindings[2]);
         this.mDirtyFlags = -1L;
-        ScrollView scrollView = (ScrollView) bindings[0];
-        this.mboundView0 = scrollView;
-        scrollView.setTag(null);
+        LinearLayout linearLayout = (LinearLayout) bindings[0];
+        this.mboundView0 = linearLayout;
+        linearLayout.setTag(null);
         setRootTag(root);
         invalidateAll();
     }
@@ -58,7 +59,7 @@ public class DialogMmaintenanceBindingImpl extends DialogMmaintenanceBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (2 != variableId) {
+        if (135 != variableId) {
             return false;
         }
         setMaintenanceViewModel((MaintenanceViewModel) variable);

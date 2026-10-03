@@ -42,6 +42,7 @@ import in.etuwa.app.data.model.semregistration.SemRegViewResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DialogMvjceSemRegBinding;
 import in.etuwa.app.ui.base.BaseDialog;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.semregistration.mace.AcademicYearSpinnerAdapter;
 import in.etuwa.app.ui.semregistration.sjcetpalai.PalaiSemesterRegFragment;
 import in.etuwa.app.ui.semregistration.view.SemRegViewFragment;
@@ -297,7 +298,7 @@ public final class MvjceSemRegDialog extends BaseDialog {
         this.programElective2 = "";
         this.programElective3 = "";
         this.semester_id = "";
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerSem$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerSem$2
             {
                 super(0);
             }
@@ -319,10 +320,10 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CurrentSemSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CurrentSemSpinnerAdapter.class), b4, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CurrentSemSpinnerAdapter.class), b4, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerMinors$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerMinors$2
             {
                 super(0);
             }
@@ -344,10 +345,10 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b5, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b5, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerHonour$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerHonour$2
             {
                 super(0);
             }
@@ -369,10 +370,10 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b6, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b6, function3);
             }
         });
-        final Function0<ParametersHolder> function05 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerElective$2
+        final Function0<ParametersHolder> function4 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerElective$2
             {
                 super(0);
             }
@@ -394,10 +395,10 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b7, function05);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b7, function4);
             }
         });
-        final Function0<ParametersHolder> function06 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerGlobal$2
+        final Function0<ParametersHolder> function5 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerGlobal$2
             {
                 super(0);
             }
@@ -419,10 +420,10 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b8, function06);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b8, function5);
             }
         });
-        final Function0<ParametersHolder> function07 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerAdditional$2
+        final Function0<ParametersHolder> function6 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerAdditional$2
             {
                 super(0);
             }
@@ -444,10 +445,10 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b9, function07);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b9, function6);
             }
         });
-        final Function0<ParametersHolder> function08 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerProgramElective$2
+        final Function0<ParametersHolder> function7 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog$spinnerProgramElective$2
             {
                 super(0);
             }
@@ -469,7 +470,7 @@ public final class MvjceSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final AcademicYearSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = mvjceSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b10, function08);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(AcademicYearSpinnerAdapter.class), b10, function7);
             }
         });
     }
@@ -1477,19 +1478,5627 @@ public final class MvjceSemRegDialog extends BaseDialog {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0082  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00ab  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public static final void setUp$lambda$3(in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog r6, android.view.View r7) {
-        /*
-            Method dump skipped, instruction units count: 1076
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog.setUp$lambda$3(in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog, android.view.View):void");
+    /* JADX WARN: Code duplicated, block: B:227:0x0260  */
+    /* JADX WARN: Code duplicated, block: B:229:0x0268  */
+    /* JADX WARN: Code duplicated, block: B:230:0x026b  */
+    /* JADX WARN: Code duplicated, block: B:233:0x026f  */
+    /* JADX WARN: Code duplicated, block: B:236:0x0278  */
+    /* JADX WARN: Code duplicated, block: B:237:0x027b  */
+    /* JADX WARN: Code duplicated, block: B:23:0x0059  */
+    /* JADX WARN: Code duplicated, block: B:240:0x027f  */
+    /* JADX WARN: Code duplicated, block: B:243:0x0288  */
+    /* JADX WARN: Code duplicated, block: B:244:0x028b  */
+    /* JADX WARN: Code duplicated, block: B:247:0x028f  */
+    /* JADX WARN: Code duplicated, block: B:250:0x0298  */
+    /* JADX WARN: Code duplicated, block: B:251:0x029b  */
+    /* JADX WARN: Code duplicated, block: B:254:0x029f  */
+    /* JADX WARN: Code duplicated, block: B:257:0x02a8  */
+    /* JADX WARN: Code duplicated, block: B:258:0x02ab  */
+    /* JADX WARN: Code duplicated, block: B:25:0x0061  */
+    /* JADX WARN: Code duplicated, block: B:261:0x02af  */
+    /* JADX WARN: Code duplicated, block: B:264:0x02b8  */
+    /* JADX WARN: Code duplicated, block: B:265:0x02bb  */
+    /* JADX WARN: Code duplicated, block: B:268:0x02bf  */
+    /* JADX WARN: Code duplicated, block: B:271:0x02c8  */
+    /* JADX WARN: Code duplicated, block: B:272:0x02cb  */
+    /* JADX WARN: Code duplicated, block: B:275:0x02cf  */
+    /* JADX WARN: Code duplicated, block: B:278:0x02d8  */
+    /* JADX WARN: Code duplicated, block: B:279:0x02db  */
+    /* JADX WARN: Code duplicated, block: B:27:0x0067  */
+    /* JADX WARN: Code duplicated, block: B:282:0x02df  */
+    /* JADX WARN: Code duplicated, block: B:285:0x02e8  */
+    /* JADX WARN: Code duplicated, block: B:286:0x02eb  */
+    /* JADX WARN: Code duplicated, block: B:289:0x02ef  */
+    /* JADX WARN: Code duplicated, block: B:292:0x02f8  */
+    /* JADX WARN: Code duplicated, block: B:293:0x02fb  */
+    /* JADX WARN: Code duplicated, block: B:296:0x02ff  */
+    /* JADX WARN: Code duplicated, block: B:299:0x0308  */
+    /* JADX WARN: Code duplicated, block: B:300:0x030b  */
+    /* JADX WARN: Code duplicated, block: B:303:0x030f  */
+    /* JADX WARN: Code duplicated, block: B:306:0x0318  */
+    /* JADX WARN: Code duplicated, block: B:307:0x031b  */
+    /* JADX WARN: Code duplicated, block: B:30:0x0070  */
+    /* JADX WARN: Code duplicated, block: B:310:0x031f  */
+    /* JADX WARN: Code duplicated, block: B:313:0x0328  */
+    /* JADX WARN: Code duplicated, block: B:314:0x032b  */
+    /* JADX WARN: Code duplicated, block: B:317:0x032f  */
+    /* JADX WARN: Code duplicated, block: B:320:0x0338  */
+    /* JADX WARN: Code duplicated, block: B:321:0x033b  */
+    /* JADX WARN: Code duplicated, block: B:324:0x033f  */
+    /* JADX WARN: Code duplicated, block: B:327:0x0348  */
+    /* JADX WARN: Code duplicated, block: B:328:0x034b  */
+    /* JADX WARN: Code duplicated, block: B:331:0x034f  */
+    /* JADX WARN: Code duplicated, block: B:334:0x0358  */
+    /* JADX WARN: Code duplicated, block: B:335:0x035b  */
+    /* JADX WARN: Code duplicated, block: B:338:0x035f  */
+    /* JADX WARN: Code duplicated, block: B:33:0x007b  */
+    /* JADX WARN: Code duplicated, block: B:341:0x0368  */
+    /* JADX WARN: Code duplicated, block: B:342:0x036b  */
+    /* JADX WARN: Code duplicated, block: B:345:0x036f  */
+    /* JADX WARN: Code duplicated, block: B:348:0x0378  */
+    /* JADX WARN: Code duplicated, block: B:349:0x037b  */
+    /* JADX WARN: Code duplicated, block: B:34:0x0082  */
+    /* JADX WARN: Code duplicated, block: B:352:0x037f  */
+    /* JADX WARN: Code duplicated, block: B:355:0x0388  */
+    /* JADX WARN: Code duplicated, block: B:356:0x038b  */
+    /* JADX WARN: Code duplicated, block: B:359:0x038f  */
+    /* JADX WARN: Code duplicated, block: B:362:0x0398  */
+    /* JADX WARN: Code duplicated, block: B:363:0x039b  */
+    /* JADX WARN: Code duplicated, block: B:366:0x039f  */
+    /* JADX WARN: Code duplicated, block: B:369:0x03a8  */
+    /* JADX WARN: Code duplicated, block: B:36:0x008a  */
+    /* JADX WARN: Code duplicated, block: B:370:0x03ab  */
+    /* JADX WARN: Code duplicated, block: B:373:0x03af  */
+    /* JADX WARN: Code duplicated, block: B:376:0x03b8  */
+    /* JADX WARN: Code duplicated, block: B:377:0x03bb  */
+    /* JADX WARN: Code duplicated, block: B:380:0x03bf  */
+    /* JADX WARN: Code duplicated, block: B:383:0x03c8  */
+    /* JADX WARN: Code duplicated, block: B:384:0x03cb  */
+    /* JADX WARN: Code duplicated, block: B:387:0x03cf  */
+    /* JADX WARN: Code duplicated, block: B:38:0x0090  */
+    /* JADX WARN: Code duplicated, block: B:390:0x03d8  */
+    /* JADX WARN: Code duplicated, block: B:391:0x03db  */
+    /* JADX WARN: Code duplicated, block: B:394:0x03df  */
+    /* JADX WARN: Code duplicated, block: B:397:0x03e8  */
+    /* JADX WARN: Code duplicated, block: B:398:0x03eb  */
+    /* JADX WARN: Code duplicated, block: B:401:0x03ef  */
+    /* JADX WARN: Code duplicated, block: B:41:0x0099  */
+    /* JADX WARN: Code duplicated, block: B:44:0x00a4  */
+    /* JADX WARN: Code duplicated, block: B:45:0x00ab  */
+    /* JADX WARN: Code duplicated, block: B:47:0x00b5  */
+    public static final void setUp$lambda$3(MvjceSemRegDialog this$0, View view) {
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding;
+        LinearLayout linearLayout;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding2;
+        LinearLayout linearLayout2;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding3;
+        LinearLayout linearLayout3;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding4;
+        LinearLayout linearLayout4;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding5;
+        LinearLayout linearLayout5;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding6;
+        LinearLayout linearLayout6;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding7;
+        LinearLayout linearLayout7;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding8;
+        LinearLayout linearLayout8;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding9;
+        TextView textView;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding10;
+        LinearLayout linearLayout9;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding11;
+        LinearLayout linearLayout10;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding12;
+        TextView textView2;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding13;
+        LinearLayout linearLayout11;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding14;
+        TextView textView3;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding15;
+        LinearLayout linearLayout12;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding16;
+        LinearLayout linearLayout13;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding17;
+        TextView textView4;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding18;
+        LinearLayout linearLayout14;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding19;
+        TextView textView5;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding20;
+        LinearLayout linearLayout15;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding21;
+        TextView textView6;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding22;
+        LinearLayout linearLayout16;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding23;
+        TextView textView7;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding24;
+        LinearLayout linearLayout17;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding25;
+        TextView textView8;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding26;
+        Editable text;
+        TextInputEditText textInputEditText;
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding27;
+        Editable text2;
+        TextInputEditText textInputEditText2;
+        LinearLayout linearLayout18;
+        TextInputEditText textInputEditText3;
+        TextInputEditText textInputEditText4;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        if (Intrinsics.areEqual(this$0.reg, "Yes")) {
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding28 = this$0.get_binding();
+            if (Intrinsics.areEqual(String.valueOf((dialogMvjceSemRegBinding28 == null || (textInputEditText4 = dialogMvjceSemRegBinding28.etMonthYear) == null) ? null : textInputEditText4.getText()), "") && Intrinsics.areEqual(this$0.back, "Yes")) {
+                DialogMvjceSemRegBinding dialogMvjceSemRegBinding29 = this$0.get_binding();
+                if (Intrinsics.areEqual(String.valueOf((dialogMvjceSemRegBinding29 == null || (textInputEditText3 = dialogMvjceSemRegBinding29.etBackPaperCount) == null) ? null : textInputEditText3.getText()), "")) {
+                    this$0.confirmApproveView(" - Please Fill Registered Month and Year!!\n - Please specify number of back papers!!");
+                } else if (Intrinsics.areEqual(this$0.reg, "Yes")) {
+                    dialogMvjceSemRegBinding27 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding27 != null) {
+                        text2 = null;
+                    } else {
+                        text2 = null;
+                    }
+                    if (Intrinsics.areEqual(String.valueOf(text2), "")) {
+                        this$0.confirmApproveView(" - Please Fill Registered Month and year!!");
+                    } else if (!Intrinsics.areEqual(this$0.back, "Yes")) {
+                        dialogMvjceSemRegBinding26 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding26 != null) {
+                            text = null;
+                        } else {
+                            text = null;
+                        }
+                        if (Intrinsics.areEqual(String.valueOf(text), "")) {
+                            this$0.confirmApproveView(" - Please specify number of back papers!!");
+                        } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                            this$0.finalPage = true;
+                            dialogMvjceSemRegBinding = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding != null) {
+                                linearLayout = dialogMvjceSemRegBinding.pageOne;
+                            } else {
+                                linearLayout = null;
+                            }
+                            if (linearLayout != null) {
+                                linearLayout.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding2 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding2 != null) {
+                                linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                            } else {
+                                linearLayout2 = null;
+                            }
+                            if (linearLayout2 != null) {
+                                linearLayout2.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding3 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding3 != null) {
+                                linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                            } else {
+                                linearLayout3 = null;
+                            }
+                            if (linearLayout3 != null) {
+                                linearLayout3.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding4 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding4 != null) {
+                                linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                            } else {
+                                linearLayout4 = null;
+                            }
+                            if (linearLayout4 != null) {
+                                linearLayout4.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding5 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding5 != null) {
+                                linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                            } else {
+                                linearLayout5 = null;
+                            }
+                            if (linearLayout5 != null) {
+                                linearLayout5.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding6 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding6 != null) {
+                                linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                            } else {
+                                linearLayout6 = null;
+                            }
+                            if (linearLayout6 != null) {
+                                linearLayout6.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding7 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding7 != null) {
+                                linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                            } else {
+                                linearLayout7 = null;
+                            }
+                            if (linearLayout7 != null) {
+                                linearLayout7.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding8 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding8 != null) {
+                                linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                            } else {
+                                linearLayout8 = null;
+                            }
+                            if (linearLayout8 != null) {
+                                linearLayout8.setVisibility(0);
+                            }
+                            dialogMvjceSemRegBinding9 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding9 != null) {
+                                textView = dialogMvjceSemRegBinding9.examAttTv;
+                            } else {
+                                textView = null;
+                            }
+                            if (textView != null) {
+                                textView.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding10 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding10 != null) {
+                                linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                            } else {
+                                linearLayout9 = null;
+                            }
+                            if (linearLayout9 != null) {
+                                linearLayout9.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding11 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding11 != null) {
+                                linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                            } else {
+                                linearLayout10 = null;
+                            }
+                            if (linearLayout10 != null) {
+                                linearLayout10.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding12 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding12 != null) {
+                                textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                            } else {
+                                textView2 = null;
+                            }
+                            if (textView2 != null) {
+                                textView2.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding13 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding13 != null) {
+                                linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                            } else {
+                                linearLayout11 = null;
+                            }
+                            if (linearLayout11 != null) {
+                                linearLayout11.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding14 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding14 != null) {
+                                textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                            } else {
+                                textView3 = null;
+                            }
+                            if (textView3 != null) {
+                                textView3.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding15 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding15 != null) {
+                                linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                            } else {
+                                linearLayout12 = null;
+                            }
+                            if (linearLayout12 != null) {
+                                linearLayout12.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding16 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding16 != null) {
+                                linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                            } else {
+                                linearLayout13 = null;
+                            }
+                            if (linearLayout13 != null) {
+                                linearLayout13.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding17 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding17 != null) {
+                                textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                            } else {
+                                textView4 = null;
+                            }
+                            if (textView4 != null) {
+                                textView4.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding18 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding18 != null) {
+                                linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                            } else {
+                                linearLayout14 = null;
+                            }
+                            if (linearLayout14 != null) {
+                                linearLayout14.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding19 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding19 != null) {
+                                textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                            } else {
+                                textView5 = null;
+                            }
+                            if (textView5 != null) {
+                                textView5.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding20 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding20 != null) {
+                                linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                            } else {
+                                linearLayout15 = null;
+                            }
+                            if (linearLayout15 != null) {
+                                linearLayout15.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding21 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding21 != null) {
+                                textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                            } else {
+                                textView6 = null;
+                            }
+                            if (textView6 != null) {
+                                textView6.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding22 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding22 != null) {
+                                linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                            } else {
+                                linearLayout16 = null;
+                            }
+                            if (linearLayout16 != null) {
+                                linearLayout16.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding23 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding23 != null) {
+                                textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                            } else {
+                                textView7 = null;
+                            }
+                            if (textView7 != null) {
+                                textView7.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding24 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding24 != null) {
+                                linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                            } else {
+                                linearLayout17 = null;
+                            }
+                            if (linearLayout17 != null) {
+                                linearLayout17.setVisibility(0);
+                            }
+                            dialogMvjceSemRegBinding25 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding25 != null) {
+                                textView8 = dialogMvjceSemRegBinding25.dueTv;
+                            } else {
+                                textView8 = null;
+                            }
+                            if (textView8 != null) {
+                                textView8.setVisibility(0);
+                            }
+                        } else {
+                            this$0.finalPage = true;
+                            dialogMvjceSemRegBinding = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding != null) {
+                                linearLayout = dialogMvjceSemRegBinding.pageOne;
+                            } else {
+                                linearLayout = null;
+                            }
+                            if (linearLayout != null) {
+                                linearLayout.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding2 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding2 != null) {
+                                linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                            } else {
+                                linearLayout2 = null;
+                            }
+                            if (linearLayout2 != null) {
+                                linearLayout2.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding3 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding3 != null) {
+                                linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                            } else {
+                                linearLayout3 = null;
+                            }
+                            if (linearLayout3 != null) {
+                                linearLayout3.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding4 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding4 != null) {
+                                linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                            } else {
+                                linearLayout4 = null;
+                            }
+                            if (linearLayout4 != null) {
+                                linearLayout4.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding5 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding5 != null) {
+                                linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                            } else {
+                                linearLayout5 = null;
+                            }
+                            if (linearLayout5 != null) {
+                                linearLayout5.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding6 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding6 != null) {
+                                linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                            } else {
+                                linearLayout6 = null;
+                            }
+                            if (linearLayout6 != null) {
+                                linearLayout6.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding7 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding7 != null) {
+                                linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                            } else {
+                                linearLayout7 = null;
+                            }
+                            if (linearLayout7 != null) {
+                                linearLayout7.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding8 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding8 != null) {
+                                linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                            } else {
+                                linearLayout8 = null;
+                            }
+                            if (linearLayout8 != null) {
+                                linearLayout8.setVisibility(0);
+                            }
+                            dialogMvjceSemRegBinding9 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding9 != null) {
+                                textView = dialogMvjceSemRegBinding9.examAttTv;
+                            } else {
+                                textView = null;
+                            }
+                            if (textView != null) {
+                                textView.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding10 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding10 != null) {
+                                linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                            } else {
+                                linearLayout9 = null;
+                            }
+                            if (linearLayout9 != null) {
+                                linearLayout9.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding11 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding11 != null) {
+                                linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                            } else {
+                                linearLayout10 = null;
+                            }
+                            if (linearLayout10 != null) {
+                                linearLayout10.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding12 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding12 != null) {
+                                textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                            } else {
+                                textView2 = null;
+                            }
+                            if (textView2 != null) {
+                                textView2.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding13 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding13 != null) {
+                                linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                            } else {
+                                linearLayout11 = null;
+                            }
+                            if (linearLayout11 != null) {
+                                linearLayout11.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding14 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding14 != null) {
+                                textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                            } else {
+                                textView3 = null;
+                            }
+                            if (textView3 != null) {
+                                textView3.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding15 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding15 != null) {
+                                linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                            } else {
+                                linearLayout12 = null;
+                            }
+                            if (linearLayout12 != null) {
+                                linearLayout12.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding16 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding16 != null) {
+                                linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                            } else {
+                                linearLayout13 = null;
+                            }
+                            if (linearLayout13 != null) {
+                                linearLayout13.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding17 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding17 != null) {
+                                textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                            } else {
+                                textView4 = null;
+                            }
+                            if (textView4 != null) {
+                                textView4.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding18 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding18 != null) {
+                                linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                            } else {
+                                linearLayout14 = null;
+                            }
+                            if (linearLayout14 != null) {
+                                linearLayout14.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding19 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding19 != null) {
+                                textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                            } else {
+                                textView5 = null;
+                            }
+                            if (textView5 != null) {
+                                textView5.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding20 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding20 != null) {
+                                linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                            } else {
+                                linearLayout15 = null;
+                            }
+                            if (linearLayout15 != null) {
+                                linearLayout15.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding21 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding21 != null) {
+                                textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                            } else {
+                                textView6 = null;
+                            }
+                            if (textView6 != null) {
+                                textView6.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding22 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding22 != null) {
+                                linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                            } else {
+                                linearLayout16 = null;
+                            }
+                            if (linearLayout16 != null) {
+                                linearLayout16.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding23 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding23 != null) {
+                                textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                            } else {
+                                textView7 = null;
+                            }
+                            if (textView7 != null) {
+                                textView7.setVisibility(8);
+                            }
+                            dialogMvjceSemRegBinding24 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding24 != null) {
+                                linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                            } else {
+                                linearLayout17 = null;
+                            }
+                            if (linearLayout17 != null) {
+                                linearLayout17.setVisibility(0);
+                            }
+                            dialogMvjceSemRegBinding25 = this$0.get_binding();
+                            if (dialogMvjceSemRegBinding25 != null) {
+                                textView8 = dialogMvjceSemRegBinding25.dueTv;
+                            } else {
+                                textView8 = null;
+                            }
+                            if (textView8 != null) {
+                                textView8.setVisibility(0);
+                            }
+                        }
+                    } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                        this$0.finalPage = true;
+                        dialogMvjceSemRegBinding = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding != null) {
+                            linearLayout = dialogMvjceSemRegBinding.pageOne;
+                        } else {
+                            linearLayout = null;
+                        }
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding2 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding2 != null) {
+                            linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding3 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding3 != null) {
+                            linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding4 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding4 != null) {
+                            linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                        } else {
+                            linearLayout4 = null;
+                        }
+                        if (linearLayout4 != null) {
+                            linearLayout4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding5 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding5 != null) {
+                            linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                        } else {
+                            linearLayout5 = null;
+                        }
+                        if (linearLayout5 != null) {
+                            linearLayout5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding6 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding6 != null) {
+                            linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                        } else {
+                            linearLayout6 = null;
+                        }
+                        if (linearLayout6 != null) {
+                            linearLayout6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding7 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding7 != null) {
+                            linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                        } else {
+                            linearLayout7 = null;
+                        }
+                        if (linearLayout7 != null) {
+                            linearLayout7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding8 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding8 != null) {
+                            linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                        } else {
+                            linearLayout8 = null;
+                        }
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding9 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding9 != null) {
+                            textView = dialogMvjceSemRegBinding9.examAttTv;
+                        } else {
+                            textView = null;
+                        }
+                        if (textView != null) {
+                            textView.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding10 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding10 != null) {
+                            linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                        } else {
+                            linearLayout9 = null;
+                        }
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding11 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding11 != null) {
+                            linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                        } else {
+                            linearLayout10 = null;
+                        }
+                        if (linearLayout10 != null) {
+                            linearLayout10.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding12 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding12 != null) {
+                            textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                        } else {
+                            textView2 = null;
+                        }
+                        if (textView2 != null) {
+                            textView2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding13 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding13 != null) {
+                            linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                        } else {
+                            linearLayout11 = null;
+                        }
+                        if (linearLayout11 != null) {
+                            linearLayout11.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding14 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding14 != null) {
+                            textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                        } else {
+                            textView3 = null;
+                        }
+                        if (textView3 != null) {
+                            textView3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding15 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding15 != null) {
+                            linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                        } else {
+                            linearLayout12 = null;
+                        }
+                        if (linearLayout12 != null) {
+                            linearLayout12.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding16 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding16 != null) {
+                            linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                        } else {
+                            linearLayout13 = null;
+                        }
+                        if (linearLayout13 != null) {
+                            linearLayout13.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding17 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding17 != null) {
+                            textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                        } else {
+                            textView4 = null;
+                        }
+                        if (textView4 != null) {
+                            textView4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding18 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding18 != null) {
+                            linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                        } else {
+                            linearLayout14 = null;
+                        }
+                        if (linearLayout14 != null) {
+                            linearLayout14.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding19 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding19 != null) {
+                            textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                        } else {
+                            textView5 = null;
+                        }
+                        if (textView5 != null) {
+                            textView5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding20 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding20 != null) {
+                            linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                        } else {
+                            linearLayout15 = null;
+                        }
+                        if (linearLayout15 != null) {
+                            linearLayout15.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding21 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding21 != null) {
+                            textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                        } else {
+                            textView6 = null;
+                        }
+                        if (textView6 != null) {
+                            textView6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding22 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding22 != null) {
+                            linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                        } else {
+                            linearLayout16 = null;
+                        }
+                        if (linearLayout16 != null) {
+                            linearLayout16.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding23 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding23 != null) {
+                            textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                        } else {
+                            textView7 = null;
+                        }
+                        if (textView7 != null) {
+                            textView7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding24 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding24 != null) {
+                            linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                        } else {
+                            linearLayout17 = null;
+                        }
+                        if (linearLayout17 != null) {
+                            linearLayout17.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding25 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding25 != null) {
+                            textView8 = dialogMvjceSemRegBinding25.dueTv;
+                        } else {
+                            textView8 = null;
+                        }
+                        if (textView8 != null) {
+                            textView8.setVisibility(0);
+                        }
+                    } else {
+                        this$0.finalPage = true;
+                        dialogMvjceSemRegBinding = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding != null) {
+                            linearLayout = dialogMvjceSemRegBinding.pageOne;
+                        } else {
+                            linearLayout = null;
+                        }
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding2 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding2 != null) {
+                            linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding3 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding3 != null) {
+                            linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding4 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding4 != null) {
+                            linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                        } else {
+                            linearLayout4 = null;
+                        }
+                        if (linearLayout4 != null) {
+                            linearLayout4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding5 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding5 != null) {
+                            linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                        } else {
+                            linearLayout5 = null;
+                        }
+                        if (linearLayout5 != null) {
+                            linearLayout5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding6 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding6 != null) {
+                            linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                        } else {
+                            linearLayout6 = null;
+                        }
+                        if (linearLayout6 != null) {
+                            linearLayout6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding7 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding7 != null) {
+                            linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                        } else {
+                            linearLayout7 = null;
+                        }
+                        if (linearLayout7 != null) {
+                            linearLayout7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding8 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding8 != null) {
+                            linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                        } else {
+                            linearLayout8 = null;
+                        }
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding9 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding9 != null) {
+                            textView = dialogMvjceSemRegBinding9.examAttTv;
+                        } else {
+                            textView = null;
+                        }
+                        if (textView != null) {
+                            textView.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding10 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding10 != null) {
+                            linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                        } else {
+                            linearLayout9 = null;
+                        }
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding11 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding11 != null) {
+                            linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                        } else {
+                            linearLayout10 = null;
+                        }
+                        if (linearLayout10 != null) {
+                            linearLayout10.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding12 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding12 != null) {
+                            textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                        } else {
+                            textView2 = null;
+                        }
+                        if (textView2 != null) {
+                            textView2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding13 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding13 != null) {
+                            linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                        } else {
+                            linearLayout11 = null;
+                        }
+                        if (linearLayout11 != null) {
+                            linearLayout11.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding14 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding14 != null) {
+                            textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                        } else {
+                            textView3 = null;
+                        }
+                        if (textView3 != null) {
+                            textView3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding15 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding15 != null) {
+                            linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                        } else {
+                            linearLayout12 = null;
+                        }
+                        if (linearLayout12 != null) {
+                            linearLayout12.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding16 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding16 != null) {
+                            linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                        } else {
+                            linearLayout13 = null;
+                        }
+                        if (linearLayout13 != null) {
+                            linearLayout13.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding17 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding17 != null) {
+                            textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                        } else {
+                            textView4 = null;
+                        }
+                        if (textView4 != null) {
+                            textView4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding18 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding18 != null) {
+                            linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                        } else {
+                            linearLayout14 = null;
+                        }
+                        if (linearLayout14 != null) {
+                            linearLayout14.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding19 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding19 != null) {
+                            textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                        } else {
+                            textView5 = null;
+                        }
+                        if (textView5 != null) {
+                            textView5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding20 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding20 != null) {
+                            linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                        } else {
+                            linearLayout15 = null;
+                        }
+                        if (linearLayout15 != null) {
+                            linearLayout15.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding21 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding21 != null) {
+                            textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                        } else {
+                            textView6 = null;
+                        }
+                        if (textView6 != null) {
+                            textView6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding22 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding22 != null) {
+                            linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                        } else {
+                            linearLayout16 = null;
+                        }
+                        if (linearLayout16 != null) {
+                            linearLayout16.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding23 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding23 != null) {
+                            textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                        } else {
+                            textView7 = null;
+                        }
+                        if (textView7 != null) {
+                            textView7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding24 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding24 != null) {
+                            linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                        } else {
+                            linearLayout17 = null;
+                        }
+                        if (linearLayout17 != null) {
+                            linearLayout17.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding25 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding25 != null) {
+                            textView8 = dialogMvjceSemRegBinding25.dueTv;
+                        } else {
+                            textView8 = null;
+                        }
+                        if (textView8 != null) {
+                            textView8.setVisibility(0);
+                        }
+                    }
+                } else if (!Intrinsics.areEqual(this$0.back, "Yes")) {
+                    dialogMvjceSemRegBinding26 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding26 != null) {
+                        text = null;
+                    } else {
+                        text = null;
+                    }
+                    if (Intrinsics.areEqual(String.valueOf(text), "")) {
+                        this$0.confirmApproveView(" - Please specify number of back papers!!");
+                    } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                        this$0.finalPage = true;
+                        dialogMvjceSemRegBinding = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding != null) {
+                            linearLayout = dialogMvjceSemRegBinding.pageOne;
+                        } else {
+                            linearLayout = null;
+                        }
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding2 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding2 != null) {
+                            linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding3 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding3 != null) {
+                            linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding4 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding4 != null) {
+                            linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                        } else {
+                            linearLayout4 = null;
+                        }
+                        if (linearLayout4 != null) {
+                            linearLayout4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding5 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding5 != null) {
+                            linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                        } else {
+                            linearLayout5 = null;
+                        }
+                        if (linearLayout5 != null) {
+                            linearLayout5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding6 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding6 != null) {
+                            linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                        } else {
+                            linearLayout6 = null;
+                        }
+                        if (linearLayout6 != null) {
+                            linearLayout6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding7 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding7 != null) {
+                            linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                        } else {
+                            linearLayout7 = null;
+                        }
+                        if (linearLayout7 != null) {
+                            linearLayout7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding8 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding8 != null) {
+                            linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                        } else {
+                            linearLayout8 = null;
+                        }
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding9 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding9 != null) {
+                            textView = dialogMvjceSemRegBinding9.examAttTv;
+                        } else {
+                            textView = null;
+                        }
+                        if (textView != null) {
+                            textView.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding10 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding10 != null) {
+                            linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                        } else {
+                            linearLayout9 = null;
+                        }
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding11 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding11 != null) {
+                            linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                        } else {
+                            linearLayout10 = null;
+                        }
+                        if (linearLayout10 != null) {
+                            linearLayout10.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding12 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding12 != null) {
+                            textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                        } else {
+                            textView2 = null;
+                        }
+                        if (textView2 != null) {
+                            textView2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding13 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding13 != null) {
+                            linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                        } else {
+                            linearLayout11 = null;
+                        }
+                        if (linearLayout11 != null) {
+                            linearLayout11.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding14 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding14 != null) {
+                            textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                        } else {
+                            textView3 = null;
+                        }
+                        if (textView3 != null) {
+                            textView3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding15 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding15 != null) {
+                            linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                        } else {
+                            linearLayout12 = null;
+                        }
+                        if (linearLayout12 != null) {
+                            linearLayout12.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding16 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding16 != null) {
+                            linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                        } else {
+                            linearLayout13 = null;
+                        }
+                        if (linearLayout13 != null) {
+                            linearLayout13.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding17 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding17 != null) {
+                            textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                        } else {
+                            textView4 = null;
+                        }
+                        if (textView4 != null) {
+                            textView4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding18 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding18 != null) {
+                            linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                        } else {
+                            linearLayout14 = null;
+                        }
+                        if (linearLayout14 != null) {
+                            linearLayout14.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding19 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding19 != null) {
+                            textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                        } else {
+                            textView5 = null;
+                        }
+                        if (textView5 != null) {
+                            textView5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding20 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding20 != null) {
+                            linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                        } else {
+                            linearLayout15 = null;
+                        }
+                        if (linearLayout15 != null) {
+                            linearLayout15.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding21 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding21 != null) {
+                            textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                        } else {
+                            textView6 = null;
+                        }
+                        if (textView6 != null) {
+                            textView6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding22 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding22 != null) {
+                            linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                        } else {
+                            linearLayout16 = null;
+                        }
+                        if (linearLayout16 != null) {
+                            linearLayout16.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding23 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding23 != null) {
+                            textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                        } else {
+                            textView7 = null;
+                        }
+                        if (textView7 != null) {
+                            textView7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding24 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding24 != null) {
+                            linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                        } else {
+                            linearLayout17 = null;
+                        }
+                        if (linearLayout17 != null) {
+                            linearLayout17.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding25 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding25 != null) {
+                            textView8 = dialogMvjceSemRegBinding25.dueTv;
+                        } else {
+                            textView8 = null;
+                        }
+                        if (textView8 != null) {
+                            textView8.setVisibility(0);
+                        }
+                    } else {
+                        this$0.finalPage = true;
+                        dialogMvjceSemRegBinding = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding != null) {
+                            linearLayout = dialogMvjceSemRegBinding.pageOne;
+                        } else {
+                            linearLayout = null;
+                        }
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding2 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding2 != null) {
+                            linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding3 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding3 != null) {
+                            linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding4 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding4 != null) {
+                            linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                        } else {
+                            linearLayout4 = null;
+                        }
+                        if (linearLayout4 != null) {
+                            linearLayout4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding5 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding5 != null) {
+                            linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                        } else {
+                            linearLayout5 = null;
+                        }
+                        if (linearLayout5 != null) {
+                            linearLayout5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding6 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding6 != null) {
+                            linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                        } else {
+                            linearLayout6 = null;
+                        }
+                        if (linearLayout6 != null) {
+                            linearLayout6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding7 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding7 != null) {
+                            linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                        } else {
+                            linearLayout7 = null;
+                        }
+                        if (linearLayout7 != null) {
+                            linearLayout7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding8 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding8 != null) {
+                            linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                        } else {
+                            linearLayout8 = null;
+                        }
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding9 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding9 != null) {
+                            textView = dialogMvjceSemRegBinding9.examAttTv;
+                        } else {
+                            textView = null;
+                        }
+                        if (textView != null) {
+                            textView.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding10 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding10 != null) {
+                            linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                        } else {
+                            linearLayout9 = null;
+                        }
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding11 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding11 != null) {
+                            linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                        } else {
+                            linearLayout10 = null;
+                        }
+                        if (linearLayout10 != null) {
+                            linearLayout10.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding12 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding12 != null) {
+                            textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                        } else {
+                            textView2 = null;
+                        }
+                        if (textView2 != null) {
+                            textView2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding13 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding13 != null) {
+                            linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                        } else {
+                            linearLayout11 = null;
+                        }
+                        if (linearLayout11 != null) {
+                            linearLayout11.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding14 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding14 != null) {
+                            textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                        } else {
+                            textView3 = null;
+                        }
+                        if (textView3 != null) {
+                            textView3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding15 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding15 != null) {
+                            linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                        } else {
+                            linearLayout12 = null;
+                        }
+                        if (linearLayout12 != null) {
+                            linearLayout12.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding16 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding16 != null) {
+                            linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                        } else {
+                            linearLayout13 = null;
+                        }
+                        if (linearLayout13 != null) {
+                            linearLayout13.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding17 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding17 != null) {
+                            textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                        } else {
+                            textView4 = null;
+                        }
+                        if (textView4 != null) {
+                            textView4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding18 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding18 != null) {
+                            linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                        } else {
+                            linearLayout14 = null;
+                        }
+                        if (linearLayout14 != null) {
+                            linearLayout14.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding19 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding19 != null) {
+                            textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                        } else {
+                            textView5 = null;
+                        }
+                        if (textView5 != null) {
+                            textView5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding20 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding20 != null) {
+                            linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                        } else {
+                            linearLayout15 = null;
+                        }
+                        if (linearLayout15 != null) {
+                            linearLayout15.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding21 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding21 != null) {
+                            textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                        } else {
+                            textView6 = null;
+                        }
+                        if (textView6 != null) {
+                            textView6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding22 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding22 != null) {
+                            linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                        } else {
+                            linearLayout16 = null;
+                        }
+                        if (linearLayout16 != null) {
+                            linearLayout16.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding23 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding23 != null) {
+                            textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                        } else {
+                            textView7 = null;
+                        }
+                        if (textView7 != null) {
+                            textView7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding24 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding24 != null) {
+                            linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                        } else {
+                            linearLayout17 = null;
+                        }
+                        if (linearLayout17 != null) {
+                            linearLayout17.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding25 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding25 != null) {
+                            textView8 = dialogMvjceSemRegBinding25.dueTv;
+                        } else {
+                            textView8 = null;
+                        }
+                        if (textView8 != null) {
+                            textView8.setVisibility(0);
+                        }
+                    }
+                } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                } else {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                }
+            } else if (Intrinsics.areEqual(this$0.reg, "Yes")) {
+                dialogMvjceSemRegBinding27 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding27 != null) {
+                    text2 = null;
+                } else {
+                    text2 = null;
+                }
+                if (Intrinsics.areEqual(String.valueOf(text2), "")) {
+                    this$0.confirmApproveView(" - Please Fill Registered Month and year!!");
+                } else if (!Intrinsics.areEqual(this$0.back, "Yes")) {
+                    dialogMvjceSemRegBinding26 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding26 != null) {
+                        text = null;
+                    } else {
+                        text = null;
+                    }
+                    if (Intrinsics.areEqual(String.valueOf(text), "")) {
+                        this$0.confirmApproveView(" - Please specify number of back papers!!");
+                    } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                        this$0.finalPage = true;
+                        dialogMvjceSemRegBinding = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding != null) {
+                            linearLayout = dialogMvjceSemRegBinding.pageOne;
+                        } else {
+                            linearLayout = null;
+                        }
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding2 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding2 != null) {
+                            linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding3 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding3 != null) {
+                            linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding4 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding4 != null) {
+                            linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                        } else {
+                            linearLayout4 = null;
+                        }
+                        if (linearLayout4 != null) {
+                            linearLayout4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding5 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding5 != null) {
+                            linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                        } else {
+                            linearLayout5 = null;
+                        }
+                        if (linearLayout5 != null) {
+                            linearLayout5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding6 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding6 != null) {
+                            linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                        } else {
+                            linearLayout6 = null;
+                        }
+                        if (linearLayout6 != null) {
+                            linearLayout6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding7 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding7 != null) {
+                            linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                        } else {
+                            linearLayout7 = null;
+                        }
+                        if (linearLayout7 != null) {
+                            linearLayout7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding8 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding8 != null) {
+                            linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                        } else {
+                            linearLayout8 = null;
+                        }
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding9 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding9 != null) {
+                            textView = dialogMvjceSemRegBinding9.examAttTv;
+                        } else {
+                            textView = null;
+                        }
+                        if (textView != null) {
+                            textView.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding10 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding10 != null) {
+                            linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                        } else {
+                            linearLayout9 = null;
+                        }
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding11 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding11 != null) {
+                            linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                        } else {
+                            linearLayout10 = null;
+                        }
+                        if (linearLayout10 != null) {
+                            linearLayout10.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding12 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding12 != null) {
+                            textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                        } else {
+                            textView2 = null;
+                        }
+                        if (textView2 != null) {
+                            textView2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding13 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding13 != null) {
+                            linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                        } else {
+                            linearLayout11 = null;
+                        }
+                        if (linearLayout11 != null) {
+                            linearLayout11.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding14 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding14 != null) {
+                            textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                        } else {
+                            textView3 = null;
+                        }
+                        if (textView3 != null) {
+                            textView3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding15 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding15 != null) {
+                            linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                        } else {
+                            linearLayout12 = null;
+                        }
+                        if (linearLayout12 != null) {
+                            linearLayout12.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding16 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding16 != null) {
+                            linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                        } else {
+                            linearLayout13 = null;
+                        }
+                        if (linearLayout13 != null) {
+                            linearLayout13.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding17 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding17 != null) {
+                            textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                        } else {
+                            textView4 = null;
+                        }
+                        if (textView4 != null) {
+                            textView4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding18 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding18 != null) {
+                            linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                        } else {
+                            linearLayout14 = null;
+                        }
+                        if (linearLayout14 != null) {
+                            linearLayout14.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding19 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding19 != null) {
+                            textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                        } else {
+                            textView5 = null;
+                        }
+                        if (textView5 != null) {
+                            textView5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding20 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding20 != null) {
+                            linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                        } else {
+                            linearLayout15 = null;
+                        }
+                        if (linearLayout15 != null) {
+                            linearLayout15.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding21 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding21 != null) {
+                            textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                        } else {
+                            textView6 = null;
+                        }
+                        if (textView6 != null) {
+                            textView6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding22 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding22 != null) {
+                            linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                        } else {
+                            linearLayout16 = null;
+                        }
+                        if (linearLayout16 != null) {
+                            linearLayout16.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding23 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding23 != null) {
+                            textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                        } else {
+                            textView7 = null;
+                        }
+                        if (textView7 != null) {
+                            textView7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding24 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding24 != null) {
+                            linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                        } else {
+                            linearLayout17 = null;
+                        }
+                        if (linearLayout17 != null) {
+                            linearLayout17.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding25 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding25 != null) {
+                            textView8 = dialogMvjceSemRegBinding25.dueTv;
+                        } else {
+                            textView8 = null;
+                        }
+                        if (textView8 != null) {
+                            textView8.setVisibility(0);
+                        }
+                    } else {
+                        this$0.finalPage = true;
+                        dialogMvjceSemRegBinding = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding != null) {
+                            linearLayout = dialogMvjceSemRegBinding.pageOne;
+                        } else {
+                            linearLayout = null;
+                        }
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding2 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding2 != null) {
+                            linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding3 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding3 != null) {
+                            linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding4 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding4 != null) {
+                            linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                        } else {
+                            linearLayout4 = null;
+                        }
+                        if (linearLayout4 != null) {
+                            linearLayout4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding5 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding5 != null) {
+                            linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                        } else {
+                            linearLayout5 = null;
+                        }
+                        if (linearLayout5 != null) {
+                            linearLayout5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding6 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding6 != null) {
+                            linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                        } else {
+                            linearLayout6 = null;
+                        }
+                        if (linearLayout6 != null) {
+                            linearLayout6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding7 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding7 != null) {
+                            linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                        } else {
+                            linearLayout7 = null;
+                        }
+                        if (linearLayout7 != null) {
+                            linearLayout7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding8 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding8 != null) {
+                            linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                        } else {
+                            linearLayout8 = null;
+                        }
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding9 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding9 != null) {
+                            textView = dialogMvjceSemRegBinding9.examAttTv;
+                        } else {
+                            textView = null;
+                        }
+                        if (textView != null) {
+                            textView.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding10 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding10 != null) {
+                            linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                        } else {
+                            linearLayout9 = null;
+                        }
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding11 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding11 != null) {
+                            linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                        } else {
+                            linearLayout10 = null;
+                        }
+                        if (linearLayout10 != null) {
+                            linearLayout10.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding12 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding12 != null) {
+                            textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                        } else {
+                            textView2 = null;
+                        }
+                        if (textView2 != null) {
+                            textView2.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding13 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding13 != null) {
+                            linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                        } else {
+                            linearLayout11 = null;
+                        }
+                        if (linearLayout11 != null) {
+                            linearLayout11.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding14 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding14 != null) {
+                            textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                        } else {
+                            textView3 = null;
+                        }
+                        if (textView3 != null) {
+                            textView3.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding15 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding15 != null) {
+                            linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                        } else {
+                            linearLayout12 = null;
+                        }
+                        if (linearLayout12 != null) {
+                            linearLayout12.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding16 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding16 != null) {
+                            linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                        } else {
+                            linearLayout13 = null;
+                        }
+                        if (linearLayout13 != null) {
+                            linearLayout13.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding17 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding17 != null) {
+                            textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                        } else {
+                            textView4 = null;
+                        }
+                        if (textView4 != null) {
+                            textView4.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding18 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding18 != null) {
+                            linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                        } else {
+                            linearLayout14 = null;
+                        }
+                        if (linearLayout14 != null) {
+                            linearLayout14.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding19 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding19 != null) {
+                            textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                        } else {
+                            textView5 = null;
+                        }
+                        if (textView5 != null) {
+                            textView5.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding20 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding20 != null) {
+                            linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                        } else {
+                            linearLayout15 = null;
+                        }
+                        if (linearLayout15 != null) {
+                            linearLayout15.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding21 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding21 != null) {
+                            textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                        } else {
+                            textView6 = null;
+                        }
+                        if (textView6 != null) {
+                            textView6.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding22 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding22 != null) {
+                            linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                        } else {
+                            linearLayout16 = null;
+                        }
+                        if (linearLayout16 != null) {
+                            linearLayout16.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding23 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding23 != null) {
+                            textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                        } else {
+                            textView7 = null;
+                        }
+                        if (textView7 != null) {
+                            textView7.setVisibility(8);
+                        }
+                        dialogMvjceSemRegBinding24 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding24 != null) {
+                            linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                        } else {
+                            linearLayout17 = null;
+                        }
+                        if (linearLayout17 != null) {
+                            linearLayout17.setVisibility(0);
+                        }
+                        dialogMvjceSemRegBinding25 = this$0.get_binding();
+                        if (dialogMvjceSemRegBinding25 != null) {
+                            textView8 = dialogMvjceSemRegBinding25.dueTv;
+                        } else {
+                            textView8 = null;
+                        }
+                        if (textView8 != null) {
+                            textView8.setVisibility(0);
+                        }
+                    }
+                } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                } else {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                }
+            } else if (!Intrinsics.areEqual(this$0.back, "Yes")) {
+                dialogMvjceSemRegBinding26 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding26 != null) {
+                    text = null;
+                } else {
+                    text = null;
+                }
+                if (Intrinsics.areEqual(String.valueOf(text), "")) {
+                    this$0.confirmApproveView(" - Please specify number of back papers!!");
+                } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                } else {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                }
+            } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                this$0.finalPage = true;
+                dialogMvjceSemRegBinding = this$0.get_binding();
+                if (dialogMvjceSemRegBinding != null) {
+                    linearLayout = dialogMvjceSemRegBinding.pageOne;
+                } else {
+                    linearLayout = null;
+                }
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding2 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding2 != null) {
+                    linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                } else {
+                    linearLayout2 = null;
+                }
+                if (linearLayout2 != null) {
+                    linearLayout2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding3 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding3 != null) {
+                    linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                } else {
+                    linearLayout3 = null;
+                }
+                if (linearLayout3 != null) {
+                    linearLayout3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding4 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding4 != null) {
+                    linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                } else {
+                    linearLayout4 = null;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding5 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding5 != null) {
+                    linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                } else {
+                    linearLayout5 = null;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding6 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding6 != null) {
+                    linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                } else {
+                    linearLayout6 = null;
+                }
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding7 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding7 != null) {
+                    linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                } else {
+                    linearLayout7 = null;
+                }
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding8 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding8 != null) {
+                    linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                } else {
+                    linearLayout8 = null;
+                }
+                if (linearLayout8 != null) {
+                    linearLayout8.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding9 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding9 != null) {
+                    textView = dialogMvjceSemRegBinding9.examAttTv;
+                } else {
+                    textView = null;
+                }
+                if (textView != null) {
+                    textView.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding10 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding10 != null) {
+                    linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                } else {
+                    linearLayout9 = null;
+                }
+                if (linearLayout9 != null) {
+                    linearLayout9.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding11 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding11 != null) {
+                    linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                } else {
+                    linearLayout10 = null;
+                }
+                if (linearLayout10 != null) {
+                    linearLayout10.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding12 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding12 != null) {
+                    textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                } else {
+                    textView2 = null;
+                }
+                if (textView2 != null) {
+                    textView2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding13 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding13 != null) {
+                    linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                } else {
+                    linearLayout11 = null;
+                }
+                if (linearLayout11 != null) {
+                    linearLayout11.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding14 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding14 != null) {
+                    textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                } else {
+                    textView3 = null;
+                }
+                if (textView3 != null) {
+                    textView3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding15 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding15 != null) {
+                    linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                } else {
+                    linearLayout12 = null;
+                }
+                if (linearLayout12 != null) {
+                    linearLayout12.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding16 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding16 != null) {
+                    linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                } else {
+                    linearLayout13 = null;
+                }
+                if (linearLayout13 != null) {
+                    linearLayout13.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding17 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding17 != null) {
+                    textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                } else {
+                    textView4 = null;
+                }
+                if (textView4 != null) {
+                    textView4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding18 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding18 != null) {
+                    linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                } else {
+                    linearLayout14 = null;
+                }
+                if (linearLayout14 != null) {
+                    linearLayout14.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding19 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding19 != null) {
+                    textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                } else {
+                    textView5 = null;
+                }
+                if (textView5 != null) {
+                    textView5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding20 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding20 != null) {
+                    linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                } else {
+                    linearLayout15 = null;
+                }
+                if (linearLayout15 != null) {
+                    linearLayout15.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding21 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding21 != null) {
+                    textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                } else {
+                    textView6 = null;
+                }
+                if (textView6 != null) {
+                    textView6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding22 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding22 != null) {
+                    linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                } else {
+                    linearLayout16 = null;
+                }
+                if (linearLayout16 != null) {
+                    linearLayout16.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding23 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding23 != null) {
+                    textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                } else {
+                    textView7 = null;
+                }
+                if (textView7 != null) {
+                    textView7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding24 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding24 != null) {
+                    linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                } else {
+                    linearLayout17 = null;
+                }
+                if (linearLayout17 != null) {
+                    linearLayout17.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding25 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding25 != null) {
+                    textView8 = dialogMvjceSemRegBinding25.dueTv;
+                } else {
+                    textView8 = null;
+                }
+                if (textView8 != null) {
+                    textView8.setVisibility(0);
+                }
+            } else {
+                this$0.finalPage = true;
+                dialogMvjceSemRegBinding = this$0.get_binding();
+                if (dialogMvjceSemRegBinding != null) {
+                    linearLayout = dialogMvjceSemRegBinding.pageOne;
+                } else {
+                    linearLayout = null;
+                }
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding2 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding2 != null) {
+                    linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                } else {
+                    linearLayout2 = null;
+                }
+                if (linearLayout2 != null) {
+                    linearLayout2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding3 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding3 != null) {
+                    linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                } else {
+                    linearLayout3 = null;
+                }
+                if (linearLayout3 != null) {
+                    linearLayout3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding4 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding4 != null) {
+                    linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                } else {
+                    linearLayout4 = null;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding5 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding5 != null) {
+                    linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                } else {
+                    linearLayout5 = null;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding6 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding6 != null) {
+                    linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                } else {
+                    linearLayout6 = null;
+                }
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding7 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding7 != null) {
+                    linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                } else {
+                    linearLayout7 = null;
+                }
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding8 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding8 != null) {
+                    linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                } else {
+                    linearLayout8 = null;
+                }
+                if (linearLayout8 != null) {
+                    linearLayout8.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding9 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding9 != null) {
+                    textView = dialogMvjceSemRegBinding9.examAttTv;
+                } else {
+                    textView = null;
+                }
+                if (textView != null) {
+                    textView.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding10 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding10 != null) {
+                    linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                } else {
+                    linearLayout9 = null;
+                }
+                if (linearLayout9 != null) {
+                    linearLayout9.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding11 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding11 != null) {
+                    linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                } else {
+                    linearLayout10 = null;
+                }
+                if (linearLayout10 != null) {
+                    linearLayout10.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding12 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding12 != null) {
+                    textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                } else {
+                    textView2 = null;
+                }
+                if (textView2 != null) {
+                    textView2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding13 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding13 != null) {
+                    linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                } else {
+                    linearLayout11 = null;
+                }
+                if (linearLayout11 != null) {
+                    linearLayout11.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding14 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding14 != null) {
+                    textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                } else {
+                    textView3 = null;
+                }
+                if (textView3 != null) {
+                    textView3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding15 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding15 != null) {
+                    linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                } else {
+                    linearLayout12 = null;
+                }
+                if (linearLayout12 != null) {
+                    linearLayout12.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding16 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding16 != null) {
+                    linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                } else {
+                    linearLayout13 = null;
+                }
+                if (linearLayout13 != null) {
+                    linearLayout13.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding17 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding17 != null) {
+                    textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                } else {
+                    textView4 = null;
+                }
+                if (textView4 != null) {
+                    textView4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding18 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding18 != null) {
+                    linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                } else {
+                    linearLayout14 = null;
+                }
+                if (linearLayout14 != null) {
+                    linearLayout14.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding19 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding19 != null) {
+                    textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                } else {
+                    textView5 = null;
+                }
+                if (textView5 != null) {
+                    textView5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding20 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding20 != null) {
+                    linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                } else {
+                    linearLayout15 = null;
+                }
+                if (linearLayout15 != null) {
+                    linearLayout15.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding21 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding21 != null) {
+                    textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                } else {
+                    textView6 = null;
+                }
+                if (textView6 != null) {
+                    textView6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding22 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding22 != null) {
+                    linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                } else {
+                    linearLayout16 = null;
+                }
+                if (linearLayout16 != null) {
+                    linearLayout16.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding23 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding23 != null) {
+                    textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                } else {
+                    textView7 = null;
+                }
+                if (textView7 != null) {
+                    textView7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding24 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding24 != null) {
+                    linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                } else {
+                    linearLayout17 = null;
+                }
+                if (linearLayout17 != null) {
+                    linearLayout17.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding25 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding25 != null) {
+                    textView8 = dialogMvjceSemRegBinding25.dueTv;
+                } else {
+                    textView8 = null;
+                }
+                if (textView8 != null) {
+                    textView8.setVisibility(0);
+                }
+            }
+        } else if (Intrinsics.areEqual(this$0.reg, "Yes")) {
+            dialogMvjceSemRegBinding27 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding27 != null || (textInputEditText2 = dialogMvjceSemRegBinding27.etMonthYear) == null) {
+                text2 = null;
+            } else {
+                text2 = textInputEditText2.getText();
+            }
+            if (Intrinsics.areEqual(String.valueOf(text2), "")) {
+                this$0.confirmApproveView(" - Please Fill Registered Month and year!!");
+            } else if (!Intrinsics.areEqual(this$0.back, "Yes")) {
+                dialogMvjceSemRegBinding26 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding26 != null) {
+                    text = null;
+                } else {
+                    text = null;
+                }
+                if (Intrinsics.areEqual(String.valueOf(text), "")) {
+                    this$0.confirmApproveView(" - Please specify number of back papers!!");
+                } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                } else {
+                    this$0.finalPage = true;
+                    dialogMvjceSemRegBinding = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding != null) {
+                        linearLayout = dialogMvjceSemRegBinding.pageOne;
+                    } else {
+                        linearLayout = null;
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding2 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding2 != null) {
+                        linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding3 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding3 != null) {
+                        linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding4 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding4 != null) {
+                        linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                    } else {
+                        linearLayout4 = null;
+                    }
+                    if (linearLayout4 != null) {
+                        linearLayout4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding5 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding5 != null) {
+                        linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                    } else {
+                        linearLayout5 = null;
+                    }
+                    if (linearLayout5 != null) {
+                        linearLayout5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding6 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding6 != null) {
+                        linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                    } else {
+                        linearLayout6 = null;
+                    }
+                    if (linearLayout6 != null) {
+                        linearLayout6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding7 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding7 != null) {
+                        linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                    } else {
+                        linearLayout7 = null;
+                    }
+                    if (linearLayout7 != null) {
+                        linearLayout7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding8 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding8 != null) {
+                        linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                    } else {
+                        linearLayout8 = null;
+                    }
+                    if (linearLayout8 != null) {
+                        linearLayout8.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding9 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding9 != null) {
+                        textView = dialogMvjceSemRegBinding9.examAttTv;
+                    } else {
+                        textView = null;
+                    }
+                    if (textView != null) {
+                        textView.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding10 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding10 != null) {
+                        linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                    } else {
+                        linearLayout9 = null;
+                    }
+                    if (linearLayout9 != null) {
+                        linearLayout9.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding11 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding11 != null) {
+                        linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                    } else {
+                        linearLayout10 = null;
+                    }
+                    if (linearLayout10 != null) {
+                        linearLayout10.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding12 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding12 != null) {
+                        textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                    } else {
+                        textView2 = null;
+                    }
+                    if (textView2 != null) {
+                        textView2.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding13 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding13 != null) {
+                        linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                    } else {
+                        linearLayout11 = null;
+                    }
+                    if (linearLayout11 != null) {
+                        linearLayout11.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding14 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding14 != null) {
+                        textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                    } else {
+                        textView3 = null;
+                    }
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding15 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding15 != null) {
+                        linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                    } else {
+                        linearLayout12 = null;
+                    }
+                    if (linearLayout12 != null) {
+                        linearLayout12.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding16 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding16 != null) {
+                        linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                    } else {
+                        linearLayout13 = null;
+                    }
+                    if (linearLayout13 != null) {
+                        linearLayout13.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding17 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding17 != null) {
+                        textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                    } else {
+                        textView4 = null;
+                    }
+                    if (textView4 != null) {
+                        textView4.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding18 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding18 != null) {
+                        linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                    } else {
+                        linearLayout14 = null;
+                    }
+                    if (linearLayout14 != null) {
+                        linearLayout14.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding19 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding19 != null) {
+                        textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                    } else {
+                        textView5 = null;
+                    }
+                    if (textView5 != null) {
+                        textView5.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding20 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding20 != null) {
+                        linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                    } else {
+                        linearLayout15 = null;
+                    }
+                    if (linearLayout15 != null) {
+                        linearLayout15.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding21 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding21 != null) {
+                        textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                    } else {
+                        textView6 = null;
+                    }
+                    if (textView6 != null) {
+                        textView6.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding22 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding22 != null) {
+                        linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                    } else {
+                        linearLayout16 = null;
+                    }
+                    if (linearLayout16 != null) {
+                        linearLayout16.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding23 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding23 != null) {
+                        textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                    } else {
+                        textView7 = null;
+                    }
+                    if (textView7 != null) {
+                        textView7.setVisibility(8);
+                    }
+                    dialogMvjceSemRegBinding24 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding24 != null) {
+                        linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                    } else {
+                        linearLayout17 = null;
+                    }
+                    if (linearLayout17 != null) {
+                        linearLayout17.setVisibility(0);
+                    }
+                    dialogMvjceSemRegBinding25 = this$0.get_binding();
+                    if (dialogMvjceSemRegBinding25 != null) {
+                        textView8 = dialogMvjceSemRegBinding25.dueTv;
+                    } else {
+                        textView8 = null;
+                    }
+                    if (textView8 != null) {
+                        textView8.setVisibility(0);
+                    }
+                }
+            } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                this$0.finalPage = true;
+                dialogMvjceSemRegBinding = this$0.get_binding();
+                if (dialogMvjceSemRegBinding != null) {
+                    linearLayout = dialogMvjceSemRegBinding.pageOne;
+                } else {
+                    linearLayout = null;
+                }
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding2 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding2 != null) {
+                    linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                } else {
+                    linearLayout2 = null;
+                }
+                if (linearLayout2 != null) {
+                    linearLayout2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding3 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding3 != null) {
+                    linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                } else {
+                    linearLayout3 = null;
+                }
+                if (linearLayout3 != null) {
+                    linearLayout3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding4 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding4 != null) {
+                    linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                } else {
+                    linearLayout4 = null;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding5 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding5 != null) {
+                    linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                } else {
+                    linearLayout5 = null;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding6 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding6 != null) {
+                    linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                } else {
+                    linearLayout6 = null;
+                }
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding7 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding7 != null) {
+                    linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                } else {
+                    linearLayout7 = null;
+                }
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding8 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding8 != null) {
+                    linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                } else {
+                    linearLayout8 = null;
+                }
+                if (linearLayout8 != null) {
+                    linearLayout8.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding9 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding9 != null) {
+                    textView = dialogMvjceSemRegBinding9.examAttTv;
+                } else {
+                    textView = null;
+                }
+                if (textView != null) {
+                    textView.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding10 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding10 != null) {
+                    linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                } else {
+                    linearLayout9 = null;
+                }
+                if (linearLayout9 != null) {
+                    linearLayout9.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding11 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding11 != null) {
+                    linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                } else {
+                    linearLayout10 = null;
+                }
+                if (linearLayout10 != null) {
+                    linearLayout10.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding12 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding12 != null) {
+                    textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                } else {
+                    textView2 = null;
+                }
+                if (textView2 != null) {
+                    textView2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding13 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding13 != null) {
+                    linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                } else {
+                    linearLayout11 = null;
+                }
+                if (linearLayout11 != null) {
+                    linearLayout11.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding14 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding14 != null) {
+                    textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                } else {
+                    textView3 = null;
+                }
+                if (textView3 != null) {
+                    textView3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding15 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding15 != null) {
+                    linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                } else {
+                    linearLayout12 = null;
+                }
+                if (linearLayout12 != null) {
+                    linearLayout12.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding16 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding16 != null) {
+                    linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                } else {
+                    linearLayout13 = null;
+                }
+                if (linearLayout13 != null) {
+                    linearLayout13.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding17 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding17 != null) {
+                    textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                } else {
+                    textView4 = null;
+                }
+                if (textView4 != null) {
+                    textView4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding18 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding18 != null) {
+                    linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                } else {
+                    linearLayout14 = null;
+                }
+                if (linearLayout14 != null) {
+                    linearLayout14.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding19 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding19 != null) {
+                    textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                } else {
+                    textView5 = null;
+                }
+                if (textView5 != null) {
+                    textView5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding20 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding20 != null) {
+                    linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                } else {
+                    linearLayout15 = null;
+                }
+                if (linearLayout15 != null) {
+                    linearLayout15.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding21 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding21 != null) {
+                    textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                } else {
+                    textView6 = null;
+                }
+                if (textView6 != null) {
+                    textView6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding22 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding22 != null) {
+                    linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                } else {
+                    linearLayout16 = null;
+                }
+                if (linearLayout16 != null) {
+                    linearLayout16.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding23 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding23 != null) {
+                    textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                } else {
+                    textView7 = null;
+                }
+                if (textView7 != null) {
+                    textView7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding24 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding24 != null) {
+                    linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                } else {
+                    linearLayout17 = null;
+                }
+                if (linearLayout17 != null) {
+                    linearLayout17.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding25 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding25 != null) {
+                    textView8 = dialogMvjceSemRegBinding25.dueTv;
+                } else {
+                    textView8 = null;
+                }
+                if (textView8 != null) {
+                    textView8.setVisibility(0);
+                }
+            } else {
+                this$0.finalPage = true;
+                dialogMvjceSemRegBinding = this$0.get_binding();
+                if (dialogMvjceSemRegBinding != null) {
+                    linearLayout = dialogMvjceSemRegBinding.pageOne;
+                } else {
+                    linearLayout = null;
+                }
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding2 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding2 != null) {
+                    linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                } else {
+                    linearLayout2 = null;
+                }
+                if (linearLayout2 != null) {
+                    linearLayout2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding3 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding3 != null) {
+                    linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                } else {
+                    linearLayout3 = null;
+                }
+                if (linearLayout3 != null) {
+                    linearLayout3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding4 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding4 != null) {
+                    linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                } else {
+                    linearLayout4 = null;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding5 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding5 != null) {
+                    linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                } else {
+                    linearLayout5 = null;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding6 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding6 != null) {
+                    linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                } else {
+                    linearLayout6 = null;
+                }
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding7 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding7 != null) {
+                    linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                } else {
+                    linearLayout7 = null;
+                }
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding8 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding8 != null) {
+                    linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                } else {
+                    linearLayout8 = null;
+                }
+                if (linearLayout8 != null) {
+                    linearLayout8.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding9 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding9 != null) {
+                    textView = dialogMvjceSemRegBinding9.examAttTv;
+                } else {
+                    textView = null;
+                }
+                if (textView != null) {
+                    textView.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding10 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding10 != null) {
+                    linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                } else {
+                    linearLayout9 = null;
+                }
+                if (linearLayout9 != null) {
+                    linearLayout9.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding11 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding11 != null) {
+                    linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                } else {
+                    linearLayout10 = null;
+                }
+                if (linearLayout10 != null) {
+                    linearLayout10.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding12 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding12 != null) {
+                    textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                } else {
+                    textView2 = null;
+                }
+                if (textView2 != null) {
+                    textView2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding13 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding13 != null) {
+                    linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                } else {
+                    linearLayout11 = null;
+                }
+                if (linearLayout11 != null) {
+                    linearLayout11.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding14 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding14 != null) {
+                    textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                } else {
+                    textView3 = null;
+                }
+                if (textView3 != null) {
+                    textView3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding15 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding15 != null) {
+                    linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                } else {
+                    linearLayout12 = null;
+                }
+                if (linearLayout12 != null) {
+                    linearLayout12.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding16 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding16 != null) {
+                    linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                } else {
+                    linearLayout13 = null;
+                }
+                if (linearLayout13 != null) {
+                    linearLayout13.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding17 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding17 != null) {
+                    textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                } else {
+                    textView4 = null;
+                }
+                if (textView4 != null) {
+                    textView4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding18 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding18 != null) {
+                    linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                } else {
+                    linearLayout14 = null;
+                }
+                if (linearLayout14 != null) {
+                    linearLayout14.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding19 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding19 != null) {
+                    textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                } else {
+                    textView5 = null;
+                }
+                if (textView5 != null) {
+                    textView5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding20 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding20 != null) {
+                    linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                } else {
+                    linearLayout15 = null;
+                }
+                if (linearLayout15 != null) {
+                    linearLayout15.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding21 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding21 != null) {
+                    textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                } else {
+                    textView6 = null;
+                }
+                if (textView6 != null) {
+                    textView6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding22 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding22 != null) {
+                    linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                } else {
+                    linearLayout16 = null;
+                }
+                if (linearLayout16 != null) {
+                    linearLayout16.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding23 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding23 != null) {
+                    textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                } else {
+                    textView7 = null;
+                }
+                if (textView7 != null) {
+                    textView7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding24 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding24 != null) {
+                    linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                } else {
+                    linearLayout17 = null;
+                }
+                if (linearLayout17 != null) {
+                    linearLayout17.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding25 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding25 != null) {
+                    textView8 = dialogMvjceSemRegBinding25.dueTv;
+                } else {
+                    textView8 = null;
+                }
+                if (textView8 != null) {
+                    textView8.setVisibility(0);
+                }
+            }
+        } else if (!Intrinsics.areEqual(this$0.back, "Yes")) {
+            dialogMvjceSemRegBinding26 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding26 != null || (textInputEditText = dialogMvjceSemRegBinding26.etBackPaperCount) == null) {
+                text = null;
+            } else {
+                text = textInputEditText.getText();
+            }
+            if (Intrinsics.areEqual(String.valueOf(text), "")) {
+                this$0.confirmApproveView(" - Please specify number of back papers!!");
+            } else if (!Intrinsics.areEqual(this$0.type, "2")) {
+                this$0.finalPage = true;
+                dialogMvjceSemRegBinding = this$0.get_binding();
+                if (dialogMvjceSemRegBinding != null) {
+                    linearLayout = dialogMvjceSemRegBinding.pageOne;
+                } else {
+                    linearLayout = null;
+                }
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding2 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding2 != null) {
+                    linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                } else {
+                    linearLayout2 = null;
+                }
+                if (linearLayout2 != null) {
+                    linearLayout2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding3 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding3 != null) {
+                    linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                } else {
+                    linearLayout3 = null;
+                }
+                if (linearLayout3 != null) {
+                    linearLayout3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding4 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding4 != null) {
+                    linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                } else {
+                    linearLayout4 = null;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding5 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding5 != null) {
+                    linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                } else {
+                    linearLayout5 = null;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding6 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding6 != null) {
+                    linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                } else {
+                    linearLayout6 = null;
+                }
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding7 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding7 != null) {
+                    linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                } else {
+                    linearLayout7 = null;
+                }
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding8 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding8 != null) {
+                    linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                } else {
+                    linearLayout8 = null;
+                }
+                if (linearLayout8 != null) {
+                    linearLayout8.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding9 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding9 != null) {
+                    textView = dialogMvjceSemRegBinding9.examAttTv;
+                } else {
+                    textView = null;
+                }
+                if (textView != null) {
+                    textView.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding10 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding10 != null) {
+                    linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                } else {
+                    linearLayout9 = null;
+                }
+                if (linearLayout9 != null) {
+                    linearLayout9.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding11 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding11 != null) {
+                    linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                } else {
+                    linearLayout10 = null;
+                }
+                if (linearLayout10 != null) {
+                    linearLayout10.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding12 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding12 != null) {
+                    textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                } else {
+                    textView2 = null;
+                }
+                if (textView2 != null) {
+                    textView2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding13 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding13 != null) {
+                    linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                } else {
+                    linearLayout11 = null;
+                }
+                if (linearLayout11 != null) {
+                    linearLayout11.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding14 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding14 != null) {
+                    textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                } else {
+                    textView3 = null;
+                }
+                if (textView3 != null) {
+                    textView3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding15 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding15 != null) {
+                    linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                } else {
+                    linearLayout12 = null;
+                }
+                if (linearLayout12 != null) {
+                    linearLayout12.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding16 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding16 != null) {
+                    linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                } else {
+                    linearLayout13 = null;
+                }
+                if (linearLayout13 != null) {
+                    linearLayout13.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding17 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding17 != null) {
+                    textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                } else {
+                    textView4 = null;
+                }
+                if (textView4 != null) {
+                    textView4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding18 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding18 != null) {
+                    linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                } else {
+                    linearLayout14 = null;
+                }
+                if (linearLayout14 != null) {
+                    linearLayout14.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding19 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding19 != null) {
+                    textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                } else {
+                    textView5 = null;
+                }
+                if (textView5 != null) {
+                    textView5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding20 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding20 != null) {
+                    linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                } else {
+                    linearLayout15 = null;
+                }
+                if (linearLayout15 != null) {
+                    linearLayout15.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding21 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding21 != null) {
+                    textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                } else {
+                    textView6 = null;
+                }
+                if (textView6 != null) {
+                    textView6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding22 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding22 != null) {
+                    linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                } else {
+                    linearLayout16 = null;
+                }
+                if (linearLayout16 != null) {
+                    linearLayout16.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding23 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding23 != null) {
+                    textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                } else {
+                    textView7 = null;
+                }
+                if (textView7 != null) {
+                    textView7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding24 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding24 != null) {
+                    linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                } else {
+                    linearLayout17 = null;
+                }
+                if (linearLayout17 != null) {
+                    linearLayout17.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding25 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding25 != null) {
+                    textView8 = dialogMvjceSemRegBinding25.dueTv;
+                } else {
+                    textView8 = null;
+                }
+                if (textView8 != null) {
+                    textView8.setVisibility(0);
+                }
+            } else {
+                this$0.finalPage = true;
+                dialogMvjceSemRegBinding = this$0.get_binding();
+                if (dialogMvjceSemRegBinding != null) {
+                    linearLayout = dialogMvjceSemRegBinding.pageOne;
+                } else {
+                    linearLayout = null;
+                }
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding2 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding2 != null) {
+                    linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+                } else {
+                    linearLayout2 = null;
+                }
+                if (linearLayout2 != null) {
+                    linearLayout2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding3 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding3 != null) {
+                    linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+                } else {
+                    linearLayout3 = null;
+                }
+                if (linearLayout3 != null) {
+                    linearLayout3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding4 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding4 != null) {
+                    linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+                } else {
+                    linearLayout4 = null;
+                }
+                if (linearLayout4 != null) {
+                    linearLayout4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding5 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding5 != null) {
+                    linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+                } else {
+                    linearLayout5 = null;
+                }
+                if (linearLayout5 != null) {
+                    linearLayout5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding6 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding6 != null) {
+                    linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+                } else {
+                    linearLayout6 = null;
+                }
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding7 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding7 != null) {
+                    linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+                } else {
+                    linearLayout7 = null;
+                }
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding8 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding8 != null) {
+                    linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+                } else {
+                    linearLayout8 = null;
+                }
+                if (linearLayout8 != null) {
+                    linearLayout8.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding9 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding9 != null) {
+                    textView = dialogMvjceSemRegBinding9.examAttTv;
+                } else {
+                    textView = null;
+                }
+                if (textView != null) {
+                    textView.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding10 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding10 != null) {
+                    linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+                } else {
+                    linearLayout9 = null;
+                }
+                if (linearLayout9 != null) {
+                    linearLayout9.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding11 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding11 != null) {
+                    linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+                } else {
+                    linearLayout10 = null;
+                }
+                if (linearLayout10 != null) {
+                    linearLayout10.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding12 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding12 != null) {
+                    textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+                } else {
+                    textView2 = null;
+                }
+                if (textView2 != null) {
+                    textView2.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding13 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding13 != null) {
+                    linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+                } else {
+                    linearLayout11 = null;
+                }
+                if (linearLayout11 != null) {
+                    linearLayout11.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding14 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding14 != null) {
+                    textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+                } else {
+                    textView3 = null;
+                }
+                if (textView3 != null) {
+                    textView3.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding15 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding15 != null) {
+                    linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+                } else {
+                    linearLayout12 = null;
+                }
+                if (linearLayout12 != null) {
+                    linearLayout12.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding16 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding16 != null) {
+                    linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+                } else {
+                    linearLayout13 = null;
+                }
+                if (linearLayout13 != null) {
+                    linearLayout13.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding17 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding17 != null) {
+                    textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+                } else {
+                    textView4 = null;
+                }
+                if (textView4 != null) {
+                    textView4.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding18 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding18 != null) {
+                    linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+                } else {
+                    linearLayout14 = null;
+                }
+                if (linearLayout14 != null) {
+                    linearLayout14.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding19 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding19 != null) {
+                    textView5 = dialogMvjceSemRegBinding19.supplyTv;
+                } else {
+                    textView5 = null;
+                }
+                if (textView5 != null) {
+                    textView5.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding20 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding20 != null) {
+                    linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+                } else {
+                    linearLayout15 = null;
+                }
+                if (linearLayout15 != null) {
+                    linearLayout15.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding21 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding21 != null) {
+                    textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+                } else {
+                    textView6 = null;
+                }
+                if (textView6 != null) {
+                    textView6.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding22 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding22 != null) {
+                    linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+                } else {
+                    linearLayout16 = null;
+                }
+                if (linearLayout16 != null) {
+                    linearLayout16.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding23 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding23 != null) {
+                    textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+                } else {
+                    textView7 = null;
+                }
+                if (textView7 != null) {
+                    textView7.setVisibility(8);
+                }
+                dialogMvjceSemRegBinding24 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding24 != null) {
+                    linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+                } else {
+                    linearLayout17 = null;
+                }
+                if (linearLayout17 != null) {
+                    linearLayout17.setVisibility(0);
+                }
+                dialogMvjceSemRegBinding25 = this$0.get_binding();
+                if (dialogMvjceSemRegBinding25 != null) {
+                    textView8 = dialogMvjceSemRegBinding25.dueTv;
+                } else {
+                    textView8 = null;
+                }
+                if (textView8 != null) {
+                    textView8.setVisibility(0);
+                }
+            }
+        } else if (!Intrinsics.areEqual(this$0.type, "2") || Intrinsics.areEqual(this$0.type, ExifInterface.GPS_MEASUREMENT_3D) || Intrinsics.areEqual(this$0.type, StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
+            this$0.finalPage = true;
+            dialogMvjceSemRegBinding = this$0.get_binding();
+            if (dialogMvjceSemRegBinding != null) {
+                linearLayout = dialogMvjceSemRegBinding.pageOne;
+            } else {
+                linearLayout = null;
+            }
+            if (linearLayout != null) {
+                linearLayout.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding2 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding2 != null) {
+                linearLayout2 = dialogMvjceSemRegBinding2.pageTwo;
+            } else {
+                linearLayout2 = null;
+            }
+            if (linearLayout2 != null) {
+                linearLayout2.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding3 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding3 != null) {
+                linearLayout3 = dialogMvjceSemRegBinding3.pageThree;
+            } else {
+                linearLayout3 = null;
+            }
+            if (linearLayout3 != null) {
+                linearLayout3.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding4 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding4 != null) {
+                linearLayout4 = dialogMvjceSemRegBinding4.pageFour;
+            } else {
+                linearLayout4 = null;
+            }
+            if (linearLayout4 != null) {
+                linearLayout4.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding5 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding5 != null) {
+                linearLayout5 = dialogMvjceSemRegBinding5.pageFive;
+            } else {
+                linearLayout5 = null;
+            }
+            if (linearLayout5 != null) {
+                linearLayout5.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding6 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding6 != null) {
+                linearLayout6 = dialogMvjceSemRegBinding6.pageSix;
+            } else {
+                linearLayout6 = null;
+            }
+            if (linearLayout6 != null) {
+                linearLayout6.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding7 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding7 != null) {
+                linearLayout7 = dialogMvjceSemRegBinding7.pageSeven;
+            } else {
+                linearLayout7 = null;
+            }
+            if (linearLayout7 != null) {
+                linearLayout7.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding8 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding8 != null) {
+                linearLayout8 = dialogMvjceSemRegBinding8.pageEight;
+            } else {
+                linearLayout8 = null;
+            }
+            if (linearLayout8 != null) {
+                linearLayout8.setVisibility(0);
+            }
+            dialogMvjceSemRegBinding9 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding9 != null) {
+                textView = dialogMvjceSemRegBinding9.examAttTv;
+            } else {
+                textView = null;
+            }
+            if (textView != null) {
+                textView.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding10 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding10 != null) {
+                linearLayout9 = dialogMvjceSemRegBinding10.universityPreviousLayout;
+            } else {
+                linearLayout9 = null;
+            }
+            if (linearLayout9 != null) {
+                linearLayout9.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding11 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding11 != null) {
+                linearLayout10 = dialogMvjceSemRegBinding11.honorMinorLt;
+            } else {
+                linearLayout10 = null;
+            }
+            if (linearLayout10 != null) {
+                linearLayout10.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding12 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding12 != null) {
+                textView2 = dialogMvjceSemRegBinding12.honorMinorTv;
+            } else {
+                textView2 = null;
+            }
+            if (textView2 != null) {
+                textView2.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding13 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding13 != null) {
+                linearLayout11 = dialogMvjceSemRegBinding13.globalElecLt;
+            } else {
+                linearLayout11 = null;
+            }
+            if (linearLayout11 != null) {
+                linearLayout11.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding14 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding14 != null) {
+                textView3 = dialogMvjceSemRegBinding14.globalElecTv;
+            } else {
+                textView3 = null;
+            }
+            if (textView3 != null) {
+                textView3.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding15 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding15 != null) {
+                linearLayout12 = dialogMvjceSemRegBinding15.globalElecThirdLt;
+            } else {
+                linearLayout12 = null;
+            }
+            if (linearLayout12 != null) {
+                linearLayout12.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding16 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding16 != null) {
+                linearLayout13 = dialogMvjceSemRegBinding16.sgpaCgpaLt;
+            } else {
+                linearLayout13 = null;
+            }
+            if (linearLayout13 != null) {
+                linearLayout13.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding17 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding17 != null) {
+                textView4 = dialogMvjceSemRegBinding17.sgpaCgpaTv;
+            } else {
+                textView4 = null;
+            }
+            if (textView4 != null) {
+                textView4.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding18 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding18 != null) {
+                linearLayout14 = dialogMvjceSemRegBinding18.supplyLt;
+            } else {
+                linearLayout14 = null;
+            }
+            if (linearLayout14 != null) {
+                linearLayout14.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding19 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding19 != null) {
+                textView5 = dialogMvjceSemRegBinding19.supplyTv;
+            } else {
+                textView5 = null;
+            }
+            if (textView5 != null) {
+                textView5.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding20 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding20 != null) {
+                linearLayout15 = dialogMvjceSemRegBinding20.prevSemLt;
+            } else {
+                linearLayout15 = null;
+            }
+            if (linearLayout15 != null) {
+                linearLayout15.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding21 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding21 != null) {
+                textView6 = dialogMvjceSemRegBinding21.prevSemTv;
+            } else {
+                textView6 = null;
+            }
+            if (textView6 != null) {
+                textView6.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding22 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding22 != null) {
+                linearLayout16 = dialogMvjceSemRegBinding22.feeDetailsLt;
+            } else {
+                linearLayout16 = null;
+            }
+            if (linearLayout16 != null) {
+                linearLayout16.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding23 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding23 != null) {
+                textView7 = dialogMvjceSemRegBinding23.feeDetailsTv;
+            } else {
+                textView7 = null;
+            }
+            if (textView7 != null) {
+                textView7.setVisibility(8);
+            }
+            dialogMvjceSemRegBinding24 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding24 != null) {
+                linearLayout17 = dialogMvjceSemRegBinding24.dueLt;
+            } else {
+                linearLayout17 = null;
+            }
+            if (linearLayout17 != null) {
+                linearLayout17.setVisibility(0);
+            }
+            dialogMvjceSemRegBinding25 = this$0.get_binding();
+            if (dialogMvjceSemRegBinding25 != null) {
+                textView8 = dialogMvjceSemRegBinding25.dueTv;
+            } else {
+                textView8 = null;
+            }
+            if (textView8 != null) {
+                textView8.setVisibility(0);
+            }
+        } else {
+            this$0.finalPage = true;
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding30 = this$0.get_binding();
+            LinearLayout linearLayout19 = dialogMvjceSemRegBinding30 != null ? dialogMvjceSemRegBinding30.pageOne : null;
+            if (linearLayout19 != null) {
+                linearLayout19.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding31 = this$0.get_binding();
+            LinearLayout linearLayout20 = dialogMvjceSemRegBinding31 != null ? dialogMvjceSemRegBinding31.pageTwo : null;
+            if (linearLayout20 != null) {
+                linearLayout20.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding32 = this$0.get_binding();
+            LinearLayout linearLayout21 = dialogMvjceSemRegBinding32 != null ? dialogMvjceSemRegBinding32.pageThree : null;
+            if (linearLayout21 != null) {
+                linearLayout21.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding33 = this$0.get_binding();
+            LinearLayout linearLayout22 = dialogMvjceSemRegBinding33 != null ? dialogMvjceSemRegBinding33.pageFour : null;
+            if (linearLayout22 != null) {
+                linearLayout22.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding34 = this$0.get_binding();
+            LinearLayout linearLayout23 = dialogMvjceSemRegBinding34 != null ? dialogMvjceSemRegBinding34.pageFive : null;
+            if (linearLayout23 != null) {
+                linearLayout23.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding35 = this$0.get_binding();
+            LinearLayout linearLayout24 = dialogMvjceSemRegBinding35 != null ? dialogMvjceSemRegBinding35.pageSix : null;
+            if (linearLayout24 != null) {
+                linearLayout24.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding36 = this$0.get_binding();
+            LinearLayout linearLayout25 = dialogMvjceSemRegBinding36 != null ? dialogMvjceSemRegBinding36.pageSeven : null;
+            if (linearLayout25 != null) {
+                linearLayout25.setVisibility(0);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding37 = this$0.get_binding();
+            LinearLayout linearLayout26 = dialogMvjceSemRegBinding37 != null ? dialogMvjceSemRegBinding37.pageEight : null;
+            if (linearLayout26 != null) {
+                linearLayout26.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding38 = this$0.get_binding();
+            TextView textView9 = dialogMvjceSemRegBinding38 != null ? dialogMvjceSemRegBinding38.examAttTv : null;
+            if (textView9 != null) {
+                textView9.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding39 = this$0.get_binding();
+            LinearLayout linearLayout27 = dialogMvjceSemRegBinding39 != null ? dialogMvjceSemRegBinding39.universityPreviousLayout : null;
+            if (linearLayout27 != null) {
+                linearLayout27.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding40 = this$0.get_binding();
+            LinearLayout linearLayout28 = dialogMvjceSemRegBinding40 != null ? dialogMvjceSemRegBinding40.honorMinorLt : null;
+            if (linearLayout28 != null) {
+                linearLayout28.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding41 = this$0.get_binding();
+            TextView textView10 = dialogMvjceSemRegBinding41 != null ? dialogMvjceSemRegBinding41.honorMinorTv : null;
+            if (textView10 != null) {
+                textView10.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding42 = this$0.get_binding();
+            LinearLayout linearLayout29 = dialogMvjceSemRegBinding42 != null ? dialogMvjceSemRegBinding42.globalElecLt : null;
+            if (linearLayout29 != null) {
+                linearLayout29.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding43 = this$0.get_binding();
+            TextView textView11 = dialogMvjceSemRegBinding43 != null ? dialogMvjceSemRegBinding43.globalElecTv : null;
+            if (textView11 != null) {
+                textView11.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding44 = this$0.get_binding();
+            LinearLayout linearLayout30 = dialogMvjceSemRegBinding44 != null ? dialogMvjceSemRegBinding44.globalElecThirdLt : null;
+            if (linearLayout30 != null) {
+                linearLayout30.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding45 = this$0.get_binding();
+            LinearLayout linearLayout31 = dialogMvjceSemRegBinding45 != null ? dialogMvjceSemRegBinding45.sgpaCgpaLt : null;
+            if (linearLayout31 != null) {
+                linearLayout31.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding46 = this$0.get_binding();
+            TextView textView12 = dialogMvjceSemRegBinding46 != null ? dialogMvjceSemRegBinding46.sgpaCgpaTv : null;
+            if (textView12 != null) {
+                textView12.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding47 = this$0.get_binding();
+            LinearLayout linearLayout32 = dialogMvjceSemRegBinding47 != null ? dialogMvjceSemRegBinding47.supplyLt : null;
+            if (linearLayout32 != null) {
+                linearLayout32.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding48 = this$0.get_binding();
+            TextView textView13 = dialogMvjceSemRegBinding48 != null ? dialogMvjceSemRegBinding48.supplyTv : null;
+            if (textView13 != null) {
+                textView13.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding49 = this$0.get_binding();
+            LinearLayout linearLayout33 = dialogMvjceSemRegBinding49 != null ? dialogMvjceSemRegBinding49.prevSemLt : null;
+            if (linearLayout33 != null) {
+                linearLayout33.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding50 = this$0.get_binding();
+            TextView textView14 = dialogMvjceSemRegBinding50 != null ? dialogMvjceSemRegBinding50.prevSemTv : null;
+            if (textView14 != null) {
+                textView14.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding51 = this$0.get_binding();
+            LinearLayout linearLayout34 = dialogMvjceSemRegBinding51 != null ? dialogMvjceSemRegBinding51.feeDetailsLt : null;
+            if (linearLayout34 != null) {
+                linearLayout34.setVisibility(0);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding52 = this$0.get_binding();
+            TextView textView15 = dialogMvjceSemRegBinding52 != null ? dialogMvjceSemRegBinding52.feeDetailsTv : null;
+            if (textView15 != null) {
+                textView15.setVisibility(0);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding53 = this$0.get_binding();
+            LinearLayout linearLayout35 = dialogMvjceSemRegBinding53 != null ? dialogMvjceSemRegBinding53.dueLt : null;
+            if (linearLayout35 != null) {
+                linearLayout35.setVisibility(8);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding54 = this$0.get_binding();
+            TextView textView16 = dialogMvjceSemRegBinding54 != null ? dialogMvjceSemRegBinding54.dueTv : null;
+            if (textView16 != null) {
+                textView16.setVisibility(8);
+            }
+        }
+        if (this$0.finalPage) {
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding55 = this$0.get_binding();
+            TextView textView17 = dialogMvjceSemRegBinding55 != null ? dialogMvjceSemRegBinding55.registerBtn : null;
+            if (textView17 != null) {
+                textView17.setVisibility(0);
+            }
+            DialogMvjceSemRegBinding dialogMvjceSemRegBinding56 = this$0.get_binding();
+            linearLayout18 = dialogMvjceSemRegBinding56 != null ? dialogMvjceSemRegBinding56.registerLyt : null;
+            if (linearLayout18 == null) {
+                return;
+            }
+            linearLayout18.setVisibility(0);
+            return;
+        }
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding57 = this$0.get_binding();
+        TextView textView18 = dialogMvjceSemRegBinding57 != null ? dialogMvjceSemRegBinding57.registerBtn : null;
+        if (textView18 != null) {
+            textView18.setVisibility(8);
+        }
+        DialogMvjceSemRegBinding dialogMvjceSemRegBinding58 = this$0.get_binding();
+        linearLayout18 = dialogMvjceSemRegBinding58 != null ? dialogMvjceSemRegBinding58.registerLyt : null;
+        if (linearLayout18 == null) {
+            return;
+        }
+        linearLayout18.setVisibility(8);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3129,7 +8738,7 @@ public final class MvjceSemRegDialog extends BaseDialog {
     public static final void setUp$lambda$15(MvjceSemRegDialog this$0, View view) {
         LinearLayout linearLayout;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        if (Intrinsics.areEqual(this$0.type, ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(this$0.type, "2")) {
             DialogMvjceSemRegBinding dialogMvjceSemRegBinding = this$0.get_binding();
             LinearLayout linearLayout2 = dialogMvjceSemRegBinding != null ? dialogMvjceSemRegBinding.pageOne : null;
             if (linearLayout2 != null) {
@@ -4805,14 +10414,14 @@ public final class MvjceSemRegDialog extends BaseDialog {
         String roman = toRoman(1);
         String roman2 = toRoman(3);
         if (StringsKt.contains$default((CharSequence) getPreference().getUserSem(), (CharSequence) (roman + "st Semester"), false, 2, (Object) null)) {
-            this.type = "1";
+            this.type = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
             return;
         }
         if (StringsKt.contains$default((CharSequence) getPreference().getUserSem(), (CharSequence) (roman2 + "rd Semester"), false, 2, (Object) null)) {
             this.type = ExifInterface.GPS_MEASUREMENT_3D;
             getMvjceSemRegViewModel().getDropDowns();
         } else {
-            this.type = ExifInterface.GPS_MEASUREMENT_2D;
+            this.type = "2";
             getMvjceSemRegViewModel().getDropDowns();
         }
     }
@@ -4966,17 +10575,17 @@ public final class MvjceSemRegDialog extends BaseDialog {
                     String roman = mvjceSemRegDialog.toRoman(1);
                     String roman2 = mvjceSemRegDialog.toRoman(3);
                     if (StringsKt.contains$default((CharSequence) data.getSemester(), (CharSequence) (roman + "st Semester"), false, 2, (Object) null)) {
-                        mvjceSemRegDialog.type = "1";
+                        mvjceSemRegDialog.type = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
                     } else {
                         if (StringsKt.contains$default((CharSequence) data.getSemester(), (CharSequence) (roman2 + "rd Semester"), false, 2, (Object) null)) {
                             mvjceSemRegDialog.type = ExifInterface.GPS_MEASUREMENT_3D;
                         } else {
-                            mvjceSemRegDialog.type = ExifInterface.GPS_MEASUREMENT_2D;
+                            mvjceSemRegDialog.type = "2";
                         }
                     }
                     mvjceSemRegDialog.semester_id = data.getSemester_id();
                     mvjceSemRegDialog.getSpinnerSem().addItems(CollectionsKt.arrayListOf(data.getSemester()));
-                    if (Intrinsics.areEqual(mvjceSemRegDialog.type, ExifInterface.GPS_MEASUREMENT_2D)) {
+                    if (Intrinsics.areEqual(mvjceSemRegDialog.type, "2")) {
                         mvjceSemRegDialog.getSpinnerAdditional().addItems(data.getAdditional_electives());
                         mvjceSemRegDialog.getSpinnerElective().addItems(data.getElectives());
                         mvjceSemRegDialog.getSpinnerGlobal().addItems(data.getGlobalelectives());

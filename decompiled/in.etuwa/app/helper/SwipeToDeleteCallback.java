@@ -19,7 +19,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: SwipeToDeleteCallback.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: classes4.dex */
 public abstract class SwipeToDeleteCallback extends ItemTouchHelper.SimpleCallback {
     private final ColorDrawable background;
     private final int backgroundColor;

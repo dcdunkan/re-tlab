@@ -23,6 +23,7 @@ import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.network.CallBackResponse;
 import in.etuwa.app.ui.analysis.AnalysisTask;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -131,7 +132,7 @@ public final class SgpaActivity extends AppCompatActivity {
                     axisRight.setDrawZeroLine(false);
                     axisRight.setDrawTopYLabelEntry(true);
                     axisRight.setDrawAxisLine(false);
-                    String[] strArr = {"1", ExifInterface.GPS_MEASUREMENT_2D, ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6", "7", "8"};
+                    String[] strArr = {StudentLeaveAdapter.LEAVE_TYPE_ADVANCE, "2", ExifInterface.GPS_MEASUREMENT_3D, "4", "5", "6", "7", "8"};
                     XAxis xAxis = barChart.getXAxis();
                     SgpaActivity sgpaActivity = SgpaActivity.this;
                     xAxis.setValueFormatter(new IndexAxisValueFormatter(strArr));

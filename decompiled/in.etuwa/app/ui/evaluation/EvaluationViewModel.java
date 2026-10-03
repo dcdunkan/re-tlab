@@ -11,6 +11,7 @@ import in.etuwa.app.data.model.attendance.AttendanceRequest;
 import in.etuwa.app.data.model.exam.ModuleTestResponse;
 import in.etuwa.app.data.model.exam.SeriesExamResponse;
 import in.etuwa.app.data.model.homework.HomeWorkResponse;
+import in.etuwa.app.data.model.selfstudy.SelfStudyResponse;
 import in.etuwa.app.data.model.tutorial.TutorialResponse;
 import in.etuwa.app.data.repository.EvaluationRepository;
 import in.etuwa.app.utils.AppConstant;
@@ -34,11 +35,13 @@ public final class EvaluationViewModel extends ViewModel {
     private MutableLiveData<Resource<SuccessResponse>> deleteHwResponse;
     private MutableLiveData<Resource<SuccessResponse>> deleteModuleResponse;
     private MutableLiveData<Resource<SuccessResponse>> deleteResponse;
+    private MutableLiveData<Resource<SuccessResponse>> deleteSelfStudyResponse;
     private MutableLiveData<Resource<SuccessResponse>> deleteTutorialResponse;
     private final EvaluationRepository evaluationRepository;
     private MutableLiveData<Resource<SeriesExamResponse>> examResponse;
     private MutableLiveData<Resource<HomeWorkResponse>> homeworkResponse;
     private MutableLiveData<Resource<ModuleTestResponse>> moduleExamResponse;
+    private MutableLiveData<Resource<SelfStudyResponse>> selfStudyResponse;
     private MutableLiveData<Resource<ArrayList<Semester>>> semResponse;
     private MutableLiveData<Resource<TutorialResponse>> tutorialResponses;
 
@@ -48,6 +51,8 @@ public final class EvaluationViewModel extends ViewModel {
         this.compositeDisposable = new CompositeDisposable();
         this.assignmentResponse = new MutableLiveData<>();
         this.deleteResponse = new MutableLiveData<>();
+        this.selfStudyResponse = new MutableLiveData<>();
+        this.deleteSelfStudyResponse = new MutableLiveData<>();
         this.examResponse = new MutableLiveData<>();
         this.semResponse = new MutableLiveData<>();
         this.tutorialResponses = new MutableLiveData<>();
@@ -74,6 +79,24 @@ public final class EvaluationViewModel extends ViewModel {
     public final void setDeleteResponse(MutableLiveData<Resource<SuccessResponse>> mutableLiveData) {
         Intrinsics.checkNotNullParameter(mutableLiveData, "<set-?>");
         this.deleteResponse = mutableLiveData;
+    }
+
+    public final MutableLiveData<Resource<SelfStudyResponse>> getSelfStudyResponse() {
+        return this.selfStudyResponse;
+    }
+
+    public final void setSelfStudyResponse(MutableLiveData<Resource<SelfStudyResponse>> mutableLiveData) {
+        Intrinsics.checkNotNullParameter(mutableLiveData, "<set-?>");
+        this.selfStudyResponse = mutableLiveData;
+    }
+
+    public final MutableLiveData<Resource<SuccessResponse>> getDeleteSelfStudyResponse() {
+        return this.deleteSelfStudyResponse;
+    }
+
+    public final void setDeleteSelfStudyResponse(MutableLiveData<Resource<SuccessResponse>> mutableLiveData) {
+        Intrinsics.checkNotNullParameter(mutableLiveData, "<set-?>");
+        this.deleteSelfStudyResponse = mutableLiveData;
     }
 
     public final MutableLiveData<Resource<TutorialResponse>> getTutorialResponses() {
@@ -121,6 +144,147 @@ public final class EvaluationViewModel extends ViewModel {
         this.deleteModuleResponse = mutableLiveData;
     }
 
+    public static /* synthetic */ void getSelfStudy$default(EvaluationViewModel evaluationViewModel, String str, String str2, String str3, int i, Object obj) {
+        if ((i & 1) != 0) {
+            str = "";
+        }
+        if ((i & 2) != 0) {
+            str2 = "";
+        }
+        if ((i & 4) != 0) {
+            str3 = "";
+        }
+        evaluationViewModel.getSelfStudy(str, str2, str3);
+    }
+
+    public final void getSelfStudy(String filter, String sort, String semId) {
+        Intrinsics.checkNotNullParameter(filter, "filter");
+        Intrinsics.checkNotNullParameter(sort, "sort");
+        Intrinsics.checkNotNullParameter(semId, "semId");
+        this.selfStudyResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<SelfStudyResponse> singleObserveOn = this.evaluationRepository.getSelfStudyApiCall(new AssignmentRequest(filter, sort, semId)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<SelfStudyResponse, Unit> function1 = new Function1<SelfStudyResponse, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getSelfStudy.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(SelfStudyResponse selfStudyResponse) {
+                invoke2(selfStudyResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(SelfStudyResponse selfStudyResponse) {
+                EvaluationViewModel.this.getSelfStudyResponse().postValue(Resource.INSTANCE.success(selfStudyResponse));
+            }
+        };
+        Consumer<? super SelfStudyResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda1
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                EvaluationViewModel.getSelfStudy$lambda$0(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getSelfStudy.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                EvaluationViewModel.this.getSelfStudyResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda2
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                EvaluationViewModel.getSelfStudy$lambda$1(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSelfStudy$lambda$0(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSelfStudy$lambda$1(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final void deleteSelfStudy(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        this.deleteSelfStudyResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<SuccessResponse> singleObserveOn = this.evaluationRepository.deleteSelfStudyApiCall(id).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<SuccessResponse, Unit> function1 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteSelfStudy.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(SuccessResponse successResponse) {
+                invoke2(successResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(SuccessResponse successResponse) {
+                EvaluationViewModel.this.getDeleteSelfStudyResponse().postValue(Resource.INSTANCE.success(successResponse));
+            }
+        };
+        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda7
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                EvaluationViewModel.deleteSelfStudy$lambda$2(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteSelfStudy.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                EvaluationViewModel.this.getDeleteSelfStudyResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda8
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                EvaluationViewModel.deleteSelfStudy$lambda$3(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void deleteSelfStudy$lambda$2(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void deleteSelfStudy$lambda$3(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
     public static /* synthetic */ void getAssignment$default(EvaluationViewModel evaluationViewModel, String str, String str2, String str3, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "";
@@ -157,13 +321,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getAssignmentResponse().postValue(Resource.INSTANCE.success(assignmentResponse));
             }
         };
-        Consumer<? super AssignmentResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda9
+        Consumer<? super AssignmentResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda14
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getAssignment$lambda$0(function1, obj);
+                EvaluationViewModel.getAssignment$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getAssignment.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getAssignment.2
             {
                 super(1);
             }
@@ -179,22 +343,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getAssignmentResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda10
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda15
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getAssignment$lambda$1(function12, obj);
+                EvaluationViewModel.getAssignment$lambda$5(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getAssignment$lambda$0(Function1 tmp0, Object obj) {
+    public static final void getAssignment$lambda$4(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getAssignment$lambda$1(Function1 tmp0, Object obj) {
+    public static final void getAssignment$lambda$5(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -224,13 +388,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteResponse().postValue(Resource.INSTANCE.success(successResponse));
             }
         };
-        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda7
+        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteAssignment$lambda$2(function1, obj);
+                EvaluationViewModel.deleteAssignment$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteAssignment.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteAssignment.2
             {
                 super(1);
             }
@@ -246,22 +410,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda8
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteAssignment$lambda$3(function12, obj);
+                EvaluationViewModel.deleteAssignment$lambda$7(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteAssignment$lambda$2(Function1 tmp0, Object obj) {
+    public static final void deleteAssignment$lambda$6(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteAssignment$lambda$3(Function1 tmp0, Object obj) {
+    public static final void deleteAssignment$lambda$7(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -287,13 +451,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.examResponse.postValue(Resource.INSTANCE.success(seriesExamResponse));
             }
         };
-        Consumer<? super SeriesExamResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda12
+        Consumer<? super SeriesExamResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda16
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getExams$lambda$4(function1, obj);
+                EvaluationViewModel.getExams$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getExams.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getExams.2
             {
                 super(1);
             }
@@ -309,22 +473,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.examResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda13
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda17
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getExams$lambda$5(function12, obj);
+                EvaluationViewModel.getExams$lambda$9(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExams$lambda$4(Function1 tmp0, Object obj) {
+    public static final void getExams$lambda$8(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExams$lambda$5(Function1 tmp0, Object obj) {
+    public static final void getExams$lambda$9(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -354,13 +518,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteResponse().postValue(Resource.INSTANCE.success(successResponse));
             }
         };
-        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda1
+        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteExam$lambda$6(function1, obj);
+                EvaluationViewModel.deleteExam$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteExam.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteExam.2
             {
                 super(1);
             }
@@ -376,22 +540,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda2
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteExam$lambda$7(function12, obj);
+                EvaluationViewModel.deleteExam$lambda$11(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteExam$lambda$6(Function1 tmp0, Object obj) {
+    public static final void deleteExam$lambda$10(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteExam$lambda$7(Function1 tmp0, Object obj) {
+    public static final void deleteExam$lambda$11(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -416,13 +580,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getTutorialResponses().postValue(Resource.INSTANCE.success(tutorialResponse));
             }
         };
-        Consumer<? super TutorialResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda18
+        Consumer<? super TutorialResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda22
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getTutorials$lambda$8(function1, obj);
+                EvaluationViewModel.getTutorials$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getTutorials.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getTutorials.2
             {
                 super(1);
             }
@@ -438,22 +602,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getTutorialResponses().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda19
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda23
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getTutorials$lambda$9(function12, obj);
+                EvaluationViewModel.getTutorials$lambda$13(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getTutorials$lambda$8(Function1 tmp0, Object obj) {
+    public static final void getTutorials$lambda$12(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getTutorials$lambda$9(Function1 tmp0, Object obj) {
+    public static final void getTutorials$lambda$13(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -483,13 +647,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteTutorialResponse().postValue(Resource.INSTANCE.success(successResponse));
             }
         };
-        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda3
+        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteTutorial$lambda$10(function1, obj);
+                EvaluationViewModel.deleteTutorial$lambda$14(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteTutorial.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteTutorial.2
             {
                 super(1);
             }
@@ -505,22 +669,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteTutorialResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda4
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteTutorial$lambda$11(function12, obj);
+                EvaluationViewModel.deleteTutorial$lambda$15(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteTutorial$lambda$10(Function1 tmp0, Object obj) {
+    public static final void deleteTutorial$lambda$14(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteTutorial$lambda$11(Function1 tmp0, Object obj) {
+    public static final void deleteTutorial$lambda$15(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -545,13 +709,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getHomeworkResponse().postValue(Resource.INSTANCE.success(homeWorkResponse));
             }
         };
-        Consumer<? super HomeWorkResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda16
+        Consumer<? super HomeWorkResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda20
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getHomeWork$lambda$12(function1, obj);
+                EvaluationViewModel.getHomeWork$lambda$16(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getHomeWork.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getHomeWork.2
             {
                 super(1);
             }
@@ -567,22 +731,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getHomeworkResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda17
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda21
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getHomeWork$lambda$13(function12, obj);
+                EvaluationViewModel.getHomeWork$lambda$17(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getHomeWork$lambda$12(Function1 tmp0, Object obj) {
+    public static final void getHomeWork$lambda$16(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getHomeWork$lambda$13(Function1 tmp0, Object obj) {
+    public static final void getHomeWork$lambda$17(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -615,10 +779,10 @@ public final class EvaluationViewModel extends ViewModel {
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda0
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteHomeWork$lambda$14(function1, obj);
+                EvaluationViewModel.deleteHomeWork$lambda$18(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteHomeWork.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteHomeWork.2
             {
                 super(1);
             }
@@ -637,19 +801,19 @@ public final class EvaluationViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteHomeWork$lambda$15(function12, obj);
+                EvaluationViewModel.deleteHomeWork$lambda$19(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteHomeWork$lambda$14(Function1 tmp0, Object obj) {
+    public static final void deleteHomeWork$lambda$18(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteHomeWork$lambda$15(Function1 tmp0, Object obj) {
+    public static final void deleteHomeWork$lambda$19(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -674,13 +838,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.moduleExamResponse.postValue(Resource.INSTANCE.success(moduleTestResponse));
             }
         };
-        Consumer<? super ModuleTestResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda5
+        Consumer<? super ModuleTestResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getExams$lambda$16(function1, obj);
+                EvaluationViewModel.getExams$lambda$20(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getExams.4
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.getExams.4
             {
                 super(1);
             }
@@ -696,22 +860,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.moduleExamResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda6
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.getExams$lambda$17(function12, obj);
+                EvaluationViewModel.getExams$lambda$21(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExams$lambda$16(Function1 tmp0, Object obj) {
+    public static final void getExams$lambda$20(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getExams$lambda$17(Function1 tmp0, Object obj) {
+    public static final void getExams$lambda$21(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -741,13 +905,13 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteModuleResponse().postValue(Resource.INSTANCE.success(successResponse));
             }
         };
-        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda14
+        Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda18
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteModuleExam$lambda$18(function1, obj);
+                EvaluationViewModel.deleteModuleExam$lambda$22(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteModuleExam.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel.deleteModuleExam.2
             {
                 super(1);
             }
@@ -763,22 +927,22 @@ public final class EvaluationViewModel extends ViewModel {
                 EvaluationViewModel.this.getDeleteModuleResponse().postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda15
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.evaluation.EvaluationViewModel$$ExternalSyntheticLambda19
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                EvaluationViewModel.deleteModuleExam$lambda$19(function12, obj);
+                EvaluationViewModel.deleteModuleExam$lambda$23(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteModuleExam$lambda$18(Function1 tmp0, Object obj) {
+    public static final void deleteModuleExam$lambda$22(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void deleteModuleExam$lambda$19(Function1 tmp0, Object obj) {
+    public static final void deleteModuleExam$lambda$23(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }

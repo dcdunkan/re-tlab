@@ -1,7 +1,6 @@
 package in.etuwa.app.data.model.examregister;
 
 import androidx.core.app.NotificationCompat;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
@@ -103,6 +102,7 @@ public final /* data */ class ExamUpdate {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v13, types: [int] */
     /* JADX WARN: Type inference failed for: r1v11, types: [int] */
     /* JADX WARN: Type inference failed for: r1v12 */
     /* JADX WARN: Type inference failed for: r1v13 */

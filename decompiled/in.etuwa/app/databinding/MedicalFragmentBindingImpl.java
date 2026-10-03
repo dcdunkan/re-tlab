@@ -65,7 +65,7 @@ public class MedicalFragmentBindingImpl extends MedicalFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (139 != variableId) {
+        if (140 != variableId) {
             return false;
         }
         setMedicalViewModel((MedicalViewModel) variable);

@@ -34,6 +34,7 @@ import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.result.assignment.AssignmentResultFragment;
 import in.etuwa.app.ui.result.internal.InternalResultFragment;
 import in.etuwa.app.ui.result.moduletest.ResultModuleTestFragment;
+import in.etuwa.app.ui.result.selfstudy.SelfStudyResultFragment;
 import in.etuwa.app.ui.result.session.SessionalFragment;
 import in.etuwa.app.ui.result.tutorials.TutorialResultFragment;
 import in.etuwa.app.ui.result.university.UniversityAdapter;
@@ -267,7 +268,7 @@ public final class ResultFragment extends BaseFragment implements SemListDialog.
         ViewPager2 viewPager2;
         TextView textView;
         TabLayout tabLayout;
-        ViewPager2 viewPager22;
+        ViewPager2 viewPager3;
         TextView textView2;
         TextView textView3;
         FragmentActivity activity = getActivity();
@@ -304,15 +305,15 @@ public final class ResultFragment extends BaseFragment implements SemListDialog.
         Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
         this.adapter = new ResultAdapter(childFragmentManager, getViewLifecycleOwner().getLifecycle());
         ResultFragmentBinding resultFragmentBinding4 = get_binding();
-        if (resultFragmentBinding4 != null && (viewPager22 = resultFragmentBinding4.resultPager) != null) {
+        if (resultFragmentBinding4 != null && (viewPager3 = resultFragmentBinding4.resultPager) != null) {
             ResultAdapter resultAdapter = this.adapter;
             if (resultAdapter == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("adapter");
                 resultAdapter = null;
             }
-            viewPager22.setAdapter(resultAdapter);
-            viewPager22.setOffscreenPageLimit(1);
-            viewPager22.setPageTransformer(new ViewPager2.PageTransformer() { // from class: in.etuwa.app.ui.result.ResultFragment$$ExternalSyntheticLambda6
+            viewPager3.setAdapter(resultAdapter);
+            viewPager3.setOffscreenPageLimit(1);
+            viewPager3.setPageTransformer(new ViewPager2.PageTransformer() { // from class: in.etuwa.app.ui.result.ResultFragment$$ExternalSyntheticLambda6
                 @Override // androidx.viewpager2.widget.ViewPager2.PageTransformer
                 public final void transformPage(View view, float f) {
                     ResultFragment.setUp$lambda$5$lambda$4(view, f);
@@ -544,20 +545,31 @@ public final class ResultFragment extends BaseFragment implements SemListDialog.
                 ViewParent parent;
                 ChipGroup chipGroup3;
                 super.onPageSelected(position);
-                if (position == 0) {
-                    i = R.id.chip_assignment;
-                } else if (position == 1) {
-                    i = R.id.chip_series;
-                } else if (position == 2) {
-                    i = R.id.chip_module;
-                } else if (position == 3) {
-                    i = R.id.chip_tutorial;
-                } else if (position == 4) {
-                    i = R.id.chip_internal;
-                } else if (position == 5) {
-                    i = R.id.chip_university;
-                } else {
-                    i = R.id.chip_assignment;
+                switch (position) {
+                    case 0:
+                        i = R.id.chip_assignment;
+                        break;
+                    case 1:
+                        i = R.id.chip_selfstudy;
+                        break;
+                    case 2:
+                        i = R.id.chip_series;
+                        break;
+                    case 3:
+                        i = R.id.chip_module;
+                        break;
+                    case 4:
+                        i = R.id.chip_tutorial;
+                        break;
+                    case 5:
+                        i = R.id.chip_internal;
+                        break;
+                    case 6:
+                        i = R.id.chip_university;
+                        break;
+                    default:
+                        i = R.id.chip_assignment;
+                        break;
                 }
                 ResultFragmentBinding resultFragmentBinding3 = ResultFragment.this.get_binding();
                 if (resultFragmentBinding3 != null && (chipGroup3 = resultFragmentBinding3.chipGroupResults) != null) {
@@ -580,16 +592,18 @@ public final class ResultFragment extends BaseFragment implements SemListDialog.
         Intrinsics.checkNotNullParameter(group, "group");
         int i2 = 0;
         if (i != R.id.chip_assignment) {
-            if (i == R.id.chip_series) {
+            if (i == R.id.chip_selfstudy) {
                 i2 = 1;
-            } else if (i == R.id.chip_module) {
+            } else if (i == R.id.chip_series) {
                 i2 = 2;
-            } else if (i == R.id.chip_tutorial) {
+            } else if (i == R.id.chip_module) {
                 i2 = 3;
-            } else if (i == R.id.chip_internal) {
+            } else if (i == R.id.chip_tutorial) {
                 i2 = 4;
-            } else if (i == R.id.chip_university) {
+            } else if (i == R.id.chip_internal) {
                 i2 = 5;
+            } else if (i == R.id.chip_university) {
+                i2 = 6;
             }
         }
         ResultFragmentBinding resultFragmentBinding = this$0.get_binding();
@@ -632,6 +646,10 @@ public final class ResultFragment extends BaseFragment implements SemListDialog.
         if (Intrinsics.areEqual(this.frag, "result")) {
             if (fragmentFindFragmentByTag instanceof AssignmentResultFragment) {
                 ((AssignmentResultFragment) fragmentFindFragmentByTag).onSemesterSelected(id, semName);
+                return;
+            }
+            if (fragmentFindFragmentByTag instanceof SelfStudyResultFragment) {
+                ((SelfStudyResultFragment) fragmentFindFragmentByTag).onSemesterSelected(id, semName);
                 return;
             }
             if (fragmentFindFragmentByTag instanceof SessionalFragment) {

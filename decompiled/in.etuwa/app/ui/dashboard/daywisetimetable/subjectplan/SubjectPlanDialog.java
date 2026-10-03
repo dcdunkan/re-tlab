@@ -24,7 +24,6 @@ import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.chat.reply.CommentReplyDialogKt;
 import in.etuwa.app.ui.dashboard.daywisetimetable.DayWiseTimeTableFragment;
-import in.etuwa.app.ui.dashboard.daywisetimetable.subjectplan.SubjectPlanAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;

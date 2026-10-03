@@ -9,7 +9,6 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.databinding.ItemLeaveDateBinding;
-import in.etuwa.app.ui.hostel.attendance.parent.approveview.LeaveDateAdapter;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -146,7 +145,9 @@ public final class LeaveDateAdapter extends RecyclerView.Adapter<DateViewHolder>
             Intrinsics.checkNotNullParameter(this$0, "this$0");
             Intrinsics.checkNotNullParameter(this$1, "this$1");
             Intrinsics.checkNotNullParameter(item, "$item");
-            this$0.binding.checkboxDate.setChecked(!(((Boolean) this$1.checkedStates.get(item.getId())) != null ? r1.booleanValue() : false));
+            MaterialCheckBox materialCheckBox = this$0.binding.checkboxDate;
+            Boolean bool = (Boolean) this$1.checkedStates.get(item.getId());
+            materialCheckBox.setChecked(!(bool != null ? bool.booleanValue() : false));
         }
     }
 
@@ -162,46 +163,46 @@ public final class LeaveDateAdapter extends RecyclerView.Adapter<DateViewHolder>
 
         /* JADX INFO: Access modifiers changed from: private */
         public final String formatDate(String date) {
-            Object objM1430constructorimpl;
+            Object objM1488constructorimpl;
             try {
                 Result.Companion companion = Result.INSTANCE;
                 Companion companion2 = this;
                 SimpleDateFormat simpleDateFormat = LeaveDateAdapter.fullFormat;
                 Date date2 = LeaveDateAdapter.inputFormat.parse(date);
                 Intrinsics.checkNotNull(date2);
-                objM1430constructorimpl = Result.m1430constructorimpl(simpleDateFormat.format(date2));
+                objM1488constructorimpl = Result.m1488constructorimpl(simpleDateFormat.format(date2));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.INSTANCE;
-                objM1430constructorimpl = Result.m1430constructorimpl(ResultKt.createFailure(th));
+                objM1488constructorimpl = Result.m1488constructorimpl(ResultKt.createFailure(th));
             }
             Object obj = date;
-            if (!Result.m1436isFailureimpl(objM1430constructorimpl)) {
-                obj = objM1430constructorimpl;
+            if (!Result.m1494isFailureimpl(objM1488constructorimpl)) {
+                obj = objM1488constructorimpl;
             }
             return (String) obj;
         }
 
         private final String getDayNumber(String date) {
-            Object objM1430constructorimpl;
+            Object objM1488constructorimpl;
             try {
                 Result.Companion companion = Result.INSTANCE;
                 Companion companion2 = this;
                 SimpleDateFormat simpleDateFormat = LeaveDateAdapter.dayFormat;
                 Date date2 = LeaveDateAdapter.inputFormat.parse(date);
                 Intrinsics.checkNotNull(date2);
-                objM1430constructorimpl = Result.m1430constructorimpl(simpleDateFormat.format(date2));
+                objM1488constructorimpl = Result.m1488constructorimpl(simpleDateFormat.format(date2));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.INSTANCE;
-                objM1430constructorimpl = Result.m1430constructorimpl(ResultKt.createFailure(th));
+                objM1488constructorimpl = Result.m1488constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m1436isFailureimpl(objM1430constructorimpl)) {
-                objM1430constructorimpl = "";
+            if (Result.m1494isFailureimpl(objM1488constructorimpl)) {
+                objM1488constructorimpl = "";
             }
-            return (String) objM1430constructorimpl;
+            return (String) objM1488constructorimpl;
         }
 
         private final String getMonthName(String date) {
-            Object objM1430constructorimpl;
+            Object objM1488constructorimpl;
             try {
                 Result.Companion companion = Result.INSTANCE;
                 Companion companion2 = this;
@@ -212,15 +213,15 @@ public final class LeaveDateAdapter extends RecyclerView.Adapter<DateViewHolder>
                 Intrinsics.checkNotNullExpressionValue(str, "monthFormat.format(inputFormat.parse(date)!!)");
                 String upperCase = str.toUpperCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
-                objM1430constructorimpl = Result.m1430constructorimpl(upperCase);
+                objM1488constructorimpl = Result.m1488constructorimpl(upperCase);
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.INSTANCE;
-                objM1430constructorimpl = Result.m1430constructorimpl(ResultKt.createFailure(th));
+                objM1488constructorimpl = Result.m1488constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m1436isFailureimpl(objM1430constructorimpl)) {
-                objM1430constructorimpl = "";
+            if (Result.m1494isFailureimpl(objM1488constructorimpl)) {
+                objM1488constructorimpl = "";
             }
-            return (String) objM1430constructorimpl;
+            return (String) objM1488constructorimpl;
         }
     }
 }

@@ -28,6 +28,7 @@ public abstract class ResultFragmentBinding extends ViewDataBinding {
     public final ChipGroup chipGroupResults;
     public final Chip chipInternal;
     public final Chip chipModule;
+    public final Chip chipSelfstudy;
     public final Chip chipSeries;
     public final Chip chipTutorial;
     public final Chip chipUniversity;
@@ -48,7 +49,7 @@ public abstract class ResultFragmentBinding extends ViewDataBinding {
 
     public abstract void setResultViewModel(ResultViewModel resultViewModel);
 
-    protected ResultFragmentBinding(Object _bindingComponent, View _root, int _localFieldCount, AppBarLayout appBarLayout, CardView cardLiveTv, Chip chipAssignment, ChipGroup chipGroupResults, Chip chipInternal, Chip chipModule, Chip chipSeries, Chip chipTutorial, Chip chipUniversity, HorizontalScrollView hrView, TextView internalSemText, ImageView ivFilter, ViewPager2 resultPager, View resultView, TextView tvResults, TextView tvUniResults, LinearLayout uniResultView, View uniView, ViewPager univPager, TabLayout univTabs) {
+    protected ResultFragmentBinding(Object _bindingComponent, View _root, int _localFieldCount, AppBarLayout appBarLayout, CardView cardLiveTv, Chip chipAssignment, ChipGroup chipGroupResults, Chip chipInternal, Chip chipModule, Chip chipSelfstudy, Chip chipSeries, Chip chipTutorial, Chip chipUniversity, HorizontalScrollView hrView, TextView internalSemText, ImageView ivFilter, ViewPager2 resultPager, View resultView, TextView tvResults, TextView tvUniResults, LinearLayout uniResultView, View uniView, ViewPager univPager, TabLayout univTabs) {
         super(_bindingComponent, _root, _localFieldCount);
         this.appBarLayout = appBarLayout;
         this.cardLiveTv = cardLiveTv;
@@ -56,6 +57,7 @@ public abstract class ResultFragmentBinding extends ViewDataBinding {
         this.chipGroupResults = chipGroupResults;
         this.chipInternal = chipInternal;
         this.chipModule = chipModule;
+        this.chipSelfstudy = chipSelfstudy;
         this.chipSeries = chipSeries;
         this.chipTutorial = chipTutorial;
         this.chipUniversity = chipUniversity;

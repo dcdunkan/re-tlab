@@ -65,7 +65,7 @@ public class FragmentPositionHeldBindingImpl extends FragmentPositionHeldBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (166 != variableId) {
+        if (170 != variableId) {
             return false;
         }
         setPositionHeldViewModel((PositionHeldViewModel) variable);

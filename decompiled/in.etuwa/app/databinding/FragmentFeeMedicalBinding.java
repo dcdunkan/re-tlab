@@ -3,6 +3,7 @@ package in.etuwa.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.databinding.Bindable;
@@ -14,21 +15,27 @@ import in.etuwa.app.ui.feemedical.FeeMedicalViewModel;
 
 /* JADX INFO: loaded from: classes3.dex */
 public abstract class FragmentFeeMedicalBinding extends ViewDataBinding {
+    public final FrameLayout errorLyt;
+    public final TextView errorTv;
 
     @Bindable
     protected FeeMedicalViewModel mFeeMedicalViewModel;
     public final TextView payFeeMedicalBtn;
     public final RecyclerView rvFeeMedical;
     public final LinearLayout swipeLayout;
+    public final TextView toolbar;
     public final TextView tvFeeMedicalTotal;
 
     public abstract void setFeeMedicalViewModel(FeeMedicalViewModel feeMedicalViewModel);
 
-    protected FragmentFeeMedicalBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView payFeeMedicalBtn, RecyclerView rvFeeMedical, LinearLayout swipeLayout, TextView tvFeeMedicalTotal) {
+    protected FragmentFeeMedicalBinding(Object _bindingComponent, View _root, int _localFieldCount, FrameLayout errorLyt, TextView errorTv, TextView payFeeMedicalBtn, RecyclerView rvFeeMedical, LinearLayout swipeLayout, TextView toolbar, TextView tvFeeMedicalTotal) {
         super(_bindingComponent, _root, _localFieldCount);
+        this.errorLyt = errorLyt;
+        this.errorTv = errorTv;
         this.payFeeMedicalBtn = payFeeMedicalBtn;
         this.rvFeeMedical = rvFeeMedical;
         this.swipeLayout = swipeLayout;
+        this.toolbar = toolbar;
         this.tvFeeMedicalTotal = tvFeeMedicalTotal;
     }
 

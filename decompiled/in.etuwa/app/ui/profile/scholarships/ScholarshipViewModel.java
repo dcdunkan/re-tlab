@@ -70,7 +70,7 @@ public final class ScholarshipViewModel extends ViewModel implements KoinCompone
                 ScholarshipViewModel.getScholarshipData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.scholarships.ScholarshipViewModel.getScholarshipData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.scholarships.ScholarshipViewModel.getScholarshipData.2
             {
                 super(1);
             }
@@ -89,7 +89,7 @@ public final class ScholarshipViewModel extends ViewModel implements KoinCompone
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.scholarships.ScholarshipViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ScholarshipViewModel.getScholarshipData$lambda$1(function12, obj);
+                ScholarshipViewModel.getScholarshipData$lambda$1(function2, obj);
             }
         }));
     }
@@ -137,7 +137,7 @@ public final class ScholarshipViewModel extends ViewModel implements KoinCompone
                 ScholarshipViewModel.deleteScholarshipData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.scholarships.ScholarshipViewModel.deleteScholarshipData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.scholarships.ScholarshipViewModel.deleteScholarshipData.2
             {
                 super(1);
             }
@@ -156,7 +156,7 @@ public final class ScholarshipViewModel extends ViewModel implements KoinCompone
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.scholarships.ScholarshipViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ScholarshipViewModel.deleteScholarshipData$lambda$3(function12, obj);
+                ScholarshipViewModel.deleteScholarshipData$lambda$3(function2, obj);
             }
         }));
     }

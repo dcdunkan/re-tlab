@@ -12,15 +12,17 @@ import in.etuwa.app.ui.dashboard.maintenance.MaintenanceViewModel;
 
 /* JADX INFO: loaded from: classes3.dex */
 public abstract class DialogMmaintenanceBinding extends ViewDataBinding {
+    public final TextView btnOpenWeb;
     public final TextView closeBtn;
 
     @Bindable
     protected MaintenanceViewModel mMaintenanceViewModel;
 
-    public abstract void setMaintenanceViewModel(MaintenanceViewModel MaintenanceViewModel);
+    public abstract void setMaintenanceViewModel(MaintenanceViewModel maintenanceViewModel);
 
-    protected DialogMmaintenanceBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView closeBtn) {
+    protected DialogMmaintenanceBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView btnOpenWeb, TextView closeBtn) {
         super(_bindingComponent, _root, _localFieldCount);
+        this.btnOpenWeb = btnOpenWeb;
         this.closeBtn = closeBtn;
     }
 

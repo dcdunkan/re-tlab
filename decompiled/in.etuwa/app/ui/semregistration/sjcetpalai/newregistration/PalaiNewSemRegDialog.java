@@ -188,7 +188,7 @@ public final class PalaiNewSemRegDialog extends BaseDialog {
         this.backDetails = "";
         this.honor = "";
         final PalaiNewSemRegDialog palaiNewSemRegDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog$spinnerSem$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog$spinnerSem$2
             {
                 super(0);
             }
@@ -210,10 +210,10 @@ public final class PalaiNewSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CounsellingTypeSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = palaiNewSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CounsellingTypeSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CounsellingTypeSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog$spinnerRegistered$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog$spinnerRegistered$2
             {
                 super(0);
             }
@@ -235,10 +235,10 @@ public final class PalaiNewSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CounsellingStatusSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = palaiNewSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CounsellingStatusSpinnerAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CounsellingStatusSpinnerAdapter.class), b3, function2);
             }
         });
-        final Function0<ParametersHolder> function04 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog$spinnerBackPaper$2
+        final Function0<ParametersHolder> function3 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog$spinnerBackPaper$2
             {
                 super(0);
             }
@@ -260,7 +260,7 @@ public final class PalaiNewSemRegDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final CounsellingStatusSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = palaiNewSemRegDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CounsellingStatusSpinnerAdapter.class), b4, function04);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(CounsellingStatusSpinnerAdapter.class), b4, function3);
             }
         });
     }

@@ -3,11 +3,13 @@ package in.etuwa.app.ui.newquiz.viewresult;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.itextpdf.forms.xfdf.XfdfConstants;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.R;
@@ -16,8 +18,10 @@ import in.etuwa.app.data.model.quiz.result.filetype.QuizResultFile;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import java.util.ArrayList;
+import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: QuizUploadResultAdapter.kt */
 /* JADX INFO: loaded from: classes5.dex */
@@ -141,20 +145,73 @@ public final class QuizUploadResultAdapter extends RecyclerView.Adapter<BaseView
         }
 
         /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-        /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-        /* JADX WARN: Removed duplicated region for block: B:31:0x00a1  */
-        /* JADX WARN: Removed duplicated region for block: B:35:0x00b7  */
-        /* JADX WARN: Removed duplicated region for block: B:36:0x00c4  */
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-            To view partially-correct code enable 'Show inconsistent code' option in preferences
-        */
-        private final void addFileView(final in.etuwa.app.data.model.quiz.result.filetype.QuizResultFile r8, android.widget.LinearLayout r9) {
-            /*
-                Method dump skipped, instruction units count: 258
-                To view this dump change 'Code comments level' option to 'DEBUG'
-            */
-            throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.newquiz.viewresult.QuizUploadResultAdapter.ViewHolder.addFileView(in.etuwa.app.data.model.quiz.result.filetype.QuizResultFile, android.widget.LinearLayout):void");
+        /* JADX WARN: Code duplicated, block: B:31:0x00a1  */
+        /* JADX WARN: Code duplicated, block: B:35:0x00b7  */
+        /* JADX WARN: Code duplicated, block: B:36:0x00c4  */
+        private final void addFileView(final QuizResultFile file, LinearLayout container) {
+            String strSubstringAfterLast;
+            View viewInflate = LayoutInflater.from(this.itemView.getContext()).inflate(R.layout.quiz_file_item, (ViewGroup) container, false);
+            TextView textView = (TextView) viewInflate.findViewById(R.id.file_name);
+            TextView textView2 = (TextView) viewInflate.findViewById(R.id.file_type);
+            ImageView imageView = (ImageView) viewInflate.findViewById(R.id.file_icon);
+            ImageView imageView2 = (ImageView) viewInflate.findViewById(R.id.file_download);
+            String name = file.getName();
+            if (name == null) {
+                name = "Unknown file";
+            }
+            textView.setText(name);
+            String name2 = file.getName();
+            String str = "";
+            if (name2 != null && (strSubstringAfterLast = StringsKt.substringAfterLast(name2, ".", "")) != null) {
+                str = strSubstringAfterLast;
+            }
+            String lowerCase = str.toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            switch (lowerCase) {
+                case "doc":
+                    textView2.setText("Word Document");
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+                case "jpg":
+                    textView2.setText("Image");
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+                case "pdf":
+                    textView2.setText("PDF Document");
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+                case "png":
+                    textView2.setText("Image");
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+                case "docx":
+                    textView2.setText("Word Document");
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+                case "jpeg":
+                    textView2.setText("Image");
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+                default:
+                    textView2.setText(XfdfConstants.FILE);
+                    imageView.setImageResource(R.drawable.baseline_attach_file_24);
+                    break;
+            }
+            final QuizUploadResultAdapter quizUploadResultAdapter = this.this$0;
+            viewInflate.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.newquiz.viewresult.QuizUploadResultAdapter$ViewHolder$$ExternalSyntheticLambda0
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    QuizUploadResultAdapter.ViewHolder.addFileView$lambda$4(file, quizUploadResultAdapter, view);
+                }
+            });
+            final QuizUploadResultAdapter quizUploadResultAdapter2 = this.this$0;
+            imageView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.newquiz.viewresult.QuizUploadResultAdapter$ViewHolder$$ExternalSyntheticLambda1
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    QuizUploadResultAdapter.ViewHolder.addFileView$lambda$6(file, quizUploadResultAdapter2, view);
+                }
+            });
+            container.addView(viewInflate);
         }
 
         /* JADX INFO: Access modifiers changed from: private */

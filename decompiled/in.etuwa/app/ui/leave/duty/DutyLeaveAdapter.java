@@ -12,7 +12,7 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.leave.duty.DutyLeave;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.leave.duty.DutyLeaveAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -104,7 +104,7 @@ public final class DutyLeaveAdapter extends RecyclerView.Adapter<BaseViewHolder>
                 Intrinsics.checkNotNullExpressionValue(obj, "leaves[position]");
                 final DutyLeave dutyLeave = (DutyLeave) obj;
                 this.name.setText(dutyLeave.getName());
-                if (Intrinsics.areEqual(dutyLeave.getType(), "1")) {
+                if (Intrinsics.areEqual(dutyLeave.getType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                     this.dutyType.setText("Full Day");
                 } else {
                     this.dutyType.setText("Hour");

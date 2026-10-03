@@ -9,6 +9,7 @@ public final class AppConstant {
     public static final String BUSS_PASS_PATH = "/etlab/buspass/";
     public static final String CIRCULAR_PATH = "/etlab/circulars/";
     public static final String COLLEGE_LIST_BASE_URL = "https://etlab.in/api/";
+    public static final String DOWNLOADS_PATH = "/etlab/downloads/";
     public static final long DURATION = 500;
     public static final String ENTER_ANIMATION = "";
     public static final String ERROR_MSG = "Something Went Wrong!!";

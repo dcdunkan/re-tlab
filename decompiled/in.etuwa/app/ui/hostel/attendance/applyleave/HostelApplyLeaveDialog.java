@@ -139,7 +139,7 @@ public final class HostelApplyLeaveDialog extends BaseDialog {
         this.type = "";
         this.dateType = "";
         final HostelApplyLeaveDialog hostelApplyLeaveDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -161,10 +161,10 @@ public final class HostelApplyLeaveDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final HostelLeaveTypeSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = hostelApplyLeaveDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelLeaveTypeSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(HostelLeaveTypeSpinnerAdapter.class), b2, function1);
             }
         });
-        final Function0<ParametersHolder> function03 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveDialog$spinnerDateTypeAdapter$2
+        final Function0<ParametersHolder> function2 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.hostel.attendance.applyleave.HostelApplyLeaveDialog$spinnerDateTypeAdapter$2
             {
                 super(0);
             }
@@ -186,7 +186,7 @@ public final class HostelApplyLeaveDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final SpinnerDateTypeAdapter invoke() {
                 ComponentCallbacks componentCallbacks = hostelApplyLeaveDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SpinnerDateTypeAdapter.class), b3, function03);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SpinnerDateTypeAdapter.class), b3, function2);
             }
         });
     }

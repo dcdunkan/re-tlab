@@ -95,7 +95,7 @@ public class ViewMvjceSemRegDialogBindingImpl extends ViewMvjceSemRegDialogBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (246 != variableId) {
+        if (252 != variableId) {
             return false;
         }
         setViewMvjceSemRegViewModel((ViewMvjceSemRegViewModel) variable);

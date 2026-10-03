@@ -32,7 +32,7 @@ import in.etuwa.app.databinding.FragmentFeePartialBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.feepartial.kmea.FeeListAdapter;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -59,7 +59,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeListFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeListFragment extends BaseFragment implements FeeListAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -201,7 +201,7 @@ public final class FeeListFragment extends BaseFragment implements FeeListAdapte
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b4, b5);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.feepartial.kmea.FeeListFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -223,7 +223,7 @@ public final class FeeListFragment extends BaseFragment implements FeeListAdapte
             @Override // kotlin.jvm.functions.Function0
             public final FeePartialSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = feeListFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeePartialSpinnerAdapter.class), b6, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeePartialSpinnerAdapter.class), b6, function1);
             }
         });
         this.selected = new ArrayList();
@@ -382,7 +382,7 @@ public final class FeeListFragment extends BaseFragment implements FeeListAdapte
         this$0.list2.clear();
         this$0.list2.addAll(this$0.getAdapter().getItems());
         HashMap map = FeeCollection;
-        map.put("payment", "1");
+        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         map.put("batch_id", this$0.getPreference().getBatchId());
         int size = this$0.list2.size() - 1;
         if (size >= 0) {
@@ -508,6 +508,7 @@ public final class FeeListFragment extends BaseFragment implements FeeListAdapte
     /* JADX WARN: Multi-variable type inference failed */
     public static final void listenSpinnerResponse$lambda$4(FeeListFragment this$0, Resource resource) {
         RecyclerView rvFee;
+        RecyclerView rvFee2;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -545,17 +546,17 @@ public final class FeeListFragment extends BaseFragment implements FeeListAdapte
                     this$0 = Unit.INSTANCE;
                 } else {
                     FragmentFeePartialBinding fragmentFeePartialBinding2 = this$0.get_binding();
-                    this$0 = this$0;
-                    if (fragmentFeePartialBinding2 != null) {
-                        RecyclerView rvFee2 = fragmentFeePartialBinding2.rvFee;
+                    if (fragmentFeePartialBinding2 != null && (rvFee2 = fragmentFeePartialBinding2.rvFee) != null) {
                         this$0 = this$0;
-                        if (rvFee2 != null) {
-                            Intrinsics.checkNotNullExpressionValue(rvFee2, "rvFee");
-                            ToastExtKt.showErrorToast(rvFee2, "network error");
-                            this$0 = Unit.INSTANCE;
-                        }
+                        this$0 = this$0;
+                        Intrinsics.checkNotNullExpressionValue(rvFee2, "rvFee");
+                        ToastExtKt.showErrorToast(rvFee2, "network error");
+                        this$0 = Unit.INSTANCE;
                     }
                 }
+                this$0 = this$0;
+                this$0 = this$0;
+                this$0 = this$0;
             } catch (NullPointerException unused) {
                 FragmentFeePartialBinding fragmentFeePartialBinding3 = this$0.get_binding();
                 if (fragmentFeePartialBinding3 == null || (rvFee = fragmentFeePartialBinding3.rvFee) == null) {

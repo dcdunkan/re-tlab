@@ -28,9 +28,19 @@ public interface SharedPrefManagerHelper {
 
     boolean getFeeStatus();
 
+    boolean getHasAbcEdit();
+
+    boolean getHasAcademicPartial();
+
+    boolean getHasHostelPartial();
+
+    boolean getHasTransportPartial();
+
     int getHostel();
 
     String getHostelStatus();
+
+    boolean getIsStudentLeave();
 
     boolean getLogin();
 
@@ -78,6 +88,10 @@ public interface SharedPrefManagerHelper {
 
     String getVersionCode();
 
+    void setAbcEdit(boolean status);
+
+    void setAcademicPartial(boolean status);
+
     void setAttendancePercentage(String status);
 
     void setClg(boolean clg, int id, String url, String regUrl);
@@ -88,7 +102,11 @@ public interface SharedPrefManagerHelper {
 
     void setFeeStatus(boolean status);
 
+    void setHostelPartial(boolean status);
+
     void setHostelStatus(int user_hostel, String user_hostel_status);
+
+    void setIsStudentLeave(boolean status);
 
     void setLogin(String token, String userType, int userHostel, String userHostelStatus, String userProName, String userYear, String userUniv, String userImg, String semName, String semId, String course, String uName, String passkey, int startYear, int endYear, String batchId);
 
@@ -107,6 +125,8 @@ public interface SharedPrefManagerHelper {
     void setRefreshToken(String token);
 
     void setSurveyStatus(boolean status);
+
+    void setTransportPartial(boolean status);
 
     void setUpdateUserData(String batchId, String semId, String semName, String hostelStatus, int hostel, String course, String img);
 

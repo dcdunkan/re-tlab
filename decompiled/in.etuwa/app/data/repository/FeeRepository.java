@@ -15,6 +15,7 @@ import io.reactivex.Single;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
+import retrofit2.Response;
 
 /* JADX INFO: compiled from: FeeRepository.kt */
 /* JADX INFO: loaded from: classes3.dex */
@@ -67,8 +68,8 @@ public final class FeeRepository {
         return this.apiHelper.getFeeHeadApiCall();
     }
 
-    public final Single<DashResponse> getDashApiCall() {
-        return this.apiHelper.getDashApiCall();
+    public final Single<Response<DashResponse>> getDashApiCall(String etag) {
+        return this.apiHelper.getDashApiCall(etag);
     }
 
     public final Single<GatewayDetailsResponse> getGatewayDetailsApiCall() {

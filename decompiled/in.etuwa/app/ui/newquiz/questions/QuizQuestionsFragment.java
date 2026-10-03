@@ -41,6 +41,7 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentQuizQuestionsBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -367,11 +368,11 @@ public final class QuizQuestionsFragment extends BaseFragment {
             this$0.option = "0";
             this$0.optionAnswer = "0";
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_2) {
-            this$0.option = "1";
-            this$0.optionAnswer = "1";
+            this$0.option = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
+            this$0.optionAnswer = StudentLeaveAdapter.LEAVE_TYPE_ADVANCE;
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_3) {
-            this$0.option = ExifInterface.GPS_MEASUREMENT_2D;
-            this$0.optionAnswer = ExifInterface.GPS_MEASUREMENT_2D;
+            this$0.option = "2";
+            this$0.optionAnswer = "2";
         } else if (radioGroup.getCheckedRadioButtonId() == R.id.option_4) {
             this$0.option = ExifInterface.GPS_MEASUREMENT_3D;
             this$0.optionAnswer = ExifInterface.GPS_MEASUREMENT_3D;
@@ -416,7 +417,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
             this$0.i++;
             ArrayList<QuestionsNew> arrayList2 = this$0.quizResponse;
             Intrinsics.checkNotNull(arrayList2);
-            if (Intrinsics.areEqual(arrayList2.get(this$0.i - 1).getQuestionType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+            if (Intrinsics.areEqual(arrayList2.get(this$0.i - 1).getQuestionType(), "2")) {
                 List<String> list = this$0.quizAnswers;
                 int i2 = this$0.i - 1;
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding2 = this$0.get_binding();
@@ -546,7 +547,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
             }
             ArrayList<QuestionsNew> arrayList10 = this$0.quizResponse;
             Intrinsics.checkNotNull(arrayList10);
-            if (Intrinsics.areEqual(arrayList10.get(this$0.i).getQuestionType(), "1")) {
+            if (Intrinsics.areEqual(arrayList10.get(this$0.i).getQuestionType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                 if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "")) {
                     FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding20 = this$0.get_binding();
                     if (fragmentQuizQuestionsBinding20 != null && (radioGroup = fragmentQuizQuestionsBinding20.quizQuestionsMultiple) != null) {
@@ -558,13 +559,13 @@ public final class QuizQuestionsFragment extends BaseFragment {
                     if (radioButton != null) {
                         radioButton.setChecked(true);
                     }
-                } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "1")) {
+                } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                     FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding22 = this$0.get_binding();
                     RadioButton radioButton2 = fragmentQuizQuestionsBinding22 != null ? fragmentQuizQuestionsBinding22.option2 : null;
                     if (radioButton2 != null) {
                         radioButton2.setChecked(true);
                     }
-                } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), ExifInterface.GPS_MEASUREMENT_2D)) {
+                } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "2")) {
                     FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding23 = this$0.get_binding();
                     RadioButton radioButton3 = fragmentQuizQuestionsBinding23 != null ? fragmentQuizQuestionsBinding23.option3 : null;
                     if (radioButton3 != null) {
@@ -829,7 +830,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
             }
             ArrayList<QuestionsNew> arrayList29 = this$0.quizResponse;
             Intrinsics.checkNotNull(arrayList29);
-            if (Intrinsics.areEqual(arrayList29.get(this$0.i).getQuestionType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+            if (Intrinsics.areEqual(arrayList29.get(this$0.i).getQuestionType(), "2")) {
                 if (!Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "")) {
                     FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding64 = this$0.get_binding();
                     if (fragmentQuizQuestionsBinding64 != null && (textInputEditText2 = fragmentQuizQuestionsBinding64.etDescriptive) != null) {
@@ -1010,7 +1011,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
         }
         ArrayList<QuestionsNew> arrayList7 = this$0.quizResponse;
         Intrinsics.checkNotNull(arrayList7);
-        if (Intrinsics.areEqual(arrayList7.get(this$0.i).getQuestionType(), "1")) {
+        if (Intrinsics.areEqual(arrayList7.get(this$0.i).getQuestionType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "")) {
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding15 = this$0.get_binding();
                 if (fragmentQuizQuestionsBinding15 != null && (radioGroup = fragmentQuizQuestionsBinding15.quizQuestionsMultiple) != null) {
@@ -1022,13 +1023,13 @@ public final class QuizQuestionsFragment extends BaseFragment {
                 if (radioButton != null) {
                     radioButton.setChecked(true);
                 }
-            } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "1")) {
+            } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding17 = this$0.get_binding();
                 RadioButton radioButton2 = fragmentQuizQuestionsBinding17 != null ? fragmentQuizQuestionsBinding17.option2 : null;
                 if (radioButton2 != null) {
                     radioButton2.setChecked(true);
                 }
-            } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), ExifInterface.GPS_MEASUREMENT_2D)) {
+            } else if (Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "2")) {
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding18 = this$0.get_binding();
                 RadioButton radioButton3 = fragmentQuizQuestionsBinding18 != null ? fragmentQuizQuestionsBinding18.option3 : null;
                 if (radioButton3 != null) {
@@ -1293,7 +1294,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
         }
         ArrayList<QuestionsNew> arrayList26 = this$0.quizResponse;
         Intrinsics.checkNotNull(arrayList26);
-        if (Intrinsics.areEqual(arrayList26.get(this$0.i).getQuestionType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(arrayList26.get(this$0.i).getQuestionType(), "2")) {
             if (!Intrinsics.areEqual(this$0.quizAnswers.get(this$0.i), "")) {
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding59 = this$0.get_binding();
                 if (fragmentQuizQuestionsBinding59 != null && (textInputEditText2 = fragmentQuizQuestionsBinding59.etDescriptive) != null) {
@@ -1400,11 +1401,11 @@ public final class QuizQuestionsFragment extends BaseFragment {
         map2.put("id", str);
         ArrayList<QuestionsNew> arrayList2 = this.quizResponse;
         Intrinsics.checkNotNull(arrayList2);
-        if (Intrinsics.areEqual(arrayList2.get(i).getQuestionType(), "1")) {
+        if (Intrinsics.areEqual(arrayList2.get(i).getQuestionType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             ArrayList<QuestionsNew> arrayList3 = this.quizResponse;
             Intrinsics.checkNotNull(arrayList3);
             if (i == arrayList3.size() - 1) {
-                this.submitAnswer.put("final_submit", "1");
+                this.submitAnswer.put("final_submit", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
             }
             if (Intrinsics.areEqual(this.optionAnswer, "")) {
                 return;
@@ -1419,11 +1420,11 @@ public final class QuizQuestionsFragment extends BaseFragment {
         }
         ArrayList<QuestionsNew> arrayList5 = this.quizResponse;
         Intrinsics.checkNotNull(arrayList5);
-        if (Intrinsics.areEqual(arrayList5.get(i).getQuestionType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(arrayList5.get(i).getQuestionType(), "2")) {
             ArrayList<QuestionsNew> arrayList6 = this.quizResponse;
             Intrinsics.checkNotNull(arrayList6);
             if (i == arrayList6.size() - 1) {
-                this.submitAnswer.put("final_submit", "1");
+                this.submitAnswer.put("final_submit", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
             }
             this.submitAnswer.put("option", this.descriptiveAnswer);
             this.descriptiveAnswer = "";
@@ -1576,7 +1577,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
             }
             ArrayList<QuestionsNew> arrayList6 = this$0.quizResponse;
             Intrinsics.checkNotNull(arrayList6);
-            if (Intrinsics.areEqual(arrayList6.get(this$0.i).getQuestionType(), "1")) {
+            if (Intrinsics.areEqual(arrayList6.get(this$0.i).getQuestionType(), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding9 = this$0.get_binding();
                 TextView textView6 = fragmentQuizQuestionsBinding9 != null ? fragmentQuizQuestionsBinding9.quizQuestionNo : null;
                 if (textView6 != null) {
@@ -1823,7 +1824,7 @@ public final class QuizQuestionsFragment extends BaseFragment {
             }
             ArrayList<QuestionsNew> arrayList25 = this$0.quizResponse;
             Intrinsics.checkNotNull(arrayList25);
-            if (Intrinsics.areEqual(arrayList25.get(this$0.i).getQuestionType(), ExifInterface.GPS_MEASUREMENT_2D)) {
+            if (Intrinsics.areEqual(arrayList25.get(this$0.i).getQuestionType(), "2")) {
                 FragmentQuizQuestionsBinding fragmentQuizQuestionsBinding47 = this$0.get_binding();
                 TextView textView7 = fragmentQuizQuestionsBinding47 != null ? fragmentQuizQuestionsBinding47.quizQuestionNo : null;
                 if (textView7 != null) {

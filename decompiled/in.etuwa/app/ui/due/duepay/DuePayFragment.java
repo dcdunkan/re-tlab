@@ -27,8 +27,8 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.DuePayFragmentBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.due.duepay.DuePayAdapter;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -327,7 +327,7 @@ public final class DuePayFragment extends BaseFragment implements DuePayAdapter.
         int i = 0;
         map.put("DueFeeReceipt[receipt_date]", this$0.list.get(0).getDate());
         map.put("Transaction[method]", "5");
-        map.put("payment", "1");
+        map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         map.put("admission_no", this$0.list.get(0).getAdmission_no());
         map.put("batch_id", this$0.getPreference().getBatchId());
         int size = this$0.selected.size() - 1;
@@ -343,7 +343,7 @@ public final class DuePayFragment extends BaseFragment implements DuePayAdapter.
                     map2.put("DueFeeCollection[" + this$0.list.get(i).getStudent_id() + "][" + this$0.list.get(i).getDue_id() + "][" + this$0.list.get(i).getHead_id() + "][semester_id]", this$0.getPreference().getUserSemId());
                     map2.put("DueFeeCollection[" + this$0.list.get(i).getStudent_id() + "][" + this$0.list.get(i).getDue_id() + "][" + this$0.list.get(i).getHead_id() + "][dept_id]", this$0.list.get(i).getDepartment_id());
                     map2.put("DueFeeCollection[" + this$0.list.get(i).getStudent_id() + "][" + this$0.list.get(i).getDue_id() + "][" + this$0.list.get(i).getHead_id() + "][collection_date]", this$0.list.get(i).getDate());
-                    map2.put("DueFeeCollection[" + this$0.list.get(i).getStudent_id() + "][" + this$0.list.get(i).getDue_id() + "][" + this$0.list.get(i).getHead_id() + "][status]", "1");
+                    map2.put("DueFeeCollection[" + this$0.list.get(i).getStudent_id() + "][" + this$0.list.get(i).getDue_id() + "][" + this$0.list.get(i).getHead_id() + "][status]", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                     map2.put("DueFeeCollection[" + this$0.list.get(i).getStudent_id() + "][" + this$0.list.get(i).getDue_id() + "][" + this$0.list.get(i).getHead_id() + "][year_id]", this$0.list.get(i).getYear_id());
                 }
                 if (i == size) {

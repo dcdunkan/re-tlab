@@ -23,8 +23,6 @@ import in.etuwa.app.data.model.leave.duty.DutyLeaveDateResponse;
 import in.etuwa.app.databinding.DialogUpdateHoursBinding;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.leave.duty.directapply.DirectApplyFragment;
-import in.etuwa.app.ui.leave.duty.directapply.updatehours.DateAdapter;
-import in.etuwa.app.ui.leave.duty.directapply.updatehours.HourAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;

@@ -26,7 +26,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentDayWiseTimeTableBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.dashboard.daywisetimetable.DayWiseTimeTableAdapter;
 import in.etuwa.app.ui.dashboard.daywisetimetable.subjectplan.SubjectPlanDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentViewModelLazyKt;
 import androidx.lifecycle.Observer;
@@ -28,6 +27,7 @@ import in.etuwa.app.databinding.DialogStationaryPayBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.ui.stationary.booking.BookingFragment;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -287,7 +287,7 @@ public final class OrderPageDialog extends BaseDialog {
         EditText editText3;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         DialogStationaryPayBinding dialogStationaryPayBinding = this$0.get_binding();
-        if (Intrinsics.areEqual(String.valueOf((dialogStationaryPayBinding == null || (editText3 = dialogStationaryPayBinding.etQuantity) == null) ? null : editText3.getText()), "1")) {
+        if (Intrinsics.areEqual(String.valueOf((dialogStationaryPayBinding == null || (editText3 = dialogStationaryPayBinding.etQuantity) == null) ? null : editText3.getText()), StudentLeaveAdapter.LEAVE_TYPE_ADVANCE)) {
             DialogStationaryPayBinding dialogStationaryPayBinding2 = this$0.get_binding();
             ImageView imageView = dialogStationaryPayBinding2 != null ? dialogStationaryPayBinding2.removeBtn : null;
             if (imageView != null) {
@@ -318,7 +318,7 @@ public final class OrderPageDialog extends BaseDialog {
         EditText editText3;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         DialogStationaryPayBinding dialogStationaryPayBinding = this$0.get_binding();
-        if (Intrinsics.areEqual(String.valueOf((dialogStationaryPayBinding == null || (editText3 = dialogStationaryPayBinding.etQuantity) == null) ? null : editText3.getText()), ExifInterface.GPS_MEASUREMENT_2D)) {
+        if (Intrinsics.areEqual(String.valueOf((dialogStationaryPayBinding == null || (editText3 = dialogStationaryPayBinding.etQuantity) == null) ? null : editText3.getText()), "2")) {
             DialogStationaryPayBinding dialogStationaryPayBinding2 = this$0.get_binding();
             ImageView imageView = dialogStationaryPayBinding2 != null ? dialogStationaryPayBinding2.removeBtn : null;
             if (imageView != null) {
@@ -348,7 +348,7 @@ public final class OrderPageDialog extends BaseDialog {
         EditText editText;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         HashMap map = new HashMap();
-        map.put("pay", "1");
+        map.put("pay", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         String str = this$0.id;
         Intrinsics.checkNotNull(str);
         map.put("InventoryAdvanceBookingCollections[product_id]", str);
@@ -428,7 +428,7 @@ public final class OrderPageDialog extends BaseDialog {
             }
             DialogStationaryPayBinding dialogStationaryPayBinding4 = this$0.get_binding();
             if (dialogStationaryPayBinding4 != null && (editText = dialogStationaryPayBinding4.etQuantity) != null) {
-                editText.setText("1");
+                editText.setText(StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
             }
             DialogStationaryPayBinding dialogStationaryPayBinding5 = this$0.get_binding();
             TextView textView4 = dialogStationaryPayBinding5 != null ? dialogStationaryPayBinding5.tvTotalPrice : null;

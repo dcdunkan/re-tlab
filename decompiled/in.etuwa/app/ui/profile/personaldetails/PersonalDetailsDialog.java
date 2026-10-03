@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentViewModelLazyKt;
@@ -206,16 +207,30 @@ public final class PersonalDetailsDialog extends BaseDialog implements UpdateAbc
 
     @Override // in.etuwa.app.ui.base.BaseDialog
     protected void setUp() {
-        TextView textView;
+        ImageView imageView;
+        ImageView imageView2;
         listenResponse();
         listenAbcResponse();
         getPersonalDetailsViewModel().getDashData();
         getPersonalDetailsViewModel().getAbcData();
-        DialogPersonalDetailsBinding dialogPersonalDetailsBinding = get_binding();
-        if (dialogPersonalDetailsBinding == null || (textView = dialogPersonalDetailsBinding.abcId) == null) {
+        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "tkmce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "geci", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "baselius", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null)) {
+            DialogPersonalDetailsBinding dialogPersonalDetailsBinding = get_binding();
+            imageView = dialogPersonalDetailsBinding != null ? dialogPersonalDetailsBinding.editBtn : null;
+            if (imageView != null) {
+                imageView.setVisibility(0);
+            }
+        } else {
+            DialogPersonalDetailsBinding dialogPersonalDetailsBinding2 = get_binding();
+            imageView = dialogPersonalDetailsBinding2 != null ? dialogPersonalDetailsBinding2.editBtn : null;
+            if (imageView != null) {
+                imageView.setVisibility(8);
+            }
+        }
+        DialogPersonalDetailsBinding dialogPersonalDetailsBinding3 = get_binding();
+        if (dialogPersonalDetailsBinding3 == null || (imageView2 = dialogPersonalDetailsBinding3.editBtn) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.profile.personaldetails.PersonalDetailsDialog$$ExternalSyntheticLambda0
+        imageView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.profile.personaldetails.PersonalDetailsDialog$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 PersonalDetailsDialog.setUp$lambda$1(this.f$0, view);
@@ -225,36 +240,19 @@ public final class PersonalDetailsDialog extends BaseDialog implements UpdateAbc
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void setUp$lambda$1(PersonalDetailsDialog this$0, View view) {
-        TextView textView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        String baseUrl = this$0.getPreference().getBaseUrl();
-        boolean z = true;
-        if ((baseUrl.length() > 0) && StringsKt.contains$default((CharSequence) baseUrl, (CharSequence) "tkmce", false, 2, (Object) null)) {
-            String str = this$0.abcId;
-            String str2 = this$0.instruction;
-            String str3 = this$0.video;
-            String str4 = str;
-            if (!(str4 == null || str4.length() == 0)) {
-                String str5 = str2;
-                if (!(str5 == null || str5.length() == 0)) {
-                    String str6 = str3;
-                    if (str6 != null && str6.length() != 0) {
-                        z = false;
-                    }
-                    if (!z) {
-                        UpdateAbcDialog updateAbcDialogNewInstance = UpdateAbcDialog.INSTANCE.newInstance(str, str2, str3);
-                        updateAbcDialogNewInstance.setCallBack(this$0);
-                        updateAbcDialogNewInstance.show(this$0.getChildFragmentManager(), (String) null);
-                        return;
-                    }
-                }
-            }
-            DialogPersonalDetailsBinding dialogPersonalDetailsBinding = this$0.get_binding();
-            if (dialogPersonalDetailsBinding == null || (textView = dialogPersonalDetailsBinding.abcId) == null) {
-                return;
-            }
-            ToastExtKt.showErrorToast(textView, "Missing required data");
+        String str = this$0.abcId;
+        if (str == null) {
+            str = "";
         }
+        String str2 = this$0.instruction;
+        if (str2 == null) {
+            str2 = "";
+        }
+        String str3 = this$0.video;
+        UpdateAbcDialog updateAbcDialogNewInstance = UpdateAbcDialog.INSTANCE.newInstance(str, str2, str3 != null ? str3 : "");
+        updateAbcDialogNewInstance.setCallBack(this$0);
+        updateAbcDialogNewInstance.show(this$0.getChildFragmentManager(), (String) null);
     }
 
     private final void listenResponse() {

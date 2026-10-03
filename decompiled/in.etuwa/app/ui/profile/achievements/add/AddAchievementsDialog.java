@@ -32,7 +32,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddAchievementsBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.profile.achievements.AchievementsFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -168,7 +167,7 @@ public final class AddAchievementsDialog extends BaseDialog {
             }
         });
         final AddAchievementsDialog addAchievementsDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.achievements.add.AddAchievementsDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.achievements.add.AddAchievementsDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -190,7 +189,7 @@ public final class AddAchievementsDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addAchievementsDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -227,7 +226,7 @@ public final class AddAchievementsDialog extends BaseDialog {
             AddAchievementsDialog addAchievementsDialog = new AddAchievementsDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, reason);
+            bundle.putString("amount", reason);
             addAchievementsDialog.setArguments(bundle);
             return addAchievementsDialog;
         }
@@ -239,7 +238,7 @@ public final class AddAchievementsDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.details = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.details = arguments.getString("amount");
         }
     }
 

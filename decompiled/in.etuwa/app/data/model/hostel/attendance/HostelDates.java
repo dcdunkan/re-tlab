@@ -56,6 +56,7 @@ public final /* data */ class HostelDates {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v5, types: [int] */
     /* JADX WARN: Type inference failed for: r1v3, types: [int] */
     /* JADX WARN: Type inference failed for: r1v4 */
     /* JADX WARN: Type inference failed for: r1v5 */

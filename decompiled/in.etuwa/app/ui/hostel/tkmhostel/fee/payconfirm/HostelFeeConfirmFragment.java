@@ -25,7 +25,6 @@ import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.feepartial.hostel.HostelPartialPayment;
 import in.etuwa.app.ui.hostel.palaihostel.PalaiHostelFragment;
 import in.etuwa.app.ui.hostel.tkmhostel.fee.HostelFeeTkmFragment;
-import in.etuwa.app.ui.hostel.tkmhostel.fee.payconfirm.HostelFeesAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import java.util.ArrayList;

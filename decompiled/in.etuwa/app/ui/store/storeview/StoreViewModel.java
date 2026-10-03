@@ -62,7 +62,7 @@ public final class StoreViewModel extends ViewModel {
                 StoreViewModel.getStoreData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.storeview.StoreViewModel.getStoreData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.storeview.StoreViewModel.getStoreData.2
             {
                 super(1);
             }
@@ -81,7 +81,7 @@ public final class StoreViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.store.storeview.StoreViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                StoreViewModel.getStoreData$lambda$1(function12, obj);
+                StoreViewModel.getStoreData$lambda$1(function2, obj);
             }
         }));
     }
@@ -142,7 +142,7 @@ public final class StoreViewModel extends ViewModel {
                 StoreViewModel.getDepartment$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.storeview.StoreViewModel.getDepartment.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.storeview.StoreViewModel.getDepartment.2
             {
                 super(1);
             }
@@ -161,7 +161,7 @@ public final class StoreViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.store.storeview.StoreViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                StoreViewModel.getDepartment$lambda$3(function12, obj);
+                StoreViewModel.getDepartment$lambda$3(function2, obj);
             }
         }));
     }

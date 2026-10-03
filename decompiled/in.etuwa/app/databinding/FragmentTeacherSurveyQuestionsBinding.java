@@ -44,6 +44,8 @@ public abstract class FragmentTeacherSurveyQuestionsBinding extends ViewDataBind
     public final RadioButton option4;
     public final RadioButton option5;
     public final RadioButton option6;
+    public final RadioButton option7;
+    public final RadioButton option8;
     public final TextView questionTv;
     public final TextView requiredTv;
     public final RecyclerView rvQuestionNo;
@@ -51,6 +53,7 @@ public abstract class FragmentTeacherSurveyQuestionsBinding extends ViewDataBind
     public final TextView subLabelTv;
     public final TextView subTv;
     public final ProgressBar surveyProgress;
+    public final TextView surveyText;
     public final ImageView teacherImg;
     public final TextView teacherSurveyQuestion;
     public final TextView teacherSurveyQuestionNo;
@@ -58,7 +61,7 @@ public abstract class FragmentTeacherSurveyQuestionsBinding extends ViewDataBind
 
     public abstract void setTeacherSurveyQuestionViewModel(TeacherSurveyQuestionViewModel TeacherSurveyQuestionViewModel);
 
-    protected FragmentTeacherSurveyQuestionsBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialButton backBtn, LinearLayout descriptiveAnswerLyt, TextInputEditText etDescriptive, TextInputEditText etRemarks, TextInputEditText etStrength, LinearLayout finalQuestionsLyt, MaterialButton finishBtn, CardView mbitsLyt, TextInputLayout mtDescriptive, TextInputLayout mtRemarks, TextInputLayout mtStrength, LinearLayout multipleAnswerLyt, MaterialButton nextBtn, RadioButton option1, RadioButton option2, RadioButton option3, RadioButton option4, RadioButton option5, RadioButton option6, TextView questionTv, TextView requiredTv, RecyclerView rvQuestionNo, TextView semTv, TextView subLabelTv, TextView subTv, ProgressBar surveyProgress, ImageView teacherImg, TextView teacherSurveyQuestion, TextView teacherSurveyQuestionNo, RadioGroup teacherSurveyQuestionsMultiple) {
+    protected FragmentTeacherSurveyQuestionsBinding(Object _bindingComponent, View _root, int _localFieldCount, MaterialButton backBtn, LinearLayout descriptiveAnswerLyt, TextInputEditText etDescriptive, TextInputEditText etRemarks, TextInputEditText etStrength, LinearLayout finalQuestionsLyt, MaterialButton finishBtn, CardView mbitsLyt, TextInputLayout mtDescriptive, TextInputLayout mtRemarks, TextInputLayout mtStrength, LinearLayout multipleAnswerLyt, MaterialButton nextBtn, RadioButton option1, RadioButton option2, RadioButton option3, RadioButton option4, RadioButton option5, RadioButton option6, RadioButton option7, RadioButton option8, TextView questionTv, TextView requiredTv, RecyclerView rvQuestionNo, TextView semTv, TextView subLabelTv, TextView subTv, ProgressBar surveyProgress, TextView surveyText, ImageView teacherImg, TextView teacherSurveyQuestion, TextView teacherSurveyQuestionNo, RadioGroup teacherSurveyQuestionsMultiple) {
         super(_bindingComponent, _root, _localFieldCount);
         this.backBtn = backBtn;
         this.descriptiveAnswerLyt = descriptiveAnswerLyt;
@@ -79,6 +82,8 @@ public abstract class FragmentTeacherSurveyQuestionsBinding extends ViewDataBind
         this.option4 = option4;
         this.option5 = option5;
         this.option6 = option6;
+        this.option7 = option7;
+        this.option8 = option8;
         this.questionTv = questionTv;
         this.requiredTv = requiredTv;
         this.rvQuestionNo = rvQuestionNo;
@@ -86,6 +91,7 @@ public abstract class FragmentTeacherSurveyQuestionsBinding extends ViewDataBind
         this.subLabelTv = subLabelTv;
         this.subTv = subTv;
         this.surveyProgress = surveyProgress;
+        this.surveyText = surveyText;
         this.teacherImg = teacherImg;
         this.teacherSurveyQuestion = teacherSurveyQuestion;
         this.teacherSurveyQuestionNo = teacherSurveyQuestionNo;

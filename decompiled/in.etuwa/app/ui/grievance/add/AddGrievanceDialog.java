@@ -147,7 +147,7 @@ public final class AddGrievanceDialog extends BaseDialog {
         });
         this.type = "";
         final AddGrievanceDialog addGrievanceDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -169,7 +169,7 @@ public final class AddGrievanceDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final GrievanceTypeSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addGrievanceDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(GrievanceTypeSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(GrievanceTypeSpinnerAdapter.class), b2, function1);
             }
         });
         this.pickFiles = new ArrayList<>();

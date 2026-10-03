@@ -108,8 +108,13 @@ public final /* data */ class SemRegisterListResponse {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v13, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v15, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v17, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v19, types: [int] */
     /* JADX WARN: Type inference failed for: r0v20 */
     /* JADX WARN: Type inference failed for: r0v21 */
+    /* JADX WARN: Type inference failed for: r0v5, types: [int] */
     /* JADX WARN: Type inference failed for: r1v0 */
     /* JADX WARN: Type inference failed for: r1v1, types: [int] */
     /* JADX WARN: Type inference failed for: r1v2 */
@@ -139,23 +144,23 @@ public final /* data */ class SemRegisterListResponse {
         }
         int iHashCode2 = (((((((iHashCode + r2) * 31) + this.semRegistrationStatusMessage.hashCode()) * 31) + this.errorMessage.hashCode()) * 31) + this.hostelDueMessage.hashCode()) * 31;
         boolean z3 = this.hostelDueStatus;
-        ?? r22 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r22 = 1;
+            r3 = 1;
         }
-        int i = (iHashCode2 + r22) * 31;
+        int i = (iHashCode2 + r3) * 31;
         boolean z4 = this.feeExemption;
-        ?? r23 = z4;
+        ?? r4 = z4;
         if (z4) {
-            r23 = 1;
+            r4 = 1;
         }
-        int i2 = (i + r23) * 31;
+        int i2 = (i + r4) * 31;
         boolean z5 = this.dueStatus;
-        ?? r24 = z5;
+        ?? r5 = z5;
         if (z5) {
-            r24 = 1;
+            r5 = 1;
         }
-        int i3 = (i2 + r24) * 31;
+        int i3 = (i2 + r5) * 31;
         boolean z6 = this.feePaid;
         return i3 + (z6 ? 1 : z6);
     }

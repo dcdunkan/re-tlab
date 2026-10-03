@@ -20,7 +20,6 @@ import in.etuwa.app.data.model.stationary.StationaryItemResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentBookingBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.stationary.booking.BookingAdapter;
 import in.etuwa.app.ui.stationary.booking.orderpage.OrderPageDialog;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;

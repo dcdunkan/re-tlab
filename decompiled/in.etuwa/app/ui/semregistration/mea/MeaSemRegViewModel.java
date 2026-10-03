@@ -118,7 +118,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         }
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SemRegSuccessResponse> observableObserveOn = this.semRegRepository.semRegisterApiCall(partMap, this.multipartFile).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SemRegSuccessResponse, Unit> function12 = new Function1<SemRegSuccessResponse, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.2
+        final Function1<SemRegSuccessResponse, Unit> function2 = new Function1<SemRegSuccessResponse, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.2
             {
                 super(1);
             }
@@ -137,10 +137,10 @@ public final class MeaSemRegViewModel extends ViewModel {
         Consumer<? super SemRegSuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.registerWithReceipt$lambda$1(function12, obj);
+                MeaSemRegViewModel.registerWithReceipt$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.3
             {
                 super(1);
             }
@@ -159,7 +159,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.registerWithReceipt$lambda$2(function13, obj);
+                MeaSemRegViewModel.registerWithReceipt$lambda$2(function3, obj);
             }
         }));
     }
@@ -209,7 +209,7 @@ public final class MeaSemRegViewModel extends ViewModel {
                 MeaSemRegViewModel.registerWithoutReceipt$lambda$3(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithoutReceipt.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithoutReceipt.2
             {
                 super(1);
             }
@@ -228,7 +228,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.registerWithoutReceipt$lambda$4(function12, obj);
+                MeaSemRegViewModel.registerWithoutReceipt$lambda$4(function2, obj);
             }
         }));
     }
@@ -279,7 +279,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         }
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SemRegSuccessResponse> observableObserveOn = this.semRegRepository.updateSemRegisterApiCall(id, partMap, this.multipartFile).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SemRegSuccessResponse, Unit> function12 = new Function1<SemRegSuccessResponse, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.5
+        final Function1<SemRegSuccessResponse, Unit> function2 = new Function1<SemRegSuccessResponse, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.5
             {
                 super(1);
             }
@@ -298,10 +298,10 @@ public final class MeaSemRegViewModel extends ViewModel {
         Consumer<? super SemRegSuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.registerWithReceipt$lambda$6(function12, obj);
+                MeaSemRegViewModel.registerWithReceipt$lambda$6(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.6
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithReceipt.6
             {
                 super(1);
             }
@@ -320,7 +320,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.registerWithReceipt$lambda$7(function13, obj);
+                MeaSemRegViewModel.registerWithReceipt$lambda$7(function3, obj);
             }
         }));
     }
@@ -371,7 +371,7 @@ public final class MeaSemRegViewModel extends ViewModel {
                 MeaSemRegViewModel.registerWithoutReceipt$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithoutReceipt.4
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.registerWithoutReceipt.4
             {
                 super(1);
             }
@@ -390,7 +390,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.registerWithoutReceipt$lambda$9(function12, obj);
+                MeaSemRegViewModel.registerWithoutReceipt$lambda$9(function2, obj);
             }
         }));
     }
@@ -437,7 +437,7 @@ public final class MeaSemRegViewModel extends ViewModel {
                 MeaSemRegViewModel.getDropDowns$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.getDropDowns.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.getDropDowns.2
             {
                 super(1);
             }
@@ -456,7 +456,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.getDropDowns$lambda$11(function12, obj);
+                MeaSemRegViewModel.getDropDowns$lambda$11(function2, obj);
             }
         }));
     }
@@ -503,7 +503,7 @@ public final class MeaSemRegViewModel extends ViewModel {
                 MeaSemRegViewModel.getData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.getData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel.getData.2
             {
                 super(1);
             }
@@ -522,7 +522,7 @@ public final class MeaSemRegViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.semregistration.mea.MeaSemRegViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                MeaSemRegViewModel.getData$lambda$13(function12, obj);
+                MeaSemRegViewModel.getData$lambda$13(function2, obj);
             }
         }));
     }

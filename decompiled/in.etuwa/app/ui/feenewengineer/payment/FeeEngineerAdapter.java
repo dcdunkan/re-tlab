@@ -12,18 +12,21 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineer;
+import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerInstallment;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.feenewengineer.payment.FeeEngineerAdapter;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
+import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: FeeEngineerAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeEngineerAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private Context context;
     private CallBack listener;
@@ -135,6 +138,11 @@ public final class FeeEngineerAdapter extends RecyclerView.Adapter<BaseViewHolde
 
         @Override // in.etuwa.app.ui.base.BaseViewHolder
         public void onBind(final int position) {
+            Double doubleOrNull;
+            Double doubleOrNull2;
+            Double doubleOrNull3;
+            Double doubleOrNull4;
+            Double doubleOrNull5;
             super.onBind(position);
             try {
                 Object obj = this.this$0.list.get(position);
@@ -145,39 +153,43 @@ public final class FeeEngineerAdapter extends RecyclerView.Adapter<BaseViewHolde
                 this.this$0.getDeatilPosition().add(position, "notClicked");
                 this.this$0.getSelected().add(position, "false");
                 this.this$0.getSelectedTotal().add(position, "0.00");
-                int i = 0;
-                if (feeEngineer.getInstallments().size() == 0) {
-                    this.feeHead.setVisibility(8);
-                    this.feeAmount.setVisibility(8);
-                    this.checkBox.setVisibility(8);
-                    this.feeBalance.setVisibility(8);
-                    this.detailBtn.setVisibility(8);
-                } else {
-                    this.feeHead.setVisibility(0);
-                    this.feeAmount.setVisibility(0);
-                    this.checkBox.setVisibility(0);
-                    this.feeBalance.setVisibility(0);
-                    this.detailBtn.setVisibility(0);
+                Collection<FeeEngineerInstallment> installments = feeEngineer.getInstallments();
+                if (installments == null) {
+                    installments = CollectionsKt.emptyList();
                 }
-                int size = feeEngineer.getInstallments().size() - 1;
-                double d = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-                if (size >= 0) {
-                    double d2 = 0.0d;
-                    while (true) {
-                        if (Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                            doubleRef.element += Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance());
-                        }
-                        d2 += Double.parseDouble(feeEngineer.getInstallments().get(i).getFees());
-                        Double.parseDouble(feeEngineer.getInstallments().get(i).getPaid());
-                        Double.parseDouble(feeEngineer.getInstallments().get(i).getScholarship());
-                        Double.parseDouble(feeEngineer.getInstallments().get(i).getDiscount());
-                        if (i == size) {
-                            break;
-                        } else {
-                            i++;
-                        }
+                int i = 0;
+                boolean z = !installments.isEmpty();
+                this.feeHead.setVisibility(z ? 0 : 8);
+                this.feeAmount.setVisibility(z ? 0 : 8);
+                this.checkBox.setVisibility(z ? 0 : 8);
+                this.feeBalance.setVisibility(z ? 0 : 8);
+                TextView textView = this.detailBtn;
+                if (!z) {
+                    i = 8;
+                }
+                textView.setVisibility(i);
+                double d = 0.0d;
+                for (FeeEngineerInstallment feeEngineerInstallment : installments) {
+                    String balance = feeEngineerInstallment.getBalance();
+                    double dDoubleValue = (balance == null || (doubleOrNull5 = StringsKt.toDoubleOrNull(balance)) == null) ? 0.0d : doubleOrNull5.doubleValue();
+                    String fees = feeEngineerInstallment.getFees();
+                    double dDoubleValue2 = (fees == null || (doubleOrNull4 = StringsKt.toDoubleOrNull(fees)) == null) ? 0.0d : doubleOrNull4.doubleValue();
+                    String paid = feeEngineerInstallment.getPaid();
+                    if (paid != null && (doubleOrNull3 = StringsKt.toDoubleOrNull(paid)) != null) {
+                        doubleOrNull3.doubleValue();
                     }
-                    d = d2;
+                    String scholarship = feeEngineerInstallment.getScholarship();
+                    if (scholarship != null && (doubleOrNull2 = StringsKt.toDoubleOrNull(scholarship)) != null) {
+                        doubleOrNull2.doubleValue();
+                    }
+                    String discount = feeEngineerInstallment.getDiscount();
+                    if (discount != null && (doubleOrNull = StringsKt.toDoubleOrNull(discount)) != null) {
+                        doubleOrNull.doubleValue();
+                    }
+                    if (dDoubleValue > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+                        doubleRef.element += dDoubleValue;
+                    }
+                    d += dDoubleValue2;
                 }
                 this.feeAmount.setText(String.valueOf(d));
                 this.feeBalance.setText(String.valueOf(doubleRef.element));
@@ -187,15 +199,15 @@ public final class FeeEngineerAdapter extends RecyclerView.Adapter<BaseViewHolde
                 checkBox.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.feenewengineer.payment.FeeEngineerAdapter$ViewHolder$$ExternalSyntheticLambda0
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        FeeEngineerAdapter.ViewHolder.onBind$lambda$0(this.f$0, doubleRef, feeEngineerAdapter, position, view);
+                        FeeEngineerAdapter.ViewHolder.onBind$lambda$1(this.f$0, doubleRef, feeEngineerAdapter, position, view);
                     }
                 });
-                TextView textView = this.detailBtn;
+                TextView textView2 = this.detailBtn;
                 final FeeEngineerAdapter feeEngineerAdapter2 = this.this$0;
-                textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.feenewengineer.payment.FeeEngineerAdapter$ViewHolder$$ExternalSyntheticLambda1
+                textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.feenewengineer.payment.FeeEngineerAdapter$ViewHolder$$ExternalSyntheticLambda1
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        FeeEngineerAdapter.ViewHolder.onBind$lambda$1(feeEngineerAdapter2, position, view);
+                        FeeEngineerAdapter.ViewHolder.onBind$lambda$2(feeEngineerAdapter2, position, view);
                     }
                 });
                 this.this$0.notifyDataChanged(position);
@@ -204,7 +216,7 @@ public final class FeeEngineerAdapter extends RecyclerView.Adapter<BaseViewHolde
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void onBind$lambda$0(ViewHolder this$0, Ref.DoubleRef balance, FeeEngineerAdapter this$1, int i, View view) {
+        public static final void onBind$lambda$1(ViewHolder this$0, Ref.DoubleRef balance, FeeEngineerAdapter this$1, int i, View view) {
             Intrinsics.checkNotNullParameter(this$0, "this$0");
             Intrinsics.checkNotNullParameter(balance, "$balance");
             Intrinsics.checkNotNullParameter(this$1, "this$1");
@@ -227,7 +239,7 @@ public final class FeeEngineerAdapter extends RecyclerView.Adapter<BaseViewHolde
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void onBind$lambda$1(FeeEngineerAdapter this$0, int i, View view) {
+        public static final void onBind$lambda$2(FeeEngineerAdapter this$0, int i, View view) {
             Intrinsics.checkNotNullParameter(this$0, "this$0");
             this$0.getDeatilPosition().set(i, "clicked");
             CallBack callBack = this$0.listener;

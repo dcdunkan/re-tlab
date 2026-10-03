@@ -74,7 +74,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getTransportFeeYears$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFeeYears.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFeeYears.2
             {
                 super(1);
             }
@@ -93,7 +93,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getTransportFeeYears$lambda$1(function12, obj);
+                TransportMainViewModel.getTransportFeeYears$lambda$1(function2, obj);
             }
         }));
     }
@@ -141,7 +141,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getTransportFees$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFees.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFees.2
             {
                 super(1);
             }
@@ -160,7 +160,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getTransportFees$lambda$3(function12, obj);
+                TransportMainViewModel.getTransportFees$lambda$3(function2, obj);
             }
         }));
     }
@@ -208,7 +208,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getTransportFeesUrl$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFeesUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFeesUrl.2
             {
                 super(1);
             }
@@ -227,7 +227,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getTransportFeesUrl$lambda$5(function12, obj);
+                TransportMainViewModel.getTransportFeesUrl$lambda$5(function2, obj);
             }
         }));
     }
@@ -274,7 +274,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getReceipts$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getReceipts.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getReceipts.2
             {
                 super(1);
             }
@@ -293,7 +293,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getReceipts$lambda$7(function12, obj);
+                TransportMainViewModel.getReceipts$lambda$7(function2, obj);
             }
         }));
     }
@@ -340,7 +340,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getRegHistory$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getRegHistory.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getRegHistory.2
             {
                 super(1);
             }
@@ -359,7 +359,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getRegHistory$lambda$9(function12, obj);
+                TransportMainViewModel.getRegHistory$lambda$9(function2, obj);
             }
         }));
     }
@@ -406,7 +406,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getTransportFeeHistory$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFeeHistory.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getTransportFeeHistory.2
             {
                 super(1);
             }
@@ -425,7 +425,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getTransportFeeHistory$lambda$11(function12, obj);
+                TransportMainViewModel.getTransportFeeHistory$lambda$11(function2, obj);
             }
         }));
     }
@@ -472,7 +472,7 @@ public final class TransportMainViewModel extends ViewModel {
                 TransportMainViewModel.getBusResponse$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getBusResponse.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel.getBusResponse.2
             {
                 super(1);
             }
@@ -491,7 +491,7 @@ public final class TransportMainViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.transportmain.TransportMainViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TransportMainViewModel.getBusResponse$lambda$13(function12, obj);
+                TransportMainViewModel.getBusResponse$lambda$13(function2, obj);
             }
         }));
     }

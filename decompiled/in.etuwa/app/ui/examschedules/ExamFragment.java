@@ -23,7 +23,6 @@ import in.etuwa.app.data.model.examschedules.ExamScheduleResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.ExamFragmentBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.examschedules.ExamAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -44,7 +43,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ExamFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class ExamFragment extends BaseFragment implements ExamAdapter.ExamScheduleListener {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */

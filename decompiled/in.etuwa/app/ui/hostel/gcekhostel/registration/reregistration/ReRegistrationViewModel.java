@@ -125,7 +125,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
                 ReRegistrationViewModel.getSemester$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.getSemester.2
             {
                 super(1);
             }
@@ -144,7 +144,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ReRegistrationViewModel.getSemester$lambda$1(function12, obj);
+                ReRegistrationViewModel.getSemester$lambda$1(function2, obj);
             }
         }));
     }
@@ -191,7 +191,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
                 ReRegistrationViewModel.getCategoryTypeData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.getCategoryTypeData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.getCategoryTypeData.2
             {
                 super(1);
             }
@@ -210,7 +210,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ReRegistrationViewModel.getCategoryTypeData$lambda$3(function12, obj);
+                ReRegistrationViewModel.getCategoryTypeData$lambda$3(function2, obj);
             }
         }));
     }
@@ -257,7 +257,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
                 ReRegistrationViewModel.getPresentHostelData$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.getPresentHostelData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.getPresentHostelData.2
             {
                 super(1);
             }
@@ -276,7 +276,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                ReRegistrationViewModel.getPresentHostelData$lambda$5(function12, obj);
+                ReRegistrationViewModel.getPresentHostelData$lambda$5(function2, obj);
             }
         }));
     }
@@ -356,7 +356,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
                 });
                 CompositeDisposable compositeDisposable = this.compositeDisposable;
                 Observable<SuccessResponse> observableObserveOn = this.hostelRepository.newHostelReRegistrationApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, requestBodyCreate5, requestBodyCreate6, requestBodyCreate7, partCreateFormData, requestBodyCreate8, requestBodyCreate9, requestBodyCreate10, requestBodyCreate11, requestBodyCreate12, requestBodyCreate13, requestBodyCreate14).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-                final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.newRegistration.2
+                final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.newRegistration.2
                     {
                         super(1);
                     }
@@ -375,10 +375,10 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
                 Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel$$ExternalSyntheticLambda5
                     @Override // io.reactivex.functions.Consumer
                     public final void accept(Object obj) {
-                        ReRegistrationViewModel.newRegistration$lambda$7(function12, obj);
+                        ReRegistrationViewModel.newRegistration$lambda$7(function2, obj);
                     }
                 };
-                final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.newRegistration.3
+                final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel.newRegistration.3
                     {
                         super(1);
                     }
@@ -401,7 +401,7 @@ public final class ReRegistrationViewModel extends ViewModel implements KoinComp
                 compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.hostel.gcekhostel.registration.reregistration.ReRegistrationViewModel$$ExternalSyntheticLambda6
                     @Override // io.reactivex.functions.Consumer
                     public final void accept(Object obj) {
-                        ReRegistrationViewModel.newRegistration$lambda$8(function13, obj);
+                        ReRegistrationViewModel.newRegistration$lambda$8(function3, obj);
                     }
                 }));
             } catch (Exception unused) {

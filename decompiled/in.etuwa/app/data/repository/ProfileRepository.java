@@ -18,7 +18,6 @@ import in.etuwa.app.data.model.profileasiet.scholarships.ScholarshipsResponse;
 import in.etuwa.app.data.model.profileasiet.sport.SportResponse;
 import in.etuwa.app.data.model.updateprofile.UpdateProfile;
 import in.etuwa.app.data.network.ApiHelper;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import io.reactivex.Single;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

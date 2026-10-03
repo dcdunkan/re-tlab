@@ -22,7 +22,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: HostelPartialViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class HostelPartialViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private MutableLiveData<Resource<HostelPartialAdmission>> hostelFeePalaiResponse;
@@ -79,7 +79,7 @@ public final class HostelPartialViewModel extends ViewModel {
                 HostelPartialViewModel.getHostelFee$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelFee.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelFee.2
             {
                 super(1);
             }
@@ -98,7 +98,7 @@ public final class HostelPartialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelPartialViewModel.getHostelFee$lambda$1(function12, obj);
+                HostelPartialViewModel.getHostelFee$lambda$1(function2, obj);
             }
         }));
     }
@@ -145,7 +145,7 @@ public final class HostelPartialViewModel extends ViewModel {
                 HostelPartialViewModel.getHostelMonthFee$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelMonthFee.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelMonthFee.2
             {
                 super(1);
             }
@@ -164,7 +164,7 @@ public final class HostelPartialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelPartialViewModel.getHostelMonthFee$lambda$3(function12, obj);
+                HostelPartialViewModel.getHostelMonthFee$lambda$3(function2, obj);
             }
         }));
     }
@@ -213,7 +213,7 @@ public final class HostelPartialViewModel extends ViewModel {
                 HostelPartialViewModel.getHostelFee$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelFee.4
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelFee.4
             {
                 super(1);
             }
@@ -232,7 +232,7 @@ public final class HostelPartialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelPartialViewModel.getHostelFee$lambda$5(function12, obj);
+                HostelPartialViewModel.getHostelFee$lambda$5(function2, obj);
             }
         }));
     }
@@ -280,7 +280,7 @@ public final class HostelPartialViewModel extends ViewModel {
                 HostelPartialViewModel.getHostelPalaiFee$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelPalaiFee.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelPalaiFee.2
             {
                 super(1);
             }
@@ -299,7 +299,7 @@ public final class HostelPartialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelPartialViewModel.getHostelPalaiFee$lambda$7(function12, obj);
+                HostelPartialViewModel.getHostelPalaiFee$lambda$7(function2, obj);
             }
         }));
     }
@@ -346,7 +346,7 @@ public final class HostelPartialViewModel extends ViewModel {
                 HostelPartialViewModel.getHostelPalaiFeeTypes$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelPalaiFeeTypes.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel.getHostelPalaiFeeTypes.2
             {
                 super(1);
             }
@@ -365,7 +365,7 @@ public final class HostelPartialViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.feepartial.hostel.HostelPartialViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                HostelPartialViewModel.getHostelPalaiFeeTypes$lambda$9(function12, obj);
+                HostelPartialViewModel.getHostelPalaiFeeTypes$lambda$9(function2, obj);
             }
         }));
     }

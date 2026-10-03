@@ -15,7 +15,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: FeePartialSpinnerAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeePartialSpinnerAdapter extends BaseAdapter {
     private AppCompatActivity activity;
     private ArrayList<InstallmentList> items;

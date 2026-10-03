@@ -66,7 +66,7 @@ public class NoticeFragmentBindingImpl extends NoticeFragmentBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (150 != variableId) {
+        if (151 != variableId) {
             return false;
         }
         setNoticeViewModel((NoticeViewModel) variable);

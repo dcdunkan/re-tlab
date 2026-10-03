@@ -75,7 +75,7 @@ public class QuestionBankFragmentBindingImpl extends QuestionBankFragmentBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (177 != variableId) {
+        if (181 != variableId) {
             return false;
         }
         setQuestionBankViewModel((QuestionBankViewModel) variable);

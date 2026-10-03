@@ -23,7 +23,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: FeeMainNewViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeMainNewViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private MutableLiveData<Resource<FeeArtsResponse>> feeArtsResponse;
@@ -72,7 +72,7 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.getFees$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFees.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFees.2
             {
                 super(1);
             }
@@ -88,10 +88,10 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda7
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFees$lambda$1(function12, obj);
+                FeeMainNewViewModel.getFees$lambda$1(function2, obj);
             }
         }));
     }
@@ -109,6 +109,139 @@ public final class FeeMainNewViewModel extends ViewModel {
     }
 
     public final MutableLiveData<Resource<FeeEngineerResponse>> getResponse() {
+        return this.feeEngineerResponse;
+    }
+
+    public final void getPartialFees() {
+        this.feeEngineerResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<FeeEngineerResponse> singleObserveOn = this.feeEngineerRepository.getFeeEngineerApiCall().subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<FeeEngineerResponse, Unit> function1 = new Function1<FeeEngineerResponse, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getPartialFees.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(FeeEngineerResponse feeEngineerResponse) {
+                invoke2(feeEngineerResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(FeeEngineerResponse feeEngineerResponse) {
+                FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.success(feeEngineerResponse));
+            }
+        };
+        Consumer<? super FeeEngineerResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda5
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                FeeMainNewViewModel.getPartialFees$lambda$2(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getPartialFees.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda6
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                FeeMainNewViewModel.getPartialFees$lambda$3(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getPartialFees$lambda$2(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getPartialFees$lambda$3(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final MutableLiveData<Resource<FeeEngineerResponse>> getPartialResponse() {
+        return this.feeEngineerResponse;
+    }
+
+    public final void getFeesNew(String id) {
+        Intrinsics.checkNotNullParameter(id, "id");
+        this.feeEngineerResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<FeeEngineerResponse> singleObserveOn = this.feeEngineerRepository.getFeeEngineerNewApiCall(id).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<FeeEngineerResponse, Unit> function1 = new Function1<FeeEngineerResponse, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesNew.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(FeeEngineerResponse feeEngineerResponse) {
+                invoke2(feeEngineerResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(FeeEngineerResponse feeEngineerResponse) {
+                FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.success(feeEngineerResponse));
+            }
+        };
+        Consumer<? super FeeEngineerResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda12
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                FeeMainNewViewModel.getFeesNew$lambda$4(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesNew.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda13
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                FeeMainNewViewModel.getFeesNew$lambda$5(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getFeesNew$lambda$4(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getFeesNew$lambda$5(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final MutableLiveData<Resource<FeeEngineerResponse>> getNewResponse() {
         return this.feeEngineerResponse;
     }
 
@@ -133,13 +266,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.success(feeEngineerResponse));
             }
         };
-        Consumer<? super FeeEngineerResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda14
+        Consumer<? super FeeEngineerResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeesKmea$lambda$2(function1, obj);
+                FeeMainNewViewModel.getFeesKmea$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesKmea.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesKmea.2
             {
                 super(1);
             }
@@ -155,22 +288,22 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeEngineerResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda15
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeesKmea$lambda$3(function12, obj);
+                FeeMainNewViewModel.getFeesKmea$lambda$7(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeesKmea$lambda$2(Function1 tmp0, Object obj) {
+    public static final void getFeesKmea$lambda$6(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeesKmea$lambda$3(Function1 tmp0, Object obj) {
+    public static final void getFeesKmea$lambda$7(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -206,13 +339,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeUrlResponse.postValue(Resource.INSTANCE.success(feeEngineerUrlResponse));
             }
         };
-        Consumer<? super FeeEngineerUrlResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda5
+        Consumer<? super FeeEngineerUrlResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeeUrl$lambda$4(function1, obj);
+                FeeMainNewViewModel.getFeeUrl$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeeUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeeUrl.2
             {
                 super(1);
             }
@@ -228,22 +361,22 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeUrlResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda6
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeeUrl$lambda$5(function12, obj);
+                FeeMainNewViewModel.getFeeUrl$lambda$9(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeeUrl$lambda$4(Function1 tmp0, Object obj) {
+    public static final void getFeeUrl$lambda$8(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeeUrl$lambda$5(Function1 tmp0, Object obj) {
+    public static final void getFeeUrl$lambda$9(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -272,13 +405,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.receiptResponse.postValue(Resource.INSTANCE.success(receiptResponse));
             }
         };
-        Consumer<? super ReceiptResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda10
+        Consumer<? super ReceiptResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda16
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getReceipts$lambda$6(function1, obj);
+                FeeMainNewViewModel.getReceipts$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getReceipts.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getReceipts.2
             {
                 super(1);
             }
@@ -294,22 +427,22 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.receiptResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda11
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda17
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getReceipts$lambda$7(function12, obj);
+                FeeMainNewViewModel.getReceipts$lambda$11(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getReceipts$lambda$6(Function1 tmp0, Object obj) {
+    public static final void getReceipts$lambda$10(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getReceipts$lambda$7(Function1 tmp0, Object obj) {
+    public static final void getReceipts$lambda$11(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -338,13 +471,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeArtsResponse.postValue(Resource.INSTANCE.success(feeArtsResponse));
             }
         };
-        Consumer<? super FeeArtsResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda1
+        Consumer<? super FeeArtsResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeesArts$lambda$8(function1, obj);
+                FeeMainNewViewModel.getFeesArts$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesArts.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesArts.2
             {
                 super(1);
             }
@@ -360,22 +493,22 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeArtsResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda2
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeesArts$lambda$9(function12, obj);
+                FeeMainNewViewModel.getFeesArts$lambda$13(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeesArts$lambda$8(Function1 tmp0, Object obj) {
+    public static final void getFeesArts$lambda$12(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeesArts$lambda$9(Function1 tmp0, Object obj) {
+    public static final void getFeesArts$lambda$13(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -405,13 +538,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeArtsResponse.postValue(Resource.INSTANCE.success(feeArtsResponse));
             }
         };
-        Consumer<? super FeeArtsResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda12
+        Consumer<? super FeeArtsResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda18
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeesSemWise$lambda$10(function1, obj);
+                FeeMainNewViewModel.getFeesSemWise$lambda$14(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesSemWise.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeesSemWise.2
             {
                 super(1);
             }
@@ -427,22 +560,22 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeArtsResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda13
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda19
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeesSemWise$lambda$11(function12, obj);
+                FeeMainNewViewModel.getFeesSemWise$lambda$15(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeesSemWise$lambda$10(Function1 tmp0, Object obj) {
+    public static final void getFeesSemWise$lambda$14(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeesSemWise$lambda$11(Function1 tmp0, Object obj) {
+    public static final void getFeesSemWise$lambda$15(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -472,13 +605,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeArtsUrlResponse.postValue(Resource.INSTANCE.success(feeArtsUrlResponse));
             }
         };
-        Consumer<? super FeeArtsUrlResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda8
+        Consumer<? super FeeArtsUrlResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda14
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeeArtsUrl$lambda$12(function1, obj);
+                FeeMainNewViewModel.getFeeArtsUrl$lambda$16(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeeArtsUrl.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getFeeArtsUrl.2
             {
                 super(1);
             }
@@ -494,22 +627,22 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.feeArtsUrlResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda9
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda15
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getFeeArtsUrl$lambda$13(function12, obj);
+                FeeMainNewViewModel.getFeeArtsUrl$lambda$17(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeeArtsUrl$lambda$12(Function1 tmp0, Object obj) {
+    public static final void getFeeArtsUrl$lambda$16(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getFeeArtsUrl$lambda$13(Function1 tmp0, Object obj) {
+    public static final void getFeeArtsUrl$lambda$17(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
@@ -538,13 +671,13 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.semResponse.postValue(Resource.INSTANCE.success(feeArtsSemesterResponse));
             }
         };
-        Consumer<? super FeeArtsSemesterResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda3
+        Consumer<? super FeeArtsSemesterResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getSemester$lambda$14(function1, obj);
+                FeeMainNewViewModel.getSemester$lambda$18(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel.getSemester.2
             {
                 super(1);
             }
@@ -560,27 +693,31 @@ public final class FeeMainNewViewModel extends ViewModel {
                 FeeMainNewViewModel.this.semResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda4
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.fees.FeeMainNewViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                FeeMainNewViewModel.getSemester$lambda$15(function12, obj);
+                FeeMainNewViewModel.getSemester$lambda$19(function2, obj);
             }
         }));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getSemester$lambda$14(Function1 tmp0, Object obj) {
+    public static final void getSemester$lambda$18(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void getSemester$lambda$15(Function1 tmp0, Object obj) {
+    public static final void getSemester$lambda$19(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }
 
     public final MutableLiveData<Resource<FeeArtsSemesterResponse>> getSemResponse() {
         return this.semResponse;
+    }
+
+    public final void clearFeeUrlResponse() {
+        this.feeUrlResponse.postValue(null);
     }
 }

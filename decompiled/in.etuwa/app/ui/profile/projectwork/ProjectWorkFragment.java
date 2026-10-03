@@ -27,7 +27,6 @@ import in.etuwa.app.data.model.profileasiet.projectwork.ProjectWorkResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentProjectWorkBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.projectwork.ProjectWorkAdapter;
 import in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

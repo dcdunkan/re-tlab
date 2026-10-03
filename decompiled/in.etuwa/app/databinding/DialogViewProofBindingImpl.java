@@ -58,7 +58,7 @@ public class DialogViewProofBindingImpl extends DialogViewProofBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (248 != variableId) {
+        if (254 != variableId) {
             return false;
         }
         setViewProofViewModel((ViewProofViewModel) variable);

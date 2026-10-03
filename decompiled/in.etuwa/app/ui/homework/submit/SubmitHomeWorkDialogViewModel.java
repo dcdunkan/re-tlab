@@ -86,7 +86,7 @@ public final class SubmitHomeWorkDialogViewModel extends ViewModel {
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.homeWorkRepository.submitHomeWorkApiCall(requestBodyCreate, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialogViewModel.submitHomework.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialogViewModel.submitHomework.2
             {
                 super(1);
             }
@@ -105,10 +105,10 @@ public final class SubmitHomeWorkDialogViewModel extends ViewModel {
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SubmitHomeWorkDialogViewModel.submitHomework$lambda$1(function12, obj);
+                SubmitHomeWorkDialogViewModel.submitHomework$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialogViewModel.submitHomework.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialogViewModel.submitHomework.3
             {
                 super(1);
             }
@@ -131,7 +131,7 @@ public final class SubmitHomeWorkDialogViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.homework.submit.SubmitHomeWorkDialogViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SubmitHomeWorkDialogViewModel.submitHomework$lambda$2(function13, obj);
+                SubmitHomeWorkDialogViewModel.submitHomework$lambda$2(function3, obj);
             }
         }));
     }

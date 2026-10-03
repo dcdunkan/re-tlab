@@ -28,7 +28,6 @@ import in.etuwa.app.data.model.profileasiet.membership.MembershipResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentMembershipBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.membership.MembershipAdapter;
 import in.etuwa.app.ui.profile.membership.add.AddMembershipDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

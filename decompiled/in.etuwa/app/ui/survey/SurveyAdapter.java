@@ -18,11 +18,17 @@ import in.etuwa.app.data.model.survey.Survey;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.leave.duty.fullday.FullDayDialogKt;
-import in.etuwa.app.ui.survey.SurveyAdapter;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
+import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: SurveyAdapter.kt */
 /* JADX INFO: loaded from: classes5.dex */
@@ -235,17 +241,91 @@ public final class SurveyAdapter extends RecyclerView.Adapter<BaseViewHolder> {
         surveyAdapter.applyCombinedFilter(str);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public final void applyCombinedFilter(java.lang.String r10) {
-        /*
-            Method dump skipped, instruction units count: 226
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.survey.SurveyAdapter.applyCombinedFilter(java.lang.String):void");
+    /* JADX WARN: Code duplicated, block: B:31:0x008a  */
+    public final void applyCombinedFilter(String query) {
+        List listSortedWith;
+        boolean z;
+        Intrinsics.checkNotNullParameter(query, "query");
+        this.currentQuery = query;
+        ArrayList<Survey> arrayList = this.fullList;
+        ArrayList arrayList2 = new ArrayList();
+        for (Object obj : arrayList) {
+            Survey survey = (Survey) obj;
+            String lowerCase = survey.getBtnStatus().toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            boolean zAreEqual = Intrinsics.areEqual(lowerCase, "last date over");
+            boolean complete = survey.getComplete();
+            String str = this.currentFilter;
+            boolean z2 = false;
+            if (!Intrinsics.areEqual(str, "completed")) {
+                complete = (Intrinsics.areEqual(str, "pending") && (zAreEqual || complete)) ? false : true;
+            }
+            String name = survey.getName();
+            if (name != null && StringsKt.contains((CharSequence) name, (CharSequence) this.currentQuery, true)) {
+                z = true;
+            } else {
+                String session = survey.getSession();
+                if (session != null && StringsKt.contains((CharSequence) session, (CharSequence) this.currentQuery, true)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (complete) {
+                if ((this.currentQuery.length() == 0) || z) {
+                    z2 = true;
+                }
+            }
+            if (z2) {
+                arrayList2.add(obj);
+            }
+        }
+        ArrayList arrayList3 = arrayList2;
+        final SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        if (this.isAscending) {
+            listSortedWith = CollectionsKt.sortedWith(arrayList3, new Comparator() { // from class: in.etuwa.app.ui.survey.SurveyAdapter$applyCombinedFilter$$inlined$sortedBy$1
+                /* JADX WARN: Multi-variable type inference failed */
+                @Override // java.util.Comparator
+                public final int compare(T t, T t2) {
+                    Date date;
+                    Date date2 = null;
+                    try {
+                        date = simpleDateFormat.parse(((Survey) t).getLastDate());
+                    } catch (Exception unused) {
+                        date = null;
+                    }
+                    Date date3 = date;
+                    try {
+                        date2 = simpleDateFormat.parse(((Survey) t2).getLastDate());
+                    } catch (Exception unused2) {
+                    }
+                    return ComparisonsKt.compareValues(date3, date2);
+                }
+            });
+        } else {
+            listSortedWith = CollectionsKt.sortedWith(arrayList3, new Comparator() { // from class: in.etuwa.app.ui.survey.SurveyAdapter$applyCombinedFilter$$inlined$sortedByDescending$1
+                /* JADX WARN: Multi-variable type inference failed */
+                @Override // java.util.Comparator
+                public final int compare(T t, T t2) {
+                    Date date;
+                    Date date2 = null;
+                    try {
+                        date = simpleDateFormat.parse(((Survey) t2).getLastDate());
+                    } catch (Exception unused) {
+                        date = null;
+                    }
+                    Date date3 = date;
+                    try {
+                        date2 = simpleDateFormat.parse(((Survey) t).getLastDate());
+                    } catch (Exception unused2) {
+                    }
+                    return ComparisonsKt.compareValues(date3, date2);
+                }
+            });
+        }
+        this.surveyList.clear();
+        this.surveyList.addAll(listSortedWith);
+        notifyDataSetChanged();
     }
 
     public final void toggleSort() {

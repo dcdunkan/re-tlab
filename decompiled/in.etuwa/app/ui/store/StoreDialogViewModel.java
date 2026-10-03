@@ -63,7 +63,7 @@ public final class StoreDialogViewModel extends ViewModel {
                 StoreDialogViewModel.getSemester$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel.getSemester.2
             {
                 super(1);
             }
@@ -82,7 +82,7 @@ public final class StoreDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                StoreDialogViewModel.getSemester$lambda$1(function12, obj);
+                StoreDialogViewModel.getSemester$lambda$1(function2, obj);
             }
         }));
     }
@@ -137,7 +137,7 @@ public final class StoreDialogViewModel extends ViewModel {
                 StoreDialogViewModel.getDepartment$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel.getDepartment.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel.getDepartment.2
             {
                 super(1);
             }
@@ -156,7 +156,7 @@ public final class StoreDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                StoreDialogViewModel.getDepartment$lambda$3(function12, obj);
+                StoreDialogViewModel.getDepartment$lambda$3(function2, obj);
             }
         }));
     }
@@ -205,7 +205,7 @@ public final class StoreDialogViewModel extends ViewModel {
                 StoreDialogViewModel.getSubject$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel.getSubject.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel.getSubject.2
             {
                 super(1);
             }
@@ -224,7 +224,7 @@ public final class StoreDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.store.StoreDialogViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                StoreDialogViewModel.getSubject$lambda$5(function12, obj);
+                StoreDialogViewModel.getSubject$lambda$5(function2, obj);
             }
         }));
     }

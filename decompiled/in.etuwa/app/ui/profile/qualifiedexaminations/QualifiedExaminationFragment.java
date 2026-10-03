@@ -28,7 +28,6 @@ import in.etuwa.app.data.model.profileasiet.qualifiedexamination.QualifiedExamin
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentQualifiedExaminationBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.qualifiedexaminations.QualifiedExaminationAdapter;
 import in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

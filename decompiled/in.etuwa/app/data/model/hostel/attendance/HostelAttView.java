@@ -90,6 +90,10 @@ public final /* data */ class HostelAttView {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v11, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v13, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v15, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v17, types: [int] */
     /* JADX WARN: Type inference failed for: r1v11, types: [int] */
     /* JADX WARN: Type inference failed for: r1v13, types: [int] */
     /* JADX WARN: Type inference failed for: r1v17 */
@@ -111,17 +115,17 @@ public final /* data */ class HostelAttView {
         }
         int i = (iHashCode + r1) * 31;
         boolean z2 = this.btn_already_exit;
-        ?? r12 = z2;
+        ?? r2 = z2;
         if (z2) {
-            r12 = 1;
+            r2 = 1;
         }
-        int i2 = (i + r12) * 31;
+        int i2 = (i + r2) * 31;
         boolean z3 = this.btn_download;
-        ?? r13 = z3;
+        ?? r3 = z3;
         if (z3) {
-            r13 = 1;
+            r3 = 1;
         }
-        int i3 = (i2 + r13) * 31;
+        int i3 = (i2 + r3) * 31;
         boolean z4 = this.btn_del;
         return ((i3 + (z4 ? 1 : z4)) * 31) + this.url.hashCode();
     }

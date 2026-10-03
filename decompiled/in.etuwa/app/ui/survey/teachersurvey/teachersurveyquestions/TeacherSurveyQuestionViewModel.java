@@ -63,13 +63,13 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.surveyResponse.postValue(Resource.INSTANCE.success(arrayList));
             }
         };
-        Consumer<? super ArrayList<SurveyQuestion>> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda6
+        Consumer<? super ArrayList<SurveyQuestion>> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda14
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 TeacherSurveyQuestionViewModel.getSurveyQuestionListList$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyQuestionListList.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyQuestionListList.2
             {
                 super(1);
             }
@@ -85,10 +85,10 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.surveyResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda7
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda15
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TeacherSurveyQuestionViewModel.getSurveyQuestionListList$lambda$1(function12, obj);
+                TeacherSurveyQuestionViewModel.getSurveyQuestionListList$lambda$1(function2, obj);
             }
         }));
     }
@@ -130,13 +130,13 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.surveyResponse.postValue(Resource.INSTANCE.success(arrayList));
             }
         };
-        Consumer<? super ArrayList<SurveyQuestion>> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda4
+        Consumer<? super ArrayList<SurveyQuestion>> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda12
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 TeacherSurveyQuestionViewModel.getGenSurveyQuestionList$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getGenSurveyQuestionList.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getGenSurveyQuestionList.2
             {
                 super(1);
             }
@@ -152,10 +152,10 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.surveyResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda5
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TeacherSurveyQuestionViewModel.getGenSurveyQuestionList$lambda$3(function12, obj);
+                TeacherSurveyQuestionViewModel.getGenSurveyQuestionList$lambda$3(function2, obj);
             }
         }));
     }
@@ -198,13 +198,13 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.submitResponse.postValue(Resource.INSTANCE.success(submitResponse));
             }
         };
-        Consumer<? super SubmitResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda2
+        Consumer<? super SubmitResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit.2
             {
                 super(1);
             }
@@ -220,10 +220,10 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.submitResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda3
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$5(function12, obj);
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$5(function2, obj);
             }
         }));
     }
@@ -268,13 +268,13 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.submitResponse.postValue(Resource.INSTANCE.success(submitResponse));
             }
         };
-        Consumer<? super SubmitResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda8
+        Consumer<? super SubmitResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit.4
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit.4
             {
                 super(1);
             }
@@ -290,10 +290,10 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.submitResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda9
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$7(function12, obj);
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$7(function2, obj);
             }
         }));
     }
@@ -335,13 +335,13 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.success(submitTeacherResponse));
             }
         };
-        Consumer<? super SubmitTeacherResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda0
+        Consumer<? super SubmitTeacherResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
                 TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit.6
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit.6
             {
                 super(1);
             }
@@ -357,10 +357,10 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
                 TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
             }
         };
-        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda1
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$9(function12, obj);
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit$lambda$9(function2, obj);
             }
         }));
     }
@@ -373,6 +373,211 @@ public final class TeacherSurveyQuestionViewModel extends ViewModel {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void getSurveyAnswerSubmit$lambda$9(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final void getSurveyAnswerSubmit2(String questionId, String optionId, String teacherId, String subjectId, String sessionId) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        this.submitTeacherResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<SubmitTeacherResponse> singleObserveOn = this.surveyRepository.submitTeacherSurveyApiCall2(questionId, optionId, teacherId, subjectId, sessionId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<SubmitTeacherResponse, Unit> function1 = new Function1<SubmitTeacherResponse, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit2.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(SubmitTeacherResponse submitTeacherResponse) {
+                invoke2(submitTeacherResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(SubmitTeacherResponse submitTeacherResponse) {
+                TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.success(submitTeacherResponse));
+            }
+        };
+        Consumer<? super SubmitTeacherResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda3
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit2$lambda$10(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit2.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda4
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit2$lambda$11(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSurveyAnswerSubmit2$lambda$10(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSurveyAnswerSubmit2$lambda$11(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final void getSurveyAnswerSubmit3(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        this.submitTeacherResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<SubmitTeacherResponse> singleObserveOn = this.surveyRepository.submitTeacherSurveyApiCall3(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<SubmitTeacherResponse, Unit> function1 = new Function1<SubmitTeacherResponse, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit3.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(SubmitTeacherResponse submitTeacherResponse) {
+                invoke2(submitTeacherResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(SubmitTeacherResponse submitTeacherResponse) {
+                TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.success(submitTeacherResponse));
+            }
+        };
+        Consumer<? super SubmitTeacherResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda0
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit3$lambda$12(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit3.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda7
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit3$lambda$13(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSurveyAnswerSubmit3$lambda$12(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSurveyAnswerSubmit3$lambda$13(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    public final void getSurveyAnswerSubmit4(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        this.submitTeacherResponse.postValue(Resource.INSTANCE.loading(null));
+        CompositeDisposable compositeDisposable = this.compositeDisposable;
+        Single<SubmitTeacherResponse> singleObserveOn = this.surveyRepository.submitTeacherSurveyApiCall4(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        final Function1<SubmitTeacherResponse, Unit> function1 = new Function1<SubmitTeacherResponse, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit4.1
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(SubmitTeacherResponse submitTeacherResponse) {
+                invoke2(submitTeacherResponse);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(SubmitTeacherResponse submitTeacherResponse) {
+                TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.success(submitTeacherResponse));
+            }
+        };
+        Consumer<? super SubmitTeacherResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda1
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit4$lambda$14(function1, obj);
+            }
+        };
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit4.2
+            {
+                super(1);
+            }
+
+            @Override // kotlin.jvm.functions.Function1
+            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+                invoke2(th);
+                return Unit.INSTANCE;
+            }
+
+            /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+            public final void invoke2(Throwable th) {
+                TeacherSurveyQuestionViewModel.this.submitTeacherResponse.postValue(Resource.INSTANCE.exception(AppConstant.ERROR_MSG));
+            }
+        };
+        compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.survey.teachersurvey.teachersurveyquestions.TeacherSurveyQuestionViewModel$$ExternalSyntheticLambda2
+            @Override // io.reactivex.functions.Consumer
+            public final void accept(Object obj) {
+                TeacherSurveyQuestionViewModel.getSurveyAnswerSubmit4$lambda$15(function2, obj);
+            }
+        }));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSurveyAnswerSubmit4$lambda$14(Function1 tmp0, Object obj) {
+        Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
+        tmp0.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void getSurveyAnswerSubmit4$lambda$15(Function1 tmp0, Object obj) {
         Intrinsics.checkNotNullParameter(tmp0, "$tmp0");
         tmp0.invoke(obj);
     }

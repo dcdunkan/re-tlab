@@ -12,7 +12,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.chat.subjects.Chat;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.chat.ChatAdapter;
 import in.etuwa.app.ui.store.storeview.StoreFragmentKt;
 import java.util.ArrayList;
 import kotlin.Metadata;

@@ -91,7 +91,7 @@ public class DialogReRegistrationBindingImpl extends DialogReRegistrationBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (181 != variableId) {
+        if (185 != variableId) {
             return false;
         }
         setReRegistrationViewModel((ReRegistrationViewModel) variable);

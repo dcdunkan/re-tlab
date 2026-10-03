@@ -63,7 +63,7 @@ public class DialogTransportFeePayBindingImpl extends DialogTransportFeePayBindi
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (231 != variableId) {
+        if (237 != variableId) {
             return false;
         }
         setTrasportFeePayViewModel((TrasportFeePayViewModel) variable);

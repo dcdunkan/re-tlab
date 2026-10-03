@@ -61,7 +61,7 @@ public class FragmentTransportFeeBindingImpl extends FragmentTransportFeeBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (226 != variableId) {
+        if (232 != variableId) {
             return false;
         }
         setTransportFeeViewModel((TransportFeeViewModel) variable);

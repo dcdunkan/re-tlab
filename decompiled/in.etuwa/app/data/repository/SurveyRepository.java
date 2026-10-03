@@ -119,4 +119,35 @@ public final class SurveyRepository {
         Intrinsics.checkNotNullParameter(sessionId, "sessionId");
         return this.apiHelper.submitTeacherSurveyApiCall(questionId, optionId, teacherId, subjectId, sessionId);
     }
+
+    public final Single<SubmitTeacherResponse> submitTeacherSurveyApiCall2(String questionId, String optionId, String teacherId, String subjectId, String sessionId) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        return this.apiHelper.submitTeacherSurveyApiCall2(questionId, optionId, teacherId, subjectId, sessionId);
+    }
+
+    public final Single<SubmitTeacherResponse> submitTeacherSurveyApiCall3(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        return this.apiHelper.submitTeacherSurveyApiCall3(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark);
+    }
+
+    public final Single<SubmitTeacherResponse> submitTeacherSurveyApiCall4(String questionId, String optionId, String teacherId, String subjectId, String sessionId, String remark, String specialRemark) {
+        Intrinsics.checkNotNullParameter(questionId, "questionId");
+        Intrinsics.checkNotNullParameter(optionId, "optionId");
+        Intrinsics.checkNotNullParameter(teacherId, "teacherId");
+        Intrinsics.checkNotNullParameter(subjectId, "subjectId");
+        Intrinsics.checkNotNullParameter(sessionId, "sessionId");
+        Intrinsics.checkNotNullParameter(remark, "remark");
+        Intrinsics.checkNotNullParameter(specialRemark, "specialRemark");
+        return this.apiHelper.submitTeacherSurveyApiCall4(questionId, optionId, teacherId, subjectId, sessionId, remark, specialRemark);
+    }
 }

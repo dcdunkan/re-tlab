@@ -12,18 +12,20 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.itextpdf.styledxmlparser.css.CommonCssConstants;
 import in.etuwa.app.R;
 import in.etuwa.app.data.model.feeengineer.payment.FeeEngineer;
+import in.etuwa.app.data.model.feeengineer.payment.FeeEngineerInstallment;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
-import in.etuwa.app.ui.fees.FeesMainEngineerAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
+import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
+import kotlin.text.StringsKt;
 
 /* JADX INFO: compiled from: FeesMainEngineerAdapter.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeesMainEngineerAdapter extends RecyclerView.Adapter<BaseViewHolder> {
     private Context context;
     private CallBack listener;
@@ -135,6 +137,11 @@ public final class FeesMainEngineerAdapter extends RecyclerView.Adapter<BaseView
 
         @Override // in.etuwa.app.ui.base.BaseViewHolder
         public void onBind(final int position) {
+            Double doubleOrNull;
+            Double doubleOrNull2;
+            Double doubleOrNull3;
+            Double doubleOrNull4;
+            Double doubleOrNull5;
             super.onBind(position);
             try {
                 Object obj = this.this$0.list.get(position);
@@ -145,41 +152,46 @@ public final class FeesMainEngineerAdapter extends RecyclerView.Adapter<BaseView
                 this.this$0.getDeatilPosition().add(position, "notClicked");
                 this.this$0.getSelected().add(position, "false");
                 this.this$0.getSelectedTotal().add(position, "0.00");
+                ArrayList<FeeEngineerInstallment> installments = feeEngineer.getInstallments();
+                if (installments == null) {
+                    installments = CollectionsKt.emptyList();
+                }
                 int i = 0;
-                if (feeEngineer.getInstallments().size() == 0) {
-                    this.feeHead.setVisibility(8);
-                    this.feeAmount.setVisibility(8);
-                    this.checkBox.setVisibility(8);
-                    this.feeBalance.setVisibility(8);
-                    this.detailBtn.setVisibility(8);
-                } else {
-                    this.feeHead.setVisibility(0);
-                    this.feeAmount.setVisibility(0);
-                    this.checkBox.setVisibility(0);
-                    this.feeBalance.setVisibility(0);
-                    this.detailBtn.setVisibility(0);
-                }
-                int size = feeEngineer.getInstallments().size() - 1;
+                boolean z = !installments.isEmpty();
+                this.feeHead.setVisibility(z ? 0 : 8);
+                this.feeAmount.setVisibility(z ? 0 : 8);
+                this.checkBox.setVisibility(z ? 0 : 8);
+                this.feeBalance.setVisibility(z ? 0 : 8);
+                this.detailBtn.setVisibility(z ? 0 : 8);
+                int size = installments.size();
                 double d = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-                if (size >= 0) {
-                    double d2 = 0.0d;
-                    while (true) {
-                        if (Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance()) > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                            doubleRef.element += Double.parseDouble(feeEngineer.getInstallments().get(i).getBalance());
-                        }
-                        d2 += Double.parseDouble(feeEngineer.getInstallments().get(i).getFees());
-                        Double.parseDouble(feeEngineer.getInstallments().get(i).getPaid());
-                        Double.parseDouble(feeEngineer.getInstallments().get(i).getScholarship());
-                        Double.parseDouble(feeEngineer.getInstallments().get(i).getDiscount());
-                        if (i == size) {
-                            break;
-                        } else {
-                            i++;
-                        }
+                double d2 = 0.0d;
+                while (i < size) {
+                    FeeEngineerInstallment feeEngineerInstallment = (FeeEngineerInstallment) installments.get(i);
+                    String balance = feeEngineerInstallment.getBalance();
+                    double dDoubleValue = (balance == null || (doubleOrNull5 = StringsKt.toDoubleOrNull(balance)) == null) ? d : doubleOrNull5.doubleValue();
+                    String fees = feeEngineerInstallment.getFees();
+                    double dDoubleValue2 = (fees == null || (doubleOrNull4 = StringsKt.toDoubleOrNull(fees)) == null) ? d : doubleOrNull4.doubleValue();
+                    String paid = feeEngineerInstallment.getPaid();
+                    if (paid != null && (doubleOrNull3 = StringsKt.toDoubleOrNull(paid)) != null) {
+                        doubleOrNull3.doubleValue();
                     }
-                    d = d2;
+                    String scholarship = feeEngineerInstallment.getScholarship();
+                    if (scholarship != null && (doubleOrNull2 = StringsKt.toDoubleOrNull(scholarship)) != null) {
+                        doubleOrNull2.doubleValue();
+                    }
+                    String discount = feeEngineerInstallment.getDiscount();
+                    if (discount != null && (doubleOrNull = StringsKt.toDoubleOrNull(discount)) != null) {
+                        doubleOrNull.doubleValue();
+                    }
+                    if (dDoubleValue > d) {
+                        doubleRef.element += dDoubleValue;
+                    }
+                    d2 += dDoubleValue2;
+                    i++;
+                    d = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
                 }
-                this.feeAmount.setText(String.valueOf(d));
+                this.feeAmount.setText(String.valueOf(d2));
                 this.feeBalance.setText(String.valueOf(doubleRef.element));
                 this.this$0.setTotal(doubleRef.element);
                 CheckBox checkBox = this.checkBox;

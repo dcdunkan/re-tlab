@@ -22,7 +22,6 @@ import in.etuwa.app.data.model.hostelnew.HostelNewMonthlyResponse;
 import in.etuwa.app.databinding.DialogHostelNewDetailsBinding;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.hostelnew.HostelNewFragment;
-import in.etuwa.app.ui.hostelnew.details.HostelNewDetailsAdapter;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import java.util.ArrayList;

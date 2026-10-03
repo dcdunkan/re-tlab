@@ -102,7 +102,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
                 AddGrievanceDialogViewModel.getGrievanceTypes$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.getGrievanceTypes.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.getGrievanceTypes.2
             {
                 super(1);
             }
@@ -121,7 +121,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddGrievanceDialogViewModel.getGrievanceTypes$lambda$1(function12, obj);
+                AddGrievanceDialogViewModel.getGrievanceTypes$lambda$1(function2, obj);
             }
         }));
     }
@@ -164,7 +164,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
                 AddGrievanceDialogViewModel.viewGrievance$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.viewGrievance.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.viewGrievance.2
             {
                 super(1);
             }
@@ -183,7 +183,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel$$ExternalSyntheticLambda9
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddGrievanceDialogViewModel.viewGrievance$lambda$3(function12, obj);
+                AddGrievanceDialogViewModel.viewGrievance$lambda$3(function2, obj);
             }
         }));
     }
@@ -237,7 +237,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         }
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.grievanceRepository.addGrievanceApiCall(map, this.multipartFile).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.addGrievance.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.addGrievance.2
             {
                 super(1);
             }
@@ -256,10 +256,10 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddGrievanceDialogViewModel.addGrievance$lambda$6(function12, obj);
+                AddGrievanceDialogViewModel.addGrievance$lambda$6(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.addGrievance.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.addGrievance.3
             {
                 super(1);
             }
@@ -279,7 +279,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel$$ExternalSyntheticLambda7
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddGrievanceDialogViewModel.addGrievance$lambda$7(function13, obj);
+                AddGrievanceDialogViewModel.addGrievance$lambda$7(function3, obj);
             }
         }));
     }
@@ -340,7 +340,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         }
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Observable<SuccessResponse> observableObserveOn = this.grievanceRepository.updateGrievanceApiCall(id, map, this.multipartFile).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.updateGrievance.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.updateGrievance.2
             {
                 super(1);
             }
@@ -359,10 +359,10 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddGrievanceDialogViewModel.updateGrievance$lambda$10(function12, obj);
+                AddGrievanceDialogViewModel.updateGrievance$lambda$10(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.updateGrievance.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel.updateGrievance.3
             {
                 super(1);
             }
@@ -381,7 +381,7 @@ public final class AddGrievanceDialogViewModel extends ViewModel {
         compositeDisposable.add(observableObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.grievance.add.AddGrievanceDialogViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddGrievanceDialogViewModel.updateGrievance$lambda$11(function13, obj);
+                AddGrievanceDialogViewModel.updateGrievance$lambda$11(function3, obj);
             }
         }));
     }

@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
+import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -300,17 +301,94 @@ public final class UploadAssignmentDialog extends BaseDialog {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0042  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public static final void setUp$lambda$4(in.etuwa.app.ui.assignment.upload.UploadAssignmentDialog r6, android.view.View r7) {
-        /*
-            Method dump skipped, instruction units count: 223
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.assignment.upload.UploadAssignmentDialog.setUp$lambda$4(in.etuwa.app.ui.assignment.upload.UploadAssignmentDialog, android.view.View):void");
+    /* JADX WARN: Code duplicated, block: B:21:0x0042  */
+    public static final void setUp$lambda$4(UploadAssignmentDialog this$0, View view) {
+        boolean z;
+        File file;
+        TextView textView;
+        TextView textView2;
+        TextView textView3;
+        EditText editText;
+        Editable text;
+        String string;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        UploadAssignmentDialogBinding uploadAssignmentDialogBinding = this$0.get_binding();
+        String string2 = (uploadAssignmentDialogBinding == null || (editText = uploadAssignmentDialogBinding.linkInput) == null || (text = editText.getText()) == null || (string = text.toString()) == null) ? null : StringsKt.trim((CharSequence) string).toString();
+        if (string2 == null) {
+            string2 = "";
+        }
+        File file2 = this$0.pickFile;
+        if (file2 == null) {
+            z = false;
+        } else {
+            if (file2 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("pickFile");
+                file2 = null;
+            }
+            if (file2.exists()) {
+                z = true;
+            } else {
+                z = false;
+            }
+        }
+        if (!z) {
+            if (string2.length() == 0) {
+                if (Intrinsics.areEqual((Object) this$0.flag, (Object) true)) {
+                    UploadAssignmentDialogBinding uploadAssignmentDialogBinding2 = this$0.get_binding();
+                    if (uploadAssignmentDialogBinding2 == null || (textView3 = uploadAssignmentDialogBinding2.assiSelect) == null) {
+                        return;
+                    }
+                    ToastExtKt.showInfoToast(textView3, "Please upload a file or provide a link");
+                    return;
+                }
+                UploadAssignmentDialogBinding uploadAssignmentDialogBinding3 = this$0.get_binding();
+                if (uploadAssignmentDialogBinding3 == null || (textView2 = uploadAssignmentDialogBinding3.assiSelect) == null) {
+                    return;
+                }
+                ToastExtKt.showInfoToast(textView2, "Please upload a file");
+                return;
+            }
+        }
+        if (z) {
+            File file3 = this$0.pickFile;
+            if (file3 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("pickFile");
+                file3 = null;
+            }
+            if (!this$0.isFileSizeValid(file3)) {
+                UploadAssignmentDialogBinding uploadAssignmentDialogBinding4 = this$0.get_binding();
+                if (uploadAssignmentDialogBinding4 == null || (textView = uploadAssignmentDialogBinding4.assiSelect) == null) {
+                    return;
+                }
+                ToastExtKt.showErrorToast(textView, "File size must be less than 1MB");
+                return;
+            }
+        }
+        this$0.setCancelable(false);
+        UploadAssignmentDialogViewModel uploadAssignmentDialogViewModel = this$0.getUploadAssignmentDialogViewModel();
+        String str = this$0.id;
+        Intrinsics.checkNotNull(str);
+        if (z) {
+            file = this$0.pickFile;
+            if (file == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("pickFile");
+                file = null;
+            }
+        } else {
+            file = null;
+        }
+        uploadAssignmentDialogViewModel.uploadAssignment(str, string2, file);
+        UploadAssignmentDialogBinding uploadAssignmentDialogBinding5 = this$0.get_binding();
+        LinearLayout linearLayout = uploadAssignmentDialogBinding5 != null ? uploadAssignmentDialogBinding5.assiCard : null;
+        if (linearLayout != null) {
+            linearLayout.setVisibility(8);
+        }
+        UploadAssignmentDialogBinding uploadAssignmentDialogBinding6 = this$0.get_binding();
+        LinearLayout linearLayout2 = uploadAssignmentDialogBinding6 != null ? uploadAssignmentDialogBinding6.progressView : null;
+        if (linearLayout2 == null) {
+            return;
+        }
+        linearLayout2.setVisibility(0);
     }
 
     private final void handlePickedFile(Uri uri) {
@@ -383,7 +461,13 @@ public final class UploadAssignmentDialog extends BaseDialog {
             Intrinsics.checkNotNullExpressionValue(string, "it.getString(nameIndex)");
             CloseableKt.closeFinally(cursor, null);
             return string;
-        } finally {
+        } catch (Throwable th) {
+            try {
+                throw th;
+            } catch (Throwable th2) {
+                CloseableKt.closeFinally(cursor, th);
+                throw th2;
+            }
         }
     }
 

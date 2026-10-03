@@ -35,10 +35,12 @@ public abstract class FragmentEvaluationBinding extends ViewDataBinding {
     public final RecyclerView rvAssignments;
     public final RecyclerView rvHomeworks;
     public final RecyclerView rvModuletest;
+    public final RecyclerView rvSelfStudy;
     public final RecyclerView rvSeriesExam;
     public final RecyclerView rvTutorial;
     public final CardView searchCard;
     public final EditText searchInput;
+    public final TextView selfstudyBtn;
     public final TextView seriesBtn;
     public final TextView submitBtn;
     public final TextView toolbar;
@@ -46,7 +48,7 @@ public abstract class FragmentEvaluationBinding extends ViewDataBinding {
 
     public abstract void setEvaluationViewModel(EvaluationViewModel evaluationViewModel);
 
-    protected FragmentEvaluationBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView allBtn, CardView assignmentBtnLyt, TextView assignmentsBtn, TextView homeworksBtn, HorizontalScrollView hrView, ImageView ivClearSearch, ImageView ivFilter, ImageView ivSearch, LinearLayout mainLyt, TextView moduleBtn, TextView notSubmitBtn, RecyclerView rvAssignments, RecyclerView rvHomeworks, RecyclerView rvModuletest, RecyclerView rvSeriesExam, RecyclerView rvTutorial, CardView searchCard, EditText searchInput, TextView seriesBtn, TextView submitBtn, TextView toolbar, TextView tutorialsBtn) {
+    protected FragmentEvaluationBinding(Object _bindingComponent, View _root, int _localFieldCount, TextView allBtn, CardView assignmentBtnLyt, TextView assignmentsBtn, TextView homeworksBtn, HorizontalScrollView hrView, ImageView ivClearSearch, ImageView ivFilter, ImageView ivSearch, LinearLayout mainLyt, TextView moduleBtn, TextView notSubmitBtn, RecyclerView rvAssignments, RecyclerView rvHomeworks, RecyclerView rvModuletest, RecyclerView rvSelfStudy, RecyclerView rvSeriesExam, RecyclerView rvTutorial, CardView searchCard, EditText searchInput, TextView selfstudyBtn, TextView seriesBtn, TextView submitBtn, TextView toolbar, TextView tutorialsBtn) {
         super(_bindingComponent, _root, _localFieldCount);
         this.allBtn = allBtn;
         this.assignmentBtnLyt = assignmentBtnLyt;
@@ -62,10 +64,12 @@ public abstract class FragmentEvaluationBinding extends ViewDataBinding {
         this.rvAssignments = rvAssignments;
         this.rvHomeworks = rvHomeworks;
         this.rvModuletest = rvModuletest;
+        this.rvSelfStudy = rvSelfStudy;
         this.rvSeriesExam = rvSeriesExam;
         this.rvTutorial = rvTutorial;
         this.searchCard = searchCard;
         this.searchInput = searchInput;
+        this.selfstudyBtn = selfstudyBtn;
         this.seriesBtn = seriesBtn;
         this.submitBtn = submitBtn;
         this.toolbar = toolbar;

@@ -1,7 +1,6 @@
 package in.etuwa.app.data.model.due.duepay;
 
 import androidx.core.app.NotificationCompat;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 

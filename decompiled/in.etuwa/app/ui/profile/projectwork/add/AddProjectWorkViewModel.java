@@ -121,7 +121,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.addProjectWorkUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.addProjectWorkData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.addProjectWorkData.2
             {
                 super(1);
             }
@@ -140,10 +140,10 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.addProjectWorkData$lambda$1(function12, obj);
+                AddProjectWorkViewModel.addProjectWorkData$lambda$1(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.addProjectWorkData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.addProjectWorkData.3
             {
                 super(1);
             }
@@ -166,7 +166,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda6
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.addProjectWorkData$lambda$2(function13, obj);
+                AddProjectWorkViewModel.addProjectWorkData$lambda$2(function3, obj);
             }
         }));
     }
@@ -226,7 +226,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         });
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.profileRepository.updateProjectWorkUrlApiCall(requestBodyCreate, requestBodyCreate2, requestBodyCreate3, requestBodyCreate4, partCreateFormData).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final Function1<SuccessResponse, Unit> function12 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.updateProjectWorkData.2
+        final Function1<SuccessResponse, Unit> function2 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.updateProjectWorkData.2
             {
                 super(1);
             }
@@ -245,10 +245,10 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda10
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.updateProjectWorkData$lambda$4(function12, obj);
+                AddProjectWorkViewModel.updateProjectWorkData$lambda$4(function2, obj);
             }
         };
-        final Function1<Throwable, Unit> function13 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.updateProjectWorkData.3
+        final Function1<Throwable, Unit> function3 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.updateProjectWorkData.3
             {
                 super(1);
             }
@@ -271,7 +271,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda11
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.updateProjectWorkData$lambda$5(function13, obj);
+                AddProjectWorkViewModel.updateProjectWorkData$lambda$5(function3, obj);
             }
         }));
     }
@@ -320,7 +320,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
                 AddProjectWorkViewModel.getDropDownData$lambda$6(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.getDropDownData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.getDropDownData.2
             {
                 super(1);
             }
@@ -339,7 +339,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.getDropDownData$lambda$7(function12, obj);
+                AddProjectWorkViewModel.getDropDownData$lambda$7(function2, obj);
             }
         }));
     }
@@ -389,7 +389,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
                 AddProjectWorkViewModel.addProjectWorkData$lambda$8(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.addProjectWorkData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.addProjectWorkData.5
             {
                 super(1);
             }
@@ -408,7 +408,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda8
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.addProjectWorkData$lambda$9(function12, obj);
+                AddProjectWorkViewModel.addProjectWorkData$lambda$9(function2, obj);
             }
         }));
     }
@@ -455,7 +455,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
                 AddProjectWorkViewModel.updateProjectWorkData$lambda$10(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.updateProjectWorkData.5
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.updateProjectWorkData.5
             {
                 super(1);
             }
@@ -474,7 +474,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda13
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.updateProjectWorkData$lambda$11(function12, obj);
+                AddProjectWorkViewModel.updateProjectWorkData$lambda$11(function2, obj);
             }
         }));
     }
@@ -518,7 +518,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
                 AddProjectWorkViewModel.deleteProjectWorkData$lambda$12(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.deleteProjectWorkData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel.deleteProjectWorkData.2
             {
                 super(1);
             }
@@ -537,7 +537,7 @@ public final class AddProjectWorkViewModel extends ViewModel implements KoinComp
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.projectwork.add.AddProjectWorkViewModel$$ExternalSyntheticLambda4
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AddProjectWorkViewModel.deleteProjectWorkData$lambda$13(function12, obj);
+                AddProjectWorkViewModel.deleteProjectWorkData$lambda$13(function2, obj);
             }
         }));
     }

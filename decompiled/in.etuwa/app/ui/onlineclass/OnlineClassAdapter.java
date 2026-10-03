@@ -11,7 +11,6 @@ import in.etuwa.app.R;
 import in.etuwa.app.data.model.onlineclass.OnlineClass;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.onlineclass.OnlineClassAdapter;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import kotlin.Metadata;

@@ -19,7 +19,6 @@ import in.etuwa.app.data.model.subjectregistration.SemSubList;
 import in.etuwa.app.data.model.subjectregistration.SubjectMainList;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.subjectregistration.applywithpreference.ApplyPreferenceSubRegAdapter;
 import in.etuwa.app.utils.CustomEditText;
 import java.util.ArrayList;
 import java.util.Collection;

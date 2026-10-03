@@ -72,7 +72,7 @@ public final class VideoClassViewModel extends ViewModel {
                 VideoClassViewModel.getSemester$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.getSemester.2
             {
                 super(1);
             }
@@ -91,7 +91,7 @@ public final class VideoClassViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                VideoClassViewModel.getSemester$lambda$1(function12, obj);
+                VideoClassViewModel.getSemester$lambda$1(function2, obj);
             }
         }));
     }
@@ -146,7 +146,7 @@ public final class VideoClassViewModel extends ViewModel {
                 VideoClassViewModel.getVideoClass$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.getVideoClass.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.getVideoClass.2
             {
                 super(1);
             }
@@ -165,7 +165,7 @@ public final class VideoClassViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                VideoClassViewModel.getVideoClass$lambda$3(function12, obj);
+                VideoClassViewModel.getVideoClass$lambda$3(function2, obj);
             }
         }));
     }
@@ -191,7 +191,7 @@ public final class VideoClassViewModel extends ViewModel {
         Intrinsics.checkNotNullParameter(youtubeId, "youtubeId");
         CompositeDisposable compositeDisposable = this.compositeDisposable;
         Single<SuccessResponse> singleObserveOn = this.videoClassRepository.getWatchVideoApiCall(videoId, youtubeId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
-        final C08121 c08121 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.watchVideoClass.1
+        final C08571 c08571 = new Function1<SuccessResponse, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.watchVideoClass.1
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(SuccessResponse successResponse) {
             }
@@ -205,10 +205,10 @@ public final class VideoClassViewModel extends ViewModel {
         Consumer<? super SuccessResponse> consumer = new Consumer() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel$$ExternalSyntheticLambda2
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                VideoClassViewModel.watchVideoClass$lambda$4(c08121, obj);
+                VideoClassViewModel.watchVideoClass$lambda$4(c08571, obj);
             }
         };
-        final C08132 c08132 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.watchVideoClass.2
+        final C08582 c08582 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel.watchVideoClass.2
             /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
             public final void invoke2(Throwable th) {
             }
@@ -222,7 +222,7 @@ public final class VideoClassViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.videoclass.VideoClassViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                VideoClassViewModel.watchVideoClass$lambda$5(c08132, obj);
+                VideoClassViewModel.watchVideoClass$lambda$5(c08582, obj);
             }
         }));
     }

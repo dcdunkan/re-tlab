@@ -21,7 +21,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: SeriesExamViewModel.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class SeriesExamViewModel extends ViewModel {
     private final CompositeDisposable compositeDisposable;
     private MutableLiveData<Resource<SuccessResponse>> deleteResponse;
@@ -83,7 +83,7 @@ public final class SeriesExamViewModel extends ViewModel {
                 SeriesExamViewModel.getSemester$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel.getSemester.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel.getSemester.2
             {
                 super(1);
             }
@@ -102,7 +102,7 @@ public final class SeriesExamViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SeriesExamViewModel.getSemester$lambda$1(function12, obj);
+                SeriesExamViewModel.getSemester$lambda$1(function2, obj);
             }
         }));
     }
@@ -150,7 +150,7 @@ public final class SeriesExamViewModel extends ViewModel {
                 SeriesExamViewModel.getExams$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel.getExams.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel.getExams.2
             {
                 super(1);
             }
@@ -169,7 +169,7 @@ public final class SeriesExamViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SeriesExamViewModel.getExams$lambda$3(function12, obj);
+                SeriesExamViewModel.getExams$lambda$3(function2, obj);
             }
         }));
     }
@@ -217,7 +217,7 @@ public final class SeriesExamViewModel extends ViewModel {
                 SeriesExamViewModel.deleteExam$lambda$4(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel.deleteExam.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel.deleteExam.2
             {
                 super(1);
             }
@@ -236,7 +236,7 @@ public final class SeriesExamViewModel extends ViewModel {
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.exam.series.SeriesExamViewModel$$ExternalSyntheticLambda5
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                SeriesExamViewModel.deleteExam$lambda$5(function12, obj);
+                SeriesExamViewModel.deleteExam$lambda$5(function2, obj);
             }
         }));
     }

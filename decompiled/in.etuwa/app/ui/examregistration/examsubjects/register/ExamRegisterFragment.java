@@ -7,8 +7,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentViewModelLazyKt;
 import androidx.lifecycle.Observer;
@@ -24,21 +26,25 @@ import in.etuwa.app.data.model.examregister.ExamCourse;
 import in.etuwa.app.data.model.examregister.ExamCourseResponse;
 import in.etuwa.app.data.model.examregister.ExamMessage;
 import in.etuwa.app.data.model.examregister.ExamMessageResponse;
+import in.etuwa.app.data.model.examregister.ExamPay;
 import in.etuwa.app.data.model.examregister.ExamPayResponse;
+import in.etuwa.app.data.model.examregister.ExamSettings;
+import in.etuwa.app.data.model.examregister.ExamSettingsFlagsResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentExamRegistrationBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
 import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
-import in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterAdapter;
+import in.etuwa.app.ui.examregistration.examsubjects.disclaimer.ExamDisclaimerDialog;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -57,8 +63,8 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: ExamRegisterFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
-public final class ExamRegisterFragment extends BaseFragment implements ExamRegisterAdapter.CallBack, ExamSubjectDetailDialog.ExamDetailListner {
+/* JADX INFO: loaded from: classes5.dex */
+public final class ExamRegisterFragment extends BaseFragment implements ExamRegisterAdapter.CallBack, ExamSubjectDetailDialog.ExamDetailListner, ExamDisclaimerDialog.ExamDisclaimerListener {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
@@ -74,6 +80,8 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
     private final Lazy examRegisterViewModel;
     private boolean flag;
     private String id;
+    private boolean isDefCourseSelEnabled;
+    private boolean isDisclaimerEnabled;
     private ArrayList<ExamCourse> list;
     private MainCallBackListener listener;
 
@@ -319,106 +327,317 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         setUp();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0177  */
+    /* JADX WARN: Code duplicated, block: B:108:0x01d4  */
+    /* JADX WARN: Code duplicated, block: B:110:0x01da  */
+    /* JADX WARN: Code duplicated, block: B:111:0x01dd  */
+    /* JADX WARN: Code duplicated, block: B:114:0x01e1  */
+    /* JADX WARN: Code duplicated, block: B:117:0x01ea  */
+    /* JADX WARN: Code duplicated, block: B:118:0x01ed  */
+    /* JADX WARN: Code duplicated, block: B:121:0x01f1  */
+    /* JADX WARN: Code duplicated, block: B:124:0x01fa  */
+    /* JADX WARN: Code duplicated, block: B:127:0x01ff  */
     @Override // in.etuwa.app.ui.base.BaseFragment
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
     protected void setUp() {
-        /*
-            Method dump skipped, instruction units count: 551
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment.setUp():void");
+        LinearLayout linearLayout;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding;
+        LinearLayout linearLayout2;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding2;
+        LinearLayout linearLayout3;
+        TextView textView;
+        TextView textView2;
+        TextView textView3;
+        CheckBox checkBox;
+        TextView textView4;
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            activity.setTitle("Exam Registration");
+        }
+        hideBaseView();
+        this.isDefCourseSelEnabled = false;
+        this.isDisclaimerEnabled = false;
+        this.flag = true;
+        getAdapter().setSelectionLocked(false);
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = get_binding();
+        CheckBox checkBox2 = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.selectAllCheckBox : null;
+        if (checkBox2 != null) {
+            checkBox2.setEnabled(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = get_binding();
+        CheckBox checkBox3 = fragmentExamRegistrationBinding4 != null ? fragmentExamRegistrationBinding4.selectAllCheckBox : null;
+        if (checkBox3 != null) {
+            checkBox3.setClickable(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = get_binding();
+        CheckBox checkBox4 = fragmentExamRegistrationBinding5 != null ? fragmentExamRegistrationBinding5.selectAllCheckBox : null;
+        if (checkBox4 != null) {
+            checkBox4.setChecked(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding6 = get_binding();
+        TextView textView5 = fragmentExamRegistrationBinding6 != null ? fragmentExamRegistrationBinding6.selectTv : null;
+        if (textView5 != null) {
+            textView5.setEnabled(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding7 = get_binding();
+        RecyclerView recyclerView = fragmentExamRegistrationBinding7 != null ? fragmentExamRegistrationBinding7.rvExamSubject : null;
+        if (recyclerView != null) {
+            recyclerView.setAdapter(getAdapter());
+        }
+        getAdapter().setCallBack(this);
+        listenResponse();
+        listenSettingsResponse();
+        ExamRegisterViewModel examRegisterViewModel = getExamRegisterViewModel();
+        String str = this.id;
+        Intrinsics.checkNotNull(str);
+        examRegisterViewModel.getExamDetails(str);
+        ExamRegisterViewModel examRegisterViewModel2 = getExamRegisterViewModel();
+        String str2 = this.id;
+        Intrinsics.checkNotNull(str2);
+        examRegisterViewModel2.getExamSettingsFlags(str2);
+        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "demo", false, 2, (Object) null)) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding8 = get_binding();
+            TextView textView6 = fragmentExamRegistrationBinding8 != null ? fragmentExamRegistrationBinding8.registerBtn : null;
+            if (textView6 != null) {
+                textView6.setVisibility(0);
+            }
+        }
+        if (StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "vjec", false, 2, (Object) null)) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding9 = get_binding();
+            LinearLayout linearLayout4 = fragmentExamRegistrationBinding9 != null ? fragmentExamRegistrationBinding9.registerLyt : null;
+            if (linearLayout4 != null) {
+                linearLayout4.setVisibility(8);
+            }
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding10 = get_binding();
+            LinearLayout linearLayout5 = fragmentExamRegistrationBinding10 != null ? fragmentExamRegistrationBinding10.payLaterLyt : null;
+            if (linearLayout5 != null) {
+                linearLayout5.setVisibility(8);
+            }
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding11 = get_binding();
+            linearLayout = fragmentExamRegistrationBinding11 != null ? fragmentExamRegistrationBinding11.payLyt : null;
+            if (linearLayout != null) {
+                linearLayout.setVisibility(0);
+            }
+        } else {
+            String str3 = this.category;
+            Intrinsics.checkNotNull(str3);
+            String lowerCase = str3.toLowerCase();
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "pio", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "sbce", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) getPreference().getBaseUrl(), (CharSequence) "mvjce", false, 2, (Object) null)) {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding12 = get_binding();
+                LinearLayout linearLayout6 = fragmentExamRegistrationBinding12 != null ? fragmentExamRegistrationBinding12.registerLyt : null;
+                if (linearLayout6 != null) {
+                    linearLayout6.setVisibility(0);
+                }
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding13 = get_binding();
+                LinearLayout linearLayout7 = fragmentExamRegistrationBinding13 != null ? fragmentExamRegistrationBinding13.payLaterLyt : null;
+                if (linearLayout7 != null) {
+                    linearLayout7.setVisibility(8);
+                }
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding14 = get_binding();
+                linearLayout = fragmentExamRegistrationBinding14 != null ? fragmentExamRegistrationBinding14.payLyt : null;
+                if (linearLayout != null) {
+                    linearLayout.setVisibility(8);
+                }
+            } else {
+                String str4 = this.category;
+                Intrinsics.checkNotNull(str4);
+                String lowerCase2 = str4.toLowerCase();
+                Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) "sc", false, 2, (Object) null)) {
+                    fragmentExamRegistrationBinding = get_binding();
+                    if (fragmentExamRegistrationBinding != null) {
+                        linearLayout2 = fragmentExamRegistrationBinding.registerLyt;
+                    } else {
+                        linearLayout2 = null;
+                    }
+                    if (linearLayout2 != null) {
+                        linearLayout2.setVisibility(8);
+                    }
+                    fragmentExamRegistrationBinding2 = get_binding();
+                    if (fragmentExamRegistrationBinding2 != null) {
+                        linearLayout3 = fragmentExamRegistrationBinding2.payLaterLyt;
+                    } else {
+                        linearLayout3 = null;
+                    }
+                    if (linearLayout3 != null) {
+                        linearLayout3.setVisibility(0);
+                    }
+                    FragmentExamRegistrationBinding fragmentExamRegistrationBinding15 = get_binding();
+                    if (fragmentExamRegistrationBinding15 != null) {
+                    }
+                    if (linearLayout != null) {
+                        linearLayout.setVisibility(8);
+                    }
+                } else {
+                    String str5 = this.category;
+                    Intrinsics.checkNotNull(str5);
+                    String lowerCase3 = str5.toLowerCase();
+                    Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
+                    if (StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) "st", false, 2, (Object) null)) {
+                        fragmentExamRegistrationBinding = get_binding();
+                        if (fragmentExamRegistrationBinding != null) {
+                            linearLayout2 = fragmentExamRegistrationBinding.registerLyt;
+                        } else {
+                            linearLayout2 = null;
+                        }
+                        if (linearLayout2 != null) {
+                            linearLayout2.setVisibility(8);
+                        }
+                        fragmentExamRegistrationBinding2 = get_binding();
+                        if (fragmentExamRegistrationBinding2 != null) {
+                            linearLayout3 = fragmentExamRegistrationBinding2.payLaterLyt;
+                        } else {
+                            linearLayout3 = null;
+                        }
+                        if (linearLayout3 != null) {
+                            linearLayout3.setVisibility(0);
+                        }
+                        FragmentExamRegistrationBinding fragmentExamRegistrationBinding16 = get_binding();
+                        linearLayout = fragmentExamRegistrationBinding16 != null ? fragmentExamRegistrationBinding16.payLyt : null;
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(8);
+                        }
+                    } else {
+                        FragmentExamRegistrationBinding fragmentExamRegistrationBinding17 = get_binding();
+                        LinearLayout linearLayout8 = fragmentExamRegistrationBinding17 != null ? fragmentExamRegistrationBinding17.registerLyt : null;
+                        if (linearLayout8 != null) {
+                            linearLayout8.setVisibility(8);
+                        }
+                        FragmentExamRegistrationBinding fragmentExamRegistrationBinding18 = get_binding();
+                        LinearLayout linearLayout9 = fragmentExamRegistrationBinding18 != null ? fragmentExamRegistrationBinding18.payLaterLyt : null;
+                        if (linearLayout9 != null) {
+                            linearLayout9.setVisibility(8);
+                        }
+                        FragmentExamRegistrationBinding fragmentExamRegistrationBinding19 = get_binding();
+                        linearLayout = fragmentExamRegistrationBinding19 != null ? fragmentExamRegistrationBinding19.payLyt : null;
+                        if (linearLayout != null) {
+                            linearLayout.setVisibility(0);
+                        }
+                    }
+                }
+            }
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding20 = get_binding();
+        if (fragmentExamRegistrationBinding20 != null && (textView4 = fragmentExamRegistrationBinding20.selectTv) != null) {
+            textView4.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda3
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ExamRegisterFragment.setUp$lambda$1(this.f$0, view);
+                }
+            });
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding21 = get_binding();
+        if (fragmentExamRegistrationBinding21 != null && (checkBox = fragmentExamRegistrationBinding21.selectAllCheckBox) != null) {
+            checkBox.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ExamRegisterFragment.setUp$lambda$2(this.f$0, view);
+                }
+            });
+        }
+        final HashMap map = new HashMap();
+        new HashMap();
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding22 = get_binding();
+        if (fragmentExamRegistrationBinding22 != null && (textView3 = fragmentExamRegistrationBinding22.payNowBtn) != null) {
+            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda5
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ExamRegisterFragment.setUp$lambda$3(this.f$0, map, view);
+                }
+            });
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding23 = get_binding();
+        if (fragmentExamRegistrationBinding23 != null && (textView2 = fragmentExamRegistrationBinding23.payLaterBtn) != null) {
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda6
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ExamRegisterFragment.setUp$lambda$4(this.f$0, map, view);
+                }
+            });
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding24 = get_binding();
+        if (fragmentExamRegistrationBinding24 == null || (textView = fragmentExamRegistrationBinding24.registerBtn) == null) {
+            return;
+        }
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda7
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                ExamRegisterFragment.setUp$lambda$5(this.f$0, map, view);
+            }
+        });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void setUp$lambda$1(ExamRegisterFragment this$0, View view) {
-        TextView textView;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding;
+        CheckBox checkBox;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
+        if (this$0.isDefCourseSelEnabled || (fragmentExamRegistrationBinding = this$0.get_binding()) == null || (checkBox = fragmentExamRegistrationBinding.selectAllCheckBox) == null) {
+            return;
+        }
+        checkBox.performClick();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setUp$lambda$2(ExamRegisterFragment this$0, View view) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        if (this$0.isDefCourseSelEnabled) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding = this$0.get_binding();
+            CheckBox checkBox = fragmentExamRegistrationBinding != null ? fragmentExamRegistrationBinding.selectAllCheckBox : null;
+            if (checkBox == null) {
+                return;
+            }
+            checkBox.setChecked(true);
+            return;
+        }
         if (this$0.flag) {
             this$0.flag = false;
             this$0.getAdapter().selectAll(this$0.flag);
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding = this$0.get_binding();
-            TextView textView2 = fragmentExamRegistrationBinding != null ? fragmentExamRegistrationBinding.registerBtn : null;
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
+            TextView textView = fragmentExamRegistrationBinding2 != null ? fragmentExamRegistrationBinding2.registerBtn : null;
+            if (textView != null) {
+                textView.setVisibility(8);
+            }
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
+            TextView textView2 = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.payLaterBtn : null;
             if (textView2 != null) {
                 textView2.setVisibility(8);
             }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
-            TextView textView3 = fragmentExamRegistrationBinding2 != null ? fragmentExamRegistrationBinding2.payLaterBtn : null;
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
+            TextView textView3 = fragmentExamRegistrationBinding4 != null ? fragmentExamRegistrationBinding4.payNowBtn : null;
             if (textView3 != null) {
                 textView3.setVisibility(8);
             }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
-            TextView textView4 = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.payNowBtn : null;
-            if (textView4 != null) {
-                textView4.setVisibility(8);
-            }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
-            textView = fragmentExamRegistrationBinding4 != null ? fragmentExamRegistrationBinding4.tvHostelTotal : null;
-            if (textView == null) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = this$0.get_binding();
+            TextView textView4 = fragmentExamRegistrationBinding5 != null ? fragmentExamRegistrationBinding5.tvHostelTotal : null;
+            if (textView4 == null) {
                 return;
             }
-            textView.setText(IdManager.DEFAULT_VERSION_NAME);
+            textView4.setText(IdManager.DEFAULT_VERSION_NAME);
             return;
         }
         this$0.flag = true;
         this$0.getAdapter().selectAll(this$0.flag);
-        FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = this$0.get_binding();
-        TextView textView5 = fragmentExamRegistrationBinding5 != null ? fragmentExamRegistrationBinding5.registerBtn : null;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding6 = this$0.get_binding();
+        TextView textView5 = fragmentExamRegistrationBinding6 != null ? fragmentExamRegistrationBinding6.registerBtn : null;
         if (textView5 != null) {
             textView5.setVisibility(0);
         }
-        FragmentExamRegistrationBinding fragmentExamRegistrationBinding6 = this$0.get_binding();
-        TextView textView6 = fragmentExamRegistrationBinding6 != null ? fragmentExamRegistrationBinding6.payLaterBtn : null;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding7 = this$0.get_binding();
+        TextView textView6 = fragmentExamRegistrationBinding7 != null ? fragmentExamRegistrationBinding7.payLaterBtn : null;
         if (textView6 != null) {
             textView6.setVisibility(0);
         }
-        FragmentExamRegistrationBinding fragmentExamRegistrationBinding7 = this$0.get_binding();
-        TextView textView7 = fragmentExamRegistrationBinding7 != null ? fragmentExamRegistrationBinding7.payNowBtn : null;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding8 = this$0.get_binding();
+        TextView textView7 = fragmentExamRegistrationBinding8 != null ? fragmentExamRegistrationBinding8.payNowBtn : null;
         if (textView7 != null) {
             textView7.setVisibility(0);
         }
-        FragmentExamRegistrationBinding fragmentExamRegistrationBinding8 = this$0.get_binding();
-        textView = fragmentExamRegistrationBinding8 != null ? fragmentExamRegistrationBinding8.tvHostelTotal : null;
-        if (textView == null) {
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding9 = this$0.get_binding();
+        TextView textView8 = fragmentExamRegistrationBinding9 != null ? fragmentExamRegistrationBinding9.tvHostelTotal : null;
+        if (textView8 == null) {
             return;
         }
-        textView.setText(String.valueOf(this$0.totalSel));
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$2(ExamRegisterFragment this$0, HashMap examFeeReceipt, View view) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Intrinsics.checkNotNullParameter(examFeeReceipt, "$examFeeReceipt");
-        new ArrayList();
-        ArrayList<ExamCourse> items = this$0.getAdapter().getItems();
-        HashMap map = examFeeReceipt;
-        String str = this$0.id;
-        Intrinsics.checkNotNull(str);
-        map.put("id", str);
-        String str2 = this$0.admissionNo;
-        Intrinsics.checkNotNull(str2);
-        map.put("admission_no", str2);
-        String str3 = this$0.batchId;
-        Intrinsics.checkNotNull(str3);
-        map.put("batch_id", str3);
-        map.put("Payment", "1");
-        this$0.selected.size();
-        System.out.println(this$0.selected);
-        System.out.println(items);
-        int size = items.size();
-        for (int i = 0; i < size; i++) {
-            System.out.println(items.get(i).is_selected());
-            if (items.get(i).is_selected()) {
-                System.out.println();
-                map.put("feehead_id[" + items.get(i).getFeehead_id() + "]", items.get(i).getFeehead_id());
-            }
-        }
-        System.out.println(examFeeReceipt);
-        this$0.getExamRegisterViewModel().getExamPay(map);
-        this$0.listenPayResponse();
+        textView8.setText(String.valueOf(this$0.totalSel));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -437,18 +656,21 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         String str3 = this$0.batchId;
         Intrinsics.checkNotNull(str3);
         map.put("batch_id", str3);
-        map.put("PayLater", "1");
+        map.put("Payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         this$0.selected.size();
         System.out.println(this$0.selected);
+        System.out.println(items);
         int size = items.size();
         for (int i = 0; i < size; i++) {
+            System.out.println(items.get(i).is_selected());
             if (items.get(i).is_selected()) {
+                System.out.println();
                 map.put("feehead_id[" + items.get(i).getFeehead_id() + "]", items.get(i).getFeehead_id());
             }
         }
         System.out.println(examFeeReceipt);
-        this$0.getExamRegisterViewModel().getScStPay(map);
-        this$0.listenScStPayResponse();
+        this$0.getExamRegisterViewModel().getExamPay(map);
+        this$0.listenPayResponse();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -467,7 +689,37 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         String str3 = this$0.batchId;
         Intrinsics.checkNotNull(str3);
         map.put("batch_id", str3);
-        map.put("RegisterExam", "1");
+        map.put("PayLater", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
+        this$0.selected.size();
+        System.out.println(this$0.selected);
+        int size = items.size();
+        for (int i = 0; i < size; i++) {
+            if (items.get(i).is_selected()) {
+                map.put("feehead_id[" + items.get(i).getFeehead_id() + "]", items.get(i).getFeehead_id());
+            }
+        }
+        System.out.println(examFeeReceipt);
+        this$0.getExamRegisterViewModel().getScStPay(map);
+        this$0.listenScStPayResponse();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void setUp$lambda$5(ExamRegisterFragment this$0, HashMap examFeeReceipt, View view) {
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        Intrinsics.checkNotNullParameter(examFeeReceipt, "$examFeeReceipt");
+        new ArrayList();
+        ArrayList<ExamCourse> items = this$0.getAdapter().getItems();
+        HashMap map = examFeeReceipt;
+        String str = this$0.id;
+        Intrinsics.checkNotNull(str);
+        map.put("id", str);
+        String str2 = this$0.admissionNo;
+        Intrinsics.checkNotNull(str2);
+        map.put("admission_no", str2);
+        String str3 = this$0.batchId;
+        Intrinsics.checkNotNull(str3);
+        map.put("batch_id", str3);
+        map.put("RegisterExam", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
         this$0.selected.size();
         System.out.println(this$0.selected);
         int size = items.size();
@@ -484,15 +736,14 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         getExamRegisterViewModel().getResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda1
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                ExamRegisterFragment.listenResponse$lambda$6(this.f$0, (Resource) obj);
+                ExamRegisterFragment.listenResponse$lambda$7(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenResponse$lambda$6(ExamRegisterFragment this$0, Resource resource) {
+    public static final void listenResponse$lambda$7(ExamRegisterFragment this$0, Resource resource) {
         RecyclerView rvExamSubject;
-        TextView textView;
         Double doubleOrNull;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -537,32 +788,57 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
                     dDoubleValue += (amount == null || (doubleOrNull = StringsKt.toDoubleOrNull(amount)) == null) ? 0.0d : doubleOrNull.doubleValue();
                 }
                 FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
-                TextView textView2 = fragmentExamRegistrationBinding2 != null ? fragmentExamRegistrationBinding2.tvHostelTotal : null;
-                if (textView2 != null) {
-                    textView2.setText(String.valueOf(dDoubleValue));
+                TextView textView = fragmentExamRegistrationBinding2 != null ? fragmentExamRegistrationBinding2.tvHostelTotal : null;
+                if (textView != null) {
+                    textView.setText(String.valueOf(dDoubleValue));
                 }
                 this$0.total = dDoubleValue;
                 this$0.totalSel = dDoubleValue;
                 this$0.tot = dDoubleValue;
+                this$0.flag = true;
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
+                CheckBox checkBox = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.selectAllCheckBox : null;
+                if (checkBox != null) {
+                    checkBox.setChecked(true);
+                }
                 if (dDoubleValue > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                    FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
-                    textView = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.payNowBtn : null;
-                    if (textView == null) {
-                        return;
+                    FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
+                    TextView textView2 = fragmentExamRegistrationBinding4 != null ? fragmentExamRegistrationBinding4.payNowBtn : null;
+                    if (textView2 != null) {
+                        textView2.setVisibility(0);
                     }
-                    textView.setVisibility(0);
+                } else {
+                    FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = this$0.get_binding();
+                    TextView textView3 = fragmentExamRegistrationBinding5 != null ? fragmentExamRegistrationBinding5.payNowBtn : null;
+                    if (textView3 != null) {
+                        textView3.setVisibility(8);
+                    }
+                }
+                if (this$0.isDefCourseSelEnabled) {
+                    this$0.applySettingsFlags();
                     return;
                 }
-                FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
-                textView = fragmentExamRegistrationBinding4 != null ? fragmentExamRegistrationBinding4.payNowBtn : null;
-                if (textView == null) {
+                this$0.getAdapter().setSelectionLocked(false);
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding6 = this$0.get_binding();
+                CheckBox checkBox2 = fragmentExamRegistrationBinding6 != null ? fragmentExamRegistrationBinding6.selectAllCheckBox : null;
+                if (checkBox2 != null) {
+                    checkBox2.setEnabled(true);
+                }
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding7 = this$0.get_binding();
+                CheckBox checkBox3 = fragmentExamRegistrationBinding7 != null ? fragmentExamRegistrationBinding7.selectAllCheckBox : null;
+                if (checkBox3 != null) {
+                    checkBox3.setClickable(true);
+                }
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding8 = this$0.get_binding();
+                TextView textView4 = fragmentExamRegistrationBinding8 != null ? fragmentExamRegistrationBinding8.selectTv : null;
+                if (textView4 == null) {
                     return;
                 }
-                textView.setVisibility(8);
+                textView4.setEnabled(true);
                 return;
             }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = this$0.get_binding();
-            if (fragmentExamRegistrationBinding5 == null || (rvExamSubject = fragmentExamRegistrationBinding5.rvExamSubject) == null) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding9 = this$0.get_binding();
+            if (fragmentExamRegistrationBinding9 == null || (rvExamSubject = fragmentExamRegistrationBinding9.rvExamSubject) == null) {
                 return;
             }
             Intrinsics.checkNotNullExpressionValue(rvExamSubject, "rvExamSubject");
@@ -570,27 +846,105 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         }
     }
 
-    private final void listenPayResponse() {
-        getExamRegisterViewModel().getPayResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda7
+    private final void listenSettingsResponse() {
+        getExamRegisterViewModel().getSettingsFlagsResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda2
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                ExamRegisterFragment.listenPayResponse$lambda$8(this.f$0, (Resource) obj);
+                ExamRegisterFragment.listenSettingsResponse$lambda$9(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenPayResponse$lambda$8(ExamRegisterFragment this$0, Resource resource) {
+    public static final void listenSettingsResponse$lambda$9(ExamRegisterFragment this$0, Resource resource) {
+        ExamSettingsFlagsResponse examSettingsFlagsResponse;
+        ExamSettings settings;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        if (WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()] != 1 || (examSettingsFlagsResponse = (ExamSettingsFlagsResponse) resource.getData()) == null || (settings = examSettingsFlagsResponse.getSettings()) == null) {
+            return;
+        }
+        this$0.isDisclaimerEnabled = settings.is_disclaimer_enabled();
+        boolean zIs_def_course_sel_enabled = settings.is_def_course_sel_enabled();
+        this$0.isDefCourseSelEnabled = zIs_def_course_sel_enabled;
+        if (zIs_def_course_sel_enabled) {
+            this$0.applySettingsFlags();
+            return;
+        }
+        this$0.getAdapter().setSelectionLocked(false);
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding = this$0.get_binding();
+        CheckBox checkBox = fragmentExamRegistrationBinding != null ? fragmentExamRegistrationBinding.selectAllCheckBox : null;
+        if (checkBox != null) {
+            checkBox.setEnabled(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
+        CheckBox checkBox2 = fragmentExamRegistrationBinding2 != null ? fragmentExamRegistrationBinding2.selectAllCheckBox : null;
+        if (checkBox2 != null) {
+            checkBox2.setClickable(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
+        TextView textView = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.selectTv : null;
+        if (textView == null) {
+            return;
+        }
+        textView.setEnabled(true);
+    }
+
+    private final void applySettingsFlags() {
+        this.flag = true;
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding = get_binding();
+        CheckBox checkBox = fragmentExamRegistrationBinding != null ? fragmentExamRegistrationBinding.selectAllCheckBox : null;
+        if (checkBox != null) {
+            checkBox.setChecked(true);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = get_binding();
+        CheckBox checkBox2 = fragmentExamRegistrationBinding2 != null ? fragmentExamRegistrationBinding2.selectAllCheckBox : null;
+        if (checkBox2 != null) {
+            checkBox2.setEnabled(false);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = get_binding();
+        CheckBox checkBox3 = fragmentExamRegistrationBinding3 != null ? fragmentExamRegistrationBinding3.selectAllCheckBox : null;
+        if (checkBox3 != null) {
+            checkBox3.setClickable(false);
+        }
+        FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = get_binding();
+        TextView textView = fragmentExamRegistrationBinding4 != null ? fragmentExamRegistrationBinding4.selectTv : null;
+        if (textView != null) {
+            textView.setEnabled(false);
+        }
+        getAdapter().setSelectionLocked(true);
+    }
+
+    private final void listenPayResponse() {
+        getExamRegisterViewModel().getPayResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda9
+            @Override // androidx.lifecycle.Observer
+            public final void onChanged(Object obj) {
+                ExamRegisterFragment.listenPayResponse$lambda$16(this.f$0, (Resource) obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void listenPayResponse$lambda$16(ExamRegisterFragment this$0, Resource resource) {
+        ArrayList<ExamPay> arrayList;
+        Double dValueOf;
         double dDoubleValue;
-        double dDoubleValue2;
-        Double doubleOrNull;
-        Double doubleOrNull2;
-        RecyclerView rvExamSubject;
-        RecyclerView rvExamSubject2;
         TextView textView;
         CharSequence text;
         String string;
+        Double doubleOrNull;
+        double dDoubleValue2;
+        double dDoubleValue3;
+        String fixed_amount;
+        Double doubleOrNull2;
+        String fineAmount;
+        String string2;
         Double doubleOrNull3;
+        RecyclerView rvExamSubject;
+        RecyclerView rvExamSubject2;
+        Double doubleOrNull4;
+        ExamPay examPay;
+        String totalAmount;
+        Double doubleOrNull5;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -622,41 +976,92 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         ExamPayResponse examPayResponse = (ExamPayResponse) resource.getData();
         if (examPayResponse != null) {
             this$0.showBaseView();
-            boolean zIs_registered = examPayResponse.is_registered();
-            double dDoubleValue3 = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-            if (zIs_registered) {
-                dDoubleValue2 = 0.0d;
-                dDoubleValue = 0.0d;
+            ArrayList<ExamPay> exam = examPayResponse.getExam();
+            if (exam != null) {
+                ArrayList arrayList2 = new ArrayList();
+                for (Object obj : exam) {
+                    ExamPay examPay2 = (ExamPay) obj;
+                    String head = examPay2.getHead();
+                    if (!(head == null || StringsKt.isBlank(head)) || Intrinsics.areEqual(examPay2.getType(), "Fixed Head")) {
+                        arrayList2.add(obj);
+                    }
+                }
+                arrayList = new ArrayList<>(arrayList2);
             } else {
-                String fineAmount = examPayResponse.getExam().get(0).getFineAmount();
-                dDoubleValue = (fineAmount == null || (doubleOrNull2 = StringsKt.toDoubleOrNull(fineAmount)) == null) ? 0.0d : doubleOrNull2.doubleValue();
-                String fixed_amount = examPayResponse.getExam().get(0).getFixed_amount();
-                dDoubleValue2 = (fixed_amount == null || (doubleOrNull = StringsKt.toDoubleOrNull(fixed_amount)) == null) ? 0.0d : doubleOrNull.doubleValue();
+                arrayList = null;
             }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
-            if (fragmentExamRegistrationBinding2 != null && (textView = fragmentExamRegistrationBinding2.tvHostelTotal) != null && (text = textView.getText()) != null && (string = text.toString()) != null && (doubleOrNull3 = StringsKt.toDoubleOrNull(string)) != null) {
-                dDoubleValue3 = doubleOrNull3.doubleValue();
+            ArrayList<ExamPay> exam2 = examPayResponse.getExam();
+            double d = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
+            if (exam2 != null) {
+                ArrayList arrayList3 = new ArrayList();
+                for (Object obj2 : exam2) {
+                    String course = ((ExamPay) obj2).getCourse();
+                    if (!(course == null || StringsKt.isBlank(course))) {
+                        arrayList3.add(obj2);
+                    }
+                }
+                Iterator it = arrayList3.iterator();
+                double dDoubleValue4 = 0.0d;
+                while (it.hasNext()) {
+                    String amount = ((ExamPay) it.next()).getAmount();
+                    dDoubleValue4 += (amount == null || (doubleOrNull5 = StringsKt.toDoubleOrNull(amount)) == null) ? 0.0d : doubleOrNull5.doubleValue();
+                }
+                dValueOf = Double.valueOf(dDoubleValue4);
+            } else {
+                dValueOf = null;
             }
-            this$0.tot = dDoubleValue3;
-            double d = dDoubleValue3 + dDoubleValue + dDoubleValue2;
+            if (dValueOf != null && dValueOf.doubleValue() > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
+                dDoubleValue = dValueOf.doubleValue();
+            } else {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
+                dDoubleValue = (fragmentExamRegistrationBinding2 == null || (textView = fragmentExamRegistrationBinding2.tvHostelTotal) == null || (text = textView.getText()) == null || (string = text.toString()) == null || (doubleOrNull = StringsKt.toDoubleOrNull(string)) == null) ? this$0.tot : doubleOrNull.doubleValue();
+            }
+            if (examPayResponse.is_registered()) {
+                dDoubleValue2 = 0.0d;
+                dDoubleValue3 = 0.0d;
+            } else {
+                ArrayList<ExamPay> exam3 = examPayResponse.getExam();
+                ExamPay examPay3 = exam3 != null ? (ExamPay) CollectionsKt.firstOrNull((List) exam3) : null;
+                dDoubleValue2 = (examPay3 == null || (fineAmount = examPay3.getFineAmount()) == null || (string2 = fineAmount.toString()) == null || (doubleOrNull3 = StringsKt.toDoubleOrNull(string2)) == null) ? 0.0d : doubleOrNull3.doubleValue();
+                dDoubleValue3 = (examPay3 == null || (fixed_amount = examPay3.getFixed_amount()) == null || (doubleOrNull2 = StringsKt.toDoubleOrNull(fixed_amount)) == null) ? 0.0d : doubleOrNull2.doubleValue();
+            }
+            ArrayList<ExamPay> exam4 = examPayResponse.getExam();
+            Double doubleOrNull6 = (exam4 == null || (examPay = (ExamPay) CollectionsKt.firstOrNull((List) exam4)) == null || (totalAmount = examPay.getTotalAmount()) == null) ? null : StringsKt.toDoubleOrNull(totalAmount);
+            if (arrayList != null) {
+                Iterator<T> it2 = arrayList.iterator();
+                double dDoubleValue5 = 0.0d;
+                while (it2.hasNext()) {
+                    String amount2 = ((ExamPay) it2.next()).getAmount();
+                    dDoubleValue5 += (amount2 == null || (doubleOrNull4 = StringsKt.toDoubleOrNull(amount2)) == null) ? 0.0d : doubleOrNull4.doubleValue();
+                }
+                d = dDoubleValue5;
+            }
+            double dDoubleValue6 = doubleOrNull6 != null ? doubleOrNull6.doubleValue() : d + dDoubleValue + dDoubleValue2 + dDoubleValue3;
             String url = examPayResponse.getUrl();
             if (examPayResponse.getLogin() && !Intrinsics.areEqual(examPayResponse.getError(), "Exam Registration is not enabled")) {
-                System.out.println(dDoubleValue3);
                 System.out.println(dDoubleValue);
                 System.out.println(dDoubleValue2);
-                System.out.println(d);
+                System.out.println(dDoubleValue3);
+                System.out.println(dDoubleValue6);
                 System.out.println((Object) url);
                 FragmentManager childFragmentManager = this$0.getChildFragmentManager();
                 Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
-                ExamSubjectDetailDialog examSubjectDetailDialogNewInstance = ExamSubjectDetailDialog.INSTANCE.newInstance(String.valueOf(dDoubleValue3), String.valueOf(dDoubleValue2), String.valueOf(dDoubleValue), String.valueOf(d), url);
-                examSubjectDetailDialogNewInstance.setCallBack2(this$0);
-                examSubjectDetailDialogNewInstance.show(childFragmentManager, (String) null);
-                return;
+                if (this$0.isDisclaimerEnabled) {
+                    ExamDisclaimerDialog examDisclaimerDialogNewInstance = ExamDisclaimerDialog.INSTANCE.newInstance(String.valueOf(dDoubleValue), String.valueOf(dDoubleValue3), String.valueOf(dDoubleValue2), String.valueOf(dDoubleValue6), url, examPayResponse.getDisclaimer_text(), arrayList);
+                    examDisclaimerDialogNewInstance.setDisclaimerListener(this$0);
+                    examDisclaimerDialogNewInstance.show(childFragmentManager, (String) null);
+                    return;
+                } else {
+                    ExamSubjectDetailDialog examSubjectDetailDialogNewInstance = ExamSubjectDetailDialog.INSTANCE.newInstance(String.valueOf(dDoubleValue), String.valueOf(dDoubleValue3), String.valueOf(dDoubleValue2), String.valueOf(dDoubleValue6), url, arrayList);
+                    examSubjectDetailDialogNewInstance.setCallBack2(this$0);
+                    examSubjectDetailDialogNewInstance.show(childFragmentManager, (String) null);
+                    return;
+                }
             }
             if (examPayResponse.getLogin() && Intrinsics.areEqual(examPayResponse.getError(), "Exam Registration is not enabled")) {
-                System.out.println(d);
-                System.out.println(dDoubleValue);
+                System.out.println(dDoubleValue6);
                 System.out.println(dDoubleValue2);
+                System.out.println(dDoubleValue3);
                 FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
                 if (fragmentExamRegistrationBinding3 == null || (rvExamSubject2 = fragmentExamRegistrationBinding3.rvExamSubject) == null) {
                     return;
@@ -675,24 +1080,33 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
     }
 
     private final void listenPioPayResponse() {
-        getExamRegisterViewModel().getPioPayResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda6
+        getExamRegisterViewModel().getPioPayResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda8
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                ExamRegisterFragment.listenPioPayResponse$lambda$10(this.f$0, (Resource) obj);
+                ExamRegisterFragment.listenPioPayResponse$lambda$18(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenPioPayResponse$lambda$10(ExamRegisterFragment this$0, Resource resource) {
+    public static final void listenPioPayResponse$lambda$18(ExamRegisterFragment this$0, Resource resource) {
+        double dDoubleValue;
+        TextView textView;
+        CharSequence text;
+        String string;
+        Double doubleOrNull;
         double d;
         String fixed_amount;
-        Double doubleOrNull;
-        String fineAmount;
         Double doubleOrNull2;
+        Object fineAmount;
+        String string2;
+        Double doubleOrNull3;
         RecyclerView rvExamSubject;
         RecyclerView rvExamSubject2;
         RecyclerView rvExamSubject3;
+        ExamMessage examMessage;
+        String totalAmount;
+        Double doubleOrNull4;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -724,30 +1138,48 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         ExamMessageResponse examMessageResponse = (ExamMessageResponse) resource.getData();
         if (examMessageResponse != null) {
             this$0.showBaseView();
-            boolean zIs_registered = examMessageResponse.is_registered();
-            double dDoubleValue = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-            if (zIs_registered) {
+            ArrayList<ExamMessage> exam = examMessageResponse.getExam();
+            ArrayList<ExamMessage> arrayList = exam;
+            boolean z = arrayList == null || arrayList.isEmpty();
+            double dDoubleValue2 = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
+            if (!z) {
+                Iterator<ExamMessage> it = exam.iterator();
+                dDoubleValue = 0.0d;
+                while (it.hasNext()) {
+                    String amount = it.next().getAmount();
+                    dDoubleValue += (amount == null || (doubleOrNull4 = StringsKt.toDoubleOrNull(amount)) == null) ? 0.0d : doubleOrNull4.doubleValue();
+                }
+            } else {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
+                dDoubleValue = (fragmentExamRegistrationBinding2 == null || (textView = fragmentExamRegistrationBinding2.tvHostelTotal) == null || (text = textView.getText()) == null || (string = text.toString()) == null || (doubleOrNull = StringsKt.toDoubleOrNull(string)) == null) ? this$0.tot : doubleOrNull.doubleValue();
+            }
+            Double doubleOrNull5 = null;
+            if (examMessageResponse.is_registered()) {
                 d = 0.0d;
             } else {
-                ExamMessage examMessage = (ExamMessage) CollectionsKt.firstOrNull((List) examMessageResponse.getExam());
-                double dDoubleValue2 = (examMessage == null || (fineAmount = examMessage.getFineAmount()) == null || (doubleOrNull2 = StringsKt.toDoubleOrNull(fineAmount)) == null) ? 0.0d : doubleOrNull2.doubleValue();
-                if (examMessage != null && (fixed_amount = examMessage.getFixed_amount()) != null && (doubleOrNull = StringsKt.toDoubleOrNull(fixed_amount)) != null) {
-                    dDoubleValue = doubleOrNull.doubleValue();
+                ArrayList<ExamMessage> exam2 = examMessageResponse.getExam();
+                ExamMessage examMessage2 = exam2 != null ? (ExamMessage) CollectionsKt.firstOrNull((List) exam2) : null;
+                double dDoubleValue3 = (examMessage2 == null || (fineAmount = examMessage2.getFineAmount()) == null || (string2 = fineAmount.toString()) == null || (doubleOrNull3 = StringsKt.toDoubleOrNull(string2)) == null) ? 0.0d : doubleOrNull3.doubleValue();
+                if (examMessage2 != null && (fixed_amount = examMessage2.getFixed_amount()) != null && (doubleOrNull2 = StringsKt.toDoubleOrNull(fixed_amount)) != null) {
+                    dDoubleValue2 = doubleOrNull2.doubleValue();
                 }
-                double d2 = dDoubleValue;
-                dDoubleValue = dDoubleValue2;
+                double d2 = dDoubleValue2;
+                dDoubleValue2 = dDoubleValue3;
                 d = d2;
             }
-            double d3 = this$0.tot;
-            double d4 = d3 + dDoubleValue + d;
+            ArrayList<ExamMessage> exam3 = examMessageResponse.getExam();
+            if (exam3 != null && (examMessage = (ExamMessage) CollectionsKt.firstOrNull((List) exam3)) != null && (totalAmount = examMessage.getTotalAmount()) != null) {
+                doubleOrNull5 = StringsKt.toDoubleOrNull(totalAmount);
+            }
+            double dDoubleValue4 = doubleOrNull5 != null ? doubleOrNull5.doubleValue() : dDoubleValue + dDoubleValue2 + d;
             if (examMessageResponse.getLogin() && !Intrinsics.areEqual(examMessageResponse.getError(), "Exam Registration is not enabled") && examMessageResponse.getSuccess()) {
-                System.out.println(d3);
                 System.out.println(dDoubleValue);
+                System.out.println(dDoubleValue2);
                 System.out.println(d);
-                System.out.println(d4);
+                System.out.println(dDoubleValue4);
                 System.out.println((Object) "");
-                FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
-                if (fragmentExamRegistrationBinding2 != null && (rvExamSubject3 = fragmentExamRegistrationBinding2.rvExamSubject) != null) {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
+                if (fragmentExamRegistrationBinding3 != null && (rvExamSubject3 = fragmentExamRegistrationBinding3.rvExamSubject) != null) {
                     Intrinsics.checkNotNullExpressionValue(rvExamSubject3, "rvExamSubject");
                     ToastExtKt.showSuccessToast(rvExamSubject3, examMessageResponse.getMessage());
                 }
@@ -761,19 +1193,19 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
                 return;
             }
             if (Intrinsics.areEqual(examMessageResponse.getError(), "Exam Registration is not enabled")) {
-                System.out.println(d4);
-                System.out.println(dDoubleValue);
+                System.out.println(dDoubleValue4);
+                System.out.println(dDoubleValue2);
                 System.out.println(d);
-                FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
-                if (fragmentExamRegistrationBinding3 == null || (rvExamSubject2 = fragmentExamRegistrationBinding3.rvExamSubject) == null) {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
+                if (fragmentExamRegistrationBinding4 == null || (rvExamSubject2 = fragmentExamRegistrationBinding4.rvExamSubject) == null) {
                     return;
                 }
                 Intrinsics.checkNotNullExpressionValue(rvExamSubject2, "rvExamSubject");
                 ToastExtKt.showErrorToast(rvExamSubject2, "Last Date for registration is over.");
                 return;
             }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
-            if (fragmentExamRegistrationBinding4 == null || (rvExamSubject = fragmentExamRegistrationBinding4.rvExamSubject) == null) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = this$0.get_binding();
+            if (fragmentExamRegistrationBinding5 == null || (rvExamSubject = fragmentExamRegistrationBinding5.rvExamSubject) == null) {
                 return;
             }
             Intrinsics.checkNotNullExpressionValue(rvExamSubject, "rvExamSubject");
@@ -785,21 +1217,30 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         getExamRegisterViewModel().getScStPayResponse().observe(getViewLifecycleOwner(), new Observer() { // from class: in.etuwa.app.ui.examregistration.examsubjects.register.ExamRegisterFragment$$ExternalSyntheticLambda0
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                ExamRegisterFragment.listenScStPayResponse$lambda$12(this.f$0, (Resource) obj);
+                ExamRegisterFragment.listenScStPayResponse$lambda$20(this.f$0, (Resource) obj);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void listenScStPayResponse$lambda$12(ExamRegisterFragment this$0, Resource resource) {
+    public static final void listenScStPayResponse$lambda$20(ExamRegisterFragment this$0, Resource resource) {
+        double dDoubleValue;
+        TextView textView;
+        CharSequence text;
+        String string;
+        Double doubleOrNull;
         double d;
         String fixed_amount;
-        Double doubleOrNull;
-        String fineAmount;
         Double doubleOrNull2;
+        Object fineAmount;
+        String string2;
+        Double doubleOrNull3;
         RecyclerView rvExamSubject;
         RecyclerView rvExamSubject2;
         RecyclerView rvExamSubject3;
+        ExamMessage examMessage;
+        String totalAmount;
+        Double doubleOrNull4;
         RecyclerView recyclerView;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
@@ -831,30 +1272,48 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
         ExamMessageResponse examMessageResponse = (ExamMessageResponse) resource.getData();
         if (examMessageResponse != null) {
             this$0.showBaseView();
-            boolean zIs_registered = examMessageResponse.is_registered();
-            double dDoubleValue = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-            if (zIs_registered) {
+            ArrayList<ExamMessage> exam = examMessageResponse.getExam();
+            ArrayList<ExamMessage> arrayList = exam;
+            boolean z = arrayList == null || arrayList.isEmpty();
+            double dDoubleValue2 = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
+            if (!z) {
+                Iterator<ExamMessage> it = exam.iterator();
+                dDoubleValue = 0.0d;
+                while (it.hasNext()) {
+                    String amount = it.next().getAmount();
+                    dDoubleValue += (amount == null || (doubleOrNull4 = StringsKt.toDoubleOrNull(amount)) == null) ? 0.0d : doubleOrNull4.doubleValue();
+                }
+            } else {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
+                dDoubleValue = (fragmentExamRegistrationBinding2 == null || (textView = fragmentExamRegistrationBinding2.tvHostelTotal) == null || (text = textView.getText()) == null || (string = text.toString()) == null || (doubleOrNull = StringsKt.toDoubleOrNull(string)) == null) ? this$0.tot : doubleOrNull.doubleValue();
+            }
+            Double doubleOrNull5 = null;
+            if (examMessageResponse.is_registered()) {
                 d = 0.0d;
             } else {
-                ExamMessage examMessage = (ExamMessage) CollectionsKt.firstOrNull((List) examMessageResponse.getExam());
-                double dDoubleValue2 = (examMessage == null || (fineAmount = examMessage.getFineAmount()) == null || (doubleOrNull2 = StringsKt.toDoubleOrNull(fineAmount)) == null) ? 0.0d : doubleOrNull2.doubleValue();
-                if (examMessage != null && (fixed_amount = examMessage.getFixed_amount()) != null && (doubleOrNull = StringsKt.toDoubleOrNull(fixed_amount)) != null) {
-                    dDoubleValue = doubleOrNull.doubleValue();
+                ArrayList<ExamMessage> exam2 = examMessageResponse.getExam();
+                ExamMessage examMessage2 = exam2 != null ? (ExamMessage) CollectionsKt.firstOrNull((List) exam2) : null;
+                double dDoubleValue3 = (examMessage2 == null || (fineAmount = examMessage2.getFineAmount()) == null || (string2 = fineAmount.toString()) == null || (doubleOrNull3 = StringsKt.toDoubleOrNull(string2)) == null) ? 0.0d : doubleOrNull3.doubleValue();
+                if (examMessage2 != null && (fixed_amount = examMessage2.getFixed_amount()) != null && (doubleOrNull2 = StringsKt.toDoubleOrNull(fixed_amount)) != null) {
+                    dDoubleValue2 = doubleOrNull2.doubleValue();
                 }
-                double d2 = dDoubleValue;
-                dDoubleValue = dDoubleValue2;
+                double d2 = dDoubleValue2;
+                dDoubleValue2 = dDoubleValue3;
                 d = d2;
             }
-            double d3 = this$0.tot;
-            double d4 = d3 + dDoubleValue + d;
+            ArrayList<ExamMessage> exam3 = examMessageResponse.getExam();
+            if (exam3 != null && (examMessage = (ExamMessage) CollectionsKt.firstOrNull((List) exam3)) != null && (totalAmount = examMessage.getTotalAmount()) != null) {
+                doubleOrNull5 = StringsKt.toDoubleOrNull(totalAmount);
+            }
+            double dDoubleValue4 = doubleOrNull5 != null ? doubleOrNull5.doubleValue() : dDoubleValue + dDoubleValue2 + d;
             if (examMessageResponse.getLogin() && !Intrinsics.areEqual(examMessageResponse.getError(), "Exam Registration is not enabled") && examMessageResponse.getSuccess()) {
-                System.out.println(d3);
                 System.out.println(dDoubleValue);
+                System.out.println(dDoubleValue2);
                 System.out.println(d);
-                System.out.println(d4);
+                System.out.println(dDoubleValue4);
                 System.out.println((Object) "");
-                FragmentExamRegistrationBinding fragmentExamRegistrationBinding2 = this$0.get_binding();
-                if (fragmentExamRegistrationBinding2 == null || (rvExamSubject3 = fragmentExamRegistrationBinding2.rvExamSubject) == null) {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
+                if (fragmentExamRegistrationBinding3 == null || (rvExamSubject3 = fragmentExamRegistrationBinding3.rvExamSubject) == null) {
                     return;
                 }
                 Intrinsics.checkNotNullExpressionValue(rvExamSubject3, "rvExamSubject");
@@ -862,19 +1321,19 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
                 return;
             }
             if (Intrinsics.areEqual(examMessageResponse.getError(), "Exam Registration is not enabled")) {
-                System.out.println(d4);
-                System.out.println(dDoubleValue);
+                System.out.println(dDoubleValue4);
+                System.out.println(dDoubleValue2);
                 System.out.println(d);
-                FragmentExamRegistrationBinding fragmentExamRegistrationBinding3 = this$0.get_binding();
-                if (fragmentExamRegistrationBinding3 == null || (rvExamSubject2 = fragmentExamRegistrationBinding3.rvExamSubject) == null) {
+                FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
+                if (fragmentExamRegistrationBinding4 == null || (rvExamSubject2 = fragmentExamRegistrationBinding4.rvExamSubject) == null) {
                     return;
                 }
                 Intrinsics.checkNotNullExpressionValue(rvExamSubject2, "rvExamSubject");
                 ToastExtKt.showErrorToast(rvExamSubject2, "Last Date for registration is over.");
                 return;
             }
-            FragmentExamRegistrationBinding fragmentExamRegistrationBinding4 = this$0.get_binding();
-            if (fragmentExamRegistrationBinding4 == null || (rvExamSubject = fragmentExamRegistrationBinding4.rvExamSubject) == null) {
+            FragmentExamRegistrationBinding fragmentExamRegistrationBinding5 = this$0.get_binding();
+            if (fragmentExamRegistrationBinding5 == null || (rvExamSubject = fragmentExamRegistrationBinding5.rvExamSubject) == null) {
                 return;
             }
             Intrinsics.checkNotNullExpressionValue(rvExamSubject, "rvExamSubject");
@@ -1045,6 +1504,20 @@ public final class ExamRegisterFragment extends BaseFragment implements ExamRegi
             return;
         }
         textView.setVisibility(8);
+    }
+
+    @Override // in.etuwa.app.ui.examregistration.examsubjects.disclaimer.ExamDisclaimerDialog.ExamDisclaimerListener
+    public void onDisclaimerAgreed(String amount, String fixedAmount, String fine, String total, String url, ArrayList<ExamPay> fixedHeads) {
+        Intrinsics.checkNotNullParameter(amount, "amount");
+        Intrinsics.checkNotNullParameter(fixedAmount, "fixedAmount");
+        Intrinsics.checkNotNullParameter(fine, "fine");
+        Intrinsics.checkNotNullParameter(total, "total");
+        Intrinsics.checkNotNullParameter(url, "url");
+        FragmentManager childFragmentManager = getChildFragmentManager();
+        Intrinsics.checkNotNullExpressionValue(childFragmentManager, "childFragmentManager");
+        ExamSubjectDetailDialog examSubjectDetailDialogNewInstance = ExamSubjectDetailDialog.INSTANCE.newInstance(amount, fixedAmount, fine, total, url, fixedHeads);
+        examSubjectDetailDialogNewInstance.setCallBack2(this);
+        examSubjectDetailDialogNewInstance.show(childFragmentManager, (String) null);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

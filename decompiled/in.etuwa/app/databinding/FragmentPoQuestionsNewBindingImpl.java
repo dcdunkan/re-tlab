@@ -91,7 +91,7 @@ public class FragmentPoQuestionsNewBindingImpl extends FragmentPoQuestionsNewBin
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (164 != variableId) {
+        if (168 != variableId) {
             return false;
         }
         setPoSurveyQuestionsNewViewModel((PoSurveyQuestionsNewViewModel) variable);

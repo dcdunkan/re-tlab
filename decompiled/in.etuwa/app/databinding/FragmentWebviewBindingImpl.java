@@ -63,7 +63,7 @@ public class FragmentWebviewBindingImpl extends FragmentWebviewBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (252 != variableId) {
+        if (258 != variableId) {
             return false;
         }
         setWebViewViewModel((WebViewViewModel) variable);

@@ -22,7 +22,6 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentCourseSurveySubjectsBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.survey.coursesurvey.subjects.CourseSurveySubjectsAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -340,17 +339,11 @@ public final class CourseSurveySubjectsFragment extends BaseFragment implements 
             this$0.showBaseView();
             this$0.getAdapter().addItems(doCourseSurveyResponse.getSubjects());
             int size = doCourseSurveyResponse.getSubjects().size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    if (Intrinsics.areEqual(doCourseSurveyResponse.getSubjects().get(i2).getStatus(), " Completed")) {
-                        this$0.flag = true;
-                        i2++;
-                    } else {
-                        this$0.flag = false;
-                        break;
-                    }
+            for (int i2 = 0; i2 < size; i2++) {
+                if (Intrinsics.areEqual(doCourseSurveyResponse.getSubjects().get(i2).getStatus(), " Completed")) {
+                    this$0.flag = true;
                 } else {
+                    this$0.flag = false;
                     break;
                 }
             }

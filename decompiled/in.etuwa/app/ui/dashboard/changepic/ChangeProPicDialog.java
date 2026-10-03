@@ -1,9 +1,13 @@
 package in.etuwa.app.ui.dashboard.changepic;
 
 import android.app.Dialog;
+import android.content.ContentResolver;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,13 +33,17 @@ import in.etuwa.app.data.model.dash.DashResponse;
 import in.etuwa.app.databinding.ChangeProPicDialogBinding;
 import in.etuwa.app.ui.base.BaseDialog;
 import in.etuwa.app.ui.dashboard.DashboardFragment;
+import in.etuwa.app.utils.ResolvUtilKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import kotlin.Lazy;
 import kotlin.Metadata;
 import kotlin.Unit;
+import kotlin.io.ByteStreamsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -536,29 +544,255 @@ public final class ChangeProPicDialog extends BaseDialog {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x006f A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0087 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00d4 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00e0 A[ADDED_TO_REGION, ORIG_RETURN, RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0132 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x014a A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x014f  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x0164  */
-    /* JADX WARN: Removed duplicated region for block: B:97:0x0197 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x01a0 A[ADDED_TO_REGION, ORIG_RETURN, RETURN] */
+    /* JADX WARN: Code duplicated, block: B:32:0x006f A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:39:0x0087 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:40:0x008c  */
+    /* JADX WARN: Code duplicated, block: B:43:0x0093 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:46:0x00a1  */
+    /* JADX WARN: Code duplicated, block: B:49:0x00d4 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:51:0x00e0 A[ADDED_TO_REGION, ORIG_RETURN, RETURN] */
+    /* JADX WARN: Code duplicated, block: B:80:0x0132 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:87:0x014a A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:88:0x014f  */
+    /* JADX WARN: Code duplicated, block: B:91:0x0156 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:94:0x0164  */
+    /* JADX WARN: Code duplicated, block: B:97:0x0197 A[Catch: Exception -> 0x01b4, TryCatch #0 {Exception -> 0x01b4, blocks: (B:5:0x000c, B:9:0x0032, B:11:0x0038, B:13:0x003e, B:16:0x0046, B:21:0x0052, B:30:0x0069, B:32:0x006f, B:34:0x0075, B:37:0x007c, B:39:0x0087, B:41:0x008d, B:43:0x0093, B:45:0x0099, B:47:0x00a2, B:49:0x00d4, B:50:0x00d6, B:24:0x005a, B:27:0x0061, B:52:0x00e1, B:54:0x00e7, B:56:0x00eb, B:57:0x00f5, B:59:0x00fb, B:61:0x0101, B:64:0x0109, B:69:0x0115, B:78:0x012c, B:80:0x0132, B:82:0x0138, B:85:0x013f, B:87:0x014a, B:89:0x0150, B:91:0x0156, B:93:0x015c, B:95:0x0165, B:97:0x0197, B:98:0x0199, B:72:0x011d, B:75:0x0124, B:100:0x01a1, B:102:0x01a7, B:104:0x01ab), top: B:109:0x000c }] */
+    /* JADX WARN: Code duplicated, block: B:99:0x01a0 A[ADDED_TO_REGION, ORIG_RETURN, RETURN] */
     @Override // androidx.fragment.app.Fragment
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public void onActivityResult(int r17, int r18, android.content.Intent r19) {
-        /*
-            Method dump skipped, instruction units count: 441
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.dashboard.changepic.ChangeProPicDialog.onActivityResult(int, int, android.content.Intent):void");
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        TextView submitBtn;
+        Context context;
+        ContentResolver contentResolver;
+        ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor;
+        Context context2;
+        File cacheDir;
+        Context context3;
+        String fileName;
+        ImageView imageView;
+        ContentResolver contentResolver2;
+        ContentResolver contentResolver3;
+        TextView submitBtn2;
+        Context context4;
+        ContentResolver contentResolver4;
+        ParcelFileDescriptor parcelFileDescriptorOpenFileDescriptor2;
+        Context context5;
+        File cacheDir2;
+        Context context6;
+        String fileName2;
+        ContentResolver contentResolver5;
+        ContentResolver contentResolver6;
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode != -1 || data == null) {
+            return;
+        }
+        try {
+            Uri data2 = data.getData();
+            if (data2 != null) {
+                if (requestCode == 1000) {
+                    Context context7 = getContext();
+                    String type = (context7 == null || (contentResolver6 = context7.getContentResolver()) == null) ? null : contentResolver6.getType(data2);
+                    if (type != null) {
+                        int iHashCode = type.hashCode();
+                        if (iHashCode == -1487394660) {
+                            if (!type.equals("image/jpeg")) {
+                            }
+                            context4 = getContext();
+                            if (context4 == null) {
+                                return;
+                            }
+                            Intrinsics.checkNotNullExpressionValue(parcelFileDescriptorOpenFileDescriptor2, "context?.contentResolver…              ) ?: return");
+                            context5 = getContext();
+                            if (context5 != null) {
+                                cacheDir2 = context5.getCacheDir();
+                            } else {
+                                cacheDir2 = null;
+                            }
+                            context6 = getContext();
+                            if (context6 != null) {
+                                fileName2 = null;
+                            } else {
+                                fileName2 = null;
+                            }
+                            this.proFile = new File(cacheDir2, fileName2);
+                            ByteStreamsKt.copyTo$default(new FileInputStream(parcelFileDescriptorOpenFileDescriptor2.getFileDescriptor()), new FileOutputStream(this.proFile), 0, 2, null);
+                            RequestBuilder<Drawable> requestBuilderLoad = Glide.with(requireActivity()).load(this.proFile);
+                            ChangeProPicDialogBinding changeProPicDialogBinding = get_binding();
+                            if (changeProPicDialogBinding != null) {
+                            }
+                            Intrinsics.checkNotNull(imageView);
+                            requestBuilderLoad.into(imageView);
+                            return;
+                        }
+                        if (iHashCode != -879264467) {
+                            if (iHashCode != -879258763 || !type.equals("image/png")) {
+                            }
+                            context4 = getContext();
+                            if (context4 == null && (contentResolver4 = context4.getContentResolver()) != null && (parcelFileDescriptorOpenFileDescriptor2 = contentResolver4.openFileDescriptor(data2, "r", null)) != null) {
+                                Intrinsics.checkNotNullExpressionValue(parcelFileDescriptorOpenFileDescriptor2, "context?.contentResolver…              ) ?: return");
+                                context5 = getContext();
+                                if (context5 != null) {
+                                    cacheDir2 = context5.getCacheDir();
+                                } else {
+                                    cacheDir2 = null;
+                                }
+                                context6 = getContext();
+                                if (context6 != null || (contentResolver5 = context6.getContentResolver()) == null) {
+                                    fileName2 = null;
+                                } else {
+                                    Intrinsics.checkNotNullExpressionValue(contentResolver5, "contentResolver");
+                                    fileName2 = ResolvUtilKt.getFileName(contentResolver5, data2);
+                                }
+                                this.proFile = new File(cacheDir2, fileName2);
+                                ByteStreamsKt.copyTo$default(new FileInputStream(parcelFileDescriptorOpenFileDescriptor2.getFileDescriptor()), new FileOutputStream(this.proFile), 0, 2, null);
+                                RequestBuilder<Drawable> requestBuilderLoad2 = Glide.with(requireActivity()).load(this.proFile);
+                                ChangeProPicDialogBinding changeProPicDialogBinding2 = get_binding();
+                                imageView = changeProPicDialogBinding2 != null ? changeProPicDialogBinding2.ivProPic : null;
+                                Intrinsics.checkNotNull(imageView);
+                                requestBuilderLoad2.into(imageView);
+                                return;
+                            }
+                            return;
+                        }
+                        if (type.equals("image/jpg")) {
+                            context4 = getContext();
+                            if (context4 == null) {
+                                return;
+                            }
+                            Intrinsics.checkNotNullExpressionValue(parcelFileDescriptorOpenFileDescriptor2, "context?.contentResolver…              ) ?: return");
+                            context5 = getContext();
+                            if (context5 != null) {
+                                cacheDir2 = context5.getCacheDir();
+                            } else {
+                                cacheDir2 = null;
+                            }
+                            context6 = getContext();
+                            if (context6 != null) {
+                                fileName2 = null;
+                            } else {
+                                fileName2 = null;
+                            }
+                            this.proFile = new File(cacheDir2, fileName2);
+                            ByteStreamsKt.copyTo$default(new FileInputStream(parcelFileDescriptorOpenFileDescriptor2.getFileDescriptor()), new FileOutputStream(this.proFile), 0, 2, null);
+                            RequestBuilder<Drawable> requestBuilderLoad3 = Glide.with(requireActivity()).load(this.proFile);
+                            ChangeProPicDialogBinding changeProPicDialogBinding3 = get_binding();
+                            if (changeProPicDialogBinding3 != null) {
+                            }
+                            Intrinsics.checkNotNull(imageView);
+                            requestBuilderLoad3.into(imageView);
+                            return;
+                        }
+                    }
+                    ChangeProPicDialogBinding changeProPicDialogBinding4 = get_binding();
+                    if (changeProPicDialogBinding4 == null || (submitBtn2 = changeProPicDialogBinding4.submitBtn) == null) {
+                        return;
+                    }
+                    Intrinsics.checkNotNullExpressionValue(submitBtn2, "submitBtn");
+                    ToastExtKt.showInfoToast(submitBtn2, "Please select a JPG, JPEG, or PNG file");
+                    return;
+                }
+                Context context8 = getContext();
+                String type2 = (context8 == null || (contentResolver3 = context8.getContentResolver()) == null) ? null : contentResolver3.getType(data2);
+                if (type2 != null) {
+                    int iHashCode2 = type2.hashCode();
+                    if (iHashCode2 == -1487394660) {
+                        if (!type2.equals("image/jpeg")) {
+                        }
+                        context = getContext();
+                        if (context == null) {
+                            return;
+                        }
+                        Intrinsics.checkNotNullExpressionValue(parcelFileDescriptorOpenFileDescriptor, "context?.contentResolver…              ) ?: return");
+                        context2 = getContext();
+                        if (context2 != null) {
+                            cacheDir = context2.getCacheDir();
+                        } else {
+                            cacheDir = null;
+                        }
+                        context3 = getContext();
+                        if (context3 != null) {
+                            fileName = null;
+                        } else {
+                            fileName = null;
+                        }
+                        this.signFile = new File(cacheDir, fileName);
+                        ByteStreamsKt.copyTo$default(new FileInputStream(parcelFileDescriptorOpenFileDescriptor.getFileDescriptor()), new FileOutputStream(this.signFile), 0, 2, null);
+                        RequestBuilder<Drawable> requestBuilderLoad4 = Glide.with(requireActivity()).load(this.signFile);
+                        ChangeProPicDialogBinding changeProPicDialogBinding5 = get_binding();
+                        if (changeProPicDialogBinding5 != null) {
+                        }
+                        Intrinsics.checkNotNull(imageView);
+                        requestBuilderLoad4.into(imageView);
+                        return;
+                    }
+                    if (iHashCode2 != -879264467) {
+                        if (iHashCode2 != -879258763 || !type2.equals("image/png")) {
+                        }
+                        context = getContext();
+                        if (context == null && (contentResolver = context.getContentResolver()) != null && (parcelFileDescriptorOpenFileDescriptor = contentResolver.openFileDescriptor(data2, "r", null)) != null) {
+                            Intrinsics.checkNotNullExpressionValue(parcelFileDescriptorOpenFileDescriptor, "context?.contentResolver…              ) ?: return");
+                            context2 = getContext();
+                            if (context2 != null) {
+                                cacheDir = context2.getCacheDir();
+                            } else {
+                                cacheDir = null;
+                            }
+                            context3 = getContext();
+                            if (context3 != null || (contentResolver2 = context3.getContentResolver()) == null) {
+                                fileName = null;
+                            } else {
+                                Intrinsics.checkNotNullExpressionValue(contentResolver2, "contentResolver");
+                                fileName = ResolvUtilKt.getFileName(contentResolver2, data2);
+                            }
+                            this.signFile = new File(cacheDir, fileName);
+                            ByteStreamsKt.copyTo$default(new FileInputStream(parcelFileDescriptorOpenFileDescriptor.getFileDescriptor()), new FileOutputStream(this.signFile), 0, 2, null);
+                            RequestBuilder<Drawable> requestBuilderLoad5 = Glide.with(requireActivity()).load(this.signFile);
+                            ChangeProPicDialogBinding changeProPicDialogBinding6 = get_binding();
+                            imageView = changeProPicDialogBinding6 != null ? changeProPicDialogBinding6.ivSignature : null;
+                            Intrinsics.checkNotNull(imageView);
+                            requestBuilderLoad5.into(imageView);
+                            return;
+                        }
+                        return;
+                    }
+                    if (type2.equals("image/jpg")) {
+                        context = getContext();
+                        if (context == null) {
+                            return;
+                        }
+                        Intrinsics.checkNotNullExpressionValue(parcelFileDescriptorOpenFileDescriptor, "context?.contentResolver…              ) ?: return");
+                        context2 = getContext();
+                        if (context2 != null) {
+                            cacheDir = context2.getCacheDir();
+                        } else {
+                            cacheDir = null;
+                        }
+                        context3 = getContext();
+                        if (context3 != null) {
+                            fileName = null;
+                        } else {
+                            fileName = null;
+                        }
+                        this.signFile = new File(cacheDir, fileName);
+                        ByteStreamsKt.copyTo$default(new FileInputStream(parcelFileDescriptorOpenFileDescriptor.getFileDescriptor()), new FileOutputStream(this.signFile), 0, 2, null);
+                        RequestBuilder<Drawable> requestBuilderLoad6 = Glide.with(requireActivity()).load(this.signFile);
+                        ChangeProPicDialogBinding changeProPicDialogBinding7 = get_binding();
+                        if (changeProPicDialogBinding7 != null) {
+                        }
+                        Intrinsics.checkNotNull(imageView);
+                        requestBuilderLoad6.into(imageView);
+                        return;
+                    }
+                }
+                ChangeProPicDialogBinding changeProPicDialogBinding8 = get_binding();
+                if (changeProPicDialogBinding8 == null || (submitBtn = changeProPicDialogBinding8.submitBtn) == null) {
+                    return;
+                }
+                Intrinsics.checkNotNullExpressionValue(submitBtn, "submitBtn");
+                ToastExtKt.showInfoToast(submitBtn, "Please select a JPG, JPEG, or PNG file");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public final void setProfileCallBack(DashboardFragment context) {

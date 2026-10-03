@@ -3,7 +3,6 @@ package in.etuwa.app.ui.profile.updateabc;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,9 +20,7 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.databinding.DialogAbcUpdateBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.profile.personaldetails.PersonalDetailsDialog;
-import in.etuwa.app.utils.ActivityMediator;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
 import in.etuwa.app.utils.ToastExtKt;
@@ -37,6 +34,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
+import kotlin.text.StringsKt;
 import org.koin.android.ext.android.AndroidKoinScopeExtKt;
 import org.koin.androidx.viewmodel.ext.android.GetViewModelFactoryKt;
 import org.koin.core.qualifier.Qualifier;
@@ -149,7 +147,7 @@ public final class UpdateAbcDialog extends BaseDialog {
             UpdateAbcDialog updateAbcDialog = new UpdateAbcDialog();
             Bundle bundle = new Bundle();
             bundle.putString("id", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, instructions);
+            bundle.putString("amount", instructions);
             bundle.putString("url", video);
             updateAbcDialog.setArguments(bundle);
             return updateAbcDialog;
@@ -162,7 +160,7 @@ public final class UpdateAbcDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("id");
-            this.instructions = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.instructions = arguments.getString("amount");
             this.video = arguments.getString("url");
         }
     }
@@ -196,55 +194,36 @@ public final class UpdateAbcDialog extends BaseDialog {
     @Override // in.etuwa.app.ui.base.BaseDialog
     protected void setUp() {
         TextView textView;
-        TextView textView2;
-        TextView textView3;
         TextInputEditText textInputEditText;
         listenVerifyResponse();
         DialogAbcUpdateBinding dialogAbcUpdateBinding = get_binding();
         if (dialogAbcUpdateBinding != null && (textInputEditText = dialogAbcUpdateBinding.etAbcId) != null) {
             String str = this.id;
-            Intrinsics.checkNotNull(str);
+            if (str == null) {
+                str = "";
+            }
             textInputEditText.setText(str);
         }
         DialogAbcUpdateBinding dialogAbcUpdateBinding2 = get_binding();
-        if (dialogAbcUpdateBinding2 != null && (textView3 = dialogAbcUpdateBinding2.updateBtn) != null) {
-            textView3.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.profile.updateabc.UpdateAbcDialog$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    UpdateAbcDialog.setUp$lambda$1(this.f$0, view);
-                }
-            });
-        }
-        DialogAbcUpdateBinding dialogAbcUpdateBinding3 = get_binding();
-        if (dialogAbcUpdateBinding3 != null && (textView2 = dialogAbcUpdateBinding3.helpBtn) != null) {
-            textView2.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.profile.updateabc.UpdateAbcDialog$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    UpdateAbcDialog.setUp$lambda$2(this.f$0, view);
-                }
-            });
-        }
-        DialogAbcUpdateBinding dialogAbcUpdateBinding4 = get_binding();
-        if (dialogAbcUpdateBinding4 == null || (textView = dialogAbcUpdateBinding4.viewInstructionBtn) == null) {
+        if (dialogAbcUpdateBinding2 == null || (textView = dialogAbcUpdateBinding2.updateBtn) == null) {
             return;
         }
-        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.profile.updateabc.UpdateAbcDialog$$ExternalSyntheticLambda2
+        textView.setOnClickListener(new View.OnClickListener() { // from class: in.etuwa.app.ui.profile.updateabc.UpdateAbcDialog$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                UpdateAbcDialog.setUp$lambda$3(this.f$0, view);
+                UpdateAbcDialog.setUp$lambda$1(this.f$0, view);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void setUp$lambda$1(UpdateAbcDialog this$0, View view) {
-        TextInputEditText textInputEditText;
         TextView textView;
-        TextInputEditText textInputEditText2;
+        TextInputEditText textInputEditText;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         DialogAbcUpdateBinding dialogAbcUpdateBinding = this$0.get_binding();
-        Editable text = null;
-        if (Intrinsics.areEqual(String.valueOf((dialogAbcUpdateBinding == null || (textInputEditText2 = dialogAbcUpdateBinding.etAbcId) == null) ? null : textInputEditText2.getText()), "")) {
+        String string = StringsKt.trim((CharSequence) String.valueOf((dialogAbcUpdateBinding == null || (textInputEditText = dialogAbcUpdateBinding.etAbcId) == null) ? null : textInputEditText.getText())).toString();
+        if (string.length() == 0) {
             DialogAbcUpdateBinding dialogAbcUpdateBinding2 = this$0.get_binding();
             if (dialogAbcUpdateBinding2 == null || (textView = dialogAbcUpdateBinding2.updateBtn) == null) {
                 return;
@@ -252,32 +231,7 @@ public final class UpdateAbcDialog extends BaseDialog {
             ToastExtKt.showErrorToast(textView, "Please fill all the fields!!");
             return;
         }
-        UpdateAbcViewModel updateAbcViewModel = this$0.getUpdateAbcViewModel();
-        DialogAbcUpdateBinding dialogAbcUpdateBinding3 = this$0.get_binding();
-        if (dialogAbcUpdateBinding3 != null && (textInputEditText = dialogAbcUpdateBinding3.etAbcId) != null) {
-            text = textInputEditText.getText();
-        }
-        updateAbcViewModel.getAbcUpdateData(String.valueOf(text));
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$2(UpdateAbcDialog this$0, View view) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        ActivityMediator activityMediator = ActivityMediator.INSTANCE;
-        Context contextRequireContext = this$0.requireContext();
-        Intrinsics.checkNotNullExpressionValue(contextRequireContext, "requireContext()");
-        String str = this$0.video;
-        Intrinsics.checkNotNull(str);
-        activityMediator.startYoutubeActivity(contextRequireContext, str);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void setUp$lambda$3(UpdateAbcDialog this$0, View view) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        MainCallBackListener mainCallBackListener = this$0.listener2;
-        if (mainCallBackListener != null) {
-            mainCallBackListener.openPaymentPage(this$0.instructions);
-        }
+        this$0.getUpdateAbcViewModel().getAbcUpdateData(string);
     }
 
     private final void listenVerifyResponse() {

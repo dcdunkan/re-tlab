@@ -31,7 +31,6 @@ import in.etuwa.app.ui.semregistration.mace.MaceNewSemRegDialog;
 import in.etuwa.app.ui.semregistration.mea.MeaSemRegDialog;
 import in.etuwa.app.ui.semregistration.mvjce.MvjceSemRegDialog;
 import in.etuwa.app.ui.semregistration.mvjce.view.ViewMvjceSemRegDialog;
-import in.etuwa.app.ui.semregistration.sjcetpalai.PalaiSemesterRegAdapter;
 import in.etuwa.app.ui.semregistration.sjcetpalai.newregistration.PalaiNewSemRegDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

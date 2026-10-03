@@ -31,8 +31,8 @@ import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentFeeArtsBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.feenewarts.payment.FeeArtsAdapter;
 import in.etuwa.app.ui.feenewengineer.payment.feeconfirmdialog.FeeConfirmDialogKt;
+import in.etuwa.app.ui.leave.student.StudentLeaveAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
@@ -60,7 +60,7 @@ import org.koin.core.qualifier.Qualifier;
 import org.koin.core.scope.Scope;
 
 /* JADX INFO: compiled from: FeeArtsFragment.kt */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: classes5.dex */
 public final class FeeArtsFragment extends BaseFragment implements FeeArtsAdapter.CallBack {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -201,7 +201,7 @@ public final class FeeArtsFragment extends BaseFragment implements FeeArtsAdapte
                 return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(SharedPrefManager.class), b4, b5);
             }
         });
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.feenewarts.payment.FeeArtsFragment$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.feenewarts.payment.FeeArtsFragment$spinnerAdapter$2
             {
                 super(0);
             }
@@ -223,7 +223,7 @@ public final class FeeArtsFragment extends BaseFragment implements FeeArtsAdapte
             @Override // kotlin.jvm.functions.Function0
             public final FeeArtsSemSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = feeArtsFragment2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeArtsSemSpinnerAdapter.class), b6, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(FeeArtsSemSpinnerAdapter.class), b6, function1);
             }
         });
         this.selected = new ArrayList();
@@ -426,7 +426,7 @@ public final class FeeArtsFragment extends BaseFragment implements FeeArtsAdapte
             while (true) {
                 if (i == 0) {
                     HashMap map = FeeCollection;
-                    map.put("payment", "1");
+                    map.put("payment", StudentLeaveAdapter.LEAVE_TYPE_ADVANCE);
                     map.put("Transaction[method]", "5");
                     map.put("FeeReceipt[receipt_date]", this$0.receipt_date);
                     map.put("FeeReceipt[amount]", this$0.bal);

@@ -33,7 +33,6 @@ import in.etuwa.app.data.model.SuccessResponse;
 import in.etuwa.app.data.model.profileasiet.publication.PublicationDropDownResponse;
 import in.etuwa.app.databinding.DialogAddQualifiedExaminationBinding;
 import in.etuwa.app.ui.base.BaseDialog;
-import in.etuwa.app.ui.examregistration.examsubjects.detaildialog.ExamSubjectDetailDialogKt;
 import in.etuwa.app.ui.profile.qualifiedexaminations.QualifiedExaminationFragment;
 import in.etuwa.app.ui.profile.quality_publication.add.IndexSpinnerAdapter;
 import in.etuwa.app.utils.ResolvUtilKt;
@@ -169,7 +168,7 @@ public final class AddQualifiedExaminationDialog extends BaseDialog {
             }
         });
         final AddQualifiedExaminationDialog addQualifiedExaminationDialog2 = this;
-        final Function0<ParametersHolder> function02 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationDialog$spinnerAdapter$2
+        final Function0<ParametersHolder> function1 = new Function0<ParametersHolder>() { // from class: in.etuwa.app.ui.profile.qualifiedexaminations.add.AddQualifiedExaminationDialog$spinnerAdapter$2
             {
                 super(0);
             }
@@ -191,7 +190,7 @@ public final class AddQualifiedExaminationDialog extends BaseDialog {
             @Override // kotlin.jvm.functions.Function0
             public final IndexSpinnerAdapter invoke() {
                 ComponentCallbacks componentCallbacks = addQualifiedExaminationDialog2;
-                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function02);
+                return AndroidKoinScopeExtKt.getKoinScope(componentCallbacks).get(Reflection.getOrCreateKotlinClass(IndexSpinnerAdapter.class), b2, function1);
             }
         });
     }
@@ -229,7 +228,7 @@ public final class AddQualifiedExaminationDialog extends BaseDialog {
             AddQualifiedExaminationDialog addQualifiedExaminationDialog = new AddQualifiedExaminationDialog();
             Bundle bundle = new Bundle();
             bundle.putString("flag", id);
-            bundle.putString(ExamSubjectDetailDialogKt.ARG_AMOUNT, name);
+            bundle.putString("amount", name);
             bundle.putString("url", score);
             addQualifiedExaminationDialog.setArguments(bundle);
             return addQualifiedExaminationDialog;
@@ -242,7 +241,7 @@ public final class AddQualifiedExaminationDialog extends BaseDialog {
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.id = arguments.getString("flag");
-            this.name = arguments.getString(ExamSubjectDetailDialogKt.ARG_AMOUNT);
+            this.name = arguments.getString("amount");
             this.score = arguments.getString("url");
         }
     }

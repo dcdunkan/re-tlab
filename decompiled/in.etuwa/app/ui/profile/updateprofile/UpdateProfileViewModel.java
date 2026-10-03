@@ -63,7 +63,7 @@ public final class UpdateProfileViewModel extends ViewModel implements KoinCompo
                 UpdateProfileViewModel.updateBankData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.updateprofile.UpdateProfileViewModel.updateBankData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.updateprofile.UpdateProfileViewModel.updateBankData.2
             {
                 super(1);
             }
@@ -82,7 +82,7 @@ public final class UpdateProfileViewModel extends ViewModel implements KoinCompo
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.updateprofile.UpdateProfileViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                UpdateProfileViewModel.updateBankData$lambda$1(function12, obj);
+                UpdateProfileViewModel.updateBankData$lambda$1(function2, obj);
             }
         }));
     }

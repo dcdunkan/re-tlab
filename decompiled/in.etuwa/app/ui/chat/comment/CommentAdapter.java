@@ -16,7 +16,6 @@ import in.etuwa.app.data.model.chat.comment.Comment;
 import in.etuwa.app.data.model.chat.reply.Reply;
 import in.etuwa.app.helper.EmptyViewHolder;
 import in.etuwa.app.ui.base.BaseViewHolder;
-import in.etuwa.app.ui.chat.comment.CommentAdapter;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;

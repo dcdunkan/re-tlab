@@ -69,7 +69,7 @@ public class ReplyDialogBindingImpl extends ReplyDialogBinding {
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (187 != variableId) {
+        if (191 != variableId) {
             return false;
         }
         setReplyViewModel((ReplyViewModel) variable);

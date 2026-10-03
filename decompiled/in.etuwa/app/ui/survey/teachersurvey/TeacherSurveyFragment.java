@@ -28,15 +28,19 @@ import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.android.material.chip.ChipGroup;
 import com.itextpdf.svg.SvgConstants;
 import in.etuwa.app.R;
+import in.etuwa.app.data.model.survey.TeacherList;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentTeacherSurveyListBinding;
 import in.etuwa.app.helper.MainCallBackListener;
 import in.etuwa.app.ui.attendance.bydaynew.attendaceday.AttendanceDayDialogKt;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;
 import in.etuwa.app.utils.Status;
+import in.etuwa.app.utils.ToastExtKt;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -373,102 +377,69 @@ public final class TeacherSurveyFragment extends BaseFragment implements Teacher
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00a1  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public static final void listenResponse$lambda$6(in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyFragment r4, in.etuwa.app.utils.Resource r5) {
-        /*
-            java.lang.String r0 = "this$0"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
-            in.etuwa.app.utils.Status r0 = r5.getStatus()
-            int[] r1 = in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyFragment.WhenMappings.$EnumSwitchMapping$0
-            int r0 = r0.ordinal()
-            r0 = r1[r0]
-            r1 = 1
-            if (r0 == r1) goto L48
-            r1 = 2
-            if (r0 == r1) goto L44
-            r1 = 3
-            if (r0 == r1) goto L3d
-            r1 = 4
-            if (r0 == r1) goto L1f
-            goto Laf
-        L1f:
-            r4.hideProgress()
-            r4.showBaseView()
-            in.etuwa.app.databinding.FragmentTeacherSurveyListBinding r4 = r4.get_binding()
-            if (r4 == 0) goto Laf
-            androidx.recyclerview.widget.RecyclerView r4 = r4.rvTeacherSurvey
-            if (r4 == 0) goto Laf
-            android.view.View r4 = (android.view.View) r4
-            java.lang.String r5 = r5.getMessage()
-            kotlin.jvm.internal.Intrinsics.checkNotNull(r5)
-            in.etuwa.app.utils.ToastExtKt.showErrorToast(r4, r5)
-            goto Laf
-        L3d:
-            r4.hideProgress()
-            r4.showBaseView()
-            goto Laf
-        L44:
-            r4.showProgress()
-            goto Laf
-        L48:
-            r4.hideProgress()
-            java.lang.Object r5 = r5.getData()
-            java.util.ArrayList r5 = (java.util.ArrayList) r5
-            if (r5 == 0) goto Laf
-            r4.showBaseView()
-            in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter r0 = r4.getAdapter()
-            r0.addItems(r5)
-            in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter r0 = r4.getAdapter()
-            r2 = 0
-            in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyAdapter.applyCombinedFilter$default(r0, r2, r1, r2)
-            r0 = r5
-            java.util.Collection r0 = (java.util.Collection) r0
-            boolean r0 = r0.isEmpty()
-            r0 = r0 ^ r1
-            r2 = 0
-            if (r0 == 0) goto La1
-            java.lang.Iterable r5 = (java.lang.Iterable) r5
-            boolean r0 = r5 instanceof java.util.Collection
-            if (r0 == 0) goto L81
-            r0 = r5
-            java.util.Collection r0 = (java.util.Collection) r0
-            boolean r0 = r0.isEmpty()
-            if (r0 == 0) goto L81
-        L7f:
-            r5 = 1
-            goto L9e
-        L81:
-            java.util.Iterator r5 = r5.iterator()
-        L85:
-            boolean r0 = r5.hasNext()
-            if (r0 == 0) goto L7f
-            java.lang.Object r0 = r5.next()
-            in.etuwa.app.data.model.survey.TeacherList r0 = (in.etuwa.app.data.model.survey.TeacherList) r0
-            java.lang.String r0 = r0.getStatus()
-            java.lang.String r3 = "Completed"
-            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r3)
-            if (r0 != 0) goto L85
-            r5 = 0
-        L9e:
-            if (r5 == 0) goto La1
-            goto La2
-        La1:
-            r1 = 0
-        La2:
-            r4.flag = r1
-            if (r1 == 0) goto Laf
-            in.etuwa.app.helper.MainCallBackListener r5 = r4.listener
-            if (r5 == 0) goto Laf
-            java.lang.String r4 = r4.id
-            r5.onSurveyCompleted(r2, r4)
-        Laf:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyFragment.listenResponse$lambda$6(in.etuwa.app.ui.survey.teachersurvey.TeacherSurveyFragment, in.etuwa.app.utils.Resource):void");
+    /* JADX WARN: Code duplicated, block: B:35:0x00a1  */
+    public static final void listenResponse$lambda$6(TeacherSurveyFragment this$0, Resource resource) {
+        boolean z;
+        MainCallBackListener mainCallBackListener;
+        boolean z2;
+        RecyclerView recyclerView;
+        Intrinsics.checkNotNullParameter(this$0, "this$0");
+        int i = WhenMappings.$EnumSwitchMapping$0[resource.getStatus().ordinal()];
+        if (i != 1) {
+            if (i == 2) {
+                this$0.showProgress();
+                return;
+            }
+            if (i == 3) {
+                this$0.hideProgress();
+                this$0.showBaseView();
+                return;
+            }
+            if (i != 4) {
+                return;
+            }
+            this$0.hideProgress();
+            this$0.showBaseView();
+            FragmentTeacherSurveyListBinding fragmentTeacherSurveyListBinding = this$0.get_binding();
+            if (fragmentTeacherSurveyListBinding == null || (recyclerView = fragmentTeacherSurveyListBinding.rvTeacherSurvey) == null) {
+                return;
+            }
+            String message = resource.getMessage();
+            Intrinsics.checkNotNull(message);
+            ToastExtKt.showErrorToast(recyclerView, message);
+            return;
+        }
+        this$0.hideProgress();
+        ArrayList<TeacherList> arrayList = (ArrayList) resource.getData();
+        if (arrayList != null) {
+            this$0.showBaseView();
+            this$0.getAdapter().addItems(arrayList);
+            TeacherSurveyAdapter.applyCombinedFilter$default(this$0.getAdapter(), null, 1, null);
+            if (!arrayList.isEmpty()) {
+                ArrayList<TeacherList> arrayList2 = arrayList;
+                if (!(arrayList2 instanceof Collection) || !arrayList2.isEmpty()) {
+                    Iterator<T> it = arrayList2.iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            z2 = true;
+                            break;
+                        } else if (!Intrinsics.areEqual(((TeacherList) it.next()).getStatus(), "Completed")) {
+                            z2 = false;
+                            break;
+                        }
+                    }
+                } else {
+                    z2 = true;
+                    break;
+                }
+                z = z2;
+            }
+            this$0.flag = z;
+            if (!z || (mainCallBackListener = this$0.listener) == null) {
+                return;
+            }
+            mainCallBackListener.onSurveyCompleted(false, this$0.id);
+        }
     }
 
     private final void setupSearch() {

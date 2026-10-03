@@ -58,7 +58,7 @@ public class TimtableViewFragmentBindingImpl extends TimtableViewFragmentBinding
 
     @Override // androidx.databinding.ViewDataBinding
     public boolean setVariable(int variableId, Object variable) {
-        if (224 != variableId) {
+        if (230 != variableId) {
             return false;
         }
         setTimetableViewViewModel((TimetableViewViewModel) variable);

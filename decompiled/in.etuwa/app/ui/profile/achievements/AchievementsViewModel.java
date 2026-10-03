@@ -70,7 +70,7 @@ public final class AchievementsViewModel extends ViewModel implements KoinCompon
                 AchievementsViewModel.getAchievementsData$lambda$0(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.achievements.AchievementsViewModel.getAchievementsData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.achievements.AchievementsViewModel.getAchievementsData.2
             {
                 super(1);
             }
@@ -89,7 +89,7 @@ public final class AchievementsViewModel extends ViewModel implements KoinCompon
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.achievements.AchievementsViewModel$$ExternalSyntheticLambda3
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AchievementsViewModel.getAchievementsData$lambda$1(function12, obj);
+                AchievementsViewModel.getAchievementsData$lambda$1(function2, obj);
             }
         }));
     }
@@ -137,7 +137,7 @@ public final class AchievementsViewModel extends ViewModel implements KoinCompon
                 AchievementsViewModel.deleteAchievementData$lambda$2(function1, obj);
             }
         };
-        final Function1<Throwable, Unit> function12 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.achievements.AchievementsViewModel.deleteAchievementData.2
+        final Function1<Throwable, Unit> function2 = new Function1<Throwable, Unit>() { // from class: in.etuwa.app.ui.profile.achievements.AchievementsViewModel.deleteAchievementData.2
             {
                 super(1);
             }
@@ -156,7 +156,7 @@ public final class AchievementsViewModel extends ViewModel implements KoinCompon
         compositeDisposable.add(singleObserveOn.subscribe(consumer, new Consumer() { // from class: in.etuwa.app.ui.profile.achievements.AchievementsViewModel$$ExternalSyntheticLambda1
             @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) {
-                AchievementsViewModel.deleteAchievementData$lambda$3(function12, obj);
+                AchievementsViewModel.deleteAchievementData$lambda$3(function2, obj);
             }
         }));
     }

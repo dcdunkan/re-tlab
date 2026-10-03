@@ -7,6 +7,8 @@ import in.etuwa.app.data.model.leave.duty.DutyLeaveDirectApplyResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveHeadResponse;
 import in.etuwa.app.data.model.leave.duty.DutyLeaveViewRequest;
 import in.etuwa.app.data.model.leave.medical.MedicalLeave;
+import in.etuwa.app.data.model.leave.student.ApplyStudentLeaveResponse;
+import in.etuwa.app.data.model.leave.student.StudentLeaveResponse;
 import in.etuwa.app.data.network.ApiHelper;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -28,6 +30,18 @@ public final class LeaveRepository {
 
     public final Single<ArrayList<MedicalLeave>> getMedicalLeaveApiCall() {
         return this.apiHelper.getMedicalLeaveApiCall();
+    }
+
+    public final Single<StudentLeaveResponse> getStudentLeaveApiCall() {
+        return this.apiHelper.getStudentLeaveApiCall();
+    }
+
+    public final Single<ApplyStudentLeaveResponse> applyStudentLeaveApiCall(String startDate, String endDate, String reason, String type) {
+        Intrinsics.checkNotNullParameter(startDate, "startDate");
+        Intrinsics.checkNotNullParameter(endDate, "endDate");
+        Intrinsics.checkNotNullParameter(reason, "reason");
+        Intrinsics.checkNotNullParameter(type, "type");
+        return this.apiHelper.applyStudentLeaveApiCall(startDate, endDate, reason, type);
     }
 
     public final Observable<SuccessResponse> applyMedicalLeaveApiCall(RequestBody reason, RequestBody fromDate, RequestBody toDate, MultipartBody.Part file) {

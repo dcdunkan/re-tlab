@@ -6,6 +6,7 @@ import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
 /* JADX INFO: compiled from: AssignmentResponse.kt */
@@ -23,10 +24,17 @@ public final /* data */ class AssignmentResponse {
     @SerializedName(FirebaseAnalytics.Event.LOGIN)
     @Expose
     private final boolean login;
-    private final boolean submit_by_link;
+
+    @SerializedName("submit_by_link")
+    @Expose
+    private final Boolean submit_by_link;
+
+    public AssignmentResponse() {
+        this(false, null, null, null, 15, null);
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ AssignmentResponse copy$default(AssignmentResponse assignmentResponse, boolean z, ArrayList arrayList, boolean z2, String str, int i, Object obj) {
+    public static /* synthetic */ AssignmentResponse copy$default(AssignmentResponse assignmentResponse, boolean z, ArrayList arrayList, Boolean bool, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             z = assignmentResponse.login;
         }
@@ -34,12 +42,12 @@ public final /* data */ class AssignmentResponse {
             arrayList = assignmentResponse.assignments;
         }
         if ((i & 4) != 0) {
-            z2 = assignmentResponse.submit_by_link;
+            bool = assignmentResponse.submit_by_link;
         }
         if ((i & 8) != 0) {
             str = assignmentResponse.error;
         }
-        return assignmentResponse.copy(z, arrayList, z2, str);
+        return assignmentResponse.copy(z, arrayList, bool, str);
     }
 
     /* JADX INFO: renamed from: component1, reason: from getter */
@@ -52,7 +60,7 @@ public final /* data */ class AssignmentResponse {
     }
 
     /* JADX INFO: renamed from: component3, reason: from getter */
-    public final boolean getSubmit_by_link() {
+    public final Boolean getSubmit_by_link() {
         return this.submit_by_link;
     }
 
@@ -61,9 +69,8 @@ public final /* data */ class AssignmentResponse {
         return this.error;
     }
 
-    public final AssignmentResponse copy(boolean login, ArrayList<Assignment> assignments, boolean submit_by_link, String error) {
+    public final AssignmentResponse copy(boolean login, ArrayList<Assignment> assignments, Boolean submit_by_link, String error) {
         Intrinsics.checkNotNullParameter(assignments, "assignments");
-        Intrinsics.checkNotNullParameter(error, "error");
         return new AssignmentResponse(login, assignments, submit_by_link, error);
     }
 
@@ -75,16 +82,13 @@ public final /* data */ class AssignmentResponse {
             return false;
         }
         AssignmentResponse assignmentResponse = (AssignmentResponse) other;
-        return this.login == assignmentResponse.login && Intrinsics.areEqual(this.assignments, assignmentResponse.assignments) && this.submit_by_link == assignmentResponse.submit_by_link && Intrinsics.areEqual(this.error, assignmentResponse.error);
+        return this.login == assignmentResponse.login && Intrinsics.areEqual(this.assignments, assignmentResponse.assignments) && Intrinsics.areEqual(this.submit_by_link, assignmentResponse.submit_by_link) && Intrinsics.areEqual(this.error, assignmentResponse.error);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v1, types: [int] */
     /* JADX WARN: Type inference failed for: r0v8 */
     /* JADX WARN: Type inference failed for: r0v9 */
-    /* JADX WARN: Type inference failed for: r1v0 */
-    /* JADX WARN: Type inference failed for: r1v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v4 */
     public int hashCode() {
         boolean z = this.login;
         ?? r0 = z;
@@ -92,32 +96,37 @@ public final /* data */ class AssignmentResponse {
             r0 = 1;
         }
         int iHashCode = ((r0 * 31) + this.assignments.hashCode()) * 31;
-        boolean z2 = this.submit_by_link;
-        return ((iHashCode + (z2 ? 1 : z2)) * 31) + this.error.hashCode();
+        Boolean bool = this.submit_by_link;
+        int iHashCode2 = (iHashCode + (bool == null ? 0 : bool.hashCode())) * 31;
+        String str = this.error;
+        return iHashCode2 + (str != null ? str.hashCode() : 0);
     }
 
     public String toString() {
         return "AssignmentResponse(login=" + this.login + ", assignments=" + this.assignments + ", submit_by_link=" + this.submit_by_link + ", error=" + this.error + ")";
     }
 
-    public AssignmentResponse(boolean z, ArrayList<Assignment> assignments, boolean z2, String error) {
+    public AssignmentResponse(boolean z, ArrayList<Assignment> assignments, Boolean bool, String str) {
         Intrinsics.checkNotNullParameter(assignments, "assignments");
-        Intrinsics.checkNotNullParameter(error, "error");
         this.login = z;
         this.assignments = assignments;
-        this.submit_by_link = z2;
-        this.error = error;
+        this.submit_by_link = bool;
+        this.error = str;
     }
 
     public final boolean getLogin() {
         return this.login;
     }
 
+    public /* synthetic */ AssignmentResponse(boolean z, ArrayList arrayList, Boolean bool, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? false : z, (i & 2) != 0 ? new ArrayList() : arrayList, (i & 4) != 0 ? false : bool, (i & 8) != 0 ? "" : str);
+    }
+
     public final ArrayList<Assignment> getAssignments() {
         return this.assignments;
     }
 
-    public final boolean getSubmit_by_link() {
+    public final Boolean getSubmit_by_link() {
         return this.submit_by_link;
     }
 

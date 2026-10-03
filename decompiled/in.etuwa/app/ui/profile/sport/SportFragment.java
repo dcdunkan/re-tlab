@@ -27,7 +27,6 @@ import in.etuwa.app.data.model.profileasiet.sport.SportResponse;
 import in.etuwa.app.data.preference.SharedPrefManager;
 import in.etuwa.app.databinding.FragmentSportBinding;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.profile.sport.SportAdapter;
 import in.etuwa.app.ui.profile.sport.add.AddSportDialog;
 import in.etuwa.app.utils.RecycleExtKt;
 import in.etuwa.app.utils.Resource;

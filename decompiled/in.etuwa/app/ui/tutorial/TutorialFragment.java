@@ -36,7 +36,6 @@ import in.etuwa.app.databinding.TutorialFragmentBinding;
 import in.etuwa.app.helper.DownloadManagerHelper;
 import in.etuwa.app.helper.ValidChecker;
 import in.etuwa.app.ui.base.BaseFragment;
-import in.etuwa.app.ui.tutorial.TutorialAdapter;
 import in.etuwa.app.ui.tutorial.upload.UploadTutorialDialog;
 import in.etuwa.app.utils.AppConstant;
 import in.etuwa.app.utils.RecycleExtKt;
