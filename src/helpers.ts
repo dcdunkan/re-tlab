@@ -32,9 +32,9 @@ export function resolveTypeIdentifier(
 
 		case "type_identifier":
 			if (
-				typeIdentifier.text in JAVA_WRAPPER_CLASSES_TYPES_TABLE &&
-				typeof JAVA_WRAPPER_CLASSES_TYPES_TABLE[typeIdentifier.text] ===
-					"string"
+				typeIdentifier.text in JAVA_WRAPPER_CLASSES_TYPES_TABLE
+				&& typeof JAVA_WRAPPER_CLASSES_TYPES_TABLE[typeIdentifier.text]
+					=== "string"
 			) {
 				return JAVA_WRAPPER_CLASSES_TYPES_TABLE[typeIdentifier.text]!;
 			} else {
@@ -47,22 +47,21 @@ export function resolveTypeIdentifier(
 				) {
 					// or imported?
 					if (
-						typeIdentifier.text in options.imports &&
-						options.imports[typeIdentifier.text] != null
+						typeIdentifier.text in options.imports
+						&& options.imports[typeIdentifier.text] != null
 					) {
-						const { identifier, scope } =
-							options.imports[typeIdentifier.text]!;
+						const { identifier, scope } = options.imports[typeIdentifier.text]!;
 
 						if (scope === "") return [identifier];
 
 						if (
-							scope in TYPE_IDENTIFIERS_IMPORTS &&
-							TYPE_IDENTIFIERS_IMPORTS[scope] != null
+							scope in TYPE_IDENTIFIERS_IMPORTS
+							&& TYPE_IDENTIFIERS_IMPORTS[scope] != null
 						) {
 							if (
-								identifier in TYPE_IDENTIFIERS_IMPORTS[scope] &&
-								TYPE_IDENTIFIERS_IMPORTS[scope][identifier] !=
-									null
+								identifier in TYPE_IDENTIFIERS_IMPORTS[scope]
+								&& TYPE_IDENTIFIERS_IMPORTS[scope][identifier]
+									!= null
 							) {
 								return [
 									[
@@ -106,8 +105,8 @@ export function resolveTypeIdentifier(
 			const type = typeIdentifier.child(0)!.text;
 
 			if (
-				type in JAVA_GENERIC_CLASSES_TABLE &&
-				typeof JAVA_GENERIC_CLASSES_TABLE[type] === "string"
+				type in JAVA_GENERIC_CLASSES_TABLE
+				&& typeof JAVA_GENERIC_CLASSES_TABLE[type] === "string"
 			) {
 				const typeArgumentsNode = typeIdentifier.child(1)!;
 
@@ -146,8 +145,8 @@ export function resolveTypeIdentifier(
 			const scopeText = scope!.text;
 
 			if (
-				scopeText in options.imports &&
-				options.imports[scopeText] != null
+				scopeText in options.imports
+				&& options.imports[scopeText] != null
 			) {
 				const scopeImport = options.imports[scopeText];
 
@@ -157,15 +156,14 @@ export function resolveTypeIdentifier(
 
 					for (const scopeSegment of [scope!, ...subTypes]) {
 						if (
-							scopeSegment.text in parent &&
-							parent[scopeSegment.text] != null
+							scopeSegment.text in parent
+							&& parent[scopeSegment.text] != null
 						) {
 							resolved.push(
 								resolveTypeIdentifier(scopeSegment, {
 									currentPath: options.currentPath,
 									imports: options.imports,
-									sameScopeTypeDeclarations:
-										Object.keys(parent),
+									sameScopeTypeDeclarations: Object.keys(parent),
 								}),
 							);
 							parent = parent[scopeSegment.text]!;
@@ -252,9 +250,9 @@ export function getImports(tree: Parser.Tree) {
 	for (const decl of tree.rootNode.descendantsOfType("import_declaration")) {
 		const scopedIdentifierNode = decl.child(1);
 		if (
-			decl.childCount !== 3 ||
-			scopedIdentifierNode == null ||
-			scopedIdentifierNode.type !== "scoped_identifier"
+			decl.childCount !== 3
+			|| scopedIdentifierNode == null
+			|| scopedIdentifierNode.type !== "scoped_identifier"
 		) {
 			throw new Error("should be scoped identifier");
 		}
@@ -292,11 +290,11 @@ export function parseModifiers(
 		.filter((modifier) => !options.ignoreList.includes(modifier.type))
 		.map((modifier) => {
 			if (
-				modifier.type === "public" ||
-				modifier.type === "private" ||
-				modifier.type === "protected" ||
-				modifier.type === "final" ||
-				modifier.type === "static"
+				modifier.type === "public"
+				|| modifier.type === "private"
+				|| modifier.type === "protected"
+				|| modifier.type === "final"
+				|| modifier.type === "static"
 			) {
 				return { type: "raw", value: modifier.type };
 			} else if (modifier.type === "marker_annotation") {
@@ -356,8 +354,8 @@ export function parseModifiers(
 							value: argument.child(1)?.text!,
 						});
 					} else if (
-						argument.type === "true" ||
-						argument.type === "false"
+						argument.type === "true"
+						|| argument.type === "false"
 					) {
 						annotation.arguments.push({
 							type: "boolean_literal",
