@@ -119,6 +119,7 @@ export namespace university {
         program: string;
         reg_no: string;
         semester: string;
+        withheld?: boolean;
     }
     export type UniversityResultResponse = {
         branch: string;
@@ -206,6 +207,8 @@ export namespace transportpalai {
 export namespace transport {
     export type TransportFeeResponse = {
         boarding_point: string;
+        disable_student_academic_fee_payment?: boolean;
+        disable_student_transport_fee_payment?: boolean;
         error: string;
         installments: Array<TransportInstallments>;
         login?: boolean;
@@ -762,6 +765,30 @@ export namespace semregistration {
         }
     }
 }
+export namespace selfstudy {
+    export type SelfStudy = {
+        can_download?: boolean;
+        can_submit?: boolean;
+        details: string;
+        id: string;
+        issue_date?: string;
+        last_date?: string;
+        link?: string;
+        semester: string;
+        status: string;
+        subject: string;
+        title: string;
+        upload?: boolean;
+        uploaded_file?: string;
+        url?: string;
+    }
+    export type SelfStudyResponse = {
+        error?: string;
+        login?: boolean;
+        selfstudies: Array<SelfStudy>;
+        submit_by_link?: boolean;
+    }
+}
 export namespace result {
     export type ResultAssignment = {
         max_mark: string;
@@ -776,6 +803,12 @@ export namespace result {
     }
     export type ResultSeasonal = {
         max_mark: string;
+        obtained_mark: string;
+        subject: string;
+    }
+    export type ResultSelfStudy = {
+        max_mark: string;
+        name: string;
         obtained_mark: string;
         subject: string;
     }
@@ -815,6 +848,7 @@ export namespace result {
             subject?: string;
         }
         export type UnivTotalResponse = {
+            _etag: string;
             cgpa?: number;
             earned_credit?: number;
             total_backlogs?: number;
@@ -1186,6 +1220,74 @@ export namespace profileasiet {
         }
     }
 }
+export namespace placementsurvey {
+    export type PlacementFeedbackAnswer = {
+        answer_text?: string;
+        option_id?: number;
+        question_id?: number;
+    }
+    export type PlacementQuestion = {
+        answerText?: string;
+        options?: Array<PlacementQuestionOption>;
+        question?: string;
+        question_id?: number;
+        question_order?: number;
+        selectedOptionId?: number;
+        type?: number;
+        type_text?: string;
+    }
+    export type PlacementQuestionOption = {
+        option_id?: number;
+        option_order?: number;
+        option_text?: string;
+    }
+    export type PlacementSurveyInfo = {
+        end_date?: string;
+        start_date?: string;
+        status?: number;
+        survey_id?: number;
+    }
+    export type PlacementSurveyItem = {
+        is_submitted?: boolean;
+        question_count?: number;
+        survey_id?: number;
+        training_date?: string;
+        training_end_date?: string;
+        training_id?: number;
+        training_name?: string;
+    }
+    export type PlacementSurveyListResponse = {
+        login?: boolean;
+        message?: string;
+        success?: boolean;
+        surveys?: Array<PlacementSurveyItem>;
+    }
+    export type PlacementSurveyQuestionsResponse = {
+        login?: boolean;
+        questions?: Array<PlacementQuestion>;
+        submitted?: boolean;
+        success?: boolean;
+        survey?: PlacementSurveyInfo;
+        training?: PlacementTrainingInfo;
+    }
+    export type PlacementTrainingInfo = {
+        training_date?: string;
+        training_end_date?: string;
+        training_id?: number;
+        training_name?: string;
+    }
+    export type SubmitPlacementFeedbackRequest = {
+        answers: Array<PlacementFeedbackAnswer>;
+        survey_id?: number;
+        training_id?: number;
+    }
+    export type SubmitPlacementFeedbackResponse = {
+        login?: boolean;
+        message?: string;
+        saved_answers_count?: number;
+        success?: boolean;
+    }
+}
 export namespace placement {
     export type Placement = {
         btn?: boolean;
@@ -1235,6 +1337,7 @@ export namespace noticeboard {
         notice: Array<NoticeJecc>;
     }
     export type NoticeResponse = {
+        _etag: string;
         error: string;
         login?: boolean;
         notice: Array<Notice>;
@@ -1356,6 +1459,7 @@ export namespace main {
         success?: boolean;
     }
     export type CourseSurveyPending = {
+        _etag: string;
         coursesurvey_status?: boolean;
     }
     export type FeeStatusResponse = {
@@ -1364,6 +1468,7 @@ export namespace main {
         status?: boolean;
     }
     export type POSurveyPending = {
+        _etag: string;
         posurvey_status?: boolean;
     }
     export type PushRequest = {
@@ -1376,10 +1481,12 @@ export namespace main {
         success?: boolean;
     }
     export type SurveyMandatory = {
+        _etag: string;
         login?: boolean;
         survey_mandatory?: boolean;
     }
     export type SurveyPending = {
+        _etag: string;
         profile_status?: boolean;
         semreg_default?: boolean;
         survey_status?: boolean;
@@ -1481,6 +1588,29 @@ export namespace leavemanagement {
     }
 }
 export namespace leave {
+    export namespace student {
+        export type ApplyStudentLeaveResponse = {
+            error?: com.google.gson.JsonElement;
+            login?: boolean;
+            message?: string;
+            success?: boolean;
+        }
+        export type StudentLeave = {
+            create_time: string;
+            end_date: string;
+            id: string;
+            reason: string;
+            start_date: string;
+            status: string;
+            type: string;
+        }
+        export type StudentLeaveResponse = {
+            error?: string;
+            leaves?: Array<StudentLeave>;
+            login?: boolean;
+            success?: boolean;
+        }
+    }
     export namespace medical {
         export type MedicalLeave = {
             datefrom: string;
@@ -1697,6 +1827,7 @@ export namespace hostel {
         fine?: number;
         hostel_id: string;
         installment?: number;
+        is_selected?: boolean;
         name: string;
         paid?: number;
         payable?: number;
@@ -2127,6 +2258,7 @@ export namespace feemedical {
     export type FeesMedResponse = {
         fees: Array<FeesMed>;
         login?: boolean;
+        message: string;
         success?: boolean;
     }
     export type InstallmentsMed = {
@@ -2146,21 +2278,22 @@ export namespace feemedical {
 export namespace feeengineer {
     export namespace payment {
         export type FeeEngineer = {
-            installment_id: string;
-            installment_name: string;
-            installments: Array<FeeEngineerInstallment>;
+            installment_id?: string;
+            installment_name?: string;
+            installments?: Array<FeeEngineerInstallment>;
         }
         export type FeeEngineerInstallment = {
-            balance: string;
-            discount: string;
-            feehead: string;
-            feeheadgroup_id: string;
-            fees: string;
-            paid: string;
-            payable: string;
-            scholarship: string;
+            balance?: string;
+            discount?: string;
+            feehead?: string;
+            feeheadgroup_id?: string;
+            fees?: string;
+            paid?: string;
+            payable?: string;
+            scholarship?: string;
         }
         export type FeeEngineerResponse = {
+            disable_student_academic_fee_payment?: boolean;
             fees: Array<FeeEngineer>;
             login?: boolean;
             message: string;
@@ -2340,31 +2473,38 @@ export namespace examregister {
         start_date: string;
     }
     export type ExamMessage = {
-        amount: string;
-        course: string;
-        fineAmount: string;
-        fixed_amount: string;
-        is_eligible: string;
-        totalAmount: string;
-        type: string;
+        amount?: string;
+        course?: string;
+        fineAmount?: object;
+        fixed_amount?: string;
+        head?: string;
+        is_eligible?: string;
+        totalAmount?: string;
+        type?: string;
     }
     export type ExamMessageResponse = {
         error: string;
-        exam: Array<ExamMessage>;
+        exam?: Array<ExamMessage>;
         is_registered?: boolean;
         login?: boolean;
         message: string;
         success?: boolean;
     }
     export type ExamPay = {
-        amount: string;
-        fineAmount: string;
-        fixed_amount: string;
-        totalAmount: string;
+        amount?: string;
+        course?: string;
+        fineAmount?: string;
+        fixed_amount?: string;
+        head?: string;
+        is_eligible?: string;
+        totalAmount?: string;
+        type?: string;
     }
     export type ExamPayResponse = {
+        disclaimer_text?: string;
         error: string;
-        exam: Array<ExamPay>;
+        exam?: Array<ExamPay>;
+        is_disclaimer?: boolean;
         is_registered?: boolean;
         login?: boolean;
         url: string;
@@ -2388,6 +2528,15 @@ export namespace examregister {
         login?: boolean;
         notregexam: Array<ExamRegister>;
         regexam: Array<ExamRegister>;
+    }
+    export type ExamSettings = {
+        is_def_course_sel_enabled?: boolean;
+        is_disclaimer_enabled?: boolean;
+    }
+    export type ExamSettingsFlagsResponse = {
+        exam_id?: object;
+        login?: object;
+        settings?: com.google.gson.JsonElement;
     }
     export type ExamUpdate = {
         amount: string;
@@ -2569,6 +2718,22 @@ export namespace due {
         }
     }
 }
+export namespace downloads {
+    export type DownloadItem = {
+        attachment_name?: string;
+        attachment_type?: string;
+        description?: string;
+        document_name?: string;
+        id?: number;
+        purpose?: string;
+        required_for?: string;
+        url?: string;
+    }
+    export type DownloadsResponse = {
+        downloads?: Array<DownloadItem>;
+        login?: boolean;
+    }
+}
 export namespace dash {
     export type AbcResponse = {
         abc_id: string;
@@ -2580,6 +2745,8 @@ export namespace dash {
         hostel?: string;
     }
     export type DashResponse = {
+        _etag: string;
+        academic_partial?: boolean;
         attendance_forthemonth: string;
         attendance_forthesem: string;
         bank_accno: string;
@@ -2595,13 +2762,16 @@ export namespace dash {
         dept_mission: string;
         dept_vision: string;
         due_new: string;
+        due_pending?: boolean;
         error: string;
         fee_engnr_status?: boolean;
         fee_status?: boolean;
         hostel?: number;
         hostel_status: string;
+        hostel_partial?: boolean;
         info_msg: string;
         is_engnr?: boolean;
+        is_student_leave?: boolean;
         live_tv_link: string;
         live_tv_type: string;
         login?: boolean;
@@ -2615,6 +2785,7 @@ export namespace dash {
         survey_message: string;
         survey_status?: boolean;
         timetable: Array<Array<etlabstaff.timetable.TimeTable>>;
+        transport_partial?: boolean;
         url: string;
         url_sign: string;
         usertype: string;
@@ -2647,6 +2818,7 @@ export namespace dash {
         url: string;
     }
     export type MaintenanceResponse = {
+        _etag: string;
         message: string;
         success?: boolean;
     }
@@ -2654,6 +2826,7 @@ export namespace dash {
         content: string;
     }
     export type PendingSurvey = {
+        _etag: string;
         coursesurvey_status?: boolean;
         error: string;
         posurvey_status?: boolean;
@@ -2884,6 +3057,7 @@ export namespace centralizedinfo {
 }
 export namespace calendar {
     export type AttendanceDetails = {
+        _etag: string;
         attendance_forthemonth: string;
         attendance_forthesem: string;
     }
@@ -2898,6 +3072,7 @@ export namespace calendar {
         subject: string;
     }
     export type CalendarResponse = {
+        _etag: string;
         birthday: Array<Birthday>;
         data: Array<Calendar>;
         error: string;
@@ -2937,6 +3112,7 @@ export namespace attendance {
         totalperiod?: number;
     }
     export type AttendanceNewResponse = {
+        _etag: string;
         attends: Array<AttendanceNew>;
     }
     export type AttendancePeriod = {
@@ -2953,6 +3129,7 @@ export namespace attendance {
         year: string;
     }
     export type AttendanceResponse = {
+        _etag: string;
         error: string;
         login?: boolean;
         subjects: Array<Attendance>;
@@ -2984,7 +3161,7 @@ export namespace assignment {
     }
     export type AssignmentResponse = {
         assignments: Array<Assignment>;
-        error: string;
+        error?: string;
         login?: boolean;
         submit_by_link?: boolean;
     }
@@ -3034,7 +3211,7 @@ export namespace etlabstaff {
 			timeperiod?: string;
 			type: string?;
 		};
-	
+
 		export type TimeTable = {
 			date: string;
 			day: string;

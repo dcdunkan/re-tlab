@@ -111,11 +111,9 @@ const interfaceBody = apiServiceTree.rootNode
 
 const apiServiceMethods: Record<string, ApiMethodCall[]> = {};
 
-for (
-	const methodDecl of interfaceBody.descendantsOfType(
-		"method_declaration",
-	)
-) {
+for (const methodDecl of interfaceBody.descendantsOfType(
+	"method_declaration",
+)) {
 	const modifiersNode = methodDecl.child(0)!;
 	if (modifiersNode.type !== "modifiers") {
 		throw new Error("expected method to have modifier");
@@ -156,15 +154,17 @@ for (
 
 	for (const parameterNode of parametersNode.children) {
 		if (
-			parameterNode.type === "("
-			|| parameterNode.type === ")"
-			|| parameterNode.type === ","
+			parameterNode.type === "(" ||
+			parameterNode.type === ")" ||
+			parameterNode.type === ","
 		) {
 			// ignore
 		} else if (parameterNode.type === "formal_parameter") {
 			if (parameterNode.firstChild?.type === "modifiers") {
-				const parameterTypeNode = parameterNode.childForFieldName("type")!;
-				const parameterIdentiferNode = parameterNode.childForFieldName("name")!;
+				const parameterTypeNode =
+					parameterNode.childForFieldName("type")!;
+				const parameterIdentiferNode =
+					parameterNode.childForFieldName("name")!;
 				const parameterModifiers = parseModifiers(
 					parameterNode.firstChild,
 					{
@@ -177,14 +177,16 @@ for (
 						"expected only one annotation modifier for parameter",
 					);
 				}
-				const parameterAnnotationModifier = parseParameterAnnotationModiifer(parameterModifiers[0]!);
+				const parameterAnnotationModifier =
+					parseParameterAnnotationModiifer(parameterModifiers[0]!);
 
 				methodFields.push({
 					name: parameterIdentiferNode.text,
 					type: resolveTypeIdentifier(parameterTypeNode, {
 						currentPath: API_SERVICE_FILE,
 						imports: apiServiceFileImports,
-						sameScopeTypeDeclarations: API_SERVICE_FILE_SAME_SCOPE_IDENTIFIERS,
+						sameScopeTypeDeclarations:
+							API_SERVICE_FILE_SAME_SCOPE_IDENTIFIERS,
 					}),
 					annotation: parameterAnnotationModifier,
 					required: false,
@@ -205,15 +207,20 @@ for (
 	// some custom validation i wrote to ensure this stuff is actually structured as i figured out:
 	if (modifiers.length === 1) {
 		if (
-			modifiers[0]?.type === "annotation"
-			&& ["POST", "GET"].includes(modifiers[0].name)
-			&& modifiers[0].arguments.length === 1
+			modifiers[0]?.type === "annotation" &&
+			["POST", "GET"].includes(modifiers[0].name) &&
+			modifiers[0].arguments.length === 1
 		) {
 			if (methodFields.length === 0) {
 				// it's alright.
 			} else if (methodFields.length === 1) {
 				const type = methodFields[0]?.annotation?.type!;
-				if (type !== "body" && type !== "path") {
+				if (
+					type !== "body" &&
+					type !== "path" &&
+					type !== "header" &&
+					type !== "query"
+				) {
 					console.log(
 						type,
 						nodePosition(methodFields[0]?.node!, API_SERVICE_FILE),
@@ -235,7 +242,7 @@ for (
 					methodFields.map((x) => x.annotation?.type!),
 				);
 				if (
-					types.symmetricDifference(new Set(["body", "path"]))
+					types.difference(new Set(["body", "path", "header"]))
 						.size !== 0
 				) {
 					throw new Error("what");
@@ -260,7 +267,7 @@ for (
 	for (const call of apiServiceMethods[methodName]) {
 		if (!typeEquivalency(call.type, apiMethodCall.type)) {
 			console.warn(
-				"warn:",
+				"warn: (apiservice)",
 				"mismatch in return types",
 				methodName,
 				call.type,
@@ -319,11 +326,9 @@ const apiHelperMethods: Record<
 	(ApiMethodCall & { serviceMethod: ApiMethodCall })[]
 > = {};
 
-for (
-	const methodDecl of apiHelperClassBody.descendantsOfType(
-		"method_declaration",
-	)
-) {
+for (const methodDecl of apiHelperClassBody.descendantsOfType(
+	"method_declaration",
+)) {
 	const modifiersNode = methodDecl.child(0)!;
 	if (modifiersNode.type !== "modifiers") {
 		throw new Error("expected method to have modifier");
@@ -353,10 +358,10 @@ for (
 	const parametersNode = methodDecl.childForFieldName("parameters");
 	const bodyNode = methodDecl.childForFieldName("body");
 	if (
-		typeNode == null
-		|| nameNode == null
-		|| parametersNode == null
-		|| bodyNode == null
+		typeNode == null ||
+		nameNode == null ||
+		parametersNode == null ||
+		bodyNode == null
 	) {
 		throw new Error(
 			"expected each method to have a type, name, parameters and body",
@@ -374,15 +379,17 @@ for (
 	const methodFields: ApiMethodField[] = [];
 	for (const parameterNode of parametersNode.children) {
 		if (
-			parameterNode.type === "("
-			|| parameterNode.type === ")"
-			|| parameterNode.type === ","
+			parameterNode.type === "(" ||
+			parameterNode.type === ")" ||
+			parameterNode.type === ","
 		) {
 			// ignore
 		} else if (parameterNode.type === "formal_parameter") {
 			if (parameterNode.firstChild?.type !== "modifiers") {
-				const parameterTypeNode = parameterNode.childForFieldName("type")!;
-				const parameterIdentiferNode = parameterNode.childForFieldName("name")!;
+				const parameterTypeNode =
+					parameterNode.childForFieldName("type")!;
+				const parameterIdentiferNode =
+					parameterNode.childForFieldName("name")!;
 
 				if (parameterIdentiferNode.text in methodFields) {
 					throw new Error("impossible");
@@ -393,7 +400,8 @@ for (
 					type: resolveTypeIdentifier(parameterTypeNode, {
 						currentPath: API_HELPER_FILE,
 						imports: apiHelperFileImports,
-						sameScopeTypeDeclarations: API_HELPER_FILE_SAME_SCOPE_IDENTIFIERS,
+						sameScopeTypeDeclarations:
+							API_HELPER_FILE_SAME_SCOPE_IDENTIFIERS,
 					}),
 					required: false,
 					node: parameterIdentiferNode,
@@ -448,22 +456,38 @@ for (
 	const apiServiceMethodDefs = apiServiceMethods[apiServiceMethodName]!;
 
 	let matchingApiServiceMethodDef: ApiMethodCall | null = null;
-	for (const methodDef of apiServiceMethodDefs) {
+	service_def_search_loop: for (const methodDef of apiServiceMethodDefs) {
 		if (methodDef.fields.length !== args.length) continue;
+
+		// if (
+		// 	methodDef.fields.length === 1 &&
+		// 	methodDef.fields[0]?.name === "etag"
+		// ) {
+		// 	// console.log("detected etag request, todo: handle later"); // todo: handle etag reqs
+		// 	// continue;
+		// }
 
 		for (let i = 0; i < methodDef.fields.length; i++) {
 			const methodDefField = methodDef.fields[i];
-			const methodField = methodFields[i]!;
+			const methodField = methodFields.find(
+				(f) => f.name === args[i]!.text,
+			);
 			if (methodDefField == null || methodField == null)
 				throw new Error("meh");
 
-			if (methodDefField.name !== methodField.name) {
-				// pure sadness, they could've just used the same name
-				// console.log("what", methodName, methodDefField.name, methodField.name);
-			}
+			// if (methodDefField.name !== methodField.name) {
+			// 	// pure sadness, they could've just used the same name
+			// 	console.log(
+			// 		"what",
+			// 		methodName,
+			// 		methodDefField.name,
+			// 		methodField.name,
+			// 	);
+			// }
 
 			if (!typeEquivalency(methodField.type, methodDefField.type)) {
-				throw new Error("mismatch in types");
+				// throw new Error("mismatch in types");
+				continue service_def_search_loop;
 			}
 		}
 
@@ -482,12 +506,14 @@ for (
 			continue;
 		} else if (child.type === "expression_statement") {
 			if (child.firstChild?.type === "method_invocation") {
-				const methodObject = child.firstChild.childForFieldName("object")!,
+				const methodObject =
+						child.firstChild.childForFieldName("object")!,
 					methodName = child.firstChild.childForFieldName("name")!,
-					methodArguments = child.firstChild.childForFieldName("arguments")!;
+					methodArguments =
+						child.firstChild.childForFieldName("arguments")!;
 				if (
-					methodObject.text === "Intrinsics"
-					&& methodName.text === "checkNotNullParameter"
+					methodObject.text === "Intrinsics" &&
+					methodName.text === "checkNotNullParameter"
 				) {
 					const identifier = methodArguments.child(1)!;
 					if (identifier.type !== "identifier") throw new Error("k");
@@ -500,7 +526,8 @@ for (
 							"the field must be present in the method fields",
 						);
 					}
-					const methodDefField = matchingApiServiceMethodDef.fields[fieldIndex];
+					const methodDefField =
+						matchingApiServiceMethodDef.fields[fieldIndex];
 					if (methodDefField == null) {
 						throw new Error(
 							"there should be a field in the matching method",
@@ -521,8 +548,8 @@ for (
 	}
 
 	if (
-		typeEquivalency(matchingApiServiceMethodDef.type, methodReturnType)
-			== false
+		typeEquivalency(matchingApiServiceMethodDef.type, methodReturnType) ==
+		false
 	) {
 		console.log(
 			methodName,
@@ -536,7 +563,7 @@ for (
 	for (const call of apiHelperMethods[methodName]) {
 		if (!typeEquivalency(call.type, methodReturnType)) {
 			console.warn(
-				"warn:",
+				"warn: (apihelper)",
 				"mismatch in return types",
 				methodName,
 				call.type,
@@ -564,11 +591,9 @@ interface Repository {
 
 const repositories: Repository[] = [];
 
-for (
-	const entry of await fs.readdir(REPOSITORIES_DIR, {
-		withFileTypes: true,
-	})
-) {
+for (const entry of await fs.readdir(REPOSITORIES_DIR, {
+	withFileTypes: true,
+})) {
 	if (!entry.isFile() || extname(entry.name) !== ".java") {
 		throw new Error("unexpected");
 	}
@@ -593,11 +618,9 @@ for (
 		.descendantsOfType("class_declaration")[0]
 		?.childForFieldName("body")!;
 
-	for (
-		const methodDecl of classBody.children.filter(
-			(child) => child.type === "method_declaration",
-		)
-	) {
+	for (const methodDecl of classBody.children.filter(
+		(child) => child.type === "method_declaration",
+	)) {
 		const modifiersNode = methodDecl.child(0)!;
 		if (modifiersNode.type !== "modifiers") {
 			throw new Error("expected method to have modifier");
@@ -628,10 +651,10 @@ for (
 		const parametersNode = methodDecl.childForFieldName("parameters");
 		const bodyNode = methodDecl.childForFieldName("body");
 		if (
-			typeNode == null
-			|| nameNode == null
-			|| parametersNode == null
-			|| bodyNode == null
+			typeNode == null ||
+			nameNode == null ||
+			parametersNode == null ||
+			bodyNode == null
 		) {
 			throw new Error(
 				"expected each method to have a type, name, parameters and body",
@@ -651,15 +674,17 @@ for (
 		const methodFields: ApiMethodField[] = [];
 		for (const parameterNode of parametersNode.children) {
 			if (
-				parameterNode.type === "("
-				|| parameterNode.type === ")"
-				|| parameterNode.type === ","
+				parameterNode.type === "(" ||
+				parameterNode.type === ")" ||
+				parameterNode.type === ","
 			) {
 				// ignore
 			} else if (parameterNode.type === "formal_parameter") {
 				if (parameterNode.firstChild?.type !== "modifiers") {
-					const parameterTypeNode = parameterNode.childForFieldName("type")!;
-					const parameterIdentiferNode = parameterNode.childForFieldName("name")!;
+					const parameterTypeNode =
+						parameterNode.childForFieldName("type")!;
+					const parameterIdentiferNode =
+						parameterNode.childForFieldName("name")!;
 
 					if (parameterIdentiferNode.text in methodFields) {
 						throw new Error("impossible");
@@ -714,7 +739,8 @@ for (
 			// throw new Error("kek"); // todo: revisit here, check whether this broke anything
 			continue;
 		}
-		const apiHelperMethodName = returnMethod.childForFieldName("name")?.text!;
+		const apiHelperMethodName =
+			returnMethod.childForFieldName("name")?.text!;
 		if (!(apiHelperMethodName in apiHelperMethods)) {
 			throw new Error("should be impossible");
 		}
@@ -727,15 +753,13 @@ for (
 
 		let matchingApiHelperMethodDef:
 			| (ApiMethodCall & {
-				serviceMethod: ApiMethodCall;
-			})
+					serviceMethod: ApiMethodCall;
+			  })
 			| null = null;
 
-		matching_method_search_loop: for (
-			const methodDef of apiHelperMethods[
-				apiHelperMethodName
-			]!
-		) {
+		matching_method_search_loop: for (const methodDef of apiHelperMethods[
+			apiHelperMethodName
+		]!) {
 			if (methodDef.fields.length !== args.length) continue;
 
 			for (let i = 0; i < methodDef.fields.length; i++) {
@@ -771,12 +795,15 @@ for (
 				continue;
 			} else if (child.type === "expression_statement") {
 				if (child.firstChild?.type === "method_invocation") {
-					const methodObject = child.firstChild.childForFieldName("object")!,
-						methodName = child.firstChild.childForFieldName("name")!,
-						methodArguments = child.firstChild.childForFieldName("arguments")!;
+					const methodObject =
+							child.firstChild.childForFieldName("object")!,
+						methodName =
+							child.firstChild.childForFieldName("name")!,
+						methodArguments =
+							child.firstChild.childForFieldName("arguments")!;
 					if (
-						methodObject.text === "Intrinsics"
-						&& methodName.text === "checkNotNullParameter"
+						methodObject.text === "Intrinsics" &&
+						methodName.text === "checkNotNullParameter"
 					) {
 						const identifier = methodArguments.child(1)!;
 						if (identifier.type !== "identifier")
@@ -790,7 +817,8 @@ for (
 								"the field must be present in the method fields",
 							);
 						}
-						const methodDefField = matchingApiHelperMethodDef.fields[fieldIndex];
+						const methodDefField =
+							matchingApiHelperMethodDef.fields[fieldIndex];
 						if (methodDefField == null) {
 							throw new Error(
 								"there should be a field in the matching method",
@@ -828,14 +856,14 @@ interface HoppscotchRequestHeader {
 
 type HoppscotchAuth =
 	| {
-		authType: "inherit";
-		authActive: boolean;
-	}
+			authType: "inherit";
+			authActive: boolean;
+	  }
 	| {
-		authType: "bearer";
-		authActive: boolean;
-		token: string;
-	};
+			authType: "bearer";
+			authActive: boolean;
+			token: string;
+	  };
 
 interface HoppscotchRequestVariable {
 	key: string;
@@ -934,11 +962,9 @@ for (const repository of repositories) {
 	};
 
 	for (const methodName in repository.methods) {
-		for (
-			const [index, method] of repository.methods[
-				methodName
-			]!.entries()
-		) {
+		for (const [index, method] of repository.methods[
+			methodName
+		]!.entries()) {
 			const annotation = method.serviceMethod.annotations.find(
 				(a) => a.type === "annotation",
 			);
@@ -1039,8 +1065,9 @@ for (const repository of repositories) {
 
 			const hoppscotchRequest: HoppscotchRequestV16 = {
 				v: "16",
-				name: methodNameToName(methodName)
-					+ (index > 0 ? ` ${index + 1}` : ""),
+				name:
+					methodNameToName(methodName) +
+					(index > 0 ? ` ${index + 1}` : ""),
 				method: annotation.name,
 				endpoint: `<<BASE_URL>>/${endpoint}`,
 				auth: {
@@ -1098,11 +1125,17 @@ function resolvedTypeToJSONString(type: ResolvedType): string {
 			JSON.stringify(
 				fields.reduce(
 					(p, c) => {
-						const defaultValue = c.type === "string"
-							? ""
-							: c.type === "boolean"
-							? false
-							: null;
+						const defaultValue =
+							c.type === "string"
+								? ""
+								: c.type === "boolean"
+									? false
+									: c.type === "number"
+										? 0
+										: Array.isArray(c.type) &&
+											  c.type[0] === "Array"
+											? []
+											: null;
 
 						if (defaultValue == null) {
 							throw new Error("unhandled type");
@@ -1111,7 +1144,7 @@ function resolvedTypeToJSONString(type: ResolvedType): string {
 						p[c.serialisedName || c.name] = defaultValue;
 						return p;
 					},
-					{} as Record<string, "" | false>,
+					{} as Record<string, "" | false | never[] | 0>,
 				),
 				null,
 				"\t",
@@ -1150,8 +1183,8 @@ function annotationArgumentToString(
 		return arg.value;
 	} else {
 		throw new Error(
-			"should not be converted to string, or unhandled conversion case: "
-				+ arg.type,
+			"should not be converted to string, or unhandled conversion case: " +
+				arg.type,
 		);
 	}
 }
@@ -1160,12 +1193,15 @@ function methodNameToName(methodName: string): string {
 	if (methodName.endsWith("ApiCall"))
 		methodName = methodName.slice(0, -"ApiCall".length);
 
-	methodName = methodName[0]!.toUpperCase()
-		+ methodName.slice(1).replaceAll(/([A-Z])/g, " $1");
+	methodName =
+		methodName[0]!.toUpperCase() +
+		methodName.slice(1).replaceAll(/([A-Z])/g, " $1");
 
 	return methodName
 		.split(" ")
-		.map((part) => ["Url", "Po"].includes(part) ? part.toUpperCase() : part)
+		.map((part) =>
+			["Url", "Po"].includes(part) ? part.toUpperCase() : part,
+		)
 		.join(" ");
 }
 

@@ -27,6 +27,8 @@ for await (const entry of walk("decompiled/in.etuwa", [".java"], {
 	}
 }
 
+// todo: write code to execute sed -i '/^@Metadata/d' **/*.java
+
 export async function* walk(
 	path: string,
 	extensions: string[],

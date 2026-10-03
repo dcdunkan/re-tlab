@@ -300,7 +300,7 @@
 				},
 				{
 					"v": "16",
-					"name": "Get Attendance By Subject",
+					"name": "Get Attendance With E Tag",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/attendancebysubject",
 					"auth": {
@@ -396,6 +396,27 @@
 			"folders": [],
 			"headers": [],
 			"requests": [
+				{
+					"v": "16",
+					"name": "Get Dash",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/profile",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
 				{
 					"v": "16",
 					"name": "Get Certificate Request",
@@ -881,7 +902,7 @@
 				},
 				{
 					"v": "16",
-					"name": "Get Notice Class",
+					"name": "Get Notice With E Tag",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/noticeboard",
 					"auth": {
@@ -1568,7 +1589,7 @@
 				{
 					"v": "16",
 					"name": "Get Dash",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/profile",
 					"auth": {
 						"authType": "inherit",
@@ -1589,7 +1610,7 @@
 				{
 					"v": "16",
 					"name": "Get Attendance Details",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/profileattendance",
 					"auth": {
 						"authType": "inherit",
@@ -1637,7 +1658,7 @@
 				},
 				{
 					"v": "16",
-					"name": "Get Notice Class",
+					"name": "Get Notice With E Tag",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/noticeboard",
 					"auth": {
@@ -1883,7 +1904,7 @@
 				{
 					"v": "16",
 					"name": "Get Maintenance URL",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/maintenance",
 					"auth": {
 						"authType": "inherit",
@@ -1925,7 +1946,7 @@
 				{
 					"v": "16",
 					"name": "Get Survey Pending Status URL",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/student/surveypending",
 					"auth": {
 						"authType": "inherit",
@@ -1946,7 +1967,7 @@
 				{
 					"v": "16",
 					"name": "Get PO Survey Pending Status URL",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/student/posurveypending",
 					"auth": {
 						"authType": "inherit",
@@ -1967,7 +1988,7 @@
 				{
 					"v": "16",
 					"name": "Get Course Survey Pending Status URL",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/student/coursesurveypending",
 					"auth": {
 						"authType": "inherit",
@@ -1988,7 +2009,7 @@
 				{
 					"v": "16",
 					"name": "Get Survey Mandatory Status URL",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/student/surveyaccess",
 					"auth": {
 						"authType": "inherit",
@@ -2037,7 +2058,7 @@
 				{
 					"v": "16",
 					"name": "Get Result Univ 2",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/studentacademicanalysis",
 					"auth": {
 						"authType": "inherit",
@@ -2060,6 +2081,41 @@
 					"name": "Get Calendar Event",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/calendarevents",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				}
+			],
+			"_ref_id": ""
+		},
+		{
+			"v": 10,
+			"name": "Downloads",
+			"variables": [],
+			"auth": {
+				"authType": "inherit",
+				"authActive": true
+			},
+			"folders": [],
+			"headers": [],
+			"requests": [
+				{
+					"v": "16",
+					"name": "Get Downloads",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/downloads",
 					"auth": {
 						"authType": "inherit",
 						"authActive": true
@@ -2123,6 +2179,62 @@
 					"name": "Delete Assignment",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/deleteassignment",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Get Self Study",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/selfstudies",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": "application/json",
+						"body": "{\n\t// required\n\t\"filter\": \"\",\n\t\"sem_id\": \"\",\n\t\"sort\": \"\"\n}"
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Delete Self Study",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/deleteselfstudy",
 					"auth": {
 						"authType": "inherit",
 						"authActive": true
@@ -2597,6 +2709,27 @@
 							"active": true
 						}
 					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Get Exam Settings Flags",
+					"method": "GET",
+					"endpoint": "<<BASE_URL>>/UniversityExam/examSettingsFlags",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [],
 					"requestVariables": [],
 					"params": [],
 					"preRequestScript": "",
@@ -3310,6 +3443,34 @@
 				},
 				{
 					"v": "16",
+					"name": "Get Fee Engineer New",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/fee/feetypeinstallments",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
 					"name": "Get Fee Kmea Engineer",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/fee/installmentdetails",
@@ -3885,7 +4046,7 @@
 				{
 					"v": "16",
 					"name": "Get Dash",
-					"method": "GET",
+					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/profile",
 					"auth": {
 						"authType": "inherit",
@@ -5802,6 +5963,55 @@
 				},
 				{
 					"v": "16",
+					"name": "Get Student Leave",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/viewstudentleave",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Apply Student Leave",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/applystudentleave",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
 					"name": "Apply Medical Leave",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/applymedicalleave",
@@ -6755,6 +6965,97 @@
 					"body": {
 						"contentType": "application/json",
 						"body": "{\n\t// required\n\t\"id\": \"\"\n}"
+					},
+					"responses": {},
+					"_ref_id": ""
+				}
+			],
+			"_ref_id": ""
+		},
+		{
+			"v": 10,
+			"name": "Placement Survey",
+			"variables": [],
+			"auth": {
+				"authType": "inherit",
+				"authActive": true
+			},
+			"folders": [],
+			"headers": [],
+			"requests": [
+				{
+					"v": "16",
+					"name": "Get Placement Training Feedback List",
+					"method": "GET",
+					"endpoint": "<<BASE_URL>>/student/placementtrainingfeedbacklist",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Get Placement Training Feedback Questions",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/student/placementtrainingfeedbackquestions",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Submit Placement Training Feedback",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/student/submitplacementtrainingfeedback",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": "application/json",
+						"body": "{\n\t// required\n\t\"answers\": [],\n\t// optional\n\t\"survey_id\": 0,\n\t\"training_id\": 0\n}"
 					},
 					"responses": {},
 					"_ref_id": ""
@@ -9129,6 +9430,34 @@
 				},
 				{
 					"v": "16",
+					"name": "Get Result Self Study",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/resultselfstudy",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": "application/json",
+						"body": "{\n\t// required\n\t\"sem_id\": \"\"\n}"
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
 					"name": "Get Result Seasonal",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/resultsessional",
@@ -9263,6 +9592,125 @@
 					"body": {
 						"contentType": "application/json",
 						"body": "{\n\t// required\n\t\"sem_id\": \"\"\n}"
+					},
+					"responses": {},
+					"_ref_id": ""
+				}
+			],
+			"_ref_id": ""
+		},
+		{
+			"v": 10,
+			"name": "Self Study",
+			"variables": [],
+			"auth": {
+				"authType": "inherit",
+				"authActive": true
+			},
+			"folders": [],
+			"headers": [],
+			"requests": [
+				{
+					"v": "16",
+					"name": "Get Semesters",
+					"method": "GET",
+					"endpoint": "<<BASE_URL>>/app/semesterlist",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Get Self Study",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/selfstudies",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": "application/json",
+						"body": "{\n\t// required\n\t\"filter\": \"\",\n\t\"sem_id\": \"\",\n\t\"sort\": \"\"\n}"
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Delete Self Study",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/deleteselfstudy",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Upload Self Study",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/uploadselfstudy",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "multipart/form-data",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
 					},
 					"responses": {},
 					"_ref_id": ""
@@ -10635,6 +11083,90 @@
 				{
 					"v": "16",
 					"name": "Submit Teacher Survey",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/savesurvey",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Submit Teacher Survey Api Call2",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/savesurvey",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Submit Teacher Survey Api Call3",
+					"method": "POST",
+					"endpoint": "<<BASE_URL>>/app/savesurvey",
+					"auth": {
+						"authType": "inherit",
+						"authActive": true
+					},
+					"headers": [
+						{
+							"key": "Content-Type",
+							"value": "application/x-www-form-urlencoded",
+							"description": "",
+							"active": true
+						}
+					],
+					"requestVariables": [],
+					"params": [],
+					"preRequestScript": "",
+					"testScript": "",
+					"body": {
+						"contentType": null,
+						"body": null
+					},
+					"responses": {},
+					"_ref_id": ""
+				},
+				{
+					"v": "16",
+					"name": "Submit Teacher Survey Api Call4",
 					"method": "POST",
 					"endpoint": "<<BASE_URL>>/app/savesurvey",
 					"auth": {

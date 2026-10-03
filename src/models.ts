@@ -3,17 +3,25 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import Parser from "tree-sitter";
 import JavaGrammar from "tree-sitter-java";
-import { FIELD_ACCESS_TABLE_CONSTANTS, IDENTIFIER_REGEX, MODELS_DIR } from "./constants.js";
-import { getImports, nodePosition, resolvedTypeToString, resolveTypeIdentifier } from "./helpers.js";
+import {
+	FIELD_ACCESS_TABLE_CONSTANTS,
+	IDENTIFIER_REGEX,
+	MODELS_DIR,
+} from "./constants.js";
+import {
+	extractStringLiteral,
+	getImports,
+	nodePosition,
+	resolvedTypeToString,
+	resolveTypeIdentifier,
+} from "./helpers.js";
 
 const modelFiles: ModelFile[] = [];
 
-for (
-	const entry of await fs.readdir(MODELS_DIR.join(path.sep), {
-		withFileTypes: true,
-		recursive: true,
-	})
-) {
+for (const entry of await fs.readdir(MODELS_DIR.join(path.sep), {
+	withFileTypes: true,
+	recursive: true,
+})) {
 	if (!entry.isFile()) continue;
 
 	const extension = path.extname(entry.name);
@@ -79,9 +87,9 @@ for (const modelFile of modelFiles) {
 		if (declarator == null) throw new Error("field without declarator");
 		const identifier = declarator.childForFieldName("name");
 		if (
-			identifier == null
-			|| typeof identifier.text !== "string"
-			|| identifier.text.trim().length === 0
+			identifier == null ||
+			typeof identifier.text !== "string" ||
+			identifier.text.trim().length === 0
 		)
 			throw new Error("declarator without identifier??");
 
@@ -93,56 +101,168 @@ for (const modelFile of modelFiles) {
 		let serialisedName: string | null = null;
 
 		if (modifierTypes.includes("annotation")) {
-			for (
-				const annotation of modifiers.descendantsOfType(
-					"annotation",
-				)
-			) {
+			for (const annotation of modifiers.descendantsOfType(
+				"annotation",
+			)) {
 				const name = annotation.childForFieldName("name");
 				if (name == null)
 					throw new Error("annotation without a name? doi");
 
 				if (name.text === "SerializedName") {
-					const argumentsNode = annotation.childForFieldName("arguments");
+					const argumentsNode =
+						annotation.childForFieldName("arguments");
 
-					if (argumentsNode == null || argumentsNode.childCount !== 3)
-						// 3 because two parantheses and and the actual value
+					if (argumentsNode == null || argumentsNode.childCount < 3) {
+						// 3 because two parantheses and atleast one actual value in between
 						throw new Error(
-							"SerializedName annotation expects one argument",
+							"SerializedName annotation expected one or more arguments",
 						);
-					const argument = argumentsNode.child(1);
-					if (argument == null)
-						throw new Error(
-							"SerializedName annotation expects one argument",
-						);
+					}
 
-					if (argument.type === "string_literal") {
-						const fragments = argument.descendantsOfType("string_fragment");
-
-						if (fragments.length !== 1 || fragments[0] == null)
+					if (argumentsNode.childCount === 3) {
+						const argument = argumentsNode.child(1);
+						if (argument == null)
 							throw new Error(
-								"expected one and only one string_fragment, need to modify this stuff",
-							);
-						if (fragments[0].text.trim().length === 0)
-							throw new Error(
-								"invalid format for a field name stirng",
+								"SerializedName annotation expects one argument",
 							);
 
-						serialisedName = fragments[0].text.trim();
-					} else if (argument.type === "field_access") {
-						if (
-							argument.text in FIELD_ACCESS_TABLE_CONSTANTS
-							&& typeof FIELD_ACCESS_TABLE_CONSTANTS[
+						if (argument.type === "string_literal") {
+							const str = extractStringLiteral(argument);
+							if (str.trim().length === 0)
+								throw new Error(
+									"invalid format for a field name stirng",
+								);
+
+							serialisedName = str.trim();
+						} else if (argument.type === "field_access") {
+							if (
+								argument.text in FIELD_ACCESS_TABLE_CONSTANTS &&
+								typeof FIELD_ACCESS_TABLE_CONSTANTS[
 									argument.text
 								] === "string"
-						) {
-							serialisedName = FIELD_ACCESS_TABLE_CONSTANTS[argument.text]!;
+							) {
+								serialisedName =
+									FIELD_ACCESS_TABLE_CONSTANTS[
+										argument.text
+									]!;
+							} else {
+								console.log(
+									nodePosition(argument, modelFile.path),
+								);
+								throw new Error(
+									"unknown field access constant, add it to the table",
+								);
+							}
 						} else {
-							console.log(nodePosition(argument, modelFile.path));
+							console.log(argument, argument.type);
+						}
+					} else if (
+						argumentsNode.childCount === 5 &&
+						argumentsNode.namedChildCount === 2
+					) {
+						if (
+							argumentsNode.namedChildren.some(
+								(child) => child.type !== "element_value_pair",
+							)
+						) {
 							throw new Error(
-								"unknown field access constant, add it to the table",
+								"Expected both children to be element value pairs",
 							);
 						}
+
+						const parameters = argumentsNode.namedChildren.reduce(
+							(p, child) => {
+								if (child.namedChildCount !== 2)
+									throw new Error("what, its a pair right?");
+								const identifier = child.namedChild(0);
+								const value = child.namedChild(1);
+								if (
+									identifier == null ||
+									identifier.type !== "identifier" ||
+									value == null
+								)
+									throw new Error("must be present");
+
+								if (value.type === "string_literal") {
+									const str = extractStringLiteral(value);
+									if (str.trim().length === 0)
+										throw new Error(
+											"invalid format for a field name stirng",
+										);
+
+									return {
+										...p,
+										[identifier.text]: str.trim(),
+									};
+								} else if (
+									value.type ===
+									"element_value_array_initializer"
+								) {
+									const list = value.namedChildren.map(
+										(c) => {
+											if (c.type === "string_literal")
+												return extractStringLiteral(c);
+											else if (
+												c.type === "field_access"
+											) {
+												if (
+													c.text in
+														FIELD_ACCESS_TABLE_CONSTANTS &&
+													typeof FIELD_ACCESS_TABLE_CONSTANTS[
+														c.text
+													] === "string"
+												) {
+													return FIELD_ACCESS_TABLE_CONSTANTS[
+														c.text
+													]!;
+												} else {
+													console.log(
+														nodePosition(
+															c,
+															modelFile.path,
+														),
+													);
+													throw new Error(
+														"unknown field access constant, add it to the table",
+													);
+												}
+											} else {
+												console.log(
+													nodePosition(
+														c,
+														modelFile.path,
+													),
+												);
+												throw new Error("unhandled");
+											}
+										},
+									);
+									return {
+										...p,
+										[identifier.text]: list,
+									};
+								} else {
+									throw new Error(
+										"should handle this case as well.",
+									);
+								}
+							},
+							{} as Record<string, string | string[]>,
+						);
+						if (
+							"value" in parameters &&
+							typeof parameters.value === "string"
+						) {
+							serialisedName = parameters.value; // todo: this is enough for now i guess? we'll deal with alternate later.
+						} else {
+							throw new Error(
+								"expected value to be present in parameters of serialized name",
+							);
+						}
+					} else {
+						throw new Error(
+							"new case for serialized name, with unhandled number of children",
+						);
 					}
 				}
 			}
@@ -185,18 +305,23 @@ for (const modelFile of modelFiles) {
 			// is it a self-referential constructor? (calls "this()")
 			if (
 				constructor.descendantsOfType("explicit_constructor_invocation")
-					.length != 0
+					.length != 0 ||
+				constructor // wtf etlab? you are breaking your own shit.
+					.descendantsOfType("expression_statement")
+					.filter((a) => a.text === "this").length != 0
 			) {
 				return false;
 			}
 
-			const formalParameters = constructor.childForFieldName("parameters");
+			const formalParameters =
+				constructor.childForFieldName("parameters");
 			if (formalParameters == null)
 				throw new Error(
 					"constructors will have a parameter section for sure",
 				);
 
-			const parameters = formalParameters.descendantsOfType("formal_parameter");
+			const parameters =
+				formalParameters.descendantsOfType("formal_parameter");
 			if (parameters.length === 1) {
 				const parameter = parameters[0]!;
 				const parameterType = parameter.childForFieldName("type");
@@ -233,19 +358,21 @@ for (const modelFile of modelFiles) {
 		if (statement.firstChild == null)
 			throw new Error("no first child, what?");
 		if (statement.firstChild.type === "method_invocation") {
-			const methodObject = statement.firstChild.childForFieldName("object")!,
+			const methodObject =
+					statement.firstChild.childForFieldName("object")!,
 				methodName = statement.firstChild.childForFieldName("name")!,
-				methodArguments = statement.firstChild.childForFieldName("arguments")!;
+				methodArguments =
+					statement.firstChild.childForFieldName("arguments")!;
 			if (
-				methodObject.text === "Intrinsics"
-				&& methodName.text === "checkNotNullParameter"
-				&& methodArguments.childCount === 5
+				methodObject.text === "Intrinsics" &&
+				methodName.text === "checkNotNullParameter" &&
+				methodArguments.childCount === 5
 			) {
 				const identifier = methodArguments.child(1),
 					fieldName = methodArguments.child(3)!.child(1)!;
 				if (
-					fieldName.text in fields
-					&& fields[fieldName.text] != null
+					fieldName.text in fields &&
+					fields[fieldName.text] != null
 				) {
 					fields[fieldName.text]!.required = true;
 				} else {
@@ -258,9 +385,9 @@ for (const modelFile of modelFiles) {
 			const left = statement.firstChild.childForFieldName("left")!,
 				right = statement.firstChild.childForFieldName("right")!;
 			if (
-				left.type === "field_access"
-				&& left.childForFieldName("object")?.text === "this"
-				&& left.childForFieldName("field")!.text in fields
+				left.type === "field_access" &&
+				left.childForFieldName("object")?.text === "this" &&
+				left.childForFieldName("field")!.text in fields
 			) {
 				if (right.type === "identifier") {
 					// console.log(right.text);
@@ -278,7 +405,8 @@ for (const modelFile of modelFiles) {
 	let parent = structure;
 	for (const namepsaceName of modelFile.parentClasses) {
 		let namespace = parent.find(
-			(value) => value.type === "namespace" && value.name === namepsaceName,
+			(value) =>
+				value.type === "namespace" && value.name === namepsaceName,
 		);
 		if (namespace == null || namespace.type !== "namespace") {
 			namespace = {
@@ -308,9 +436,9 @@ function writeNodes(parent: Namespace["children"]) {
 					const key = field.serialisedName ?? field.name;
 					const isDirty = !IDENTIFIER_REGEX.test(key);
 					writer
-						.conditionalWrite(isDirty, "\"")
+						.conditionalWrite(isDirty, '"')
 						.write(key)
-						.conditionalWrite(isDirty, "\"")
+						.conditionalWrite(isDirty, '"')
 						.conditionalWrite(!field.required, "?")
 						.write(": ")
 						.write(resolvedTypeToString(field.type))
@@ -348,7 +476,7 @@ export namespace etlabstaff {
 			timeperiod?: string;
 			type: string?;
 		};
-	
+
 		export type TimeTable = {
 			date: string;
 			day: string;

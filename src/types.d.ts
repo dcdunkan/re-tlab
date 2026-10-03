@@ -38,29 +38,29 @@ declare global {
 
 	type AnnotationArgument =
 		| {
-			type: "string_literal" | "boolean_literal";
-			value: string;
-		}
+				type: "string_literal" | "boolean_literal";
+				value: string;
+		  }
 		| {
-			type: "field_access";
-			object: string;
-			field: string;
-		};
+				type: "field_access";
+				object: string;
+				field: string;
+		  };
 
 	type Annotation =
 		| {
-			type: "raw";
-			value: "public" | "private" | "protected" | "final" | "static";
-		}
+				type: "raw";
+				value: "public" | "private" | "protected" | "final" | "static";
+		  }
 		| {
-			type: "marker_annotation";
-			name: string;
-		}
+				type: "marker_annotation";
+				name: string;
+		  }
 		| {
-			type: "annotation";
-			name: string;
-			arguments: AnnotationArgument[];
-		};
+				type: "annotation";
+				name: string;
+				arguments: AnnotationArgument[];
+		  };
 
 	// https://square.github.io/retrofit/3.x/retrofit/
 	type ParameterAnnotationModifier =
@@ -69,7 +69,9 @@ declare global {
 		| { type: "field_map"; encoded: boolean }
 		| { type: "part_map" }
 		| { type: "body" }
-		| { type: "path"; param: string };
+		| { type: "path"; param: string }
+		| { type: "header"; name: string }
+		| { type: "query"; param: string }; // wtf etlab??
 
 	interface ApiMethodField {
 		name: string;
