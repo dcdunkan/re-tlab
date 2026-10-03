@@ -2,12 +2,10 @@ import * as fs from "node:fs";
 import { basename, extname, join } from "node:path";
 import { styleText } from "node:util";
 
-for await (
-	const entry of walk("decompiled/in.etuwa", [".java"], {
-		followSymlinks: true,
-		ignoreDotFiles: true,
-	})
-) {
+for await (const entry of walk("decompiled/in.etuwa", [".java"], {
+	followSymlinks: true,
+	ignoreDotFiles: true,
+})) {
 	if (entry.includes("$")) {
 		const contents = await fs.promises.readFile(entry, "utf-8");
 		if (contents.trim().length === 0 || entry.includes("$sam$")) {
@@ -16,6 +14,16 @@ for await (
 		} else {
 			console.log(entry);
 		}
+	}
+}
+
+for await (const entry of walk("decompiled/in.etuwa", [".java"], {
+	followSymlinks: true,
+	ignoreDotFiles: true,
+})) {
+	const contents = await fs.promises.readFile(entry, "utf-8");
+	if (contents[contents.length - 1] === "\n") {
+		await fs.promises.writeFile(entry, contents.trimEnd(), "utf-8");
 	}
 }
 
